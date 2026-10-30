@@ -26,13 +26,21 @@ DEFAULT_OUTPUT = "dto-skeleton.json"
 CONSTRUCTOR_VERSION = "1.0"
 
 
+class UnresolvedReferenceError(ValueError):
+    """An EA reference cannot be resolved within the selected scope."""
+
+
+class IncompatibleAnchorError(ValueError):
+    """The purpose profile does not apply to the anchor's ArchiMate type."""
+
+
 def make_ea_reference(graph, source, concept_id):
     """Reference a concept in the source model; it must be in the selected scope."""
     model_id = source.get("model_id")
     if not model_id:
-        raise ValueError("Selected scope has no source.model_id to reference")
+        raise UnresolvedReferenceError("Selected scope has no source.model_id to reference")
     if concept_id not in graph.elements:
-        raise ValueError(f"{concept_id} is not in the selected scope")
+        raise UnresolvedReferenceError(f"{concept_id} is not in the selected scope")
     return EAReference(model_id=model_id, concept_id=concept_id)
 
 
@@ -78,15 +86,16 @@ def construct(graph, source, anchor_id, profile, construction_id, inputs=None):
     inputs = inputs or {}
     # 1. Find the anchor in the selected scope.
     if anchor_id not in graph.elements:
-        raise ValueError(f"Anchor {anchor_id} is not in the selected scope; "
-                         "re-run the selection rather than widening it here")
+        raise UnresolvedReferenceError(f"Anchor {anchor_id} is not in the selected scope; "
+                                       "re-run the selection rather than widening it here")
     anchor = graph.get_element(anchor_id)
 
     # 2. Validate that the profile applies to the anchor.
     anchor_type = type(anchor).__name__
     if anchor_type != profile.anchor_type:
-        raise ValueError(f"Profile {profile.id} needs an anchor of type {profile.anchor_type}, "
-                         f"but {anchor_id} is of type {anchor_type}")
+        raise IncompatibleAnchorError(
+            f"Profile {profile.id} needs an anchor of type {profile.anchor_type}, "
+            f"but {anchor_id} is of type {anchor_type}")
 
     # 3. Create the EA reference.
     anchor_ref = make_ea_reference(graph, source, anchor_id)
