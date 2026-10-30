@@ -1,0 +1,104 @@
+{
+  "construction_id": "q2-service-exposure",
+  "constructor_version": "1.0",
+  "source": {
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "model_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+    "selected_scope": "selected-scope.json",
+    "selected_scope_sha256": "d66cfc6218f03c162877afdf7251d0ce4ec9fe8aef4d8292fad5d6099e72ecd9",
+    "traversal_rules": "traversal-rules.yml",
+    "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+  },
+  "purpose_profile": {
+    "id": "service_exposure",
+    "version": "1.0",
+    "file": "service_exposure.yml",
+    "sha256": "4146b49636acc7fe67b9376fd9c08d1ff141d9b02caafea8df6aa486eca9b71e"
+  },
+  "anchor": {
+    "ea_reference": {
+      "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+      "concept_id": "id-46909"
+    }
+  },
+  "operational_requirements": [
+    {
+      "type": "ServiceInstance",
+      "ea_reference": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "concept_id": "id-46909"
+      },
+      "identity_binding": "unresolved"
+    }
+  ],
+  "attribute_schemas": [
+    {
+      "target_type": "ServiceInstance",
+      "attributes": [
+        {
+          "name": "health_status",
+          "datatype": "enum",
+          "allowed_values": [
+            "healthy",
+            "degraded",
+            "unavailable"
+          ],
+          "evidence_required": true
+        }
+      ]
+    }
+  ],
+  "architectural_context": {
+    "directly_served_processes": [
+      {
+        "element_id": "id-46627",
+        "relationship_id": "id-46934"
+      },
+      {
+        "element_id": "id-46643",
+        "relationship_id": "id-46986"
+      },
+      {
+        "element_id": "id-46659",
+        "relationship_id": "id-46975"
+      }
+    ]
+  },
+  "behavior": {
+    "interpreter": "service_health",
+    "on_state": {
+      "health_status": [
+        "degraded",
+        "unavailable"
+      ]
+    },
+    "interpretation": "potentially_exposed",
+    "limitations": [
+      "do_not_infer_actual_disruption",
+      "do_not_infer_component_wide_impact"
+    ]
+  },
+  "information_gaps": [
+    {
+      "id": "GAP01",
+      "kind": "missing_identity_binding",
+      "requirement": "runtime_service_identity",
+      "target": "id-46909",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP02",
+      "kind": "missing_observation_source",
+      "requirement": "health_observation_source",
+      "attribute": "health_status",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP03",
+      "kind": "unverified_event_semantics",
+      "requirement": "health_event_semantics",
+      "attribute": "health_status",
+      "status": "unresolved"
+    }
+  ]
+}

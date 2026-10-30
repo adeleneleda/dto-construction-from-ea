@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "selected_ea_subgraph",
+  "source": {
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "model_name": "ArchiSurance 3.1 Case Study (revised)",
+    "file": "archisurance.archimate",
+    "model_version": null,
+    "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+  },
+  "selection": {
+    "purpose": "service_exposure",
+    "start_element_id": "id-46909",
+    "rule_set": "traversal-rules.yml",
+    "rule_set_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102",
+    "max_depth": null
+  },
+  "elements": [
+    {
+      "id": "id-46608",
+      "type": "BusinessProcess",
+      "name": "Handle Claim",
+      "documentation": null,
+      "properties": {},
+      "level": 2,
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46627",
+      "type": "BusinessProcess",
+      "name": "Investigate",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46630",
+      "type": "BusinessFunction",
+      "name": "Underwriting",
+      "documentation": null,
+      "properties": {},
+      "level": 2,
+      "selected_by": [
+        "TR4"
+      ]
+    },
+    {
+      "id": "id-46643",
+      "type": "BusinessProcess",
+      "name": "Notify Additional Stakeholders",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46659",
+      "type": "BusinessProcess",
+      "name": "Validate",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46667",
+      "type": "BusinessFunction",
+      "name": "Claims Handling",
+      "documentation": null,
+      "properties": {},
+      "level": 2,
+      "selected_by": [
+        "TR4"
+      ]
+    },
+    {
+      "id": "id-46909",
+      "type": "ApplicationService",
+      "name": "Claims Administration",
+      "documentation": null,
+      "properties": {},
+      "level": 0,
+      "selected_by": []
+    },
+    {
+      "id": "id-46918",
+      "type": "ApplicationComponent",
+      "name": "Home & Away Policy Administration",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR1"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "id-46626",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46627",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46642",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46643",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46658",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46659",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46934",
+      "type": "ServingRelationship",
+      "source_id": "id-46909",
+      "target_id": "id-46627",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46973",
+      "type": "ServingRelationship",
+      "source_id": "id-46918",
+      "target_id": "id-46667",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR4"
+      ]
+    },
+    {
+      "id": "id-46975",
+      "type": "ServingRelationship",
+      "source_id": "id-46909",
+      "target_id": "id-46659",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46984",
+      "type": "ServingRelationship",
+      "source_id": "id-46918",
+      "target_id": "id-46630",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR4"
+      ]
+    },
+    {
+      "id": "id-46986",
+      "type": "ServingRelationship",
+      "source_id": "id-46909",
+      "target_id": "id-46643",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46995",
+      "type": "RealizationRelationship",
+      "source_id": "id-46918",
+      "target_id": "id-46909",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR1"
+      ]
+    }
+  ]
+}

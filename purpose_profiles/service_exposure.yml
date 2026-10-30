@@ -1,0 +1,59 @@
+
+id: service_exposure
+version: "1.0"
+
+description: >
+  Identify business processes potentially exposed
+  to degradation of an application service.
+
+anchor:
+  ea_type: ApplicationService
+
+operational_types:
+  - type: ServiceInstance
+    corresponds_to: anchor
+    requires_verified_identity: true
+
+attribute_schemas:
+  - target_type: ServiceInstance
+    attributes:
+      - name: health_status
+        datatype: enum
+        allowed_values:
+          - healthy
+          - degraded
+          - unavailable
+        evidence_required: true
+
+binding_requirements:
+  - name: runtime_service_identity
+    kind: missing_identity_binding
+    target: anchor
+  - name: health_observation_source
+    kind: missing_observation_source
+    attribute: health_status
+  - name: health_event_semantics
+    kind: unverified_event_semantics
+    attribute: health_status
+
+behavior:
+  interpreter: service_health
+
+  required_ea_relationships:
+    - name: directly_served_processes
+      type: ServingRelationship
+      direction: outgoing
+      from: anchor
+      target_type: BusinessProcess
+
+  on_state:
+    health_status:
+      - degraded
+      - unavailable
+
+  output:
+    interpretation: potentially_exposed
+
+  limitations:
+    - do_not_infer_actual_disruption
+    - do_not_infer_component_wide_impact
