@@ -2,6 +2,9 @@
 
 from dataclasses import dataclass, field
 
+# Relationship directions, as seen from a given element.
+DIRECTIONS = ("incoming", "outgoing")
+
 
 @dataclass(frozen=True)
 class EAReference:
@@ -33,6 +36,15 @@ class BusinessFunction(EAElement):
     pass
 
 
+# ArchiMate type name -> class, for the element types a selected scope may contain.
+ELEMENT_CLASSES = {
+    "ApplicationComponent": ApplicationComponent,
+    "ApplicationService": ApplicationService,
+    "BusinessProcess": BusinessProcess,
+    "BusinessFunction": BusinessFunction,
+}
+
+
 @dataclass
 class EARelationship:
     id: str
@@ -47,8 +59,6 @@ class EARelationship:
 class EAGraph:
     """Elements and relationships keyed by original ArchiMate ID, with lookups
     by direction. Relationship direction is always the one stored in the model."""
-
-    DIRECTIONS = ("incoming", "outgoing")
 
     def __init__(self, elements, relationships):
         self.elements = elements
@@ -84,8 +94,8 @@ class EAGraph:
         direction: "incoming", "outgoing", or None for both
         Each element is returned once, even if several relationships lead to it.
         """
-        if direction is not None and direction not in self.DIRECTIONS:
-            raise ValueError(f"direction must be one of {self.DIRECTIONS} or None")
+        if direction is not None and direction not in DIRECTIONS:
+            raise ValueError(f"direction must be one of {DIRECTIONS} or None")
 
         related = {}
         if direction in (None, "outgoing"):

@@ -16,13 +16,8 @@ import sys
 
 import pytest
 
-import dto_constructor
-from dto_constructor import (
-    IncompatibleAnchorError,
-    UnresolvedReferenceError,
-    construct,
-)
-from ea_model import (
+import construct_dto
+from archimate.model import (
     ApplicationComponent,
     ApplicationService,
     BusinessFunction,
@@ -30,7 +25,12 @@ from ea_model import (
     EAGraph,
     EARelationship,
 )
-from purpose_profile import DEFAULT_PROFILE, load_profile
+from construction.constructor import (
+    IncompatibleAnchorError,
+    UnresolvedReferenceError,
+    construct,
+)
+from construction.profile import DEFAULT_PROFILE, load_profile
 
 SOURCE = {"model_id": "model-1"}
 
@@ -168,9 +168,9 @@ def test_repeated_cli_runs_write_identical_files(tmp_path, monkeypatch):
     outputs = []
     for run in (1, 2):
         out = tmp_path / f"skeleton-{run}.json"
-        monkeypatch.setattr(sys, "argv", ["dto_constructor.py", "--scope", str(scope_path),
+        monkeypatch.setattr(sys, "argv", ["construct_dto.py", "--scope", str(scope_path),
                                           "--output", str(out)])
-        dto_constructor.main()
+        construct_dto.main()
         outputs.append(out.read_bytes())
 
     assert outputs[0] == outputs[1]

@@ -5,10 +5,11 @@ from pathlib import Path
 
 import yaml
 
-PROFILE_DIR = Path(__file__).resolve().parent / "purpose_profiles"
+from archimate.model import DIRECTIONS
+
+PROFILE_DIR = Path(__file__).resolve().parent.parent / "purpose_profiles"
 DEFAULT_PROFILE = PROFILE_DIR / "service_exposure.yml"
 
-DIRECTIONS = ("incoming", "outgoing")
 # Profile references that can be resolved against the graph; only the anchor so far.
 SUPPORTED_REFERENCES = ("anchor",)
 
