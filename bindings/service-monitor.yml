@@ -1,0 +1,26 @@
+
+id: service-monitor-v1
+
+source:
+  id: service-monitor
+  type: telemetry
+
+identity:
+  source_field: service_id
+  source_value: claims-admin-prod
+  target_ea_id: id-46909
+  operational_type: ServiceInstance
+  verification_status: reviewed_for_synthetic_test
+
+semantic_binding:
+  source_field: status
+  target_attribute: health_status
+  event_contract: status_transition
+  allowed_values:
+    - healthy
+    - degraded
+    - unavailable
+
+temporal_binding:
+  event_time_field: event_time
+  ingestion_time_field: ingestion_time
