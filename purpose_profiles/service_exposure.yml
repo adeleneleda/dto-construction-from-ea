@@ -1,6 +1,6 @@
 
 id: service_exposure
-version: "1.0"
+version: "1.1"
 
 description: >
   Identify business processes potentially exposed
@@ -45,6 +45,11 @@ behavior:
       direction: outgoing
       from: anchor
       target_type: BusinessProcess
+    - name: realizing_components
+      type: RealizationRelationship
+      direction: incoming
+      from: anchor
+      target_type: ApplicationComponent
 
   on_state:
     health_status:
