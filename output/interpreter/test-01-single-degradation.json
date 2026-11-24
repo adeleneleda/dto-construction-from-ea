@@ -1,0 +1,88 @@
+{
+  "interpreter": "service_health",
+  "interpreter_version": "1.0",
+  "purpose_profile": "service_exposure",
+  "purpose_profile_version": "1.0",
+  "input": "test-01-single-degradation-evidence.json",
+  "as_of": "2026-10-30T11:01:00Z",
+  "interpretations": [
+    {
+      "id": "interpretation:state:service-monitor:evt-001:id-46627",
+      "interpreter": "service_health",
+      "interpreter_version": "1.0",
+      "type": "potentially_exposed",
+      "subject_id": "service-monitor:claims-admin-prod",
+      "subject_ea_id": "id-46909",
+      "target_ea_id": "id-46627",
+      "supporting_relationship_id": "id-46934",
+      "supporting_state_assertion_id": "state:service-monitor:evt-001",
+      "supporting_evidence_ids": [
+        "service-monitor:evt-001"
+      ],
+      "actual_disruption": "unknown",
+      "effective_at": "2026-10-30T11:00:00Z",
+      "known_since": "2026-10-30T11:01:00Z",
+      "limitations": [
+        "do_not_infer_actual_disruption",
+        "do_not_infer_component_wide_impact"
+      ],
+      "reason": null,
+      "competing_assertion_ids": [],
+      "as_of": "2026-10-30T11:01:00Z",
+      "status": "current",
+      "superseded_by": null
+    },
+    {
+      "id": "interpretation:state:service-monitor:evt-001:id-46659",
+      "interpreter": "service_health",
+      "interpreter_version": "1.0",
+      "type": "potentially_exposed",
+      "subject_id": "service-monitor:claims-admin-prod",
+      "subject_ea_id": "id-46909",
+      "target_ea_id": "id-46659",
+      "supporting_relationship_id": "id-46975",
+      "supporting_state_assertion_id": "state:service-monitor:evt-001",
+      "supporting_evidence_ids": [
+        "service-monitor:evt-001"
+      ],
+      "actual_disruption": "unknown",
+      "effective_at": "2026-10-30T11:00:00Z",
+      "known_since": "2026-10-30T11:01:00Z",
+      "limitations": [
+        "do_not_infer_actual_disruption",
+        "do_not_infer_component_wide_impact"
+      ],
+      "reason": null,
+      "competing_assertion_ids": [],
+      "as_of": "2026-10-30T11:01:00Z",
+      "status": "current",
+      "superseded_by": null
+    },
+    {
+      "id": "interpretation:state:service-monitor:evt-001:id-46643",
+      "interpreter": "service_health",
+      "interpreter_version": "1.0",
+      "type": "potentially_exposed",
+      "subject_id": "service-monitor:claims-admin-prod",
+      "subject_ea_id": "id-46909",
+      "target_ea_id": "id-46643",
+      "supporting_relationship_id": "id-46986",
+      "supporting_state_assertion_id": "state:service-monitor:evt-001",
+      "supporting_evidence_ids": [
+        "service-monitor:evt-001"
+      ],
+      "actual_disruption": "unknown",
+      "effective_at": "2026-10-30T11:00:00Z",
+      "known_since": "2026-10-30T11:01:00Z",
+      "limitations": [
+        "do_not_infer_actual_disruption",
+        "do_not_infer_component_wide_impact"
+      ],
+      "reason": null,
+      "competing_assertion_ids": [],
+      "as_of": "2026-10-30T11:01:00Z",
+      "status": "current",
+      "superseded_by": null
+    }
+  ]
+}
