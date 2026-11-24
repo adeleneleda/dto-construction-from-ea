@@ -116,14 +116,38 @@ def test_all_directly_served_business_processes_are_included(graph, profile):
         {"element_id": "bp-validate", "relationship_id": "rel-validate"},
     ]
 
-
 def test_component_level_serving_does_not_imply_service_exposure(graph, profile):
     skeleton = construct(graph, SOURCE, "svc-claims", profile, "c1")
 
-    served_ids = {entry["element_id"] for entry in served_processes(skeleton)}
-    assert "bp-archive" not in served_ids
-    assert "comp-claims" not in json.dumps(skeleton)
+    served_ids = {
+        entry["element_id"] for entry in served_processes(skeleton)
+    }
 
+    assert "bp-archive" not in served_ids
+    assert "comp-claims" not in served_ids
+    assert "rel-comp-archive" not in json.dumps(skeleton)
+
+def test_realizing_components_are_included(graph, profile):
+    skeleton = construct(graph, SOURCE, "svc-claims", profile, "c1")
+
+    assert skeleton["architectural_context"]["realizing_components"] == [
+        {
+            "element_id": "comp-claims",
+            "relationship_id": "rel-realizes",
+        },
+    ]
+
+def test_missing_realizing_component_creates_information_gap(graph, profile):
+    skeleton = construct(graph, SOURCE, "svc-policy", profile, "c2")
+
+    assert skeleton["architectural_context"]["realizing_components"] == []
+
+    assert any(
+        gap["kind"] == "missing_ea_context"
+        and gap["context"] == "realizing_components"
+        and gap["status"] == "unresolved"
+        for gap in skeleton["information_gaps"]
+    )
 
 def test_missing_operational_data_creates_no_service_instance(graph, profile):
     skeleton = construct(graph, SOURCE, "svc-claims", profile, "c1")
