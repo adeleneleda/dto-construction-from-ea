@@ -1,0 +1,35 @@
+# Corrective architectural feedback configuration for the service_exposure
+# purpose profile (Activity 4b, Checkpoint 2).
+#
+# Kept apart from service_exposure.yml so the profile used to construct the
+# DTO (Activities 1-3) and the skeletons built from it stay unchanged. It
+# declares what the feedback mechanism may observe and consult, not what the
+# DTO contains.
+
+id: service_exposure-dependency-conformance
+version: "1.0"
+
+# The purpose profile (and version) whose DTOs this configuration applies to.
+purpose_profile:
+  id: service_exposure
+  version: "1.1"
+
+interpreter: dependency_conformance
+observation_type: service_invocation
+semantic_rule: service-invocation-to-serving.yml   # in semantic_rules/
+
+# Operational observation scope: an invocation is relevant to this DTO only
+# when its service identity maps to the DTO's anchor. Invocations of other
+# services are rejected, however they resolve.
+relevance:
+  role: service
+  must_map_to: anchor
+
+# Architectural resolution context, per identity role:
+#   selected_scope        - resolved within the DTO's selected EA subset
+#   originating_ea_model  - resolved within the complete EA model the DTO was
+#                           constructed from (same sha256), for feedback only;
+#                           this never adds anything to the selected subset.
+identity_resolution:
+  service: selected_scope
+  process: originating_ea_model

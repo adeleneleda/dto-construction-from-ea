@@ -26,6 +26,23 @@ class BindingValidationError(ValueError):
     """A binding cannot be used with the selected scope and DTO skeleton."""
 
 
+def check_same_model(scope_data, skeleton):
+    """(model_id, model_sha256) of the selected scope, after checking that the
+    DTO skeleton was built from the same model. Hashes are compared only when
+    both files record one."""
+    source = scope_data.get("source", {})
+    model_id, model_sha256 = source.get("model_id"), source.get("sha256")
+    if not model_id:
+        raise BindingValidationError("Selected scope has no source.model_id")
+    skeleton_source = skeleton.get("source", {})
+    skeleton_sha256 = skeleton_source.get("model_sha256")
+    if (skeleton_source.get("model_id") != model_id
+            or (model_sha256 and skeleton_sha256 and skeleton_sha256 != model_sha256)):
+        raise BindingValidationError(
+            "DTO skeleton was built from a different model than the selected scope")
+    return model_id, model_sha256
+
+
 @dataclass(frozen=True)
 class EligibleEvent:
     """An event that may be associated with an EA concept under a binding."""
@@ -71,17 +88,7 @@ class BindingValidator:
                 f"is not one of {REVIEWED_STATUSES}")
 
         # 2. The scope and skeleton describe the same model.
-        source = self.scope_data.get("source", {})
-        model_id, model_sha256 = source.get("model_id"), source.get("sha256")
-        if not model_id:
-            raise BindingValidationError("Selected scope has no source.model_id")
-        # Hashes are compared only when both files record one.
-        skeleton_source = self.skeleton.get("source", {})
-        skeleton_sha256 = skeleton_source.get("model_sha256")
-        if (skeleton_source.get("model_id") != model_id
-                or (model_sha256 and skeleton_sha256 and skeleton_sha256 != model_sha256)):
-            raise BindingValidationError(
-                "DTO skeleton was built from a different model than the selected scope")
+        model_id, model_sha256 = check_same_model(self.scope_data, self.skeleton)
 
         # 3. The EA target exists, has the profile's anchor type, and is the skeleton's anchor.
         concept_id = identity.target_ea_id

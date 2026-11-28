@@ -1,0 +1,40 @@
+# Restricted traversal rules for the scoping control of exp-02
+# (Checkpoint 2). Identical to traversal-rules.yml except that TR2
+# (ApplicationService -> served BusinessProcess) is left out, and with it
+# TR3, which only applies to business processes TR2 reaches.
+#
+# The selected subset is therefore the application landscape around the
+# anchor only: its realizing component, the business functions that
+# component serves, and an optional device candidate. Every relationship in
+# it exists in ArchiSurance, and the model is not changed; the Serving
+# relationships to business processes are simply not selected. This is a
+# deliberately inadequate scope for service exposure (the skeleton reports a
+# missing_ea_context gap for directly_served_processes), not a recommended one.
+
+purpose: service_exposure
+start_element: id-46909
+
+rules:
+  - id: TR1
+    from_type: ApplicationService
+    relationship: RealizationRelationship
+    direction: incoming
+    target_type: ApplicationComponent
+    action: include
+    expand: true
+
+  - id: TR4
+    from_type: ApplicationComponent
+    relationship: ServingRelationship
+    direction: outgoing
+    target_type: BusinessFunction
+    action: include
+    expand: false
+
+  - id: TR5
+    from_type: ApplicationComponent
+    relationship: RealizationRelationship
+    direction: incoming
+    target_type: Device
+    action: optional
+    expand: false

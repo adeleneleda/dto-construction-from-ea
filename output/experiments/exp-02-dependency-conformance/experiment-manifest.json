@@ -1,0 +1,285 @@
+{
+  "experiment_id": "exp-02-dependency-conformance",
+  "description": "Interpret identical synthetic service invocation observations against a complete reference EA, an EA with one Serving relationship removed, and the complete EA under a restricted architectural scope, to show that absence from a purpose-specific subset is not by itself evidence that the EA model is incomplete.",
+  "specification": {
+    "file": "experiments/exp-02-dependency-conformance.yml",
+    "sha256": "2887189454a2c4a5240b7fe36fff94dc10d1140422408d6f26e3fb3a13c2e0da"
+  },
+  "conditions": {
+    "reference": {
+      "model": "ArchiSurance.archimate",
+      "model_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+      "traversal_rules": "traversal-rules.yml",
+      "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+    },
+    "experimental": {
+      "model": "output/experiments/exp-01-removed-serving-relationship/experimental-ea-model.archimate",
+      "model_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+      "traversal_rules": "traversal-rules.yml",
+      "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+    },
+    "scoping-control": {
+      "model": "ArchiSurance.archimate",
+      "model_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+      "traversal_rules": "experiments/traversal-rules-scoping-control.yml",
+      "traversal_rules_sha256": "955545e5cac4d4d22e58913f395e0cbd42d2cb235a35654f1a668ef78f581709"
+    }
+  },
+  "purpose_profile": {
+    "id": "service_exposure",
+    "version": "1.1"
+  },
+  "architectural_anchor": {
+    "id": "id-46909",
+    "name": "Claims Administration",
+    "type": "ApplicationService"
+  },
+  "as_of": "2026-10-30T11:01:00Z",
+  "inputs": {
+    "purpose_profile": {
+      "file": "purpose_profiles/service_exposure.yml",
+      "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+    },
+    "binding": {
+      "file": "bindings/service-monitor.yml",
+      "sha256": "a21dc4809357d17854296cd60bd8d6360a11a33eeb4047ec625f2d97512734bd"
+    },
+    "events": {
+      "file": "synthetic-logs/test-01-single-degradation.jsonl",
+      "sha256": "4b04ffe2153e4ece36fae83e5d1c3889ff7368bf43a798b6f4326e7363d25461"
+    },
+    "feedback": {
+      "file": "purpose_profiles/service_exposure.feedback.yml",
+      "sha256": "3478e03e8257d72125e49e7b6c6ea0177a53d178301e94650c0fb4048e570106"
+    },
+    "invocation_binding": {
+      "file": "bindings/process-tracing.yml",
+      "sha256": "ef9bc0785a7b04ccc2bd583b5fca0a2f4e73b6ed3aa5236b4451d470831b2915"
+    },
+    "invocation_events": {
+      "file": "synthetic-logs/service-invocation.jsonl",
+      "sha256": "b079693e0a81f32b0c525495779a9c6d6cf8119bb4c60e899a3aa10ac7c01457"
+    },
+    "negative_controls.invocation_binding": {
+      "file": "bindings/process-tracing-negative-controls.yml",
+      "sha256": "13be14aade8999aec0e1f71edcbddea1eb8319d3a54aa53c05c4c5f873793b3c"
+    },
+    "negative_controls.invocation_events": {
+      "file": "synthetic-logs/service-invocation-negative-controls.jsonl",
+      "sha256": "cca5a891dec9be8e4d9f1edd3537df49cc79cbda33a058834be500d9236a44b4"
+    }
+  },
+  "negative_controls": {
+    "condition": "experimental"
+  },
+  "ground_truth": {
+    "evaluation_only": true,
+    "architectural_omission": {
+      "condition": "experimental",
+      "removed_relationship": "id-46934",
+      "source": "id-46909",
+      "target": "id-46627"
+    },
+    "scoping_omission": {
+      "condition": "scoping-control",
+      "excluded_relationships": [
+        "id-46934",
+        "id-46975",
+        "id-46986"
+      ],
+      "excluded_by": "experiments/traversal-rules-scoping-control.yml (no TR2, no TR3)"
+    }
+  },
+  "expected_outcomes": {
+    "dependency_interpretations": {
+      "reference": [
+        {
+          "service_ea_id": "id-46909",
+          "process_ea_id": "id-46627",
+          "classification": "documented_dependency",
+          "process_in_selected_scope": true,
+          "present_in_selected_scope": true,
+          "present_in_originating_ea": true,
+          "relationship_ids": [
+            "id-46934"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ]
+        },
+        {
+          "service_ea_id": "id-46909",
+          "process_ea_id": "id-46659",
+          "classification": "documented_dependency",
+          "process_in_selected_scope": true,
+          "present_in_selected_scope": true,
+          "present_in_originating_ea": true,
+          "relationship_ids": [
+            "id-46975"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-003"
+          ]
+        }
+      ],
+      "experimental": [
+        {
+          "service_ea_id": "id-46909",
+          "process_ea_id": "id-46627",
+          "classification": "potential_missing_relationship",
+          "process_in_selected_scope": false,
+          "present_in_selected_scope": false,
+          "present_in_originating_ea": false,
+          "relationship_ids": [],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ]
+        },
+        {
+          "service_ea_id": "id-46909",
+          "process_ea_id": "id-46659",
+          "classification": "documented_dependency",
+          "process_in_selected_scope": true,
+          "present_in_selected_scope": true,
+          "present_in_originating_ea": true,
+          "relationship_ids": [
+            "id-46975"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-003"
+          ]
+        }
+      ],
+      "scoping-control": [
+        {
+          "service_ea_id": "id-46909",
+          "process_ea_id": "id-46627",
+          "classification": "outside_selected_scope",
+          "process_in_selected_scope": false,
+          "present_in_selected_scope": false,
+          "present_in_originating_ea": true,
+          "relationship_ids": [
+            "id-46934"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ]
+        },
+        {
+          "service_ea_id": "id-46909",
+          "process_ea_id": "id-46659",
+          "classification": "outside_selected_scope",
+          "process_in_selected_scope": false,
+          "present_in_selected_scope": false,
+          "present_in_originating_ea": true,
+          "relationship_ids": [
+            "id-46975"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-003"
+          ]
+        }
+      ]
+    },
+    "selected_scope": {
+      "scoping-control": {
+        "elements": [
+          "id-46630",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "relationships": [
+          "id-46973",
+          "id-46984",
+          "id-46995"
+        ]
+      }
+    },
+    "potentially_exposed": {
+      "reference": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "experimental": [
+        "id-46643",
+        "id-46659"
+      ],
+      "scoping-control": []
+    },
+    "information_gaps": {
+      "reference": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "experimental": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "scoping-control": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics",
+        "missing_ea_context"
+      ]
+    },
+    "negative_controls": {
+      "rejected": {
+        "nc-missing-service": "invalid",
+        "nc-naive-timestamp": "invalid",
+        "nc-wrong-source": "invalid",
+        "nc-wrong-type": "invalid",
+        "nc-other-service": "not_relevant",
+        "nc-unmapped-service": "not_relevant"
+      },
+      "registration": [
+        [
+          "synthetic-process-tracing:nc-validate",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-validate",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:nc-validate",
+          "conflict"
+        ],
+        [
+          "synthetic-process-tracing:nc-no-execution",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-unmapped-process",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-stale-mapping",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-ambiguous-process",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-function-target",
+          "created"
+        ]
+      ],
+      "classifications": {
+        "dependency_conformance:id-46909:id-46659": "documented_dependency",
+        "dependency_conformance:id-46909:id-46627": "insufficient_evidence",
+        "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+        "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity",
+        "dependency_conformance:id-46909:ambiguous:claim-review": "ambiguous_identity",
+        "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern"
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "experiment_id": "exp-02-dependency-conformance",
+  "as_of": "2026-10-30T11:01:00Z",
+  "comparison": {
+    "conditions": [
+      "reference",
+      "experimental",
+      "scoping-control"
+    ],
+    "same_accepted_observations": true,
+    "subjects": [
+      {
+        "service_ea_id": "id-46909",
+        "process_ea_id": "id-46627",
+        "by_condition": {
+          "reference": {
+            "interpretation_id": "dependency_conformance:id-46909:id-46627",
+            "classification": "documented_dependency",
+            "invocation_observed": true,
+            "service_identity_resolved": true,
+            "process_identity_resolved": true,
+            "process_in_selected_scope": true,
+            "relationship_in_selected_subset": true,
+            "relationship_in_complete_ea": true,
+            "relationship_ids": [
+              "id-46934"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ],
+            "originating_ea_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+            "selected_scope_size": {
+              "elements": 8,
+              "relationships": 9
+            }
+          },
+          "experimental": {
+            "interpretation_id": "dependency_conformance:id-46909:id-46627",
+            "classification": "potential_missing_relationship",
+            "invocation_observed": true,
+            "service_identity_resolved": true,
+            "process_identity_resolved": true,
+            "process_in_selected_scope": false,
+            "relationship_in_selected_subset": false,
+            "relationship_in_complete_ea": false,
+            "relationship_ids": [],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ],
+            "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+            "selected_scope_size": {
+              "elements": 7,
+              "relationships": 7
+            }
+          },
+          "scoping-control": {
+            "interpretation_id": "dependency_conformance:id-46909:id-46627",
+            "classification": "outside_selected_scope",
+            "invocation_observed": true,
+            "service_identity_resolved": true,
+            "process_identity_resolved": true,
+            "process_in_selected_scope": false,
+            "relationship_in_selected_subset": false,
+            "relationship_in_complete_ea": true,
+            "relationship_ids": [
+              "id-46934"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ],
+            "originating_ea_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+            "selected_scope_size": {
+              "elements": 4,
+              "relationships": 3
+            }
+          }
+        },
+        "classification_differs": true
+      },
+      {
+        "service_ea_id": "id-46909",
+        "process_ea_id": "id-46659",
+        "by_condition": {
+          "reference": {
+            "interpretation_id": "dependency_conformance:id-46909:id-46659",
+            "classification": "documented_dependency",
+            "invocation_observed": true,
+            "service_identity_resolved": true,
+            "process_identity_resolved": true,
+            "process_in_selected_scope": true,
+            "relationship_in_selected_subset": true,
+            "relationship_in_complete_ea": true,
+            "relationship_ids": [
+              "id-46975"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-003"
+            ],
+            "originating_ea_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+            "selected_scope_size": {
+              "elements": 8,
+              "relationships": 9
+            }
+          },
+          "experimental": {
+            "interpretation_id": "dependency_conformance:id-46909:id-46659",
+            "classification": "documented_dependency",
+            "invocation_observed": true,
+            "service_identity_resolved": true,
+            "process_identity_resolved": true,
+            "process_in_selected_scope": true,
+            "relationship_in_selected_subset": true,
+            "relationship_in_complete_ea": true,
+            "relationship_ids": [
+              "id-46975"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-003"
+            ],
+            "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+            "selected_scope_size": {
+              "elements": 7,
+              "relationships": 7
+            }
+          },
+          "scoping-control": {
+            "interpretation_id": "dependency_conformance:id-46909:id-46659",
+            "classification": "outside_selected_scope",
+            "invocation_observed": true,
+            "service_identity_resolved": true,
+            "process_identity_resolved": true,
+            "process_in_selected_scope": false,
+            "relationship_in_selected_subset": false,
+            "relationship_in_complete_ea": true,
+            "relationship_ids": [
+              "id-46975"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-003"
+            ],
+            "originating_ea_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+            "selected_scope_size": {
+              "elements": 4,
+              "relationships": 3
+            }
+          }
+        },
+        "classification_differs": true
+      }
+    ],
+    "service_exposure": {
+      "reference": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "experimental": [
+        "id-46643",
+        "id-46659"
+      ],
+      "scoping-control": []
+    },
+    "information_gaps": {
+      "reference": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "experimental": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "scoping-control": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics",
+        "missing_ea_context"
+      ]
+    },
+    "integrity": {
+      "reference": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "experimental": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "scoping-control": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      }
+    }
+  }
+}

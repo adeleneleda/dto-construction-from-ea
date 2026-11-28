@@ -1,0 +1,54 @@
+# Source binding for service invocation observations (Checkpoint 2).
+#
+# Unlike service-monitor.yml it binds no attribute: an invocation is an
+# observed interaction, not a state. Identity mappings say which EA element
+# an operational identity corresponds to; they say nothing about the
+# relationships between those elements.
+
+id: process-tracing-v1
+
+source:
+  id: synthetic-process-tracing
+  type: process_tracing
+
+observation:
+  type: service_invocation
+  event_contract: interaction_observation
+  type_field: event_type
+  # Recorded when present. Whether an observation without it can support an
+  # interpretation is for the semantic rule to decide, not the binding.
+  correlation_fields:
+    - process_execution_id
+
+# Event field carrying each identity role of the semantic rule.
+identities:
+  service:
+    source_field: service_instance_id
+  process:
+    source_field: process_definition_key
+
+identity_mappings:
+  - id: map-claims-admin-prod
+    role: service
+    source_value: claims-admin-prod
+    target_ea_id: id-46909          # Claims Administration
+    verification_status: reviewed_for_synthetic_test
+  - id: map-investigate
+    role: process
+    source_value: investigate
+    target_ea_id: id-46627          # Investigate
+    verification_status: reviewed_for_synthetic_test
+  - id: map-validate
+    role: process
+    source_value: validate
+    target_ea_id: id-46659          # Validate
+    verification_status: reviewed_for_synthetic_test
+  - id: map-notify-additional-stakeholders
+    role: process
+    source_value: notify-additional-stakeholders
+    target_ea_id: id-46643          # Notify Additional Stakeholders
+    verification_status: reviewed_for_synthetic_test
+
+temporal_binding:
+  event_time_field: event_time
+  ingestion_time_field: ingestion_time

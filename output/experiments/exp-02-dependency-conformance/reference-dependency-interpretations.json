@@ -1,0 +1,307 @@
+{
+  "interpreter": "dependency_conformance",
+  "interpreter_version": "1.0",
+  "purpose_profile": "service_exposure",
+  "purpose_profile_version": "1.1",
+  "construction_id": "service-exposure",
+  "feedback_configuration": {
+    "id": "service_exposure-dependency-conformance",
+    "version": "1.0"
+  },
+  "semantic_rule": {
+    "id": "service-invocation-to-serving",
+    "version": "1.0"
+  },
+  "originating_ea_model": {
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+  },
+  "input": "service-invocation.jsonl",
+  "as_of": "2026-10-30T11:01:00Z",
+  "interpretations": [
+    {
+      "id": "dependency_conformance:id-46909:id-46627",
+      "interpreter": "dependency_conformance",
+      "interpreter_version": "1.0",
+      "classification": "documented_dependency",
+      "purpose_profile": {
+        "id": "service_exposure",
+        "version": "1.1"
+      },
+      "construction_id": "service-exposure",
+      "feedback_configuration": {
+        "id": "service_exposure-dependency-conformance",
+        "version": "1.0"
+      },
+      "originating_ea_model": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "semantic_rule": {
+        "id": "service-invocation-to-serving",
+        "version": "1.0"
+      },
+      "operational_identities": {
+        "service": [
+          "claims-admin-prod"
+        ],
+        "process": [
+          "investigate"
+        ]
+      },
+      "identity_resolution": {
+        "service": [
+          {
+            "role": "service",
+            "operational_identity": "claims-admin-prod",
+            "status": "resolved",
+            "resolution_context": "selected_scope",
+            "ea_id": "id-46909",
+            "ea_type": "ApplicationService",
+            "ea_name": "Claims Administration",
+            "mapping_ids": [
+              "map-claims-admin-prod"
+            ],
+            "candidates": [
+              {
+                "mapping_id": "map-claims-admin-prod",
+                "ea_id": "id-46909",
+                "ea_type": "ApplicationService",
+                "ea_name": "Claims Administration",
+                "in_resolution_context": true
+              }
+            ],
+            "reason": null
+          }
+        ],
+        "process": [
+          {
+            "role": "process",
+            "operational_identity": "investigate",
+            "status": "resolved",
+            "resolution_context": "originating_ea_model",
+            "ea_id": "id-46627",
+            "ea_type": "BusinessProcess",
+            "ea_name": "Investigate",
+            "mapping_ids": [
+              "map-investigate"
+            ],
+            "candidates": [
+              {
+                "mapping_id": "map-investigate",
+                "ea_id": "id-46627",
+                "ea_type": "BusinessProcess",
+                "ea_name": "Investigate",
+                "in_resolution_context": true
+              }
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "architectural_subjects": {
+        "service_ea_id": "id-46909",
+        "process_ea_id": "id-46627"
+      },
+      "scope_membership": {
+        "service_in_selected_scope": true,
+        "process_in_selected_scope": true
+      },
+      "relationship_assessment": {
+        "type": "ServingRelationship",
+        "source_role": "service",
+        "target_role": "process",
+        "source_ea_id": "id-46909",
+        "target_ea_id": "id-46627",
+        "present_in_selected_scope": true,
+        "present_in_originating_ea": true,
+        "selected_scope_relationship_ids": [
+          "id-46934"
+        ],
+        "originating_ea_relationship_ids": [
+          "id-46934"
+        ],
+        "reverse_direction_relationship_ids": [],
+        "other_direct_relationships": [],
+        "alternative_patterns": [
+          {
+            "id": "realizing-component-serves-process",
+            "description": "An application component realizing the service serves the process.",
+            "originating_ea_paths": [],
+            "selected_scope_paths": []
+          },
+          {
+            "id": "serves-composite-parent-process",
+            "description": "The service serves a business process composed of the observed process.",
+            "originating_ea_paths": [],
+            "selected_scope_paths": []
+          }
+        ]
+      },
+      "supporting_evidence_ids": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002"
+      ],
+      "insufficient_evidence": [],
+      "process_execution_ids": [
+        "investigate-execution-001",
+        "investigate-execution-002"
+      ],
+      "first_observed_at": "2026-10-30T10:00:00Z",
+      "last_observed_at": "2026-10-30T10:20:00Z",
+      "known_since": "2026-10-30T10:20:04Z",
+      "as_of": "2026-10-30T11:01:00Z",
+      "rationale": "Accepted operational observations show executions of Investigate (id-46627, BusinessProcess) invoking Claims Administration (id-46909, ApplicationService). The expected direct ServingRelationship from Claims Administration to Investigate (id-46934) is in the selected architectural subset. No missing-relationship discrepancy is established.",
+      "limitations": [
+        "An observed invocation does not establish architectural necessity.",
+        "The observation may represent an exceptional interaction.",
+        "Alternative architectural representations may exist beyond the patterns checked.",
+        "Semantic review is required before architectural modification.",
+        "Only the direct candidate relationship and the rule's alternative patterns were checked; ArchiMate relationship derivation was not applied.",
+        "The observations are synthetic and were not collected from an organisation."
+      ],
+      "unresolved_conditions": []
+    },
+    {
+      "id": "dependency_conformance:id-46909:id-46659",
+      "interpreter": "dependency_conformance",
+      "interpreter_version": "1.0",
+      "classification": "documented_dependency",
+      "purpose_profile": {
+        "id": "service_exposure",
+        "version": "1.1"
+      },
+      "construction_id": "service-exposure",
+      "feedback_configuration": {
+        "id": "service_exposure-dependency-conformance",
+        "version": "1.0"
+      },
+      "originating_ea_model": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "semantic_rule": {
+        "id": "service-invocation-to-serving",
+        "version": "1.0"
+      },
+      "operational_identities": {
+        "service": [
+          "claims-admin-prod"
+        ],
+        "process": [
+          "validate"
+        ]
+      },
+      "identity_resolution": {
+        "service": [
+          {
+            "role": "service",
+            "operational_identity": "claims-admin-prod",
+            "status": "resolved",
+            "resolution_context": "selected_scope",
+            "ea_id": "id-46909",
+            "ea_type": "ApplicationService",
+            "ea_name": "Claims Administration",
+            "mapping_ids": [
+              "map-claims-admin-prod"
+            ],
+            "candidates": [
+              {
+                "mapping_id": "map-claims-admin-prod",
+                "ea_id": "id-46909",
+                "ea_type": "ApplicationService",
+                "ea_name": "Claims Administration",
+                "in_resolution_context": true
+              }
+            ],
+            "reason": null
+          }
+        ],
+        "process": [
+          {
+            "role": "process",
+            "operational_identity": "validate",
+            "status": "resolved",
+            "resolution_context": "originating_ea_model",
+            "ea_id": "id-46659",
+            "ea_type": "BusinessProcess",
+            "ea_name": "Validate",
+            "mapping_ids": [
+              "map-validate"
+            ],
+            "candidates": [
+              {
+                "mapping_id": "map-validate",
+                "ea_id": "id-46659",
+                "ea_type": "BusinessProcess",
+                "ea_name": "Validate",
+                "in_resolution_context": true
+              }
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "architectural_subjects": {
+        "service_ea_id": "id-46909",
+        "process_ea_id": "id-46659"
+      },
+      "scope_membership": {
+        "service_in_selected_scope": true,
+        "process_in_selected_scope": true
+      },
+      "relationship_assessment": {
+        "type": "ServingRelationship",
+        "source_role": "service",
+        "target_role": "process",
+        "source_ea_id": "id-46909",
+        "target_ea_id": "id-46659",
+        "present_in_selected_scope": true,
+        "present_in_originating_ea": true,
+        "selected_scope_relationship_ids": [
+          "id-46975"
+        ],
+        "originating_ea_relationship_ids": [
+          "id-46975"
+        ],
+        "reverse_direction_relationship_ids": [],
+        "other_direct_relationships": [],
+        "alternative_patterns": [
+          {
+            "id": "realizing-component-serves-process",
+            "description": "An application component realizing the service serves the process.",
+            "originating_ea_paths": [],
+            "selected_scope_paths": []
+          },
+          {
+            "id": "serves-composite-parent-process",
+            "description": "The service serves a business process composed of the observed process.",
+            "originating_ea_paths": [],
+            "selected_scope_paths": []
+          }
+        ]
+      },
+      "supporting_evidence_ids": [
+        "synthetic-process-tracing:invocation-003"
+      ],
+      "insufficient_evidence": [],
+      "process_execution_ids": [
+        "validate-execution-001"
+      ],
+      "first_observed_at": "2026-10-30T10:10:00Z",
+      "last_observed_at": "2026-10-30T10:10:00Z",
+      "known_since": "2026-10-30T10:10:03Z",
+      "as_of": "2026-10-30T11:01:00Z",
+      "rationale": "Accepted operational observations show executions of Validate (id-46659, BusinessProcess) invoking Claims Administration (id-46909, ApplicationService). The expected direct ServingRelationship from Claims Administration to Validate (id-46975) is in the selected architectural subset. No missing-relationship discrepancy is established.",
+      "limitations": [
+        "An observed invocation does not establish architectural necessity.",
+        "The observation may represent an exceptional interaction.",
+        "Alternative architectural representations may exist beyond the patterns checked.",
+        "Semantic review is required before architectural modification.",
+        "Only the direct candidate relationship and the rule's alternative patterns were checked; ArchiMate relationship derivation was not applied.",
+        "The observations are synthetic and were not collected from an organisation."
+      ],
+      "unresolved_conditions": []
+    }
+  ]
+}

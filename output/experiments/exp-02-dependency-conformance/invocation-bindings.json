@@ -1,0 +1,124 @@
+{
+  "conditions": {
+    "id": "process-tracing-v1",
+    "source_id": "synthetic-process-tracing",
+    "source_type": "process_tracing",
+    "observation_type": "service_invocation",
+    "event_contract": "interaction_observation",
+    "type_field": "event_type",
+    "correlation_fields": [
+      "process_execution_id"
+    ],
+    "identity_fields": {
+      "service": "service_instance_id",
+      "process": "process_definition_key"
+    },
+    "identity_mappings": [
+      {
+        "id": "map-claims-admin-prod",
+        "role": "service",
+        "source_value": "claims-admin-prod",
+        "target_ea_id": "id-46909",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-investigate",
+        "role": "process",
+        "source_value": "investigate",
+        "target_ea_id": "id-46627",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-validate",
+        "role": "process",
+        "source_value": "validate",
+        "target_ea_id": "id-46659",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-notify-additional-stakeholders",
+        "role": "process",
+        "source_value": "notify-additional-stakeholders",
+        "target_ea_id": "id-46643",
+        "verification_status": "reviewed_for_synthetic_test"
+      }
+    ],
+    "event_time_field": "event_time",
+    "ingestion_time_field": "ingestion_time"
+  },
+  "negative_controls": {
+    "id": "process-tracing-negative-controls-v1",
+    "source_id": "synthetic-process-tracing",
+    "source_type": "process_tracing",
+    "observation_type": "service_invocation",
+    "event_contract": "interaction_observation",
+    "type_field": "event_type",
+    "correlation_fields": [
+      "process_execution_id"
+    ],
+    "identity_fields": {
+      "service": "service_instance_id",
+      "process": "process_definition_key"
+    },
+    "identity_mappings": [
+      {
+        "id": "map-claims-admin-prod",
+        "role": "service",
+        "source_value": "claims-admin-prod",
+        "target_ea_id": "id-46909",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-printing-prod",
+        "role": "service",
+        "source_value": "printing-prod",
+        "target_ea_id": "id-46907",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-investigate",
+        "role": "process",
+        "source_value": "investigate",
+        "target_ea_id": "id-46627",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-validate",
+        "role": "process",
+        "source_value": "validate",
+        "target_ea_id": "id-46659",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-claim-review-investigate",
+        "role": "process",
+        "source_value": "claim-review",
+        "target_ea_id": "id-46627",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-claim-review-validate",
+        "role": "process",
+        "source_value": "claim-review",
+        "target_ea_id": "id-46659",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-claims-handling",
+        "role": "process",
+        "source_value": "claims-handling",
+        "target_ea_id": "id-46667",
+        "verification_status": "reviewed_for_synthetic_test"
+      },
+      {
+        "id": "map-legacy-intake",
+        "role": "process",
+        "source_value": "legacy-intake",
+        "target_ea_id": "id-99999",
+        "verification_status": "reviewed_for_synthetic_test"
+      }
+    ],
+    "event_time_field": "event_time",
+    "ingestion_time_field": "ingestion_time"
+  }
+}

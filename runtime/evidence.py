@@ -11,6 +11,7 @@ from datetime import datetime
 # synthetic tests yield 'synthetic_' evidence.
 EVIDENCE_KINDS = {
     ("telemetry", "status_transition"): "telemetry_transition",
+    ("process_tracing", "interaction_observation"): "process_trace_interaction",
 }
 SYNTHETIC_STATUS = "reviewed_for_synthetic_test"
 

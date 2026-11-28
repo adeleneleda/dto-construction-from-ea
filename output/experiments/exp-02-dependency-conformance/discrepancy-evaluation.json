@@ -1,0 +1,526 @@
+{
+  "experiment_id": "exp-02-dependency-conformance",
+  "passed": true,
+  "checks": [
+    {
+      "check": "reference: id-46909 -> id-46627",
+      "expected": {
+        "classification": "documented_dependency",
+        "process_in_selected_scope": true,
+        "present_in_selected_scope": true,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46934"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ]
+      },
+      "observed": {
+        "classification": "documented_dependency",
+        "process_in_selected_scope": true,
+        "present_in_selected_scope": true,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46934"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "reference: id-46909 -> id-46659",
+      "expected": {
+        "classification": "documented_dependency",
+        "process_in_selected_scope": true,
+        "present_in_selected_scope": true,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46975"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-003"
+        ]
+      },
+      "observed": {
+        "classification": "documented_dependency",
+        "process_in_selected_scope": true,
+        "present_in_selected_scope": true,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46975"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-003"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "reference: no other subjects",
+      "expected": [
+        [
+          "id-46909",
+          "id-46627"
+        ],
+        [
+          "id-46909",
+          "id-46659"
+        ]
+      ],
+      "observed": [
+        [
+          "id-46909",
+          "id-46627"
+        ],
+        [
+          "id-46909",
+          "id-46659"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "experimental: id-46909 -> id-46627",
+      "expected": {
+        "classification": "potential_missing_relationship",
+        "process_in_selected_scope": false,
+        "present_in_selected_scope": false,
+        "present_in_originating_ea": false,
+        "relationship_ids": [],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ]
+      },
+      "observed": {
+        "classification": "potential_missing_relationship",
+        "process_in_selected_scope": false,
+        "present_in_selected_scope": false,
+        "present_in_originating_ea": false,
+        "relationship_ids": [],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "experimental: id-46909 -> id-46659",
+      "expected": {
+        "classification": "documented_dependency",
+        "process_in_selected_scope": true,
+        "present_in_selected_scope": true,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46975"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-003"
+        ]
+      },
+      "observed": {
+        "classification": "documented_dependency",
+        "process_in_selected_scope": true,
+        "present_in_selected_scope": true,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46975"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-003"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "experimental: no other subjects",
+      "expected": [
+        [
+          "id-46909",
+          "id-46627"
+        ],
+        [
+          "id-46909",
+          "id-46659"
+        ]
+      ],
+      "observed": [
+        [
+          "id-46909",
+          "id-46627"
+        ],
+        [
+          "id-46909",
+          "id-46659"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "scoping-control: id-46909 -> id-46627",
+      "expected": {
+        "classification": "outside_selected_scope",
+        "process_in_selected_scope": false,
+        "present_in_selected_scope": false,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46934"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ]
+      },
+      "observed": {
+        "classification": "outside_selected_scope",
+        "process_in_selected_scope": false,
+        "present_in_selected_scope": false,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46934"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "scoping-control: id-46909 -> id-46659",
+      "expected": {
+        "classification": "outside_selected_scope",
+        "process_in_selected_scope": false,
+        "present_in_selected_scope": false,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46975"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-003"
+        ]
+      },
+      "observed": {
+        "classification": "outside_selected_scope",
+        "process_in_selected_scope": false,
+        "present_in_selected_scope": false,
+        "present_in_originating_ea": true,
+        "relationship_ids": [
+          "id-46975"
+        ],
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-003"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "scoping-control: no other subjects",
+      "expected": [
+        [
+          "id-46909",
+          "id-46627"
+        ],
+        [
+          "id-46909",
+          "id-46659"
+        ]
+      ],
+      "observed": [
+        [
+          "id-46909",
+          "id-46627"
+        ],
+        [
+          "id-46909",
+          "id-46659"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "scoping-control: selected scope",
+      "expected": {
+        "elements": [
+          "id-46630",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "relationships": [
+          "id-46973",
+          "id-46984",
+          "id-46995"
+        ]
+      },
+      "observed": {
+        "elements": [
+          "id-46630",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "relationships": [
+          "id-46973",
+          "id-46984",
+          "id-46995"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "reference: potentially exposed",
+      "expected": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "check": "experimental: potentially exposed",
+      "expected": [
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "check": "scoping-control: potentially exposed",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "reference: information gaps",
+      "expected": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "observed": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "passed": true
+    },
+    {
+      "check": "experimental: information gaps",
+      "expected": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "observed": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "passed": true
+    },
+    {
+      "check": "scoping-control: information gaps",
+      "expected": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics",
+        "missing_ea_context"
+      ],
+      "observed": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics",
+        "missing_ea_context"
+      ],
+      "passed": true
+    },
+    {
+      "check": "reference: unchanged by discrepancy detection",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "passed": true
+    },
+    {
+      "check": "experimental: unchanged by discrepancy detection",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "passed": true
+    },
+    {
+      "check": "scoping-control: unchanged by discrepancy detection",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "passed": true
+    },
+    {
+      "check": "negative controls: rejected",
+      "expected": {
+        "nc-missing-service": "invalid",
+        "nc-naive-timestamp": "invalid",
+        "nc-wrong-source": "invalid",
+        "nc-wrong-type": "invalid",
+        "nc-other-service": "not_relevant",
+        "nc-unmapped-service": "not_relevant"
+      },
+      "observed": {
+        "nc-missing-service": "invalid",
+        "nc-naive-timestamp": "invalid",
+        "nc-wrong-source": "invalid",
+        "nc-wrong-type": "invalid",
+        "nc-other-service": "not_relevant",
+        "nc-unmapped-service": "not_relevant"
+      },
+      "passed": true
+    },
+    {
+      "check": "negative controls: registration",
+      "expected": [
+        [
+          "synthetic-process-tracing:nc-validate",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-validate",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:nc-validate",
+          "conflict"
+        ],
+        [
+          "synthetic-process-tracing:nc-no-execution",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-unmapped-process",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-stale-mapping",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-ambiguous-process",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-function-target",
+          "created"
+        ]
+      ],
+      "observed": [
+        [
+          "synthetic-process-tracing:nc-validate",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-validate",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:nc-validate",
+          "conflict"
+        ],
+        [
+          "synthetic-process-tracing:nc-no-execution",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-unmapped-process",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-stale-mapping",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-ambiguous-process",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:nc-function-target",
+          "created"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative controls: classifications",
+      "expected": {
+        "dependency_conformance:id-46909:id-46659": "documented_dependency",
+        "dependency_conformance:id-46909:id-46627": "insufficient_evidence",
+        "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+        "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity",
+        "dependency_conformance:id-46909:ambiguous:claim-review": "ambiguous_identity",
+        "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:ambiguous:claim-review": "ambiguous_identity",
+        "dependency_conformance:id-46909:id-46627": "insufficient_evidence",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency",
+        "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern",
+        "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+        "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity"
+      },
+      "passed": true
+    },
+    {
+      "check": "negative controls: no potential_missing_relationship",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    }
+  ]
+}
