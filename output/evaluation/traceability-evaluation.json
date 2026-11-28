@@ -1,0 +1,722 @@
+{
+  "scope": "The main exp-04 feedback scenario: backward from the applied relationship, forward to the updated interpretations. Not every prototype operation.",
+  "levels": {
+    "presence": "identifier populated",
+    "resolution": "record located",
+    "consistency": "record is the one claimed (fingerprint) and concerns the right subjects, evidence, model version, configuration or decision (semantic)",
+    "reconstructability": "decision reproduced from its inputs"
+  },
+  "summary": {
+    "presence": {
+      "passed": 8,
+      "failed": 0
+    },
+    "resolution": {
+      "passed": 12,
+      "failed": 0
+    },
+    "consistency": {
+      "passed": 38,
+      "failed": 0
+    },
+    "reconstructability": {
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "B1.presence",
+      "direction": "backward",
+      "link": "change record -> relationship",
+      "level": "presence",
+      "passed": true,
+      "detail": "id-910d45a6d2c54333311ee0af24798742"
+    },
+    {
+      "id": "B1.resolution",
+      "direction": "backward",
+      "link": "change record -> relationship",
+      "level": "resolution",
+      "passed": true,
+      "detail": "found in the corrected model"
+    },
+    {
+      "id": "B1.endpoints",
+      "direction": "backward",
+      "link": "relationship = change record = proposal",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "model ('ServingRelationship', 'id-46909', 'id-46627'), change ('ServingRelationship', 'id-46909', 'id-46627'), proposal ('ServingRelationship', 'id-46909', 'id-46627')"
+    },
+    {
+      "id": "B1.model_provenance",
+      "direction": "backward",
+      "link": "relationship properties -> proposal and review",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "properties {'dto-feedback:proposal_id': 'proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3', 'dto-feedback:review_decision_id': 'review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a', 'dto-feedback:review_type': 'simulated', 'dto-feedback:applied_at': '2026-10-30T12:05:00Z'}"
+    },
+    {
+      "id": "B2.fingerprint",
+      "direction": "backward",
+      "link": "change record",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "change_id recomputed from content"
+    },
+    {
+      "id": "B2.originating_model",
+      "direction": "backward",
+      "link": "change record -> originating EA version",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "change 85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1, model file 85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1, proposal 85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1, predecessor 85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+    },
+    {
+      "id": "B3.presence",
+      "direction": "backward",
+      "link": "change record -> proposal",
+      "level": "presence",
+      "passed": true,
+      "detail": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3"
+    },
+    {
+      "id": "B3.resolution",
+      "direction": "backward",
+      "link": "change record -> proposal",
+      "level": "resolution",
+      "passed": true,
+      "detail": "retained"
+    },
+    {
+      "id": "B3.fingerprint",
+      "direction": "backward",
+      "link": "proposal",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "proposal_id recomputed from content"
+    },
+    {
+      "id": "B3.candidate_key",
+      "direction": "backward",
+      "link": "proposal -> modification",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+    },
+    {
+      "id": "B4.presence",
+      "direction": "backward",
+      "link": "change record -> review",
+      "level": "presence",
+      "passed": true,
+      "detail": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a"
+    },
+    {
+      "id": "B4.resolution",
+      "direction": "backward",
+      "link": "change record -> review",
+      "level": "resolution",
+      "passed": true,
+      "detail": "retained review decision"
+    },
+    {
+      "id": "B4.fingerprint",
+      "direction": "backward",
+      "link": "review",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "review_decision_id recomputed from content"
+    },
+    {
+      "id": "B4.reviewed_proposal_resolves",
+      "direction": "backward",
+      "link": "review -> proposal",
+      "level": "resolution",
+      "passed": true,
+      "detail": "review names proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3"
+    },
+    {
+      "id": "B4.same_proposal",
+      "direction": "backward",
+      "link": "review -> accepted proposal",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "review proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3 (accepted), change proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3"
+    },
+    {
+      "id": "B5.presence",
+      "direction": "backward",
+      "link": "change record -> application-time validation",
+      "level": "presence",
+      "passed": true,
+      "detail": "validation:e0dcd3c84e443cc67792f2835e188d30376c99c56c167cf6baaddb20dd35ca4c"
+    },
+    {
+      "id": "B5.resolution",
+      "direction": "backward",
+      "link": "change record -> application-time validation",
+      "level": "resolution",
+      "passed": true,
+      "detail": "retained"
+    },
+    {
+      "id": "B5.fingerprint",
+      "direction": "backward",
+      "link": "change record -> application-time validation",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "validation_id recomputed from content"
+    },
+    {
+      "id": "B5.concerns_proposal",
+      "direction": "backward",
+      "link": "change record -> application-time validation",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "validation of proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3: valid_within_supported_constraints"
+    },
+    {
+      "id": "B6.presence",
+      "direction": "backward",
+      "link": "review -> initial validation",
+      "level": "presence",
+      "passed": true,
+      "detail": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf"
+    },
+    {
+      "id": "B6.resolution",
+      "direction": "backward",
+      "link": "review -> initial validation",
+      "level": "resolution",
+      "passed": true,
+      "detail": "retained"
+    },
+    {
+      "id": "B6.fingerprint",
+      "direction": "backward",
+      "link": "review -> initial validation",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "validation_id recomputed from content"
+    },
+    {
+      "id": "B6.concerns_proposal",
+      "direction": "backward",
+      "link": "review -> initial validation",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "validation of proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3: valid_within_supported_constraints"
+    },
+    {
+      "id": "B5.application_context",
+      "direction": "backward",
+      "link": "application-time validation -> model and time",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "validated against {'model_id': 'id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e', 'sha256': '85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1'} at 2026-10-30T12:05:00Z"
+    },
+    {
+      "id": "B6.before_review",
+      "direction": "backward",
+      "link": "initial validation -> review",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "validated 2026-10-30T11:01:00Z, reviewed 2026-10-30T12:00:00Z, applied 2026-10-30T12:05:00Z"
+    },
+    {
+      "id": "B7.presence",
+      "direction": "backward",
+      "link": "proposal -> eligibility",
+      "level": "presence",
+      "passed": true,
+      "detail": "eligibility:f2e7fa1946ee9c175aa65338c1b1579d06ffda81b286b50ce05391492b999a4c"
+    },
+    {
+      "id": "B7.resolution",
+      "direction": "backward",
+      "link": "proposal -> eligibility",
+      "level": "resolution",
+      "passed": true,
+      "detail": "retained"
+    },
+    {
+      "id": "B7.fingerprint",
+      "direction": "backward",
+      "link": "eligibility",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "assessment_id recomputed from content"
+    },
+    {
+      "id": "B7.supports_proposal",
+      "direction": "backward",
+      "link": "eligibility -> proposal",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "outcome eligible, interpretation interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825"
+    },
+    {
+      "id": "B8.presence",
+      "direction": "backward",
+      "link": "proposal -> interpretation",
+      "level": "presence",
+      "passed": true,
+      "detail": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825"
+    },
+    {
+      "id": "B8.resolution",
+      "direction": "backward",
+      "link": "proposal -> interpretation",
+      "level": "resolution",
+      "passed": true,
+      "detail": "retained"
+    },
+    {
+      "id": "B8.fingerprint",
+      "direction": "backward",
+      "link": "interpretation",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "interpretation_id recomputed from content"
+    },
+    {
+      "id": "B8.subjects",
+      "direction": "backward",
+      "link": "interpretation -> proposed relationship",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "interpretation of {'service_ea_id': 'id-46909', 'process_ea_id': 'id-46627'} (potential_missing_relationship); proposal ('ServingRelationship', 'id-46909', 'id-46627')"
+    },
+    {
+      "id": "B8.model_version",
+      "direction": "backward",
+      "link": "interpretation -> originating EA version",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "interpreted against {'model_id': 'id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e', 'sha256': '85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1'}"
+    },
+    {
+      "id": "B9.semantic_rule",
+      "direction": "backward",
+      "link": "proposal and interpretation -> semantic rule",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "rule service-invocation-to-serving fingerprint bc2878357542…"
+    },
+    {
+      "id": "B9.proposal_policy",
+      "direction": "backward",
+      "link": "proposal -> proposal policy",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "policy corrective-relationship-addition"
+    },
+    {
+      "id": "B9.feedback_configuration",
+      "direction": "backward",
+      "link": "proposal -> feedback configuration",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "configuration service_exposure-dependency-conformance"
+    },
+    {
+      "id": "B10.presence",
+      "direction": "backward",
+      "link": "proposal -> evidence",
+      "level": "presence",
+      "passed": true,
+      "detail": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002"
+      ]
+    },
+    {
+      "id": "B10.0.resolution",
+      "direction": "backward",
+      "link": "proposal -> synthetic-process-tracing:invocation-001",
+      "level": "resolution",
+      "passed": true,
+      "detail": "accepted observation found"
+    },
+    {
+      "id": "B10.0.payload",
+      "direction": "backward",
+      "link": "proposal -> synthetic-process-tracing:invocation-001 payload",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "cited payload fingerprint matches the accepted payload"
+    },
+    {
+      "id": "B10.0.subjects",
+      "direction": "backward",
+      "link": "synthetic-process-tracing:invocation-001 -> proposed subjects",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "identities {'service': 'claims-admin-prod', 'process': 'investigate'} resolve to {'service': 'id-46909', 'process': 'id-46627'}"
+    },
+    {
+      "id": "B10.0.undisputed",
+      "direction": "backward",
+      "link": "synthetic-process-tracing:invocation-001 at proposal time",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "status undisputed"
+    },
+    {
+      "id": "B10.1.resolution",
+      "direction": "backward",
+      "link": "proposal -> synthetic-process-tracing:invocation-002",
+      "level": "resolution",
+      "passed": true,
+      "detail": "accepted observation found"
+    },
+    {
+      "id": "B10.1.payload",
+      "direction": "backward",
+      "link": "proposal -> synthetic-process-tracing:invocation-002 payload",
+      "level": "consistency",
+      "kind": "content_fingerprint",
+      "passed": true,
+      "detail": "cited payload fingerprint matches the accepted payload"
+    },
+    {
+      "id": "B10.1.subjects",
+      "direction": "backward",
+      "link": "synthetic-process-tracing:invocation-002 -> proposed subjects",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "identities {'service': 'claims-admin-prod', 'process': 'investigate'} resolve to {'service': 'id-46909', 'process': 'id-46627'}"
+    },
+    {
+      "id": "B10.1.undisputed",
+      "direction": "backward",
+      "link": "synthetic-process-tracing:invocation-002 at proposal time",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "status undisputed"
+    },
+    {
+      "id": "B11.construction_context",
+      "direction": "backward",
+      "link": "proposal -> scope, skeleton, binding, profile",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "scope, skeleton, observation binding and purpose profile fingerprints"
+    },
+    {
+      "id": "F1.corrected_model",
+      "direction": "forward",
+      "link": "change record -> corrected EA",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "change 6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd, file 6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd"
+    },
+    {
+      "id": "F2.scope",
+      "direction": "forward",
+      "link": "corrected EA -> reconstructed scope",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "scope from 6f62f84d3519…, relationship id-910d45a6d2c54333311ee0af24798742 selected by ['TR2']"
+    },
+    {
+      "id": "F3.skeleton",
+      "direction": "forward",
+      "link": "reconstructed scope -> skeleton",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "served [{'element_id': 'id-46627', 'relationship_id': 'id-910d45a6d2c54333311ee0af24798742'}, {'element_id': 'id-46643', 'relationship_id': 'id-46986'}, {'element_id': 'id-46659', 'relationship_id': 'id-46975'}]"
+    },
+    {
+      "id": "F4.bindings",
+      "direction": "forward",
+      "link": "skeleton -> revalidated bindings",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "bindings validated against the reconstructed scope and skeleton"
+    },
+    {
+      "id": "F5.replay",
+      "direction": "forward",
+      "link": "replayed evidence = original evidence",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "health and invocation evidence identical to the experimental condition"
+    },
+    {
+      "id": "F6.resolution",
+      "direction": "forward",
+      "link": "skeleton -> restored exposure finding",
+      "level": "resolution",
+      "passed": true,
+      "detail": "interpretation:state:service-monitor:evt-001:id-46627"
+    },
+    {
+      "id": "F6.relationship",
+      "direction": "forward",
+      "link": "finding -> applied relationship",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "finding cites id-910d45a6d2c54333311ee0af24798742; applied id-910d45a6d2c54333311ee0af24798742; removed id-46934"
+    },
+    {
+      "id": "F6.health_evidence",
+      "direction": "forward",
+      "link": "finding -> state assertion -> evidence",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "assertion state:service-monitor:evt-001 (degraded) on {'model_id': 'id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e', 'model_sha256': '6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd', 'concept_id': 'id-46909'}"
+    },
+    {
+      "id": "F7.dependency",
+      "direction": "forward",
+      "link": "corrected EA -> documented dependency",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "documented_dependency via ['id-910d45a6d2c54333311ee0af24798742']"
+    },
+    {
+      "id": "F8.eligibility",
+      "direction": "forward",
+      "link": "documented dependency -> updated eligibility",
+      "level": "consistency",
+      "kind": "semantic",
+      "passed": true,
+      "detail": "outcome not_applicable, 0 new proposal(s)"
+    },
+    {
+      "id": "F9.history_retained",
+      "direction": "forward",
+      "link": "historical interpretation retained",
+      "level": "resolution",
+      "passed": true,
+      "detail": "the potential_missing_relationship record is retained alongside the documented one"
+    },
+    {
+      "id": "R1.relationship_id",
+      "direction": "reconstruction",
+      "link": "proposal -> relationship id",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "id-910d45a6d2c54333311ee0af24798742"
+    },
+    {
+      "id": "R2.interpretation",
+      "direction": "reconstruction",
+      "link": "evidence + EA + rule -> interpretation",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825"
+    },
+    {
+      "id": "R3.eligibility",
+      "direction": "reconstruction",
+      "link": "interpretation + policy -> eligibility",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "eligibility:f2e7fa1946ee9c175aa65338c1b1579d06ffda81b286b50ce05391492b999a4c"
+    },
+    {
+      "id": "R4.proposal",
+      "direction": "reconstruction",
+      "link": "eligibility -> proposal",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3"
+    },
+    {
+      "id": "R5.initial_validation",
+      "direction": "reconstruction",
+      "link": "proposal + context at 2026-10-30T11:01:00Z -> validation",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf"
+    },
+    {
+      "id": "R7.application_validation",
+      "direction": "reconstruction",
+      "link": "proposal + context at 2026-10-30T12:05:00Z -> validation",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "validation:e0dcd3c84e443cc67792f2835e188d30376c99c56c167cf6baaddb20dd35ca4c"
+    },
+    {
+      "id": "R6.review",
+      "direction": "reconstruction",
+      "link": "declared simulated review -> review decision",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a"
+    },
+    {
+      "id": "R8.scope",
+      "direction": "reconstruction",
+      "link": "corrected EA + traversal rules -> scope",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "8 elements, 9 relationships"
+    },
+    {
+      "id": "R9.skeleton",
+      "direction": "reconstruction",
+      "link": "scope + purpose profile -> skeleton",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "service-exposure"
+    },
+    {
+      "id": "R10.interpretations",
+      "direction": "reconstruction",
+      "link": "skeleton + replayed evidence -> health interpretations",
+      "level": "reconstructability",
+      "passed": true,
+      "detail": "3 finding(s)"
+    }
+  ],
+  "negative_controls": {
+    "wrong-interpretation": {
+      "change": "proposal cites dependency_conformance:id-46909:id-46659 (an existing, intact interpretation)",
+      "detection_required_at": "consistency/semantic",
+      "detected": true,
+      "detected_by": [
+        "consistency/semantic"
+      ],
+      "failed_checks": [
+        "B1.model_provenance",
+        "B7.supports_proposal",
+        "B8.subjects",
+        "F7.dependency"
+      ],
+      "identifier_checks_all_pass": true,
+      "resolution_checks_all_pass": true,
+      "fingerprint_checks_all_pass": true
+    },
+    "evidence-of-another-subject": {
+      "change": "proposal cites synthetic-process-tracing:invocation-003 ({'service': 'claims-admin-prod', 'process': 'validate'})",
+      "detection_required_at": "consistency/semantic",
+      "detected": true,
+      "detected_by": [
+        "consistency/semantic"
+      ],
+      "failed_checks": [
+        "B1.model_provenance",
+        "B7.supports_proposal",
+        "B10.1.subjects",
+        "F7.dependency"
+      ],
+      "identifier_checks_all_pass": true,
+      "resolution_checks_all_pass": true,
+      "fingerprint_checks_all_pass": true
+    },
+    "mismatched-model-fingerprint": {
+      "change": "change record names model sha256 91b8ee819180… (the reference model)",
+      "detection_required_at": "consistency/semantic",
+      "detected": true,
+      "detected_by": [
+        "consistency/semantic"
+      ],
+      "failed_checks": [
+        "B2.originating_model",
+        "B5.application_context"
+      ],
+      "identifier_checks_all_pass": true,
+      "resolution_checks_all_pass": true,
+      "fingerprint_checks_all_pass": true
+    },
+    "review-of-other-proposal-version": {
+      "change": "review names the retained revised proposal proposal:8c9556b2485ef…",
+      "detection_required_at": "consistency/semantic",
+      "detected": true,
+      "detected_by": [
+        "consistency/semantic"
+      ],
+      "failed_checks": [
+        "B1.model_provenance",
+        "B4.same_proposal"
+      ],
+      "identifier_checks_all_pass": true,
+      "resolution_checks_all_pass": true,
+      "fingerprint_checks_all_pass": true
+    },
+    "missing-artefact": {
+      "change": "application-time validation record removed",
+      "detection_required_at": "resolution",
+      "detected": true,
+      "detected_by": [
+        "consistency/content_fingerprint",
+        "consistency/semantic",
+        "resolution"
+      ],
+      "failed_checks": [
+        "B5.resolution",
+        "B5.fingerprint",
+        "B5.concerns_proposal",
+        "B5.application_context"
+      ],
+      "identifier_checks_all_pass": true,
+      "resolution_checks_all_pass": false,
+      "fingerprint_checks_all_pass": false
+    },
+    "altered-artefact": {
+      "change": "initial validation status edited without recomputing its id",
+      "detection_required_at": "consistency/content_fingerprint",
+      "detected": true,
+      "detected_by": [
+        "consistency/content_fingerprint",
+        "consistency/semantic"
+      ],
+      "failed_checks": [
+        "B6.fingerprint",
+        "B6.concerns_proposal"
+      ],
+      "identifier_checks_all_pass": true,
+      "resolution_checks_all_pass": true,
+      "fingerprint_checks_all_pass": false
+    }
+  },
+  "negative_controls_all_detected": true,
+  "not_evaluated": [
+    "Traceability of withheld or refused proposals beyond their recorded reasons (they are retained but not traced end to end here).",
+    "Traceability across other purposes, organisations or feedback operations.",
+    "Reviewer authenticity: content identity does not establish who reviewed."
+  ]
+}

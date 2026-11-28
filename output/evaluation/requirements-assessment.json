@@ -1,0 +1,518 @@
+{
+  "REQ1": {
+    "title": "Systematic and repeatable construction",
+    "assessment": "demonstrated_within_evaluated_scope",
+    "declared_assessment": "demonstrated_within_evaluated_scope",
+    "rationale": "Construction from explicit specifications, sensitivity to architectural knowledge and scope configuration, reconstruction and determinism are shown by executed evidence for the service exposure purpose on ArchiSurance. Gap reporting is partial and scope adequacy is not evaluated.",
+    "criteria_by_assessment": {
+      "not_evaluated": [
+        "REQ1.6"
+      ],
+      "partially_demonstrated": [
+        "REQ1.5"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ1.1",
+        "REQ1.2",
+        "REQ1.3",
+        "REQ1.4"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ1.1",
+        "question": "Are scope and digital model derived from explicit specifications rather than manual selection?",
+        "criterion": "Purpose profile, anchor and traversal rules alone determine the selected scope, operational requirements and attribute schemas.",
+        "scenarios": [
+          "A1",
+          "A8"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "One purpose profile and one rule set; only four element types can be loaded into a scope."
+      },
+      {
+        "id": "REQ1.2",
+        "question": "Does the derived representation follow changes in architectural knowledge and scoping configuration?",
+        "criterion": "Removing a relationship or restricting the rules changes scope, served processes and findings as specified.",
+        "scenarios": [
+          "A2",
+          "A3"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Two controlled variations of one model."
+      },
+      {
+        "id": "REQ1.3",
+        "question": "Can the representation be reconstructed from an updated EA model without manual patching?",
+        "criterion": "The unchanged method re-derives scope and skeleton from the corrected model, and both are reproduced from their inputs.",
+        "scenarios": [
+          "A4",
+          "F3"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "One update of one relationship."
+      },
+      {
+        "id": "REQ1.4",
+        "question": "Is construction deterministic under equivalent inputs?",
+        "criterion": "Repeated runs give byte-identical scope and skeleton files.",
+        "scenarios": [
+          "A5"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "One environment; no cross-platform reproduction."
+      },
+      {
+        "id": "REQ1.5",
+        "question": "Are unsatisfied construction requirements identified?",
+        "criterion": "Missing architectural context and unbound requirements are reported as information gaps; invalid anchors are refused.",
+        "scenarios": [
+          "A6"
+        ],
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Binding requirements are always reported as unresolved gaps in the skeleton, even after bindings have been validated; there is no step that marks a gap as resolved, so gaps describe the skeleton at construction time only."
+      },
+      {
+        "id": "REQ1.6",
+        "question": "Is the selected scope adequate or optimal for the purpose?",
+        "criterion": "Practitioner or analytical assessment of scope adequacy.",
+        "scenarios": [],
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no executed evidence (inspection or not observable)",
+        "limitations": "Correct execution of traversal rules is not evidence of adequate or optimal scoping."
+      }
+    ]
+  },
+  "REQ2": {
+    "title": "Operational integration and interpretation",
+    "assessment": "demonstrated_within_evaluated_scope",
+    "declared_assessment": "demonstrated_within_evaluated_scope",
+    "rationale": "Bindings, observation validation, state assertions, temporal handling, duplicates, conflicts, identity resolution and two interpreters are shown by executed evidence for two synthetic observation types. Real operational data, continuous operation and practitioner usefulness are not evaluated.",
+    "criteria_by_assessment": {
+      "not_evaluated": [
+        "REQ2.6",
+        "REQ2.7"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ2.1",
+        "REQ2.2",
+        "REQ2.3",
+        "REQ2.4",
+        "REQ2.5"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ2.1",
+        "question": "Are operational observations integrated only through validated bindings?",
+        "criterion": "Bindings are checked against scope and skeleton; invalid observations are rejected with reasons.",
+        "scenarios": [
+          "B1",
+          "B8",
+          "B9"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Two event contracts (status transition, interaction observation)."
+      },
+      {
+        "id": "REQ2.2",
+        "question": "Are observations, state assertions and interpretations kept distinct and temporally consistent?",
+        "criterion": "Assertions cite evidence; state is bitemporal; missing evidence is unknown; late knowledge affects only later views.",
+        "scenarios": [
+          "B1",
+          "B3",
+          "B4",
+          "B7"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Times are source-reported; there is no independently recorded reception time."
+      },
+      {
+        "id": "REQ2.3",
+        "question": "Are duplicate, conflicting and insufficient evidence handled explicitly?",
+        "criterion": "Duplicates count once; conflicts are flagged and order-independent; insufficient evidence draws no conclusion.",
+        "scenarios": [
+          "B5",
+          "B6",
+          "C5"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Conflicts are detected, never resolved."
+      },
+      {
+        "id": "REQ2.4",
+        "question": "Are operational identities resolved explicitly, including failures?",
+        "criterion": "Reviewed mappings resolve identities in declared contexts; unresolved and ambiguous identities are reported.",
+        "scenarios": [
+          "B10",
+          "C6"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Mappings are configured by hand and reviewed only for synthetic tests."
+      },
+      {
+        "id": "REQ2.5",
+        "question": "Do interpretations place observations in architectural context without overclaiming?",
+        "criterion": "Exposure follows direct Serving relationships and is never asserted as disruption; dependency conformance compares observations with scope and complete model.",
+        "scenarios": [
+          "B2",
+          "B12",
+          "C1",
+          "C2",
+          "C3",
+          "B11"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Two interpreters with fixed semantics; only direct relationships."
+      },
+      {
+        "id": "REQ2.6",
+        "question": "Does the DTO operate continuously on real operational data?",
+        "criterion": "Live or real-world operational integration.",
+        "scenarios": [],
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no executed evidence (inspection or not observable)",
+        "limitations": "Synthetic logs replayed at fixed analytical times; no streaming, synchronisation or state migration."
+      },
+      {
+        "id": "REQ2.7",
+        "question": "Are the interpretations meaningful to practitioners?",
+        "criterion": "Practitioner assessment of interpretations.",
+        "scenarios": [],
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no executed evidence (inspection or not observable)",
+        "limitations": "No practitioner involvement."
+      }
+    ]
+  },
+  "REQ3": {
+    "title": "Architectural feedback",
+    "assessment": "demonstrated_within_evaluated_scope",
+    "declared_assessment": "demonstrated_within_evaluated_scope",
+    "rationale": "The connected exp-01 to exp-04 narrative shows detection, evidence-aware eligibility, validation, explicit (simulated) review, revalidated application, reconstruction and restored coverage for one supported corrective operation. Human mediation is demonstrated as a mechanism only; practitioner acceptance and organisational effect are not evaluated.",
+    "criteria_by_assessment": {
+      "not_evaluated": [
+        "REQ3.7"
+      ],
+      "partially_demonstrated": [
+        "REQ3.4"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ3.1",
+        "REQ3.2",
+        "REQ3.3",
+        "REQ3.5",
+        "REQ3.6"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ3.1",
+        "question": "Can operational evidence reveal potential architectural omissions and distinguish them from scoping omissions?",
+        "criterion": "Identical evidence is classified documented, potentially missing or outside the selected scope according to the architecture; alternative patterns are reported.",
+        "scenarios": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C7"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "One semantic rule (invocation -> direct Serving) and two alternative patterns; requires access to the complete originating model."
+      },
+      {
+        "id": "REQ3.2",
+        "question": "Are proposals generated only when the evidence and architecture justify one?",
+        "criterion": "Eligibility withholds proposals for documented, out-of-scope, disputed, insufficient and alternatively represented cases, with reasons; duplicates do not inflate support.",
+        "scenarios": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D10"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "The evidence threshold is a design choice, not empirically validated."
+      },
+      {
+        "id": "REQ3.3",
+        "question": "Is a proposal revalidated when its context changes?",
+        "criterion": "Validation distinguishes invalid content from stale context, including recomputed content identifiers.",
+        "scenarios": [
+          "D8",
+          "D9"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Structural, evidential and provenance checks only; no semantic appropriateness."
+      },
+      {
+        "id": "REQ3.4",
+        "question": "Is architectural modification human-mediated?",
+        "criterion": "Only an explicit review decision for the exact proposal content authorises application.",
+        "scenarios": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "The authorisation mechanism is demonstrated, but the review is simulated by the experiment; no practitioner made or assessed a decision, and reviewer authenticity is not established."
+      },
+      {
+        "id": "REQ3.5",
+        "question": "Is an accepted change applied safely?",
+        "criterion": "Application-time revalidation refuses stale, invalid, unsupported, duplicate and corrupt cases without modifying or publishing models.",
+        "scenarios": [
+          "E6",
+          "E7",
+          "E8",
+          "E9",
+          "E10",
+          "E11",
+          "E12"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "One supported operation; no concurrency control."
+      },
+      {
+        "id": "REQ3.6",
+        "question": "Does the feedback close the loop?",
+        "criterion": "The new model version is reconstructed into a DTO whose coverage is restored under unchanged evidence, without repeating the proposal.",
+        "scenarios": [
+          "F1",
+          "F2",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Controlled counterfactual replay; the corrected model is not claimed to represent the organisation at the observation time."
+      },
+      {
+        "id": "REQ3.7",
+        "question": "Do practitioners accept the feedback, and does it improve the organisation?",
+        "criterion": "Practitioner acceptance and organisational effect.",
+        "scenarios": [],
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no executed evidence (inspection or not observable)",
+        "limitations": "Simulated review; fictional organisation; no deployment."
+      }
+    ]
+  },
+  "REQ4": {
+    "title": "Traceability",
+    "assessment": "demonstrated_within_evaluated_scope",
+    "declared_assessment": "demonstrated_within_evaluated_scope",
+    "rationale": "For the main feedback scenario, every backward and forward reference is present, resolves, is semantically consistent and its decisions are reproduced from their inputs; forged inconsistencies are detected. Traceability of other operations is not evaluated end to end.",
+    "criteria_by_assessment": {
+      "partially_demonstrated": [
+        "REQ4.5"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ4.1",
+        "REQ4.2",
+        "REQ4.3",
+        "REQ4.4"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ4.1",
+        "question": "Can the applied relationship be traced back to the evidence that motivated it?",
+        "criterion": "Backward chain resolves and is consistent down to undisputed evidence about the proposed subjects.",
+        "scenarios": [
+          "F10"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "The main scenario only."
+      },
+      {
+        "id": "REQ4.2",
+        "question": "Can the applied change be traced forward to the restored interpretations?",
+        "criterion": "Forward chain resolves and is consistent from the corrected model to updated eligibility.",
+        "scenarios": [
+          "F10"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "The main scenario only."
+      },
+      {
+        "id": "REQ4.3",
+        "question": "Are inconsistent references detected, not merely accepted because an identifier exists?",
+        "criterion": "Forged references with recomputed identifiers are detected by semantic consistency checks.",
+        "scenarios": [
+          "F10"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Six designed controls; not an exhaustive adversarial evaluation."
+      },
+      {
+        "id": "REQ4.4",
+        "question": "Can the referenced decisions be reproduced from their inputs?",
+        "criterion": "Interpretation, eligibility, proposal, validations, review, scope, skeleton and interpretations are re-derived identically.",
+        "scenarios": [
+          "A4",
+          "F10"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Reproduced in the same environment."
+      },
+      {
+        "id": "REQ4.5",
+        "question": "Is traceability ensured across every prototype operation?",
+        "criterion": "End-to-end tracing of withheld proposals, refused applications and other purposes.",
+        "scenarios": [
+          "D10",
+          "E12"
+        ],
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Withheld and refused cases are retained with reasons and references but are not traced end to end; other purposes are not evaluated."
+      }
+    ]
+  },
+  "REQ5": {
+    "title": "Configurability, reuse and extensibility",
+    "assessment": "partially_demonstrated",
+    "declared_assessment": "partially_demonstrated",
+    "rationale": "Configuration variation is effective and the construction and health mechanisms are reused unchanged for a second anchor. Reuse across organisations and purposes, and extension to other observation types or feedback operations, are assessed by inspection only, and several hardcoded assumptions limit them.",
+    "criteria_by_assessment": {
+      "not_demonstrated": [
+        "REQ5.5",
+        "REQ5.6"
+      ],
+      "not_evaluated": [
+        "REQ5.4"
+      ],
+      "partially_demonstrated": [
+        "REQ5.1"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ5.2",
+        "REQ5.3"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ5.1",
+        "question": "Are reusable mechanisms separated from purpose- and organisation-specific specifications?",
+        "criterion": "Inspection of responsibilities (configurability-and-reuse.md).",
+        "scenarios": [],
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "no executed evidence (inspection or not observable)",
+        "limitations": "Construction and evidence management are generic within their semantics; interpreters fix their element and relationship types and attribute, and several contracts and supported types are code constants."
+      },
+      {
+        "id": "REQ5.2",
+        "question": "Do configuration changes take effect, and are they detected?",
+        "criterion": "Traversal rules change the scope; architectural knowledge changes the DTO; changed rules, bindings and policies make proposals stale; bindings establish different identity mappings.",
+        "scenarios": [
+          "A3",
+          "A2",
+          "D8",
+          "E7",
+          "B10"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "Model variation alone is not evidence of cross-purpose reuse."
+      },
+      {
+        "id": "REQ5.3",
+        "question": "Can the same purpose be reused for another anchor without changing mechanisms?",
+        "criterion": "A second ApplicationService gets its own scope, skeleton and findings with only a new binding and observations.",
+        "scenarios": [
+          "A7"
+        ],
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all linked scenarios passed",
+        "limitations": "One additional anchor in the same model; same observation type."
+      },
+      {
+        "id": "REQ5.4",
+        "question": "Can the same purpose be applied to another organisation's EA model?",
+        "criterion": "Construction and interpretation on a different organisational model.",
+        "scenarios": [],
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no executed evidence (inspection or not observable)",
+        "limitations": "Only ArchiSurance (and two hand-written fixtures reusing its ids) were used."
+      },
+      {
+        "id": "REQ5.5",
+        "question": "Can another DTO purpose be supported?",
+        "criterion": "A second purpose profile and interpreter.",
+        "scenarios": [],
+        "declared_assessment": "not_demonstrated",
+        "assessment": "not_demonstrated",
+        "evidence_status": "no executed evidence (inspection or not observable)",
+        "limitations": "Architectural assessment only (configurability-and-reuse.md); requires a new interpreter and likely new observation types."
+      },
+      {
+        "id": "REQ5.6",
+        "question": "Can other observation types, semantic rules or feedback operations be added?",
+        "criterion": "Extension of contracts, rules or operations.",
+        "scenarios": [],
+        "declared_assessment": "not_demonstrated",
+        "assessment": "not_demonstrated",
+        "evidence_status": "no executed evidence (inspection or not observable)",
+        "limitations": "Contracts, evidence kinds, feedback types and operations are code constants; extension requires implementation."
+      }
+    ]
+  }
+}

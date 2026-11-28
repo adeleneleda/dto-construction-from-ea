@@ -117,3 +117,30 @@ def test_assessment_has_no_scenario_specific_logic():
     source = inspect.getsource(runtime.evidence_assessment)
     for term in ("id-46", "Investigate", "claims-admin", "ground_truth", "exp-0"):
         assert term not in source
+
+
+# --- Temporal metadata (Checkpoint 5) ------------------------------------------
+# A payload counts from the later of its ingestion and event time, and its
+# known_since / disputed_since metadata follow the same rule.
+
+def test_payload_ingested_before_its_event_time_counts_from_the_event_time(dto):
+    early = event("invocation-201", event_time="2026-10-30T10:30:00Z",
+                  ingestion_time="2026-10-30T10:00:00Z")
+    store, _, _ = dto.register([early])
+    assert assess_evidence(store.versions(), "2026-10-30T10:15:00Z").identities == {}
+    identity = assess_evidence(store.versions(), AS_OF).identities[evidence_id("invocation-201")]
+    assert identity.known_since == "2026-10-30T10:30:00Z"
+
+
+def test_disputed_since_is_when_the_second_payload_counts(dto):
+    first = event("invocation-202", event_time="2026-10-30T10:00:00Z",
+                  ingestion_time="2026-10-30T10:00:05Z")
+    second = event("invocation-202", process="validate", event_time="2026-10-30T10:40:00Z",
+                   ingestion_time="2026-10-30T10:10:00Z")
+    store, _, _ = dto.register([first, second])
+    assert assess_evidence(store.versions(), "2026-10-30T10:20:00Z").status(
+        evidence_id("invocation-202")) == UNDISPUTED
+    identity = assess_evidence(store.versions(), AS_OF).identities[evidence_id("invocation-202")]
+    assert identity.status == DISPUTED
+    assert (identity.known_since, identity.disputed_since) == (
+        "2026-10-30T10:00:05Z", "2026-10-30T10:40:00Z")

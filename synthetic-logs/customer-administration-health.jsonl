@@ -1,0 +1,3 @@
+{"event_id":"crm-001","source_id":"service-monitor","service_id":"crm-customer-admin-prod","status":"degraded","event_time":"2026-10-30T11:00:00Z","ingestion_time":"2026-10-30T11:01:00Z"}
+{"event_id":"evt-001","source_id":"service-monitor","service_id":"claims-admin-prod","status":"degraded","event_time":"2026-10-30T11:00:00Z","ingestion_time":"2026-10-30T11:01:00Z"}
+{"event_id":"crm-002","source_id":"service-monitor","service_id":"crm-customer-admin-prod","status":"healthy","event_time":"2026-10-30T11:20:00Z","ingestion_time":"2026-10-30T11:21:00Z"}

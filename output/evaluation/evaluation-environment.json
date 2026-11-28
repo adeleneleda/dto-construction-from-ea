@@ -1,0 +1,231 @@
+{
+  "evaluated_implementation": {
+    "base_commit": "007927b2ddc22f0926ac40b1a4145c946de32fc8",
+    "base_commit_subject": "feat: complete corrective architectural feedback and DTO reconstruction loop",
+    "working_tree_changes": [
+      {
+        "path": "EADME.md",
+        "sha256": null
+      },
+      {
+        "path": "bindings/service-monitor-customer-administration.yml",
+        "sha256": "219074cfbb08ad921417ff44137c6232fdead63e1d17046d9c0a0f835f456329"
+      },
+      {
+        "path": "evaluation/",
+        "sha256": null
+      },
+      {
+        "path": "feedback/application.py",
+        "sha256": "798109a0862034b4a8762313ca68311e22270e8629fd85fe21db811aef601b04"
+      },
+      {
+        "path": "interpreters/dependency_conformance.py",
+        "sha256": "21ae51b57cacbfa4cd3e00cac3ce7128696b02f2ea810c016e7d308f5bd57f3d"
+      },
+      {
+        "path": "run_research_evaluation.py",
+        "sha256": "c9edf71f687ae655f8aa774520a759c10911b23a297902dcc3fb546241b2c49f"
+      },
+      {
+        "path": "runtime/evidence_assessment.py",
+        "sha256": "c9a7379b7384c84a61811378e9305b142bd44b6de1d3d92e41fd709735a4bebe"
+      },
+      {
+        "path": "synthetic-logs/customer-administration-health.jsonl",
+        "sha256": "c75ba180fb21b6930cb2df838dc707ffb344c89caa262ada0a18e7438c537061"
+      },
+      {
+        "path": "tests/test_evidence_assessment.py",
+        "sha256": "b0645a03463f0233d56d9a107251c7a74a670b658b3837021d873720ebbeee44"
+      },
+      {
+        "path": "tests/test_feedback_application.py",
+        "sha256": "b83298ce3c3bd8c92031b220f60358e1c2f4173f6ecca71cf6a9483369ec6e47"
+      },
+      {
+        "path": "tests/test_research_evaluation.py",
+        "sha256": "9044ba9bb175b2c801e761a3dcd5e15832d2f62225a478d806674271e18bd0ce"
+      }
+    ],
+    "note": "The evaluated implementation is the base commit plus the working-tree changes listed (when the evaluation runs before they are committed). The commit containing this evaluation is reported separately, not here."
+  },
+  "python": {
+    "version": "3.14.6",
+    "implementation": "CPython",
+    "executable": "python3"
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "25.5.0",
+    "machine": "arm64",
+    "mac_ver": "26.5.2"
+  },
+  "uv": "uv 0.11.27 (Homebrew 2026-07-06 aarch64-apple-darwin)",
+  "dependencies": {
+    "pyyaml": "6.0.3",
+    "pytest": "9.2.0"
+  },
+  "lockfile": {
+    "file": "uv.lock",
+    "sha256": "522b84fa9efb62d3eb32659072007c53a43090b29f0924e34e6a38f1dd237e46"
+  },
+  "archi": {
+    "executable": "/Applications/Archi.app/Contents/MacOS/Archi",
+    "available": true,
+    "version": "5.9.0"
+  },
+  "inputs": {
+    "additional_anchor_specification": {
+      "file": "evaluation/additional-anchor.yml",
+      "sha256": "6a87b1e6e429712887570c603c05c8a0d6840b1c8f75f58ab2cdbb3c53f777df"
+    },
+    "binding_health": {
+      "file": "bindings/service-monitor.yml",
+      "sha256": "a21dc4809357d17854296cd60bd8d6360a11a33eeb4047ec625f2d97512734bd"
+    },
+    "binding_health_customer_administration": {
+      "file": "bindings/service-monitor-customer-administration.yml",
+      "sha256": "219074cfbb08ad921417ff44137c6232fdead63e1d17046d9c0a0f835f456329"
+    },
+    "binding_invocation": {
+      "file": "bindings/process-tracing.yml",
+      "sha256": "ef9bc0785a7b04ccc2bd583b5fca0a2f4e73b6ed3aa5236b4451d470831b2915"
+    },
+    "binding_invocation_negative_controls": {
+      "file": "bindings/process-tracing-negative-controls.yml",
+      "sha256": "13be14aade8999aec0e1f71edcbddea1eb8319d3a54aa53c05c4c5f873793b3c"
+    },
+    "corrected_model": {
+      "file": "output/experiments/exp-04-architectural-feedback-loop/corrected/corrected-ea-model.archimate",
+      "sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd"
+    },
+    "evaluation_specification": {
+      "file": "evaluation/research-evaluation.yml",
+      "sha256": "483515483a7f4ce2aec455b832998f196421d1a016f9240e119d726678053bca"
+    },
+    "evidence_customer-administration-health": {
+      "file": "synthetic-logs/customer-administration-health.jsonl",
+      "sha256": "c75ba180fb21b6930cb2df838dc707ffb344c89caa262ada0a18e7438c537061"
+    },
+    "evidence_service-health": {
+      "file": "synthetic-logs/service-health.jsonl",
+      "sha256": "82bab6a0f4c43d27de244b5121d359e4b7743d02002b5a979afef17509073323"
+    },
+    "evidence_service-invocation": {
+      "file": "synthetic-logs/service-invocation.jsonl",
+      "sha256": "b079693e0a81f32b0c525495779a9c6d6cf8119bb4c60e899a3aa10ac7c01457"
+    },
+    "evidence_service-invocation-conflict-and-insufficient": {
+      "file": "synthetic-logs/service-invocation-conflict-and-insufficient.jsonl",
+      "sha256": "514d6c813403a7b6ed668c911a1ae722654b26190b7ea2d58929b021706af0d3"
+    },
+    "evidence_service-invocation-conflict-and-undisputed": {
+      "file": "synthetic-logs/service-invocation-conflict-and-undisputed.jsonl",
+      "sha256": "27fdb4dc4cd39fc14e64bf51afcdb0a2ad85149f77c8f6b15685d84ee5a40c1f"
+    },
+    "evidence_service-invocation-conflict-only": {
+      "file": "synthetic-logs/service-invocation-conflict-only.jsonl",
+      "sha256": "7c4a301e87d4ad5b8db882490fe491feb0724c952cfa9113ecf9e414af50a782"
+    },
+    "evidence_service-invocation-conflict-only-reversed": {
+      "file": "synthetic-logs/service-invocation-conflict-only-reversed.jsonl",
+      "sha256": "0badbdbc0a8406467fd13b51724f316993604fe4cf6d6b1470596e8a4dae1f3c"
+    },
+    "evidence_service-invocation-duplicates-and-distinct": {
+      "file": "synthetic-logs/service-invocation-duplicates-and-distinct.jsonl",
+      "sha256": "5b722a8a65224d6fbc68840388a3f9f1e29633db539095ebe105cc2de7000331"
+    },
+    "evidence_service-invocation-duplicates-only": {
+      "file": "synthetic-logs/service-invocation-duplicates-only.jsonl",
+      "sha256": "180128e45dff2c60e19f839e399e0416009d5322153ef209549149b297bf5d02"
+    },
+    "evidence_service-invocation-late-conflict": {
+      "file": "synthetic-logs/service-invocation-late-conflict.jsonl",
+      "sha256": "6c0da29a9731ca1e0a77bef88c44fac48c87f54578042d12d451d41ece48c7d8"
+    },
+    "evidence_service-invocation-negative-controls": {
+      "file": "synthetic-logs/service-invocation-negative-controls.jsonl",
+      "sha256": "cca5a891dec9be8e4d9f1edd3537df49cc79cbda33a058834be500d9236a44b4"
+    },
+    "evidence_service-invocation-post-review-conflict": {
+      "file": "synthetic-logs/service-invocation-post-review-conflict.jsonl",
+      "sha256": "ce85b904417406829a30cbec6595ad1525865a5ded98b3551084094a574dffa0"
+    },
+    "evidence_test-01-single-degradation": {
+      "file": "synthetic-logs/test-01-single-degradation.jsonl",
+      "sha256": "4b04ffe2153e4ece36fae83e5d1c3889ff7368bf43a798b6f4326e7363d25461"
+    },
+    "evidence_test-02-repeated-degradation": {
+      "file": "synthetic-logs/test-02-repeated-degradation.jsonl",
+      "sha256": "82bab6a0f4c43d27de244b5121d359e4b7743d02002b5a979afef17509073323"
+    },
+    "evidence_test-03-degradation-recovery": {
+      "file": "synthetic-logs/test-03-degradation-recovery.jsonl",
+      "sha256": "67894a9fa797e041c62c8eaec43d3f2d7c5795ab44bb421d567134d1fffc1440"
+    },
+    "evidence_test-04-conflicting-status": {
+      "file": "synthetic-logs/test-04-conflicting-status.jsonl",
+      "sha256": "de86c5cd42a0a8e4d6f1f6c8f232cae000c6cab978d62ecd5fe45146c97a265e"
+    },
+    "evidence_test-05-duplicate-event-ids": {
+      "file": "synthetic-logs/test-05-duplicate-event-ids.jsonl",
+      "sha256": "7c6b2b518321ec52b2e4d78cd184c4d61d938ae3c46e7bcc44153b537a5aeddf"
+    },
+    "experimental_model": {
+      "file": "output/experiments/exp-01-removed-serving-relationship/experimental-ea-model.archimate",
+      "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+    },
+    "feedback_configuration": {
+      "file": "purpose_profiles/service_exposure.feedback.yml",
+      "sha256": "ce3a8eb0163b69f65bc4f046d1321801ea56368f8568e30397b4002af5418c6a"
+    },
+    "proposal_policy": {
+      "file": "proposal_policies/corrective-relationship-addition.yml",
+      "sha256": "3954962cd8df6f47bce2791e26bdc1c5b5ebafd2bcf8c2768a63ca031858cbca"
+    },
+    "purpose_profile": {
+      "file": "purpose_profiles/service_exposure.yml",
+      "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+    },
+    "reference_model": {
+      "file": "ArchiSurance.archimate",
+      "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+    },
+    "semantic_rule": {
+      "file": "semantic_rules/service-invocation-to-serving.yml",
+      "sha256": "3d33f19bc56a5a4daf551dad96e504871f927b1bd736294934c4f971664a397d"
+    },
+    "spec_exp-01": {
+      "file": "experiments/exp-01-removed-serving-relationship.yml",
+      "sha256": "d73c83a910f279d3fa98e017e12b2307b5a0268eac5ef7ef5196a401e0f354cb"
+    },
+    "spec_exp-02": {
+      "file": "experiments/exp-02-dependency-conformance.yml",
+      "sha256": "2887189454a2c4a5240b7fe36fff94dc10d1140422408d6f26e3fb3a13c2e0da"
+    },
+    "spec_exp-03": {
+      "file": "experiments/exp-03-corrective-proposals.yml",
+      "sha256": "74edd31db94e626b8e15f031c9ce91ab8f8136cfa8af13edee5c1edf0c68ca58"
+    },
+    "spec_exp-04": {
+      "file": "experiments/exp-04-architectural-feedback-loop.yml",
+      "sha256": "0a54885903476ee50ebc55a784fca62a701c4571e8d517ac43cb0fc7aab7c5ae"
+    },
+    "traversal_rules": {
+      "file": "traversal-rules.yml",
+      "sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+    },
+    "traversal_rules_scoping_control": {
+      "file": "experiments/traversal-rules-scoping-control.yml",
+      "sha256": "955545e5cac4d4d22e58913f395e0cbd42d2cb235a35654f1a668ef78f581709"
+    }
+  },
+  "timestamps": {
+    "analytical_replay_time": "2026-10-30T11:01:00Z",
+    "initial_validation_time": "2026-10-30T11:01:00Z",
+    "review_time": "2026-10-30T12:00:00Z",
+    "application_time": "2026-10-30T12:05:00Z",
+    "note": "Fixed in the experiment specifications; no wall-clock time enters any experimental output."
+  }
+}

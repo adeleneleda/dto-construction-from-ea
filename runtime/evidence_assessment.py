@@ -23,9 +23,13 @@ order of arrival. Conflicts are not resolved here, and no payload is ever
 dropped: disputed payloads and their fingerprints stay in the assessment
 for provenance.
 
+known_since and disputed_since use the same rule as counting (known_at: the
+later of ingestion and event time), so they never precede the time from
+which a payload counts.
+
 Limitation: the store does not record its own arrival time, so "known at"
-uses the ingestion time each payload reports. A source that misreports its
-ingestion time can therefore move a conflict earlier or later in time.
+uses the times each payload reports. A source that misreports its ingestion
+time can therefore move a conflict earlier or later in time.
 """
 
 from dataclasses import asdict, dataclass, field
@@ -41,9 +45,21 @@ def payload_fingerprint(record):
     return content_fingerprint(record.raw_event)
 
 
+def known_at(record):
+    """When a payload starts to count: its ingestion time, or its event time if
+    that is later (an observation is never counted before the event it
+    reports). Both times are as the source reported them."""
+    return max(parse_timestamp(record.ingestion_time), parse_timestamp(record.event_time))
+
+
+def known_at_text(record):
+    """known_at() as the payload's own timestamp string."""
+    ingestion, event = parse_timestamp(record.ingestion_time), parse_timestamp(record.event_time)
+    return record.event_time if event > ingestion else record.ingestion_time
+
+
 def is_known(record, as_of_dt):
-    return (parse_timestamp(record.ingestion_time) <= as_of_dt
-            and parse_timestamp(record.event_time) <= as_of_dt)
+    return known_at(record) <= as_of_dt
 
 
 @dataclass
@@ -51,8 +67,8 @@ class EvidenceIdentity:
     evidence_id: str
     status: str                              # UNDISPUTED or DISPUTED
     payload_fingerprints: list[str]          # distinct payloads known at as_of, sorted
-    known_since: str                         # earliest ingestion time of those payloads
-    disputed_since: str | None = None        # when a second distinct payload became known
+    known_since: str                         # earliest known_at() of those payloads
+    disputed_since: str | None = None        # known_at() of the second distinct payload
     payloads_known_after_as_of: list[str] = field(default_factory=list)
 
 
@@ -105,14 +121,13 @@ def assess_evidence(records, as_of):
         later = sorted(fp for fp in payloads if fp not in known)
         if not known:
             continue
-        by_time = sorted(known.values(),
-                         key=lambda r: (parse_timestamp(r.ingestion_time), payload_fingerprint(r)))
+        by_time = sorted(known.values(), key=lambda r: (known_at(r), payload_fingerprint(r)))
         identities[evidence_id] = EvidenceIdentity(
             evidence_id=evidence_id,
             status=DISPUTED if len(known) > 1 else UNDISPUTED,
             payload_fingerprints=sorted(known),
-            known_since=by_time[0].ingestion_time,
-            disputed_since=by_time[1].ingestion_time if len(known) > 1 else None,
+            known_since=known_at_text(by_time[0]),
+            disputed_since=known_at_text(by_time[1]) if len(known) > 1 else None,
             payloads_known_after_as_of=later,
         )
         known_records += known.values()

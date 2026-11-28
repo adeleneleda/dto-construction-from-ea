@@ -1,0 +1,62 @@
+{
+  "interpreter": "service_health",
+  "interpreter_version": "1.0",
+  "purpose_profile": "service_exposure",
+  "purpose_profile_version": "1.1",
+  "input": "customer-administration-evidence.json",
+  "as_of": "2026-10-30T11:01:00Z",
+  "interpretations": [
+    {
+      "id": "interpretation:state:service-monitor:crm-001:id-46635",
+      "interpreter": "service_health",
+      "interpreter_version": "1.0",
+      "type": "potentially_exposed",
+      "subject_id": "service-monitor:crm-customer-admin-prod",
+      "subject_ea_id": "id-46904",
+      "target_ea_id": "id-46635",
+      "supporting_relationship_id": "id-46971",
+      "supporting_state_assertion_id": "state:service-monitor:crm-001",
+      "supporting_evidence_ids": [
+        "service-monitor:crm-001"
+      ],
+      "actual_disruption": "unknown",
+      "effective_at": "2026-10-30T11:00:00Z",
+      "known_since": "2026-10-30T11:01:00Z",
+      "limitations": [
+        "do_not_infer_actual_disruption",
+        "do_not_infer_component_wide_impact"
+      ],
+      "reason": null,
+      "competing_assertion_ids": [],
+      "as_of": "2026-10-30T11:01:00Z",
+      "status": "current",
+      "superseded_by": null
+    },
+    {
+      "id": "interpretation:state:service-monitor:crm-001:id-46641",
+      "interpreter": "service_health",
+      "interpreter_version": "1.0",
+      "type": "potentially_exposed",
+      "subject_id": "service-monitor:crm-customer-admin-prod",
+      "subject_ea_id": "id-46904",
+      "target_ea_id": "id-46641",
+      "supporting_relationship_id": "id-47009",
+      "supporting_state_assertion_id": "state:service-monitor:crm-001",
+      "supporting_evidence_ids": [
+        "service-monitor:crm-001"
+      ],
+      "actual_disruption": "unknown",
+      "effective_at": "2026-10-30T11:00:00Z",
+      "known_since": "2026-10-30T11:01:00Z",
+      "limitations": [
+        "do_not_infer_actual_disruption",
+        "do_not_infer_component_wide_impact"
+      ],
+      "reason": null,
+      "competing_assertion_ids": [],
+      "as_of": "2026-10-30T11:01:00Z",
+      "status": "current",
+      "superseded_by": null
+    }
+  ]
+}

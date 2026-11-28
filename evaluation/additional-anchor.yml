@@ -1,0 +1,67 @@
+# Same-purpose reuse demonstration (Checkpoint 5, REQ5): the service_exposure
+# purpose applied to a second ApplicationService of ArchiSurance with the
+# unchanged construction engine, purpose profile, traversal rules and service
+# health interpreter. Only an organisation-specific binding and synthetic
+# observations are added. This is not a second-purpose evaluation.
+
+id: additional-anchor-customer-administration
+
+# Selection criteria, fixed before any outcome was inspected:
+#   C1 an ApplicationService other than Claims Administration (id-46909)
+#   C2 directly serves at least two BusinessProcesses
+#   C3 none of its served processes is served by Claims Administration
+#   C4 realized by a different ApplicationComponent than Claims Administration
+#   C5 serves no process in Handle Claim's composition
+# No candidate satisfies all five: every candidate meeting C1-C4 also serves
+# a process in or of Handle Claim. C5 was therefore relaxed, explicitly, to
+#   C5' serves at least one process outside Handle Claim's composition
+# Two candidates then remain: Customer Administration (id-46904) and Policy
+# Administration Services (id-46879). Tie-break, also fixed in advance: the
+# fewest elements shared with the Claims Administration reference scope,
+# then the lowest id. Computing this ran the traversal for both candidates
+# (shared: 1 and 2 elements), so the selected scope below was seen during
+# selection; it was also derived by hand from the model's relationships.
+selection:
+  criteria: [C1, C2, C3, C4, "C5 relaxed to C5'"]
+  candidates_after_relaxation: [id-46904, id-46879]
+  shared_with_reference_scope: {id-46904: 1, id-46879: 2}
+  selected: id-46904
+
+construction:
+  model: ArchiSurance.archimate
+  model_sha256: 91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c
+  traversal_rules: traversal-rules.yml          # unchanged
+  purpose_profile: purpose_profiles/service_exposure.yml   # unchanged
+  anchor:
+    id: id-46904
+    name: Customer Administration
+    type: ApplicationService
+  binding: bindings/service-monitor-customer-administration.yml   # new
+  events: synthetic-logs/customer-administration-health.jsonl     # new
+  # Interpretation times: during the degradation, and after the recovery.
+  as_of: "2026-10-30T11:01:00Z"
+  later_as_of: "2026-10-30T11:31:00Z"
+
+# Derived by hand from ArchiSurance's relationships and traversal-rules.yml:
+#   TR1 id-46949 General CRM System realizes Customer Administration
+#   TR2 id-46971 -> Underwrite Risk, id-47009 -> Capture Information
+#   TR3 id-46634 Issue New Policy, id-46640 Handle Claim (parents, not expanded)
+#   TR4 General CRM System serves no BusinessFunction
+#   TR5 FO General-Purpose Server (id-47088) is optional, not selected
+expected_outcomes:
+  selected_elements: [id-46607, id-46608, id-46635, id-46641, id-46862, id-46904]
+  selected_relationships: [id-46634, id-46640, id-46949, id-46971, id-47009]
+  directly_served_processes: [id-46635, id-46641]
+  realizing_components: [id-46862]
+  operational_requirements: [[ServiceInstance, id-46904]]
+  information_gaps: [missing_identity_binding, missing_observation_source, unverified_event_semantics]
+  rejected_events: [evt-001]                    # claims-admin-prod is not this binding's identity
+  health_state_at_as_of: degraded
+  potentially_exposed_at_as_of:
+    id-46635: id-46971
+    id-46641: id-47009
+  health_state_at_later_as_of: healthy
+  current_findings_at_later_as_of: []
+  historical_findings_at_later_as_of: [id-46635, id-46641]
+  # The reference (Claims Administration) construction is unchanged by reuse.
+  reference_scope_unchanged: true

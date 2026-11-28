@@ -1,0 +1,2327 @@
+{
+  "supplementary_checks": {
+    "traceability.chain": "passed",
+    "traceability.reconstructability": "passed",
+    "traceability.negative_controls": "passed",
+    "additional_anchor": "passed",
+    "reproducibility.experiments": "passed",
+    "archi_cli": "passed"
+  },
+  "scenarios": [
+    {
+      "id": "A1",
+      "group": "A. Construction",
+      "title": "Reference architectural model",
+      "expected": "8 elements and 9 relationships selected; Investigate, Notify Additional Stakeholders and Validate directly served.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference selected elements",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46608",
+            "id-46627",
+            "id-46630",
+            "id-46643",
+            "id-46659",
+            "id-46667",
+            "id-46909",
+            "id-46918"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference selected relationships",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46626",
+            "id-46642",
+            "id-46658",
+            "id-46934",
+            "id-46973",
+            "id-46975",
+            "id-46984",
+            "id-46986",
+            "id-46995"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference directly served processes",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46627",
+            "id-46643",
+            "id-46659"
+          ]
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_valid_application_service_anchor_generates_skeleton",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "group": "A. Construction",
+      "title": "Incomplete architectural model",
+      "expected": "7 elements and 7 relationships; Investigate leaves the scope and its exposure finding is no longer established.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: experimental selected elements",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46608",
+            "id-46630",
+            "id-46643",
+            "id-46659",
+            "id-46667",
+            "id-46909",
+            "id-46918"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: experimental selected relationships",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46642",
+            "id-46658",
+            "id-46973",
+            "id-46975",
+            "id-46984",
+            "id-46986",
+            "id-46995"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: experimental directly served processes",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46643",
+            "id-46659"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: findings no longer established",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46627"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "group": "A. Construction",
+      "title": "Restricted architectural scope",
+      "expected": "Restricted rules select 4 elements and 3 relationships and add a missing_ea_context gap.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: scoping-control: selected scope",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "elements": [
+              "id-46630",
+              "id-46667",
+              "id-46909",
+              "id-46918"
+            ],
+            "relationships": [
+              "id-46973",
+              "id-46984",
+              "id-46995"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: scoping-control: information gaps",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "missing_identity_binding",
+            "missing_observation_source",
+            "unverified_event_semantics",
+            "missing_ea_context"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "group": "A. Construction",
+      "title": "Reconstruction from corrected EA",
+      "expected": "Corrected scope equals the reference scope except for the new relationship id; skeleton equivalent to the reference.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: selected elements",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46608",
+            "id-46627",
+            "id-46630",
+            "id-46643",
+            "id-46659",
+            "id-46667",
+            "id-46909",
+            "id-46918"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: selected relationships besides the applied one",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46626",
+            "id-46642",
+            "id-46658",
+            "id-46973",
+            "id-46975",
+            "id-46984",
+            "id-46986",
+            "id-46995"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: applied relationship selected",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: reconstruction",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "skeleton_equivalent_to_reference": true,
+            "previous_artefacts_unchanged": true
+          }
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "traceability.reconstructability",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "group": "A. Construction",
+      "title": "Repeatability under equivalent inputs",
+      "expected": "Repeated construction and every experiment rerun give byte-identical outputs.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_repeated_construction_is_identical",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_repeated_cli_runs_write_identical_files",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "reproducibility.experiments",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "group": "A. Construction",
+      "title": "Unsatisfied construction requirements",
+      "expected": "Missing context and unbound requirements become information gaps; an invalid or incompatible anchor is refused.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_missing_realizing_component_creates_information_gap",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_invalid_anchor_id_fails_with_unresolved_reference",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_business_process_anchor_is_rejected_as_incompatible",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: reference: information gaps",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "missing_identity_binding",
+            "missing_observation_source",
+            "unverified_event_semantics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "group": "A. Construction",
+      "title": "Another anchor, same purpose",
+      "expected": "Customer Administration yields its own scope, skeleton and exposure findings without engine changes.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_same_profile_applies_to_another_application_service",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "additional_anchor",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "group": "A. Construction",
+      "title": "Traversal semantics",
+      "expected": "Realizing components included, component-level serving not treated as service exposure, invalid rules refused.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_realizing_components_are_included",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_component_level_serving_does_not_imply_service_exposure",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_all_directly_served_business_processes_are_included",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_rules.py",
+          "status": "passed",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Valid service health observation",
+      "expected": "Evidence record with provenance; assertion cites its evidence.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_evidence_record",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_assertion_from_sample_evidence",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_view_cites_its_evidence",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_sample_event_is_eligible",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Service degradation",
+      "expected": "potentially_exposed findings for every directly served BusinessProcess; anchor degraded at as_of.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_degradation_exposes_directly_served_processes",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_unavailable_also_triggers",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference anchor health_status",
+          "status": "passed",
+          "count": 1,
+          "observed": "degraded"
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference potentially exposed",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46627",
+            "id-46643",
+            "id-46659"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Recovery or changed service health",
+      "expected": "Healthy produces no finding; earlier findings stay as historical.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_recovery_keeps_findings_as_historical",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_healthy_produces_no_finding",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_history_is_kept_not_overwritten",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "additional_anchor",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Missing operational evidence",
+      "expected": "No state before the first observation; no service instance without operational data.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_nothing_known_yet",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_before_first_observation",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_missing_operational_data_creates_no_service_instance",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Duplicate observations",
+      "expected": "Duplicates registered once and add no support.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_repeated_event_is_not_duplicated",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_duplicate_observation_is_registered_once",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_identical_duplicates_are_one_undisputed_payload",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: H-duplicates-only: registration",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            [
+              "synthetic-process-tracing:invocation-001",
+              "created"
+            ],
+            [
+              "synthetic-process-tracing:invocation-001",
+              "duplicate"
+            ],
+            [
+              "synthetic-process-tracing:invocation-001",
+              "duplicate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Conflicting observations",
+      "expected": "Conflicting payloads dispute the identity; contradictory states are unresolved.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_conflicting_payload_is_flagged",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_same_time_different_status_is_a_contradiction",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_contradiction_is_unresolved",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_conflicting_payloads_dispute_the_identity",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_arrival_order_does_not_matter",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Late observations and temporal handling",
+      "expected": "Bitemporal state; future-effective and not-yet-known evidence not interpreted; late conflicts affect only later assessments.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_bitemporal_state",
+          "status": "passed",
+          "count": 5
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_correction_with_same_effective_time_wins_once_known",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_future_effective_assertion_is_not_interpreted_yet",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_conflict_discovered_later_does_not_affect_earlier_assessment",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_payload_ingested_before_its_event_time_counts_from_the_event_time",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_disputed_since_is_when_the_second_payload_counts",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_only_evidence_known_by_as_of_is_interpreted",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Invalid bindings",
+      "expected": "Unreviewed, mistargeted, unrequired or incompatible bindings are refused.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_unreviewed_binding_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_target_missing_from_scope_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_target_of_wrong_type_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_target_must_be_skeleton_anchor",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_target_must_be_required_by_skeleton",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_unknown_event_contract_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_binding_values_must_be_allowed_by_skeleton",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_skeleton_from_other_model_is_rejected",
+          "status": "passed",
+          "count": 2
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_unreviewed_mapping_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_binding_without_anchor_mapping_is_rejected",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Invalid observations",
+      "expected": "Missing fields, wrong source, naive timestamps and wrong types are rejected.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_invalid_events_are_rejected",
+          "status": "passed",
+          "count": 8
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_invalid_event_creates_no_state",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_invalid_observations_are_rejected",
+          "status": "passed",
+          "count": 8
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: negative controls: rejected",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "nc-missing-service": "invalid",
+            "nc-naive-timestamp": "invalid",
+            "nc-wrong-source": "invalid",
+            "nc-wrong-type": "invalid",
+            "nc-other-service": "not_relevant",
+            "nc-unmapped-service": "not_relevant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Unresolved or ambiguous operational identities",
+      "expected": "Unmapped, stale and ambiguous identities resolve to nothing.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_identity_resolution.py",
+          "status": "passed",
+          "count": 9
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_unbound_identity_is_rejected_by_registry",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Relevant and irrelevant interaction observations",
+      "expected": "Other services' observations are not relevant; processes outside the scope are still accepted for feedback.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_observations_of_other_services_are_not_relevant",
+          "status": "passed",
+          "count": 2
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_process_outside_selected_scope_is_accepted",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_invocation_is_not_health_evidence",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_invocations_leave_health_state_unchanged",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "additional_anchor",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Exposure is not disruption",
+      "expected": "Only directly served BusinessProcesses; actual_disruption is always unknown.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_component_and_functions_are_not_exposed",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_findings_restored_with_the_new_relationship",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "group": "C. Discrepancy detection",
+      "title": "Documented dependency in selected scope",
+      "expected": "documented_dependency (reference condition).",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: reference: id-46909 -> id-46627",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "documented_dependency",
+            "process_in_selected_scope": true,
+            "present_in_selected_scope": true,
+            "present_in_originating_ea": true,
+            "relationship_ids": [
+              "id-46934"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ]
+          }
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_documented_dependency_in_selected_scope",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "group": "C. Discrepancy detection",
+      "title": "Documented dependency outside selected scope",
+      "expected": "outside_selected_scope for both observed processes (scoping control).",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: scoping-control: id-46909 -> id-46627",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "outside_selected_scope",
+            "process_in_selected_scope": false,
+            "present_in_selected_scope": false,
+            "present_in_originating_ea": true,
+            "relationship_ids": [
+              "id-46934"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: scoping-control: id-46909 -> id-46659",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "outside_selected_scope",
+            "process_in_selected_scope": false,
+            "present_in_selected_scope": false,
+            "present_in_originating_ea": true,
+            "relationship_ids": [
+              "id-46975"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-003"
+            ]
+          }
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_documented_dependency_outside_selected_scope",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "group": "C. Discrepancy detection",
+      "title": "Potential missing direct relationship",
+      "expected": "potential_missing_relationship for Investigate in the experimental condition; Validate stays documented.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: experimental: id-46909 -> id-46627",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "potential_missing_relationship",
+            "process_in_selected_scope": false,
+            "present_in_selected_scope": false,
+            "present_in_originating_ea": false,
+            "relationship_ids": [],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: experimental: id-46909 -> id-46659",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "documented_dependency",
+            "process_in_selected_scope": true,
+            "present_in_selected_scope": true,
+            "present_in_originating_ea": true,
+            "relationship_ids": [
+              "id-46975"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-003"
+            ]
+          }
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_potential_missing_relationship_in_complete_model",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_relationship_direction_is_respected",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "group": "C. Discrepancy detection",
+      "title": "Unsupported relationship pattern",
+      "expected": "unsupported_relationship_pattern for a BusinessFunction target or another observation type.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_unsupported_element_type",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_unsupported_observation_type",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: negative controls: classifications",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:ambiguous:claim-review": "ambiguous_identity",
+            "dependency_conformance:id-46909:id-46627": "insufficient_evidence",
+            "dependency_conformance:id-46909:id-46659": "documented_dependency",
+            "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern",
+            "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+            "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "group": "C. Discrepancy detection",
+      "title": "Insufficient evidence",
+      "expected": "insufficient_evidence without a process execution or below the minimum.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_insufficient_evidence_without_process_execution",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_minimum_distinct_executions",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "group": "C. Discrepancy detection",
+      "title": "Unresolved identity",
+      "expected": "unresolved_identity / ambiguous_identity, and no potential_missing_relationship from negative controls.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_unresolved_identity",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_ambiguous_identity",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: negative controls: no potential_missing_relationship",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "group": "C. Discrepancy detection",
+      "title": "Alternative architectural representations",
+      "expected": "Each fixture's pattern detected; the direct relationship still potentially missing.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F1-alternative-realizing-component: alternative patterns",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "detected": [
+              "realizing-component-serves-process"
+            ],
+            "relationships": [
+              "fixture-rel-component-serves-investigate",
+              "id-46995"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F1-alternative-realizing-component: direct relationship still potentially missing",
+          "status": "passed",
+          "count": 1,
+          "observed": "potential_missing_relationship"
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F2-alternative-composite-parent: alternative patterns",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "detected": [
+              "serves-composite-parent-process"
+            ],
+            "relationships": [
+              "fixture-rel-serves-handle-claim",
+              "id-46626"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F2-alternative-composite-parent: direct relationship still potentially missing",
+          "status": "passed",
+          "count": 1,
+          "observed": "potential_missing_relationship"
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "group": "D. Corrective proposals",
+      "title": "Eligible potential discrepancy",
+      "expected": "eligible; one Serving id-46909 -> id-46627 proposal, valid, review pending.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: B-architectural-omission: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "eligible",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: B-architectural-omission: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            {
+              "relationship": {
+                "type": "ServingRelationship",
+                "source_ea_id": "id-46909",
+                "target_ea_id": "id-46627"
+              },
+              "supporting_evidence_ids": [
+                "synthetic-process-tracing:invocation-001",
+                "synthetic-process-tracing:invocation-002"
+              ],
+              "validation_status": "valid_within_supported_constraints",
+              "review_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "group": "D. Corrective proposals",
+      "title": "Documented relationship requires no proposal",
+      "expected": "not_applicable; no proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: A-documented-dependency: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "not_applicable",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: A-documented-dependency: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "group": "D. Corrective proposals",
+      "title": "Scoping omission requires no relationship addition",
+      "expected": "not_applicable; no proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: C-scoping-omission: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "not_applicable",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: C-scoping-omission: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "group": "D. Corrective proposals",
+      "title": "Conflict-only evidence",
+      "expected": "insufficient_undisputed_evidence; no proposal; order-independent.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: D-conflict-only: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: D-conflict-only: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: D-conflict-only-reversed: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: arrival order does not change proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "group": "D. Corrective proposals",
+      "title": "Conflicting evidence with sufficient undisputed evidence",
+      "expected": "a proposal supported only by the undisputed observation; none when that observation is incomplete.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: E-conflict-and-undisputed: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            {
+              "relationship": {
+                "type": "ServingRelationship",
+                "source_ea_id": "id-46909",
+                "target_ea_id": "id-46627"
+              },
+              "supporting_evidence_ids": [
+                "synthetic-process-tracing:invocation-102"
+              ],
+              "validation_status": "valid_within_supported_constraints",
+              "review_status": "pending"
+            }
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: E-conflict-and-insufficient: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "group": "D. Corrective proposals",
+      "title": "Alternative representation requires investigation",
+      "expected": "semantic_investigation_required; no proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F1-alternative-realizing-component: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F2-alternative-composite-parent: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F1-alternative-realizing-component: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F2-alternative-composite-parent: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "group": "D. Corrective proposals",
+      "title": "Duplicate observations and proposal deduplication",
+      "expected": "duplicates give one proposal; repeated generation is a duplicate; same proposal_id for equivalent inputs.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: H-duplicates-only: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            {
+              "relationship": {
+                "type": "ServingRelationship",
+                "source_ea_id": "id-46909",
+                "target_ea_id": "id-46627"
+              },
+              "supporting_evidence_ids": [
+                "synthetic-process-tracing:invocation-001"
+              ],
+              "validation_status": "valid_within_supported_constraints",
+              "review_status": "pending"
+            }
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: H-duplicates-and-distinct: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            {
+              "relationship": {
+                "type": "ServingRelationship",
+                "source_ea_id": "id-46909",
+                "target_ea_id": "id-46627"
+              },
+              "supporting_evidence_ids": [
+                "synthetic-process-tracing:invocation-001",
+                "synthetic-process-tracing:invocation-002"
+              ],
+              "validation_status": "valid_within_supported_constraints",
+              "review_status": "pending"
+            }
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: checks containing 'repeated generation adds no proposal'",
+          "status": "passed",
+          "count": 12,
+          "observed": null
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: same analytical inputs give the same proposal_id: B-architectural-omission = H-duplicates-and-distinct",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "group": "D. Corrective proposals",
+      "title": "Invalid or stale proposal",
+      "expected": "stale for changed model, rule, binding, missing or newly disputed evidence; invalid for altered content or unsupported requests.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: checks containing ': revalidation'",
+          "status": "passed",
+          "count": 10,
+          "observed": null
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_proposal_validation.py::test_unsupported_proposal_content_is_invalid_even_with_recomputed_id",
+          "status": "passed",
+          "count": 7
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_proposal_validation.py::test_unsupported_relationship_type_is_invalid_even_with_recomputed_id",
+          "status": "passed",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "group": "D. Corrective proposals",
+      "title": "Inconsistent analytical provenance",
+      "expected": "invalid (interpretation_intact fails).",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: I4-inconsistent-interpretation-provenance: revalidation",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "status": "invalid",
+            "failed_checks_include": [
+              "interpretation_intact",
+              "eligibility_reproducible"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "group": "D. Corrective proposals",
+      "title": "Withheld proposals are explained and non-modifying",
+      "expected": "no withheld assessment without reasons; model, scope and skeleton unchanged in every scenario.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: checks containing 'every withheld assessment states its reasons'",
+          "status": "passed",
+          "count": 12,
+          "observed": null
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: checks containing 'model, scope and skeleton unchanged'",
+          "status": "passed",
+          "count": 12,
+          "observed": null
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "group": "E. Architectural application",
+      "title": "Valid accepted proposal",
+      "expected": "applied; application-time validation valid; change record references proposal, review and validation.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: application",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "outcome": "applied",
+            "application_validation": "valid_within_supported_constraints",
+            "originating_model_unchanged": true
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: review refers to the exact proposal",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: change record refers to proposal, review and validation",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "group": "E. Architectural application",
+      "title": "Pending proposal",
+      "expected": "review_required.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control pending-proposal",
+          "status": "passed",
+          "expected": "review_required",
+          "observed": "review_required"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control embedded-status-only",
+          "status": "passed",
+          "expected": "review_required",
+          "observed": "review_required"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "group": "E. Architectural application",
+      "title": "Rejected proposal",
+      "expected": "review_rejected; rejection retained.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control rejected-proposal",
+          "status": "passed",
+          "expected": "review_rejected",
+          "observed": "review_rejected"
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: negative controls: rejection retained",
+          "status": "passed",
+          "count": 1,
+          "observed": "rejected"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "group": "E. Architectural application",
+      "title": "Mismatched or unusable review",
+      "expected": "review_mismatch for another proposal; review_invalid for an edited, misdated or timezone-less decision.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control review-of-another-proposal",
+          "status": "passed",
+          "expected": "review_mismatch",
+          "observed": "review_mismatch"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control altered-review-decision",
+          "status": "passed",
+          "expected": "review_invalid",
+          "observed": "review_invalid"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control review-after-application",
+          "status": "passed",
+          "expected": "review_invalid",
+          "observed": "review_invalid"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control review-without-timezone",
+          "status": "passed",
+          "expected": "review_invalid",
+          "observed": "review_invalid"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "group": "E. Architectural application",
+      "title": "Altered proposal",
+      "expected": "review_mismatch with a recomputed id; invalid_proposal without.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control altered-after-review",
+          "status": "passed",
+          "expected": "review_mismatch",
+          "observed": "review_mismatch"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control altered-without-recomputed-id",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "group": "E. Architectural application",
+      "title": "Stale architecture",
+      "expected": "stale_proposal for another model version; model_integrity_failure for an inconsistent context.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control stale-ea-version",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control inconsistent-application-context",
+          "status": "passed",
+          "expected": "model_integrity_failure",
+          "observed": "model_integrity_failure"
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "group": "E. Architectural application",
+      "title": "Changed configuration",
+      "expected": "stale_proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control modified-semantic-rule",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control modified-observation-binding",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control modified-proposal-policy",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "group": "E. Architectural application",
+      "title": "Newly disputed or missing evidence",
+      "expected": "stale_proposal; historically valid; a revised proposal needs its own review.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control late-conflict",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control missing-supporting-evidence",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: late conflict",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "historical_validation": "valid_within_supported_constraints",
+            "application_validation": "stale",
+            "revised_proposal_supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-002"
+            ],
+            "revised_proposal_validation": "valid_within_supported_constraints",
+            "revised_proposal_with_original_review": "review_mismatch",
+            "revised_proposal_without_review": "review_required"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: late conflict: revised proposal is distinct, same modification",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "same_candidate_key": true,
+            "same_proposal_id": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "group": "E. Architectural application",
+      "title": "Unsupported operation or malformed proposal",
+      "expected": "unsupported_operation for deletion, element creation, prescriptive feedback, other relationship types; invalid_proposal for schema, candidate key, endpoints, direction.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-operation-delete",
+          "status": "passed",
+          "expected": "unsupported_operation",
+          "observed": "unsupported_operation"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-operation-element",
+          "status": "passed",
+          "expected": "unsupported_operation",
+          "observed": "unsupported_operation"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-feedback-type",
+          "status": "passed",
+          "expected": "unsupported_operation",
+          "observed": "unsupported_operation"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-relationship-type",
+          "status": "passed",
+          "expected": "unsupported_operation",
+          "observed": "unsupported_operation"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-schema-version",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control inconsistent-candidate-key",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control missing-endpoint",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control reversed-direction",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "group": "E. Architectural application",
+      "title": "Already documented relationship or new alternative representation",
+      "expected": "stale_proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control relationship-already-documented",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control new-alternative-representation",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "group": "E. Architectural application",
+      "title": "Repeated application",
+      "expected": "already_applied, with and without the change record.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control repeated-application",
+          "status": "passed",
+          "expected": "already_applied",
+          "observed": "already_applied"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control repeated-application-without-record",
+          "status": "passed",
+          "expected": "already_applied",
+          "observed": "already_applied"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "group": "E. Architectural application",
+      "title": "Model integrity failure and output protection",
+      "expected": "model_integrity_failure for a corrupt write; unrelated output files left unchanged.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check",
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control serialisation-failure",
+          "status": "passed",
+          "expected": "model_integrity_failure",
+          "observed": "model_integrity_failure"
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_application.py::test_semantic_corruption_is_detected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_application.py::test_existing_unrelated_output_is_not_overwritten",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_application.py::test_temporary_file_does_not_collide_with_an_existing_file",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: negative controls: no model published, originating models unchanged, no change record, no added relationship",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "pending-proposal": true,
+            "embedded-status-only": true,
+            "rejected-proposal": true,
+            "review-of-another-proposal": true,
+            "altered-after-review": true,
+            "altered-without-recomputed-id": true,
+            "altered-review-decision": true,
+            "review-after-application": true,
+            "review-without-timezone": true,
+            "unsupported-operation-delete": true,
+            "unsupported-operation-element": true,
+            "unsupported-feedback-type": true,
+            "unsupported-relationship-type": true,
+            "unsupported-schema-version": true,
+            "inconsistent-candidate-key": true,
+            "missing-endpoint": true,
+            "reversed-direction": true,
+            "stale-ea-version": true,
+            "inconsistent-application-context": true,
+            "relationship-already-documented": true,
+            "new-alternative-representation": true,
+            "repeated-application": true,
+            "repeated-application-without-record": true,
+            "modified-semantic-rule": true,
+            "modified-observation-binding": true,
+            "modified-proposal-policy": true,
+            "missing-supporting-evidence": true,
+            "late-conflict": true,
+            "serialisation-failure": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "New native architectural model produced",
+      "expected": "one added concept, model identity preserved, views unchanged; loadable by the prototype and Archi's command line.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected model",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "model_id_preserved": true,
+            "concepts_added": 1,
+            "concepts_removed": 0,
+            "concepts_changed": 0,
+            "equivalent_direct_relationships": 1,
+            "views_unchanged": true,
+            "loads_with_existing_loader": true
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected model: applied relationship is the added concept",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-910d45a6d2c54333311ee0af24798742"
+          ]
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "archi_cli",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Original and experimental models preserved",
+      "expected": "both pinned fingerprints unchanged.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: originating models unchanged",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_three_model_versions",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Reconstructed scope derived using existing rules",
+      "expected": "new relationship selected by TR2, Handle Claim -> Investigate by TR3.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_investigate_reenters_scope_through_the_applied_relationship",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "traceability.reconstructability",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Operational bindings revalidated",
+      "expected": "both bindings reused unchanged and valid for the new construction.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: bindings",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "treatment": "reused_unchanged_revalidated",
+            "all_valid": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Same evidence replayed",
+      "expected": "identical accepted invocation and health evidence; same analytical time.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: replay",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "same_accepted_invocation_evidence": true,
+            "same_health_evidence": true,
+            "same_as_of": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Missing potential exposure finding restored",
+      "expected": "three findings; Investigate supported by the new relationship; the other two unchanged.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: condition outcomes",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "focal_relationship_present": true,
+            "focal_target_in_scope": true,
+            "selected_elements": 8,
+            "selected_relationships": 9,
+            "potentially_exposed": [
+              "id-46627",
+              "id-46643",
+              "id-46659"
+            ],
+            "focal_exposure_established": true,
+            "health_state": "degraded",
+            "focal_dependency": "documented_dependency",
+            "corrective_proposals": 0
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: exposure: focal finding supported by the applied relationship",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: exposure: other findings unchanged",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46643",
+            "id-46659"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Dependency becomes documented",
+      "expected": "documented_dependency via the new relationship.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: dependency: corrected relationship is the applied one",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "No repeated corrective proposal",
+      "expected": "no proposal in the corrected condition.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_no_new_proposal_after_application",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: condition outcomes",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "focal_relationship_present": true,
+            "focal_target_in_scope": true,
+            "selected_elements": 8,
+            "selected_relationships": 9,
+            "potentially_exposed": [
+              "id-46627",
+              "id-46643",
+              "id-46659"
+            ],
+            "focal_exposure_established": true,
+            "health_state": "degraded",
+            "focal_dependency": "documented_dependency",
+            "corrective_proposals": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Historical feedback retained",
+      "expected": "the potential_missing_relationship interpretation, proposal, review and change record remain inspectable.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: dependency: historical experimental interpretation retained",
+          "status": "passed",
+          "count": 1,
+          "observed": "potential_missing_relationship"
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_dependency_documented_and_history_retained",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Semantic traceability of the loop",
+      "expected": "every presence, resolution, consistency and reconstructability check passes; every negative control is detected at its required level.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: trace resolves",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "traceability.chain",
+          "status": "passed"
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "traceability.negative_controls",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

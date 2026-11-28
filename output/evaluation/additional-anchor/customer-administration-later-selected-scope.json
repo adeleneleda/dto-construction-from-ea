@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "selected_ea_subgraph",
+  "source": {
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "model_name": "ArchiSurance 3.1 Case Study (revised)",
+    "file": "ArchiSurance.archimate",
+    "model_version": null,
+    "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+  },
+  "selection": {
+    "purpose": "service_exposure",
+    "start_element_id": "id-46904",
+    "rule_set": "traversal-rules.yml",
+    "rule_set_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102",
+    "max_depth": null
+  },
+  "elements": [
+    {
+      "id": "id-46607",
+      "type": "BusinessProcess",
+      "name": "Issue New Policy",
+      "documentation": null,
+      "properties": {},
+      "level": 2,
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46608",
+      "type": "BusinessProcess",
+      "name": "Handle Claim",
+      "documentation": null,
+      "properties": {},
+      "level": 2,
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46635",
+      "type": "BusinessProcess",
+      "name": "Underwrite Risk",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46641",
+      "type": "BusinessProcess",
+      "name": "Capture Information",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46862",
+      "type": "ApplicationComponent",
+      "name": "General CRM System",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR1"
+      ]
+    },
+    {
+      "id": "id-46904",
+      "type": "ApplicationService",
+      "name": "Customer Administration",
+      "documentation": null,
+      "properties": {},
+      "level": 0,
+      "selected_by": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "id-46634",
+      "type": "CompositionRelationship",
+      "source_id": "id-46607",
+      "target_id": "id-46635",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46640",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46641",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46949",
+      "type": "RealizationRelationship",
+      "source_id": "id-46862",
+      "target_id": "id-46904",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR1"
+      ]
+    },
+    {
+      "id": "id-46971",
+      "type": "ServingRelationship",
+      "source_id": "id-46904",
+      "target_id": "id-46635",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-47009",
+      "type": "ServingRelationship",
+      "source_id": "id-46904",
+      "target_id": "id-46641",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR2"
+      ]
+    }
+  ]
+}

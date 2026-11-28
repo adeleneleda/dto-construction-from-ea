@@ -1079,6 +1079,57 @@ different `interpretation_id`.
   is detected from change records or the relationship's properties.
 - Bindings were valid unchanged. Binding migration is not implemented.
 
+## 10. Research evaluation (Checkpoint 5)
+
+Checkpoint 5 evaluates the artefact against five research requirements
+(REQ1–REQ5). It does not add capabilities.
+
+```sh
+uv run python run_research_evaluation.py     # writes output/evaluation/
+```
+
+The runner records the environment, reruns all four experiments twice and
+compares them with each other and with the committed outputs, and runs the
+test suite. It then runs supplementary checks:
+
+- semantic traceability with forged negative controls;
+- an additional-anchor reuse demonstration;
+- if Archi is installed, Archi command-line verification of the corrected
+  model.
+
+Finally it evaluates the scenario catalogue and requirement criteria in
+[evaluation/research-evaluation.yml](evaluation/research-evaluation.yml)
+against those actual results. Declared assessments are never upgraded, and a
+criterion whose evidence fails or cannot be found becomes `failed`. There is
+no score.
+
+| Output | Content |
+|---|---|
+| `research-evaluation-summary.md` | paper-oriented summary: prototype, methodology, results, discussion |
+| `requirements-assessment.{json,md}` | REQ1–REQ5 criteria, evidence, assessment, limitations |
+| `scenario-catalogue.json`, `scenario-results.json` | 59 consolidated scenarios (groups A–F) and their executed evidence |
+| `controlled-comparison.{json,md}` | reference / incomplete / corrected, preserved/lost/restored findings, ablation, isolation |
+| `traceability-evaluation.json` | presence, resolution, consistency and reconstructability checks; negative controls |
+| `reproducibility-evaluation.json` | two runs per experiment, per-test results, Archi verification |
+| `claims-evidence-matrix.{json,md}` | claims linked to criteria; unsupported claims marked |
+| `additional-anchor/` | Customer Administration with the unchanged service exposure purpose |
+| `configurability-and-reuse.md`, `threats-to-validity.md` | hand-written assessments |
+
+Assessment: REQ1–REQ4 are *demonstrated within the evaluated scope*. REQ5 is
+*partially demonstrated*: same-purpose reuse is shown; other organisations and
+purposes are not. Practitioner acceptance, live operation and organisational
+effect are not evaluated.
+
+Two small safeguards were added during this checkpoint:
+
+- `apply_proposal` writes to a unique temporary file and does not overwrite
+  an existing output with different content unless `replace_existing=True`.
+  An identical existing output is kept.
+- `known_since` and `disputed_since` (and an interpretation's `known_since`)
+  now follow the counting rule: the later of ingestion and event time.
+
+No committed experiment output changed.
+
 ## Purpose profiles
 
 A purpose profile states what the skeleton needs: the anchor's ArchiMate type,
@@ -1116,6 +1167,10 @@ application, integrity failures, independence from ground truth) and
 temporary directory and compares it with the committed outputs. The new
 validator checks are tested in `tests/test_proposal_validation.py`. Shared
 helpers are in `tests/application_support.py`.
+
+`tests/test_research_evaluation.py` covers the Checkpoint 5 evaluation:
+traceability checks and negative controls, the additional anchor, the
+assessment logic, and agreement between the JSON and Markdown outputs.
 
 
 uv run python ingest_events.py synthetic-logs/test-05-duplicate-event-ids.jsonl --output output/test-05.json

@@ -1,0 +1,272 @@
+{
+  "demonstration": "additional-anchor-customer-administration",
+  "kind": "same-purpose reuse on a second anchor of the same organisational model; not a second-purpose or second-organisation evaluation",
+  "selection": {
+    "criteria": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5 relaxed to C5'"
+    ],
+    "candidates_after_relaxation": [
+      "id-46904",
+      "id-46879"
+    ],
+    "shared_with_reference_scope": {
+      "id-46904": 1,
+      "id-46879": 2
+    },
+    "selected": "id-46904"
+  },
+  "reused_unchanged": {
+    "mechanisms": {
+      "selection/traversal.py": "3de21ec04f320d1d25593a02ea7ea59df28b139a0c7e5c57f44cfbb6168f86aa",
+      "selection/rules.py": "7e65871a4b44b612c78c2c6491c0c10d6d9eb63891fb053fd7356a9d74668d74",
+      "selection/scope_file.py": "846f505aa8a67a806cf75f03748bd70331be1dd56d5c3f06d671fc9e614898c3",
+      "construction/constructor.py": "8563eb3a9faba945edb666d209fdce17dc1468cd2758c9181aabbe1b3032a33b",
+      "construction/profile.py": "8d6adbc208f0c96571c6a64ba4fe7b330a9f660c725a940ebcfbfb2e13f2c2b4",
+      "runtime/validator.py": "e3fd77f1c7da9ce22783174c04abe356823471114c98d7b62e56f57901ffb1dd",
+      "runtime/evidence.py": "abcd38763b120aa50666fa9c61851414f9731083094f455add45c5637cdc5659",
+      "runtime/state.py": "fbed7690bda540fe1ad231bd1382bffb603e5f760a890788ec21e05dfb446a78",
+      "interpreters/service_health.py": "7ba5042ad75edd25a5572d1bbbf208cc8e502d0fb2fc9b3d5d4a887a5f009ab3",
+      "experiments/conditions.py": "6f8243a8903a484c3b9505c54765aa4e178a02a1c96ebcc85014d9719de9d02b"
+    },
+    "specifications": {
+      "model": {
+        "file": "ArchiSurance.archimate",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "traversal_rules": {
+        "file": "traversal-rules.yml",
+        "sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+      },
+      "purpose_profile": {
+        "file": "purpose_profiles/service_exposure.yml",
+        "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+      }
+    }
+  },
+  "changed_inputs": {
+    "anchor": {
+      "id": "id-46904",
+      "name": "Customer Administration",
+      "type": "ApplicationService"
+    },
+    "binding": {
+      "file": "bindings/service-monitor-customer-administration.yml",
+      "sha256": "219074cfbb08ad921417ff44137c6232fdead63e1d17046d9c0a0f835f456329"
+    },
+    "events": {
+      "file": "synthetic-logs/customer-administration-health.jsonl",
+      "sha256": "c75ba180fb21b6930cb2df838dc707ffb344c89caa262ada0a18e7438c537061"
+    }
+  },
+  "observed": {
+    "selected_elements": [
+      "id-46607",
+      "id-46608",
+      "id-46635",
+      "id-46641",
+      "id-46862",
+      "id-46904"
+    ],
+    "selected_relationships": [
+      "id-46634",
+      "id-46640",
+      "id-46949",
+      "id-46971",
+      "id-47009"
+    ],
+    "directly_served_processes": [
+      "id-46635",
+      "id-46641"
+    ],
+    "realizing_components": [
+      "id-46862"
+    ],
+    "operational_requirements": [
+      [
+        "ServiceInstance",
+        "id-46904"
+      ]
+    ],
+    "information_gaps": [
+      "missing_identity_binding",
+      "missing_observation_source",
+      "unverified_event_semantics"
+    ],
+    "rejected_events": [
+      "evt-001"
+    ],
+    "health_state_at_as_of": "degraded",
+    "potentially_exposed_at_as_of": {
+      "id-46635": "id-46971",
+      "id-46641": "id-47009"
+    },
+    "health_state_at_later_as_of": "healthy",
+    "current_findings_at_later_as_of": [],
+    "historical_findings_at_later_as_of": [
+      "id-46635",
+      "id-46641"
+    ],
+    "reference_scope_unchanged": true
+  },
+  "checks": [
+    {
+      "check": "selected_elements",
+      "expected": [
+        "id-46607",
+        "id-46608",
+        "id-46635",
+        "id-46641",
+        "id-46862",
+        "id-46904"
+      ],
+      "observed": [
+        "id-46607",
+        "id-46608",
+        "id-46635",
+        "id-46641",
+        "id-46862",
+        "id-46904"
+      ],
+      "passed": true
+    },
+    {
+      "check": "selected_relationships",
+      "expected": [
+        "id-46634",
+        "id-46640",
+        "id-46949",
+        "id-46971",
+        "id-47009"
+      ],
+      "observed": [
+        "id-46634",
+        "id-46640",
+        "id-46949",
+        "id-46971",
+        "id-47009"
+      ],
+      "passed": true
+    },
+    {
+      "check": "directly_served_processes",
+      "expected": [
+        "id-46635",
+        "id-46641"
+      ],
+      "observed": [
+        "id-46635",
+        "id-46641"
+      ],
+      "passed": true
+    },
+    {
+      "check": "realizing_components",
+      "expected": [
+        "id-46862"
+      ],
+      "observed": [
+        "id-46862"
+      ],
+      "passed": true
+    },
+    {
+      "check": "operational_requirements",
+      "expected": [
+        [
+          "ServiceInstance",
+          "id-46904"
+        ]
+      ],
+      "observed": [
+        [
+          "ServiceInstance",
+          "id-46904"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "information_gaps",
+      "expected": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "observed": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "passed": true
+    },
+    {
+      "check": "rejected_events",
+      "expected": [
+        "evt-001"
+      ],
+      "observed": [
+        "evt-001"
+      ],
+      "passed": true
+    },
+    {
+      "check": "health_state_at_as_of",
+      "expected": "degraded",
+      "observed": "degraded",
+      "passed": true
+    },
+    {
+      "check": "potentially_exposed_at_as_of",
+      "expected": {
+        "id-46635": "id-46971",
+        "id-46641": "id-47009"
+      },
+      "observed": {
+        "id-46635": "id-46971",
+        "id-46641": "id-47009"
+      },
+      "passed": true
+    },
+    {
+      "check": "health_state_at_later_as_of",
+      "expected": "healthy",
+      "observed": "healthy",
+      "passed": true
+    },
+    {
+      "check": "current_findings_at_later_as_of",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "historical_findings_at_later_as_of",
+      "expected": [
+        "id-46635",
+        "id-46641"
+      ],
+      "observed": [
+        "id-46635",
+        "id-46641"
+      ],
+      "passed": true
+    },
+    {
+      "check": "reference_scope_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "Same purpose profile, same organisational model and the same observation type: this shows anchor-level reuse, not cross-purpose or cross-organisation reuse.",
+    "The anchor's scope was computed during anchor selection (tie-break), so the scope expectation was confirmed by hand derivation but is not blind.",
+    "Selection criterion C5 had to be relaxed: no ApplicationService met all five criteria fixed in advance.",
+    "Only health observations are integrated for this anchor; no invocation evidence or corrective feedback is evaluated for it."
+  ]
+}

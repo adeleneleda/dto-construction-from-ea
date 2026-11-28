@@ -50,7 +50,12 @@ from archimate.archi_file import load_model
 from feedback.config import SELECTED_SCOPE, config_fingerprint
 from fingerprint import content_fingerprint, sha256_of
 from runtime.evidence import parse_timestamp
-from runtime.evidence_assessment import DISPUTED, assess_evidence, payload_fingerprint
+from runtime.evidence_assessment import (
+    DISPUTED,
+    assess_evidence,
+    known_at_text,
+    payload_fingerprint,
+)
 from runtime.identity import AMBIGUOUS, RESOLVED, UNRESOLVED, resolve_identity
 from runtime.validator import check_same_model
 
@@ -450,7 +455,7 @@ def _interpret_group(key, group, rule, roles, feedback, skeleton, scope_elements
         process_execution_ids=executions,
         first_observed_at=min((r.event_time for r in records), key=parse_timestamp),
         last_observed_at=max((r.event_time for r in records), key=parse_timestamp),
-        known_since=max((r.ingestion_time for r in records), key=parse_timestamp),
+        known_since=max((known_at_text(r) for r in records), key=parse_timestamp),
         as_of=as_of,
         analytical_context=analytical,
         rationale=rationale,

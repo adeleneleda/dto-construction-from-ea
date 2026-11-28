@@ -45,6 +45,7 @@ organisation itself has changed.
 
 import hashlib
 import os
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -161,10 +162,21 @@ def _verify_written(path, original_text, original_nodes, model_id, rel, rel_id, 
     return {**report, "loader": loader}
 
 
+class OutputExistsError(Exception):
+    """The output path holds a different file, and replacing it was not requested."""
+
+
 def apply_proposal(proposal, review_decision, context, applied_at, output_path, *,
-                   serialise=None):
+                   serialise=None, replace_existing=False):
     """Try to apply one proposal. Returns (application result, change record
     or None, application-time validation result or None).
+
+    Output policy: the verified model is written to a unique temporary file
+    next to output_path. If output_path does not exist, the temporary file
+    becomes output_path. If it exists with exactly the same bytes (a
+    deterministic rerun with equivalent inputs), it is kept as it is. If it
+    exists with different content, nothing is published and the attempt
+    fails, unless replace_existing is True.
 
     serialise: test hook to stand in for writing the model text (e.g. to
     simulate a serialisation fault); the result is verified as usual."""
@@ -269,26 +281,40 @@ def apply_proposal(proposal, review_decision, context, applied_at, output_path, 
                   PROPERTY_PREFIX + "review_type": review_decision["review_type"],
                   PROPERTY_PREFIX + "applied_at": applied_at}
     original_text = read_model_text(model_path)
-    temporary = output_path.with_name(output_path.name + ".tmp")
+    temporary = None
     try:
         updated_text = add_relationship(original_text, rel["type"], rel_id, rel["source_ea_id"],
                                         rel["target_ea_id"], documentation, properties)
         if serialise is not None:
             updated_text = serialise(updated_text)
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(temporary, "w", encoding="utf-8", newline="") as f:
+        handle, name = tempfile.mkstemp(prefix=f".{output_path.name}.", suffix=".tmp",
+                                        dir=output_path.parent)
+        temporary = Path(name)
+        with os.fdopen(handle, "w", encoding="utf-8", newline="") as f:
             f.write(updated_text)
         state["integrity"] = _verify_written(temporary, original_text, nodes, model["id"], rel,
                                              rel_id, documentation, properties)
         if sha256_of(model_path) != before:
             raise ModelUpdateError("The originating model changed during application")
-        os.replace(temporary, output_path)
-    except ModelUpdateError as e:
+        if output_path.exists() and not replace_existing:
+            if output_path.read_bytes() != temporary.read_bytes():
+                raise OutputExistsError(f"{output_path.name} already exists with different "
+                                        f"content; it was not overwritten")
+            temporary.unlink()           # identical output from equivalent inputs: keep it
+        else:
+            os.replace(temporary, output_path)
+    except OutputExistsError as e:
         temporary.unlink(missing_ok=True)
+        return finish(APPLICATION_FAILED, f"Nothing was published: {e}.")
+    except ModelUpdateError as e:
+        if temporary:
+            temporary.unlink(missing_ok=True)
         return finish(MODEL_INTEGRITY_FAILURE, f"The updated model failed integrity "
                                                f"verification and was not published: {e}")
     except Exception as e:   # anything else: report it, publish nothing
-        temporary.unlink(missing_ok=True)
+        if temporary:
+            temporary.unlink(missing_ok=True)
         return finish(APPLICATION_FAILED, f"Application failed and nothing was published: "
                                           f"{type(e).__name__}: {e}")
 

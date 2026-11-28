@@ -276,3 +276,42 @@ def test_application_works_without_the_reference_model(fb, tmp_path, monkeypatch
     context = fb.context(model_path=model)
     result, _, _ = fb.apply(tmp_path / "out" / "m.archimate", context=context)
     assert result["outcome"] == APPLIED
+
+
+# --- Output-path protection (Checkpoint 5) -------------------------------------
+
+def test_existing_unrelated_output_is_not_overwritten(fb, tmp_path):
+    out = tmp_path / "m.archimate"
+    out.write_text("unrelated content", encoding="utf-8")
+    result, change, _ = fb.apply(out)
+    assert result["outcome"] == "application_failed" and change is None
+    assert "not overwritten" in result["rationale"]
+    assert out.read_text(encoding="utf-8") == "unrelated content"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["m.archimate"]
+
+
+def test_identical_existing_output_is_reused(fb, applied, tmp_path):
+    out = tmp_path / applied["path"].name
+    out.write_bytes(applied["path"].read_bytes())
+    result, change, _ = fb.apply(out)
+    assert result["outcome"] == APPLIED
+    assert change["change_id"] == applied["change"]["change_id"]
+    assert out.read_bytes() == applied["path"].read_bytes()
+    assert sorted(p.name for p in tmp_path.iterdir()) == [out.name]
+
+
+def test_explicit_replacement(fb, applied, tmp_path):
+    out = tmp_path / applied["path"].name
+    out.write_text("stale generated output", encoding="utf-8")
+    result, _, _ = fb.apply(out, replace_existing=True)
+    assert result["outcome"] == APPLIED
+    assert out.read_bytes() == applied["path"].read_bytes()
+
+
+def test_temporary_file_does_not_collide_with_an_existing_file(fb, tmp_path):
+    out = tmp_path / "m.archimate"
+    neighbour = tmp_path / "m.archimate.tmp"
+    neighbour.write_text("keep me", encoding="utf-8")
+    result, _, _ = fb.apply(out)
+    assert result["outcome"] == APPLIED
+    assert neighbour.read_text(encoding="utf-8") == "keep me"

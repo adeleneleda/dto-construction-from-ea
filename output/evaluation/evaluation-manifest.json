@@ -1,0 +1,44 @@
+{
+  "evaluation": "research-evaluation",
+  "version": "1.0",
+  "specification": {
+    "file": "evaluation/research-evaluation.yml",
+    "sha256": "483515483a7f4ce2aec455b832998f196421d1a016f9240e119d726678053bca"
+  },
+  "command": "python run_research_evaluation.py",
+  "generated": [
+    "additional-anchor/additional-anchor-result.json",
+    "additional-anchor/customer-administration-dto-skeleton.json",
+    "additional-anchor/customer-administration-evidence.json",
+    "additional-anchor/customer-administration-interpretations.json",
+    "additional-anchor/customer-administration-later-dto-skeleton.json",
+    "additional-anchor/customer-administration-later-evidence.json",
+    "additional-anchor/customer-administration-later-interpretations.json",
+    "additional-anchor/customer-administration-later-selected-scope.json",
+    "additional-anchor/customer-administration-selected-scope.json",
+    "claims-evidence-matrix.json",
+    "claims-evidence-matrix.md",
+    "controlled-comparison.json",
+    "controlled-comparison.md",
+    "evaluation-environment.json",
+    "evaluation-manifest.json",
+    "reproducibility-evaluation.json",
+    "requirements-assessment.json",
+    "requirements-assessment.md",
+    "research-evaluation-summary.md",
+    "scenario-catalogue.json",
+    "scenario-results.json",
+    "traceability-evaluation.json"
+  ],
+  "hand_written": {
+    "configurability-and-reuse.md": "5de2151a4775b4253067a712d0b3dc06fae8828604391cdc79de73cc29f31348",
+    "threats-to-validity.md": "58143ebfd9cabecd7ef49d0d81bad3477d00961fae6bc33877327f44a458358a"
+  },
+  "experiment_outputs_referenced": {
+    "exp-01": "output/experiments/exp-01-removed-serving-relationship",
+    "exp-02": "output/experiments/exp-02-dependency-conformance",
+    "exp-03": "output/experiments/exp-03-corrective-proposals",
+    "exp-04": "output/experiments/exp-04-architectural-feedback-loop"
+  },
+  "note": "Experiment outputs are referenced, not copied: the evaluation reruns each experiment into scratch directories and compares the result with the committed outputs listed here."
+}
