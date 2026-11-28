@@ -413,6 +413,8 @@ the following:
 - Supporting and insufficient evidence, and process executions.
 - Observation times.
 - Rationale, limitations and unresolved conditions.
+- Since Checkpoint 3 (interpreter v1.1): `subject_id`, `interpretation_id`,
+  `analytical_context` and `evidence_assessment` (see section 8).
 
 Interpretations are separate from service exposure findings. The service
 health interpreter is unchanged and never reads invocation evidence.
@@ -479,7 +481,9 @@ Rejected events:
 Accepted events:
 
 - One exact duplicate and one conflicting payload; each is registered only
-  once.
+  once. Since Checkpoint 3 the interpreter reads both distinct payloads of
+  `nc-validate` and reports the identity as disputed. Its classification is
+  unchanged.
 - Investigate without `process_execution_id`, giving `insufficient_evidence`.
 - An unmapped process and a mapping to a missing element, each giving
   `unresolved_identity`.
@@ -517,14 +521,313 @@ detector. Only `evaluate_feedback` reads the expected outcomes.
 - **Activity 4 (interpretation and feedback)** may now consult the complete
   originating model, but only as a resolution context. The model version
   must match the DTO's, and the access is read-only. The output is a
-  discrepancy interpretation. Deciding whether and how the EA should change
-  is left to later checkpoints.
+  discrepancy interpretation. Deciding whether a discrepancy justifies a
+  candidate change is Checkpoint 3 (section 8). Applying a change is left to
+  later checkpoints.
 
 All of the evidence is synthetic and was built for this controlled
 experiment. It is not organisational data. The results show that the
 mechanism can tell the three situations apart. They do not show that any
 real EA model is complete, and they do not show that an observed invocation
 proves a Serving relationship.
+
+## 8. Corrective architectural change proposals (Checkpoint 3)
+
+A discrepancy interpretation says what the evidence and the architecture
+show. It does not say that the EA model should change. Checkpoint 3 adds
+three separate steps after interpretation. Each step can stop the chain,
+and none of them modifies the EA model, the selected scope or the DTO
+skeleton:
+
+```
+operational observation → evidence validation and registration (runtime/invocation.py)
+  → conflict-aware evidence assessment (runtime/evidence_assessment.py)
+  → identity resolution → semantic rule → discrepancy interpretation (interpreters/dependency_conformance.py)
+  → alternative-pattern assessment → proposal eligibility assessment (feedback/eligibility.py)
+  → architectural change proposal (feedback/proposals.py)
+  → proposal validation (feedback/proposal_validation.py)
+```
+
+The final output is a **candidate** change, validated within the supported
+constraints and pending practitioner review. Nothing is applied.
+
+### Why a discrepancy does not justify a change on its own
+
+A `potential_missing_relationship` may rest on evidence that the source
+itself contradicts. The interaction may already be represented in another
+way, or the analytical context may have changed since the interpretation
+was made. A proposal is therefore generated only after an explicit
+eligibility assessment. A valid proposal is still only a candidate:
+semantic appropriateness and approval are left to the practitioner.
+
+These policies are conservative design decisions for this prototype. They
+are not empirically established architectural rules.
+
+### Conflict-aware evidence assessment
+
+`EvidenceStore` keeps the first payload it receives for an evidence
+identity (source, event ID) and flags different payloads as conflicts. For
+feedback, the first payload must not win. `EvidenceStore.versions()`
+returns every distinct payload, and `assess_evidence(records, as_of)`
+classifies each identity at `as_of`:
+
+| Evidence condition | Treatment |
+|---|---|
+| one distinct payload known at `as_of` | `undisputed`; may count towards the semantic rule |
+| identical repeats | one payload; no additional support |
+| two or more distinct payloads known at `as_of` | `disputed`; never counts; every payload kept with its fingerprint |
+| a payload known only after `as_of` | listed under `payloads_known_after_as_of`; not counted |
+
+The result depends only on the set of payloads, not on their arrival order.
+A payload is known when its own ingestion time and event time are not later
+than `as_of`. A historical assessment therefore does not see conflicts
+discovered later, and a later revalidation does. Conflicts are not resolved.
+
+Where the responsibility lies:
+
+- The **interpreter** reads every distinct payload, so each account is
+  interpreted for the subject it names. It keeps the Checkpoint 2
+  classification as a historical record of what was inferred, and reports
+  `evidence_assessment.disputed_evidence_ids` and the competing payload
+  fingerprints.
+- The **eligibility assessment** removes disputed evidence and checks
+  whether the remaining undisputed evidence alone meets the semantic rule.
+
+Limitation: the store does not record its own arrival time, so "known at"
+uses the ingestion time each payload reports.
+
+### Interpretation identity and provenance
+
+| Field | Identifies | Changes when |
+|---|---|---|
+| `id` = `subject_id` (`dependency_conformance:<service>:<process>`) | the architectural concern | the subjects change; stable across conditions for comparison |
+| `interpretation_id` (`interpretation:<sha256>`) | one exact analytical record | anything in the record changes: classification, evidence payloads and dispute status, `as_of`, or the analytical context |
+
+`analytical_context` records the interpreter version, the originating model
+(model ID and sha256), the selected scope (content fingerprint plus the
+traversal rules sha256), the DTO skeleton (content fingerprint), the purpose
+profile (sha256), the feedback configuration, the semantic rule and the
+observation binding (content fingerprints), and `as_of`.
+
+Canonicalisation (`fingerprint.py`): `content_fingerprint(value)` is the
+sha256 of `json.dumps(value, sort_keys=True, separators=(",", ":"),
+ensure_ascii=False)` encoded as UTF-8. Parsed configuration is fingerprinted
+from its dataclass content (`feedback.config.config_fingerprint`), so YAML
+comments and formatting do not matter. Any change of content does matter,
+even when the declared version stays the same. In-memory changes count too.
+Existing file sha256 values (model, traversal rules, purpose profile) are
+reused. No generation timestamp is included anywhere, so equivalent inputs
+give the same ids. A fingerprint establishes content identity. It does not
+establish correctness. A configuration cannot be reconstructed from its
+fingerprint alone, so the experiment manifest also records each input file
+with its sha256.
+
+### Proposal eligibility policy
+
+The policy is
+[proposal_policies/corrective-relationship-addition.yml](proposal_policies/corrective-relationship-addition.yml).
+It is referenced from the feedback configuration (`corrective_feedback`),
+which is now v1.1 because its content changed. The loader refuses
+anything the generator does not implement: another feedback type or
+operation, counting disputed evidence, or proposals without review.
+
+`assess_eligibility()` checks ten criteria, records each one, and returns
+one outcome. When several criteria fail, the outcome is the first failing
+one in precedence order. Its `assessment_id` is
+`eligibility:<sha256>`.
+
+| # | Criterion | Outcome if not satisfied |
+|---|---|---|
+| 1 | the record matches its `interpretation_id` | `inconsistent_provenance` |
+| 2 | its analytical context equals the current one (model, scope, skeleton, profile, configuration, rule, binding) | `stale_context` |
+| 3 | the classification is `potential_missing_relationship` | `not_applicable` (documented / outside scope), `unresolved_identity`, `insufficient_undisputed_evidence`, `unsupported_relationship_pattern` |
+| 4 | both identities resolve, with the rule's types | `unresolved_identity` / `unsupported_relationship_pattern` |
+| 5 | every supporting payload is available | `inconsistent_provenance` |
+| 6 | the service is the DTO anchor, and the evidence was accepted under this binding | `not_applicable` |
+| 7 | undisputed, relevant, complete evidence meets the rule (≥ 1 distinct process execution, each counted once) | `insufficient_undisputed_evidence` |
+| 8 | the policy supports the relationship addition, and it is the relationship the interpretation assessed | `unsupported_relationship_pattern` |
+| 9 | no equivalent direct relationship exists in the complete model | `not_applicable` |
+| 10 | none of the rule's alternative patterns is found in the complete model | `semantic_investigation_required` |
+
+Precedence: `stale_context`, `inconsistent_provenance`, `not_applicable`,
+`unresolved_identity`, `unsupported_relationship_pattern`,
+`insufficient_undisputed_evidence`, `semantic_investigation_required`, then
+`eligible`. Every interpretation gets an assessment, so a withheld
+discrepancy stays in the results with its reasons. Evidence that is not
+counted is listed under `evidence.excluded`, with its kind (`disputed`,
+`unavailable`, `not_relevant_to_subjects` or `incomplete_observation`) and
+the reason. The threshold of one execution comes from the Checkpoint 2
+rule. It establishes eligibility to *propose* a candidate, not the validity
+of the relationship. There is no confidence score.
+
+**Alternative patterns.** If a supported alternative pattern is found, the
+direct relationship is still reported as `potential_missing_relationship`,
+but no proposal is generated. The assessment reports
+`alternative_representation_detected`, with the pattern ID and the
+relationships and elements on each path. A detected pattern is not claimed
+to be equivalent to the candidate relationship.
+`no_supported_alternative_detected` does not mean that no other
+representation exists.
+
+### Proposal schema and identity
+
+A proposal (`feedback/proposals.py`, schema 1.0) contains:
+
+- Identity: `proposal_id` and `candidate_key`.
+- Classification: `feedback_type` (`corrective`) and `operation`
+  (`add_relationship`).
+- `originating_ea_model` (model ID and sha256).
+- `relationship`: type, and source and target with their IDs, types and
+  names.
+- `support`: subject ID, the exact `interpretation_id`, the
+  `eligibility_assessment_id`, the eligible evidence IDs with their payload
+  fingerprints, the distinct executions and the excluded evidence.
+- `semantic_rule` and `proposal_policy`, each with id, version and
+  fingerprint.
+- `configuration_provenance`: purpose profile, feedback configuration,
+  binding, scope, skeleton and interpreter.
+- `alternative_pattern_assessment`, `rationale`, `limitations`.
+- Status: `validation` and `review` (`pending`,
+  `semantic_review_required: true`).
+
+- `candidate_key` names the modification: operation, type, source, target
+  and model sha256.
+- `proposal_id` is `proposal:<sha256>` of the content without
+  `proposal_id`, `validation` and `review`. Different evidence or
+  configuration gives a different `proposal_id` for the same
+  `candidate_key`, so a later review decision can cite the exact content it
+  reviewed.
+- `ProposalRegistry` keeps one active proposal per candidate key and
+  reports each addition as `created`, `duplicate` or `revision`.
+
+The generator is generic. It uses no element names or IDs and never sees
+the reference model or the ground truth. Only ApplicationService →
+BusinessProcess `ServingRelationship` additions are supported.
+
+### Proposal validation
+
+`validate_proposal(proposal, interpretations, assessments, records,
+binding, feedback, scope, skeleton, context, as_of)` reassesses a proposal
+in the context it is given. It can be run again later. Checkpoint 4 will
+call it immediately before an accepted proposal is applied. Its checks:
+
+| Category | Checks |
+|---|---|
+| architectural | `model_identity`, `model_fingerprint`, `source/target_endpoint_exists`, `relationship_type_supported`, `source/target_type`, `relationship_direction`, `no_equivalent_direct_relationship` |
+| evidential | `evidence_references_present`, `evidence_resolvable`, `evidence_undisputed` (at the validation time), `evidence_accepted_under_binding` (each payload is revalidated), `evidence_relevant_to_subjects`, `evidence_meets_rule` |
+| interpretation | `interpretation_exists`, `interpretation_intact`, `interpretation_concerns_subjects`, `interpretation_supports_candidate`, `interpretation_context_current` |
+| eligibility | `eligibility_exists`, `eligibility_intact`, `eligibility_authorises`, `proposal_consistent_with_eligibility`, `alternative_patterns_not_ignored`, `eligibility_reproducible` (the assessment is run again now) |
+| configuration | fingerprints of the purpose profile, feedback configuration, semantic rule, observation binding, selected scope, DTO skeleton and proposal policy |
+| integrity | `proposal_record_intact` |
+
+**Status model.** If any failed check marks the proposal wrong in itself,
+the status is `invalid`. That covers an inadmissible structure, an
+inconsistency with its support, or an altered record. Otherwise, if any
+check failed because the context changed, the status is `stale` and the
+proposal must be reassessed. That covers a different model or
+configuration, a relationship documented since, and evidence that is
+missing or disputed since. Only when every check passes is the status
+`valid_within_supported_constraints`. The result reports the dimensions
+`structural_admissibility`, `evidential_sufficiency` and
+`provenance_consistency`. `semantic_appropriateness` is always
+`not_assessed: requires practitioner review`, and `practitioner_approval`
+is always `pending`. This is not an ArchiMate compliance validator.
+
+### Run the experiment
+
+```sh
+uv run python run_experiment.py             # Checkpoint 1 (creates the experimental model)
+uv run python run_feedback_experiment.py    # Checkpoint 2
+uv run python run_proposal_experiment.py    # Checkpoint 3
+```
+
+The specification is
+[experiments/exp-03-corrective-proposals.yml](experiments/exp-03-corrective-proposals.yml).
+Scenarios D–H use new logs in [synthetic-logs/](synthetic-logs/)
+(`service-invocation-conflict-*`, `-duplicates-*` and `-late-conflict`).
+F uses two hand-written fixture models in
+[experiments/fixtures/](experiments/fixtures/). Each fixture reuses
+ArchiSurance element IDs so that the standard bindings apply, but neither
+is derived from ArchiSurance. Scenario I validates a generated proposal
+again after the experiment changes one input. It uses a modified copy of
+the rule and of the binding, each keeping its id and version.
+
+| Scenario | Investigate → Claims Administration | Eligibility | Proposal |
+|---|---|---|---|
+| A reference | `documented_dependency` | `not_applicable` | none |
+| B experimental (exp-01 model) | `potential_missing_relationship` | `eligible` | Serving id-46909 → id-46627, `valid_within_supported_constraints`, review pending |
+| C scoping control | `outside_selected_scope` | `not_applicable` (may motivate reconsidering scope) | none |
+| D conflict only, both orders | `potential_missing_relationship` (disputed) | `insufficient_undisputed_evidence` | none |
+| E conflict + undisputed invocation-102 | `potential_missing_relationship` | `eligible`, supported by invocation-102 only | one, valid |
+| E conflict + incomplete invocation-103 | `potential_missing_relationship` | `insufficient_undisputed_evidence` | none |
+| F1 / F2 alternative patterns | `potential_missing_relationship` | `semantic_investigation_required` | none |
+| G negative controls | as exp-02 | `not_applicable` / `unresolved_identity` / `insufficient_undisputed_evidence` / `unsupported_relationship_pattern` | none |
+| H duplicates | `potential_missing_relationship` | `eligible` | one; the same `proposal_id` as B when the same two executions are observed |
+
+| Revalidation of B's proposal | Status |
+|---|---|
+| I0 unchanged | `valid_within_supported_constraints` |
+| I1 the reference model and DTO (the relationship exists there) | `stale` |
+| I2 rule with the same id and version but different content | `stale` |
+| I3 binding with the same id but different content | `stale` |
+| I4 interpretation altered after generation | `invalid` |
+| I5 supporting evidence missing | `stale` |
+| I6 conflict on invocation-001 known at 11:30, validated at 11:31 | `stale` (validated at 11:01: `valid_within_supported_constraints`) |
+| I7 the same conflict on H's only evidence | `stale`; reassessment gives `insufficient_undisputed_evidence` |
+| I8 proposal retargeted to Validate (id recomputed) | `invalid` |
+
+Outputs in `output/experiments/exp-03-corrective-proposals/`:
+
+| File | Content |
+|---|---|
+| `experiment-manifest.json` | conditions, scenarios, revalidations, every input with sha256, configuration fingerprints, ground truth, expected outcomes |
+| `conditions/` | the Checkpoint 1 and 2 outputs of every architectural condition |
+| `evidence-assessments.json` | per scenario: registration, rejected observations, conflicts, conflict-aware assessment |
+| `dependency-interpretations.json` | per scenario: interpretations |
+| `interpretation-provenance.json` | `subject_id` → every exact `interpretation_id`, with their analytical contexts |
+| `alternative-pattern-assessments.json` | per scenario and subject: patterns, paths, relationships, elements |
+| `proposal-eligibility.json` | per scenario: eligibility assessments with every criterion |
+| `architectural-change-proposals.json` | proposals with validation summary, generation and repeated-generation outcomes, `candidate_keys` |
+| `proposal-validation-results.json` | validation at generation, and every revalidation with its changes |
+| `negative-control-results.json` | scenario G |
+| `proposal-evaluation.json` | summary and each expected outcome checked |
+
+The mechanism runs from a specification without `ground_truth` and
+`expected_outcomes`. Only `evaluate_proposals` reads them. It also compares
+B's proposal with the relationship removed in exp-01.
+
+To inspect a proposal and its chain of support: in
+`architectural-change-proposals.json`, take `support.interpretation_id`
+and `support.eligibility_assessment_id`. Look them up in
+`dependency-interpretations.json` and `proposal-eligibility.json`. The
+evidence IDs and payload fingerprints lead to `evidence-assessments.json`.
+
+### Effect on Checkpoints 1 and 2
+
+- Checkpoint 1 outputs are byte-identical.
+- exp-02 still meets its 23 expected outcomes. Its dependency
+  interpretations gain `subject_id`, `interpretation_id`,
+  `analytical_context` and `evidence_assessment`, and record interpreter
+  v1.1 and feedback configuration v1.1.
+- The only other difference in exp-02 is the negative control
+  `nc-validate`, which now also lists its disputed second payload
+  (`validate-execution-999`). Its classification is unchanged.
+- Service health is unchanged.
+
+### Assumptions and limitations
+
+- All evidence is synthetic, and the fixtures are controlled. The results
+  show that the mechanism withholds and generates proposals as designed.
+  They do not show real-world effectiveness or practitioner acceptance.
+- Only one operation is supported (adding an ApplicationService →
+  BusinessProcess Serving relationship). Only two alternative patterns are
+  searched. There is no ArchiMate derivation and no semantic equivalence
+  reasoning.
+- Conflicts are detected but never resolved. "Known at" relies on the
+  ingestion times the payloads report.
+- Proposal history is limited to one active proposal per candidate key in
+  memory. There is no review, no application and no DTO reconstruction
+  (Checkpoint 4).
 
 ## Purpose profiles
 
@@ -547,6 +850,13 @@ The tests for dependency conformance are in
 `tests/test_dependency_conformance.py` and `tests/test_feedback_experiment.py`.
 The last of these reruns exp-02 into a temporary directory and checks the
 result against the committed outputs.
+
+The tests for Checkpoint 3 are in `tests/test_evidence_assessment.py`
+(conflict-aware evidence), `tests/test_proposal_eligibility.py` (eligibility,
+alternative patterns, interpretation provenance, generation and
+deduplication), `tests/test_proposal_validation.py` (validation checks and
+status model) and `tests/test_proposal_experiment.py`, which reruns exp-03
+into a temporary directory. Shared helpers are in `tests/proposal_support.py`.
 
 
 uv run python ingest_events.py synthetic-logs/test-05-duplicate-event-ids.jsonl --output output/test-05.json

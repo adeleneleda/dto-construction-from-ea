@@ -1,0 +1,794 @@
+{
+  "A-documented-dependency": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:87f9e9132679b858895061910a5e66d7c3c6f828ad78b47ae3e476f1125b09c7",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:f10615d8f9fe39f87b8d3b7b804bed11fc3eec0fed379d0347a32e63bb947d89",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "B-architectural-omission": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+      "eligibility_outcome": "eligible",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:1295286c0efff98e77cab7942e038d1366d89f6ebed090fb85ce7a64ce442452",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "C-scoping-omission": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:5f0eacaa634e79a19f86251cac60ce5e92e71efad45d0975f14e1f6eff1b60c0",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:42c4c3f9cc58b519365b6ab8f2091f3988faea3b52ff2a3e42eb88c148fbec6a",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "D-conflict-only": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:e56761ebbc66aad98df0e076be6265f9fb175e64e437a44ad936d43c3a972ec1",
+      "eligibility_outcome": "insufficient_undisputed_evidence",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "D-conflict-only-reversed": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:e56761ebbc66aad98df0e076be6265f9fb175e64e437a44ad936d43c3a972ec1",
+      "eligibility_outcome": "insufficient_undisputed_evidence",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "E-conflict-and-undisputed": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:b457c604976430ba0a58f4241d37da9dc6692096e8cc3365de377e1ae0be2d82",
+      "eligibility_outcome": "eligible",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "E-conflict-and-insufficient": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:dd87e1d137e6b47250803e1e39cab1f8a3deea975d643f1c42a86efc1dcc461e",
+      "eligibility_outcome": "insufficient_undisputed_evidence",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "F1-alternative-realizing-component": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:f91f1bb1d71838260c632b0da6cc057b81df445c26f85fc6a1f2e1f882520cb2",
+      "eligibility_outcome": "semantic_investigation_required",
+      "status": "alternative_representation_detected",
+      "searched_in": {
+        "model_id": "fixture-alt-realizing-component",
+        "sha256": "8457c2206912e1e2179a06454d5c81728e3dc82ba9cb55c86ba82efe0b416e7e"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": true,
+          "originating_ea_paths": [
+            [
+              "id-46995",
+              "fixture-rel-component-serves-investigate"
+            ]
+          ],
+          "relationships": [
+            {
+              "id": "fixture-rel-component-serves-investigate",
+              "type": "ServingRelationship",
+              "source_ea_id": "id-46918",
+              "target_ea_id": "id-46627"
+            },
+            {
+              "id": "id-46995",
+              "type": "RealizationRelationship",
+              "source_ea_id": "id-46918",
+              "target_ea_id": "id-46909"
+            }
+          ],
+          "elements": [
+            {
+              "id": "id-46627",
+              "type": "BusinessProcess",
+              "name": "Investigate"
+            },
+            {
+              "id": "id-46909",
+              "type": "ApplicationService",
+              "name": "Claims Administration"
+            },
+            {
+              "id": "id-46918",
+              "type": "ApplicationComponent",
+              "name": "Home & Away Policy Administration"
+            }
+          ]
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:f7e7b7c9d32b0bd4d552718ea0c923a53ffde6c916781930c513f4d624a01779",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "fixture-alt-realizing-component",
+        "sha256": "8457c2206912e1e2179a06454d5c81728e3dc82ba9cb55c86ba82efe0b416e7e"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "F2-alternative-composite-parent": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:ba9a94e78784438ecde771a06bdba8f311044508718b4b1903738ad1d567f9e0",
+      "eligibility_outcome": "semantic_investigation_required",
+      "status": "alternative_representation_detected",
+      "searched_in": {
+        "model_id": "fixture-alt-composite-parent",
+        "sha256": "d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": true,
+          "originating_ea_paths": [
+            [
+              "fixture-rel-serves-handle-claim",
+              "id-46626"
+            ]
+          ],
+          "relationships": [
+            {
+              "id": "fixture-rel-serves-handle-claim",
+              "type": "ServingRelationship",
+              "source_ea_id": "id-46909",
+              "target_ea_id": "id-46608"
+            },
+            {
+              "id": "id-46626",
+              "type": "CompositionRelationship",
+              "source_ea_id": "id-46608",
+              "target_ea_id": "id-46627"
+            }
+          ],
+          "elements": [
+            {
+              "id": "id-46608",
+              "type": "BusinessProcess",
+              "name": "Handle Claim"
+            },
+            {
+              "id": "id-46627",
+              "type": "BusinessProcess",
+              "name": "Investigate"
+            },
+            {
+              "id": "id-46909",
+              "type": "ApplicationService",
+              "name": "Claims Administration"
+            }
+          ]
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:e8c28c4fdfa0db5fbca6c14f8a55600afdff86ba5655abceecab7888c2420e7d",
+      "eligibility_outcome": "not_applicable",
+      "status": "alternative_representation_detected",
+      "searched_in": {
+        "model_id": "fixture-alt-composite-parent",
+        "sha256": "d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": true,
+          "originating_ea_paths": [
+            [
+              "fixture-rel-serves-handle-claim",
+              "id-46658"
+            ]
+          ],
+          "relationships": [
+            {
+              "id": "fixture-rel-serves-handle-claim",
+              "type": "ServingRelationship",
+              "source_ea_id": "id-46909",
+              "target_ea_id": "id-46608"
+            },
+            {
+              "id": "id-46658",
+              "type": "CompositionRelationship",
+              "source_ea_id": "id-46608",
+              "target_ea_id": "id-46659"
+            }
+          ],
+          "elements": [
+            {
+              "id": "id-46608",
+              "type": "BusinessProcess",
+              "name": "Handle Claim"
+            },
+            {
+              "id": "id-46659",
+              "type": "BusinessProcess",
+              "name": "Validate"
+            },
+            {
+              "id": "id-46909",
+              "type": "ApplicationService",
+              "name": "Claims Administration"
+            }
+          ]
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "G-negative-controls": [
+    {
+      "subject_id": "dependency_conformance:id-46909:ambiguous:claim-review",
+      "interpretation_id": "interpretation:2add24a544ea7ee86222b8b690a28e6e033ea5bbea5258898e37ec063333593d",
+      "eligibility_outcome": "unresolved_identity",
+      "status": "not_assessed",
+      "patterns": []
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:cd41ccc25b6f62546cef48719a3945a7fe16f9a1188746ced1895dfd74a285e5",
+      "eligibility_outcome": "insufficient_undisputed_evidence",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:ca669fcb6c1b9d3d0af8eb036046db644efed07e7e933e920b632be17adb3690",
+      "eligibility_outcome": "not_applicable",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46667",
+      "interpretation_id": "interpretation:bfabbbf823e51a32902dc3b1ea773029cd050daf8ff9ed7f6068a2c75623c487",
+      "eligibility_outcome": "unsupported_relationship_pattern",
+      "status": "not_assessed",
+      "patterns": []
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:unresolved:assess-fraud-risk",
+      "interpretation_id": "interpretation:b8e8e862c41cfb089591ff257eb4ee7c85ca692c82392932aa62e68f04a21202",
+      "eligibility_outcome": "unresolved_identity",
+      "status": "not_assessed",
+      "patterns": []
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:unresolved:legacy-intake",
+      "interpretation_id": "interpretation:f7240e11e1f2f8a018e01ab5e73c8c7461cea931e822bb0d2abff728a3757032",
+      "eligibility_outcome": "unresolved_identity",
+      "status": "not_assessed",
+      "patterns": []
+    }
+  ],
+  "H-duplicates-only": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:311edc01384ad237150406460157f7cabd7f28d6423f7ea9db17bdb982f9851f",
+      "eligibility_outcome": "eligible",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ],
+  "H-duplicates-and-distinct": [
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+      "eligibility_outcome": "eligible",
+      "status": "no_supported_alternative_detected",
+      "searched_in": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "patterns": [
+        {
+          "pattern_id": "realizing-component-serves-process",
+          "description": "An application component realizing the service serves the process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        },
+        {
+          "pattern_id": "serves-composite-parent-process",
+          "description": "The service serves a business process composed of the observed process.",
+          "detected": false,
+          "originating_ea_paths": [],
+          "relationships": [],
+          "elements": []
+        }
+      ],
+      "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Controlled fixture (Checkpoint 3, scenario F2): the direct Serving
+     relationship from Claims Administration to Investigate is absent, but
+     the service serves Handle Claim, which is composed of Investigate
+     (alternative pattern serves-composite-parent-process). Element IDs are
+     those of ArchiSurance so the standard bindings apply; this is a
+     separate hand-written model, not a modification of ArchiSurance. -->
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Fixture: service serves composite parent process" id="fixture-alt-composite-parent">
+  <folder name="Business" id="fixture-f-business" type="business">
+    <element xsi:type="archimate:BusinessProcess" name="Handle Claim" id="id-46608"/>
+    <element xsi:type="archimate:BusinessProcess" name="Investigate" id="id-46627"/>
+    <element xsi:type="archimate:BusinessProcess" name="Validate" id="id-46659"/>
+  </folder>
+  <folder name="Application" id="fixture-f-application" type="application">
+    <element xsi:type="archimate:ApplicationService" name="Claims Administration" id="id-46909"/>
+  </folder>
+  <folder name="Relations" id="fixture-f-relations" type="relations">
+    <element xsi:type="archimate:CompositionRelationship" id="id-46626" source="id-46608" target="id-46627"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-46658" source="id-46608" target="id-46659"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-46975" source="id-46909" target="id-46659"/>
+    <element xsi:type="archimate:ServingRelationship" id="fixture-rel-serves-handle-claim" source="id-46909" target="id-46608"/>
+  </folder>
+</archimate:model>

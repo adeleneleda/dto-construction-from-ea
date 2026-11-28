@@ -1,0 +1,2405 @@
+{
+  "A-documented-dependency": {
+    "condition": "reference",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-001",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-001",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-001"
+          },
+          "event_time": "2026-10-30T10:00:00Z",
+          "ingestion_time": "2026-10-30T10:00:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-002",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-002",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-002"
+          },
+          "event_time": "2026-10-30T10:20:00Z",
+          "ingestion_time": "2026-10-30T10:20:04Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-003",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-003",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "validate"
+          },
+          "correlation": {
+            "process_execution_id": "validate-execution-001"
+          },
+          "event_time": "2026-10-30T10:10:00Z",
+          "ingestion_time": "2026-10-30T10:10:03Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "outcome": "created"
+        }
+      ],
+      "conflicts": [],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002",
+        "synthetic-process-tracing:invocation-003"
+      ],
+      "disputed_evidence_ids": [],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492"
+          ],
+          "known_since": "2026-10-30T10:00:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5"
+          ],
+          "known_since": "2026-10-30T10:20:04Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0"
+          ],
+          "known_since": "2026-10-30T10:10:03Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "payload_fingerprint": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "payload_fingerprint": "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "payload_fingerprint": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        }
+      ]
+    }
+  },
+  "B-architectural-omission": {
+    "condition": "experimental",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-001",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-001",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-001"
+          },
+          "event_time": "2026-10-30T10:00:00Z",
+          "ingestion_time": "2026-10-30T10:00:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-002",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-002",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-002"
+          },
+          "event_time": "2026-10-30T10:20:00Z",
+          "ingestion_time": "2026-10-30T10:20:04Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-003",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-003",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "validate"
+          },
+          "correlation": {
+            "process_execution_id": "validate-execution-001"
+          },
+          "event_time": "2026-10-30T10:10:00Z",
+          "ingestion_time": "2026-10-30T10:10:03Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "outcome": "created"
+        }
+      ],
+      "conflicts": [],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002",
+        "synthetic-process-tracing:invocation-003"
+      ],
+      "disputed_evidence_ids": [],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492"
+          ],
+          "known_since": "2026-10-30T10:00:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5"
+          ],
+          "known_since": "2026-10-30T10:20:04Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0"
+          ],
+          "known_since": "2026-10-30T10:10:03Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "payload_fingerprint": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "payload_fingerprint": "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "payload_fingerprint": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        }
+      ]
+    }
+  },
+  "C-scoping-omission": {
+    "condition": "scoping-control",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-001",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-001",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-001"
+          },
+          "event_time": "2026-10-30T10:00:00Z",
+          "ingestion_time": "2026-10-30T10:00:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-002",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-002",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-002"
+          },
+          "event_time": "2026-10-30T10:20:00Z",
+          "ingestion_time": "2026-10-30T10:20:04Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-003",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-003",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "validate"
+          },
+          "correlation": {
+            "process_execution_id": "validate-execution-001"
+          },
+          "event_time": "2026-10-30T10:10:00Z",
+          "ingestion_time": "2026-10-30T10:10:03Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "outcome": "created"
+        }
+      ],
+      "conflicts": [],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002",
+        "synthetic-process-tracing:invocation-003"
+      ],
+      "disputed_evidence_ids": [],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492"
+          ],
+          "known_since": "2026-10-30T10:00:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5"
+          ],
+          "known_since": "2026-10-30T10:20:04Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0"
+          ],
+          "known_since": "2026-10-30T10:10:03Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "payload_fingerprint": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "payload_fingerprint": "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "payload_fingerprint": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        }
+      ]
+    }
+  },
+  "D-conflict-only": {
+    "condition": "experimental",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation-conflict-only.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation-conflict-only.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-101",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-101",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-101"
+          },
+          "event_time": "2026-10-30T10:30:00Z",
+          "ingestion_time": "2026-10-30T10:30:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "outcome": "conflict"
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "synthetic-process-tracing:invocation-101",
+          "stored_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          },
+          "incoming_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          }
+        }
+      ],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [],
+      "disputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "status": "disputed",
+          "payload_fingerprints": [
+            "3b2403a6b386d1b40ac9066108d97bc8df0a54936b5f6a522fd22e03b1ecceb3",
+            "7655ff8c6854517a34cbd440e5d63bb03fd64f357f1bf37da328ac8b2636ac1c"
+          ],
+          "known_since": "2026-10-30T10:30:05Z",
+          "disputed_since": "2026-10-30T10:30:07Z",
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "payload_fingerprint": "3b2403a6b386d1b40ac9066108d97bc8df0a54936b5f6a522fd22e03b1ecceb3",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "payload_fingerprint": "7655ff8c6854517a34cbd440e5d63bb03fd64f357f1bf37da328ac8b2636ac1c",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          }
+        }
+      ]
+    }
+  },
+  "D-conflict-only-reversed": {
+    "condition": "experimental",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation-conflict-only-reversed.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation-conflict-only-reversed.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-101",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-101",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "validate"
+          },
+          "correlation": {
+            "process_execution_id": "validate-execution-101"
+          },
+          "event_time": "2026-10-30T10:30:00Z",
+          "ingestion_time": "2026-10-30T10:30:07Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "outcome": "conflict"
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "synthetic-process-tracing:invocation-101",
+          "stored_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          },
+          "incoming_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          }
+        }
+      ],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [],
+      "disputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "status": "disputed",
+          "payload_fingerprints": [
+            "3b2403a6b386d1b40ac9066108d97bc8df0a54936b5f6a522fd22e03b1ecceb3",
+            "7655ff8c6854517a34cbd440e5d63bb03fd64f357f1bf37da328ac8b2636ac1c"
+          ],
+          "known_since": "2026-10-30T10:30:05Z",
+          "disputed_since": "2026-10-30T10:30:07Z",
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "payload_fingerprint": "3b2403a6b386d1b40ac9066108d97bc8df0a54936b5f6a522fd22e03b1ecceb3",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "payload_fingerprint": "7655ff8c6854517a34cbd440e5d63bb03fd64f357f1bf37da328ac8b2636ac1c",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          }
+        }
+      ]
+    }
+  },
+  "E-conflict-and-undisputed": {
+    "condition": "experimental",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation-conflict-and-undisputed.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation-conflict-and-undisputed.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-101",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-101",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-101"
+          },
+          "event_time": "2026-10-30T10:30:00Z",
+          "ingestion_time": "2026-10-30T10:30:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-102",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-102",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-102"
+          },
+          "event_time": "2026-10-30T10:40:00Z",
+          "ingestion_time": "2026-10-30T10:40:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-102",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-102",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:40:00Z",
+            "ingestion_time": "2026-10-30T10:40:05Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "outcome": "conflict"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-102",
+          "outcome": "created"
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "synthetic-process-tracing:invocation-101",
+          "stored_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          },
+          "incoming_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          }
+        }
+      ],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-102"
+      ],
+      "disputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "status": "disputed",
+          "payload_fingerprints": [
+            "3b2403a6b386d1b40ac9066108d97bc8df0a54936b5f6a522fd22e03b1ecceb3",
+            "7655ff8c6854517a34cbd440e5d63bb03fd64f357f1bf37da328ac8b2636ac1c"
+          ],
+          "known_since": "2026-10-30T10:30:05Z",
+          "disputed_since": "2026-10-30T10:30:07Z",
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-102",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "0036b72d03461d22674b3867d1f75a57890282f22093b94c7844a1a66d7d3e35"
+          ],
+          "known_since": "2026-10-30T10:40:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "payload_fingerprint": "3b2403a6b386d1b40ac9066108d97bc8df0a54936b5f6a522fd22e03b1ecceb3",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "payload_fingerprint": "7655ff8c6854517a34cbd440e5d63bb03fd64f357f1bf37da328ac8b2636ac1c",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-102",
+          "payload_fingerprint": "0036b72d03461d22674b3867d1f75a57890282f22093b94c7844a1a66d7d3e35",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-102",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-102",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:40:00Z",
+            "ingestion_time": "2026-10-30T10:40:05Z"
+          }
+        }
+      ]
+    }
+  },
+  "E-conflict-and-insufficient": {
+    "condition": "experimental",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation-conflict-and-insufficient.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation-conflict-and-insufficient.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-101",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-101",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-101"
+          },
+          "event_time": "2026-10-30T10:30:00Z",
+          "ingestion_time": "2026-10-30T10:30:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-103",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-103",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": null
+          },
+          "event_time": "2026-10-30T10:45:00Z",
+          "ingestion_time": "2026-10-30T10:45:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-103",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:45:00Z",
+            "ingestion_time": "2026-10-30T10:45:05Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "outcome": "conflict"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-103",
+          "outcome": "created"
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "synthetic-process-tracing:invocation-101",
+          "stored_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          },
+          "incoming_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          }
+        }
+      ],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-103"
+      ],
+      "disputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "status": "disputed",
+          "payload_fingerprints": [
+            "3b2403a6b386d1b40ac9066108d97bc8df0a54936b5f6a522fd22e03b1ecceb3",
+            "7655ff8c6854517a34cbd440e5d63bb03fd64f357f1bf37da328ac8b2636ac1c"
+          ],
+          "known_since": "2026-10-30T10:30:05Z",
+          "disputed_since": "2026-10-30T10:30:07Z",
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-103",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "f03c9ed5e5b19a205be3cc26bf4a48756c2ac2c0cb7722ada7956e72d2ad34e1"
+          ],
+          "known_since": "2026-10-30T10:45:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "payload_fingerprint": "3b2403a6b386d1b40ac9066108d97bc8df0a54936b5f6a522fd22e03b1ecceb3",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:07Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-101",
+          "payload_fingerprint": "7655ff8c6854517a34cbd440e5d63bb03fd64f357f1bf37da328ac8b2636ac1c",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "invocation-101",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:05Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-103",
+          "payload_fingerprint": "f03c9ed5e5b19a205be3cc26bf4a48756c2ac2c0cb7722ada7956e72d2ad34e1",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-103",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "service_instance_id": "claims-admin-prod",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:45:00Z",
+            "ingestion_time": "2026-10-30T10:45:05Z"
+          }
+        }
+      ]
+    }
+  },
+  "F1-alternative-realizing-component": {
+    "condition": "alt-realizing-component",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-001",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-001",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-001"
+          },
+          "event_time": "2026-10-30T10:00:00Z",
+          "ingestion_time": "2026-10-30T10:00:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-002",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-002",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-002"
+          },
+          "event_time": "2026-10-30T10:20:00Z",
+          "ingestion_time": "2026-10-30T10:20:04Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-003",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-003",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "validate"
+          },
+          "correlation": {
+            "process_execution_id": "validate-execution-001"
+          },
+          "event_time": "2026-10-30T10:10:00Z",
+          "ingestion_time": "2026-10-30T10:10:03Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "outcome": "created"
+        }
+      ],
+      "conflicts": [],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002",
+        "synthetic-process-tracing:invocation-003"
+      ],
+      "disputed_evidence_ids": [],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492"
+          ],
+          "known_since": "2026-10-30T10:00:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5"
+          ],
+          "known_since": "2026-10-30T10:20:04Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0"
+          ],
+          "known_since": "2026-10-30T10:10:03Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "payload_fingerprint": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "payload_fingerprint": "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "payload_fingerprint": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        }
+      ]
+    }
+  },
+  "F2-alternative-composite-parent": {
+    "condition": "alt-composite-parent",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-001",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-001",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-001"
+          },
+          "event_time": "2026-10-30T10:00:00Z",
+          "ingestion_time": "2026-10-30T10:00:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-002",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-002",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-002"
+          },
+          "event_time": "2026-10-30T10:20:00Z",
+          "ingestion_time": "2026-10-30T10:20:04Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-003",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-003",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "validate"
+          },
+          "correlation": {
+            "process_execution_id": "validate-execution-001"
+          },
+          "event_time": "2026-10-30T10:10:00Z",
+          "ingestion_time": "2026-10-30T10:10:03Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "outcome": "created"
+        }
+      ],
+      "conflicts": [],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002",
+        "synthetic-process-tracing:invocation-003"
+      ],
+      "disputed_evidence_ids": [],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492"
+          ],
+          "known_since": "2026-10-30T10:00:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5"
+          ],
+          "known_since": "2026-10-30T10:20:04Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0"
+          ],
+          "known_since": "2026-10-30T10:10:03Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "payload_fingerprint": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-003",
+          "payload_fingerprint": "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-003",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-001",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:10:00Z",
+            "ingestion_time": "2026-10-30T10:10:03Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "payload_fingerprint": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        }
+      ]
+    }
+  },
+  "G-negative-controls": {
+    "condition": "experimental",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing-negative-controls.yml",
+      "invocation_events": "synthetic-logs/service-invocation-negative-controls.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-negative-controls-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation-negative-controls.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:nc-validate",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "nc-validate",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "validate"
+          },
+          "correlation": {
+            "process_execution_id": "validate-execution-101"
+          },
+          "event_time": "2026-10-30T10:36:00Z",
+          "ingestion_time": "2026-10-30T10:36:02Z",
+          "binding_id": "process-tracing-negative-controls-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "nc-validate",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:36:00Z",
+            "ingestion_time": "2026-10-30T10:36:02Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:nc-no-execution",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "nc-no-execution",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": null
+          },
+          "event_time": "2026-10-30T10:37:00Z",
+          "ingestion_time": "2026-10-30T10:37:02Z",
+          "binding_id": "process-tracing-negative-controls-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "nc-no-execution",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:37:00Z",
+            "ingestion_time": "2026-10-30T10:37:02Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:nc-unmapped-process",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "nc-unmapped-process",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "assess-fraud-risk"
+          },
+          "correlation": {
+            "process_execution_id": "fraud-check-execution-101"
+          },
+          "event_time": "2026-10-30T10:38:00Z",
+          "ingestion_time": "2026-10-30T10:38:02Z",
+          "binding_id": "process-tracing-negative-controls-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "nc-unmapped-process",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "fraud-check-execution-101",
+            "process_definition_key": "assess-fraud-risk",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:38:00Z",
+            "ingestion_time": "2026-10-30T10:38:02Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:nc-stale-mapping",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "nc-stale-mapping",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "legacy-intake"
+          },
+          "correlation": {
+            "process_execution_id": "legacy-intake-execution-101"
+          },
+          "event_time": "2026-10-30T10:39:00Z",
+          "ingestion_time": "2026-10-30T10:39:02Z",
+          "binding_id": "process-tracing-negative-controls-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "nc-stale-mapping",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "legacy-intake-execution-101",
+            "process_definition_key": "legacy-intake",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:39:00Z",
+            "ingestion_time": "2026-10-30T10:39:02Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:nc-ambiguous-process",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "nc-ambiguous-process",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "claim-review"
+          },
+          "correlation": {
+            "process_execution_id": "claim-review-execution-101"
+          },
+          "event_time": "2026-10-30T10:40:00Z",
+          "ingestion_time": "2026-10-30T10:40:02Z",
+          "binding_id": "process-tracing-negative-controls-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "nc-ambiguous-process",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "claim-review-execution-101",
+            "process_definition_key": "claim-review",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:40:00Z",
+            "ingestion_time": "2026-10-30T10:40:02Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:nc-function-target",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "nc-function-target",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "claims-handling"
+          },
+          "correlation": {
+            "process_execution_id": "claims-handling-execution-101"
+          },
+          "event_time": "2026-10-30T10:41:00Z",
+          "ingestion_time": "2026-10-30T10:41:02Z",
+          "binding_id": "process-tracing-negative-controls-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "nc-function-target",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "claims-handling-execution-101",
+            "process_definition_key": "claims-handling",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:41:00Z",
+            "ingestion_time": "2026-10-30T10:41:02Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:nc-validate",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-validate",
+          "outcome": "duplicate"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-validate",
+          "outcome": "conflict"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-no-execution",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-unmapped-process",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-stale-mapping",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-ambiguous-process",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-function-target",
+          "outcome": "created"
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "synthetic-process-tracing:nc-validate",
+          "stored_event": {
+            "event_id": "nc-validate",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:36:00Z",
+            "ingestion_time": "2026-10-30T10:36:02Z"
+          },
+          "incoming_event": {
+            "event_id": "nc-validate",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-999",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:36:00Z",
+            "ingestion_time": "2026-10-30T10:36:02Z"
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "event_id": "nc-missing-service",
+          "rejection": "invalid",
+          "error": "Event does not follow the interaction_observation contract; missing ['service_instance_id']",
+          "raw_event": {
+            "event_id": "nc-missing-service",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-101",
+            "process_definition_key": "investigate",
+            "event_time": "2026-10-30T10:30:00Z",
+            "ingestion_time": "2026-10-30T10:30:02Z"
+          }
+        },
+        {
+          "event_id": "nc-naive-timestamp",
+          "rejection": "invalid",
+          "error": "Timezone is required: '2026-10-30T10:31:00'",
+          "raw_event": {
+            "event_id": "nc-naive-timestamp",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-102",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:31:00",
+            "ingestion_time": "2026-10-30T10:31:02Z"
+          }
+        },
+        {
+          "event_id": "nc-wrong-source",
+          "rejection": "invalid",
+          "error": "Unexpected evidence source 'unbound-tracer' in event nc-wrong-source (binding process-tracing-negative-controls-v1 expects 'synthetic-process-tracing')",
+          "raw_event": {
+            "event_id": "nc-wrong-source",
+            "event_type": "service_invocation",
+            "source_id": "unbound-tracer",
+            "process_execution_id": "investigate-execution-103",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:32:00Z",
+            "ingestion_time": "2026-10-30T10:32:02Z"
+          }
+        },
+        {
+          "event_id": "nc-wrong-type",
+          "rejection": "invalid",
+          "error": "Event nc-wrong-type is a 'service_health' observation, not 'service_invocation'",
+          "raw_event": {
+            "event_id": "nc-wrong-type",
+            "event_type": "service_health",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-104",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:33:00Z",
+            "ingestion_time": "2026-10-30T10:33:02Z"
+          }
+        },
+        {
+          "event_id": "nc-other-service",
+          "rejection": "not_relevant",
+          "error": "Event nc-other-service: service identity 'printing-prod' is not mapped to the DTO anchor id-46909; the observation is outside this DTO's observation scope",
+          "raw_event": {
+            "event_id": "nc-other-service",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-105",
+            "process_definition_key": "investigate",
+            "service_instance_id": "printing-prod",
+            "event_time": "2026-10-30T10:34:00Z",
+            "ingestion_time": "2026-10-30T10:34:02Z"
+          }
+        },
+        {
+          "event_id": "nc-unmapped-service",
+          "rejection": "not_relevant",
+          "error": "Event nc-unmapped-service: service identity 'fraud-scoring-prod' is not mapped to the DTO anchor id-46909; the observation is outside this DTO's observation scope",
+          "raw_event": {
+            "event_id": "nc-unmapped-service",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-106",
+            "process_definition_key": "investigate",
+            "service_instance_id": "fraud-scoring-prod",
+            "event_time": "2026-10-30T10:35:00Z",
+            "ingestion_time": "2026-10-30T10:35:02Z"
+          }
+        }
+      ]
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:nc-ambiguous-process",
+        "synthetic-process-tracing:nc-function-target",
+        "synthetic-process-tracing:nc-no-execution",
+        "synthetic-process-tracing:nc-stale-mapping",
+        "synthetic-process-tracing:nc-unmapped-process"
+      ],
+      "disputed_evidence_ids": [
+        "synthetic-process-tracing:nc-validate"
+      ],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:nc-ambiguous-process",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "c426d78ebea60094eb1302f027dfdf14b1897b821b49256770eb200707cc9637"
+          ],
+          "known_since": "2026-10-30T10:40:02Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-function-target",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "9c48559c69bbd5a229a2368ce5312d7f59e674d76f10f24de48bf94ae7b09394"
+          ],
+          "known_since": "2026-10-30T10:41:02Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-no-execution",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "1607f9e73d6a3e8c46fc8708602bb8b6da4d3db7092d1f4336a8fabdf47385df"
+          ],
+          "known_since": "2026-10-30T10:37:02Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-stale-mapping",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "28ee93aad58429eda2f20378071638c3a6b9951a1fc59c9bd631d6d8a52fb419"
+          ],
+          "known_since": "2026-10-30T10:39:02Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-unmapped-process",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "27d091cfdb4cf91d8e70f592f2929465ba6487938923d629c29df35f180f90f4"
+          ],
+          "known_since": "2026-10-30T10:38:02Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-validate",
+          "status": "disputed",
+          "payload_fingerprints": [
+            "5dea17458bdaf374b7bd9732ba5c612d98704937969a343f003c85a989376c68",
+            "743ba1993e0cb13a5f8c334bf59725cd0581f74ebcb7a26fa48d65ee34e82bd5"
+          ],
+          "known_since": "2026-10-30T10:36:02Z",
+          "disputed_since": "2026-10-30T10:36:02Z",
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:nc-validate",
+          "payload_fingerprint": "5dea17458bdaf374b7bd9732ba5c612d98704937969a343f003c85a989376c68",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "nc-validate",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-999",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:36:00Z",
+            "ingestion_time": "2026-10-30T10:36:02Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-validate",
+          "payload_fingerprint": "743ba1993e0cb13a5f8c334bf59725cd0581f74ebcb7a26fa48d65ee34e82bd5",
+          "status": "disputed",
+          "raw_event": {
+            "event_id": "nc-validate",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "validate-execution-101",
+            "process_definition_key": "validate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:36:00Z",
+            "ingestion_time": "2026-10-30T10:36:02Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-no-execution",
+          "payload_fingerprint": "1607f9e73d6a3e8c46fc8708602bb8b6da4d3db7092d1f4336a8fabdf47385df",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "nc-no-execution",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:37:00Z",
+            "ingestion_time": "2026-10-30T10:37:02Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-unmapped-process",
+          "payload_fingerprint": "27d091cfdb4cf91d8e70f592f2929465ba6487938923d629c29df35f180f90f4",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "nc-unmapped-process",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "fraud-check-execution-101",
+            "process_definition_key": "assess-fraud-risk",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:38:00Z",
+            "ingestion_time": "2026-10-30T10:38:02Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-stale-mapping",
+          "payload_fingerprint": "28ee93aad58429eda2f20378071638c3a6b9951a1fc59c9bd631d6d8a52fb419",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "nc-stale-mapping",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "legacy-intake-execution-101",
+            "process_definition_key": "legacy-intake",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:39:00Z",
+            "ingestion_time": "2026-10-30T10:39:02Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-ambiguous-process",
+          "payload_fingerprint": "c426d78ebea60094eb1302f027dfdf14b1897b821b49256770eb200707cc9637",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "nc-ambiguous-process",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "claim-review-execution-101",
+            "process_definition_key": "claim-review",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:40:00Z",
+            "ingestion_time": "2026-10-30T10:40:02Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:nc-function-target",
+          "payload_fingerprint": "9c48559c69bbd5a229a2368ce5312d7f59e674d76f10f24de48bf94ae7b09394",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "nc-function-target",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "claims-handling-execution-101",
+            "process_definition_key": "claims-handling",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:41:00Z",
+            "ingestion_time": "2026-10-30T10:41:02Z"
+          }
+        }
+      ]
+    }
+  },
+  "H-duplicates-only": {
+    "condition": "experimental",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation-duplicates-only.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation-duplicates-only.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-001",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-001",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-001"
+          },
+          "event_time": "2026-10-30T10:00:00Z",
+          "ingestion_time": "2026-10-30T10:00:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "duplicate"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "duplicate"
+        }
+      ],
+      "conflicts": [],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-001"
+      ],
+      "disputed_evidence_ids": [],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492"
+          ],
+          "known_since": "2026-10-30T10:00:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "payload_fingerprint": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        }
+      ]
+    }
+  },
+  "H-duplicates-and-distinct": {
+    "condition": "experimental",
+    "inputs": {
+      "invocation_binding": "bindings/process-tracing.yml",
+      "invocation_events": "synthetic-logs/service-invocation-duplicates-and-distinct.jsonl",
+      "as_of": "2026-10-30T11:01:00Z"
+    },
+    "invocation_evidence": {
+      "binding_id": "process-tracing-v1",
+      "observation_type": "service_invocation",
+      "events": "service-invocation-duplicates-and-distinct.jsonl",
+      "accepted": [
+        {
+          "id": "synthetic-process-tracing:invocation-001",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-001",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-001"
+          },
+          "event_time": "2026-10-30T10:00:00Z",
+          "ingestion_time": "2026-10-30T10:00:05Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "id": "synthetic-process-tracing:invocation-002",
+          "source_id": "synthetic-process-tracing",
+          "source_event_id": "invocation-002",
+          "observation_type": "service_invocation",
+          "operational_identities": {
+            "service": "claims-admin-prod",
+            "process": "investigate"
+          },
+          "correlation": {
+            "process_execution_id": "investigate-execution-002"
+          },
+          "event_time": "2026-10-30T10:20:00Z",
+          "ingestion_time": "2026-10-30T10:20:04Z",
+          "binding_id": "process-tracing-v1",
+          "evidence_kind": "synthetic_process_trace_interaction",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        }
+      ],
+      "registration": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "duplicate"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "outcome": "created"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "outcome": "duplicate"
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "outcome": "duplicate"
+        }
+      ],
+      "conflicts": [],
+      "rejected": []
+    },
+    "evidence_assessment": {
+      "as_of": "2026-10-30T11:01:00Z",
+      "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+      "undisputed_evidence_ids": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002"
+      ],
+      "disputed_evidence_ids": [],
+      "identities": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492"
+          ],
+          "known_since": "2026-10-30T10:00:05Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "status": "undisputed",
+          "payload_fingerprints": [
+            "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5"
+          ],
+          "known_since": "2026-10-30T10:20:04Z",
+          "disputed_since": null,
+          "payloads_known_after_as_of": []
+        }
+      ],
+      "payloads": [
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-001",
+          "payload_fingerprint": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-001",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-001",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:00:00Z",
+            "ingestion_time": "2026-10-30T10:00:05Z"
+          }
+        },
+        {
+          "evidence_id": "synthetic-process-tracing:invocation-002",
+          "payload_fingerprint": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+          "status": "undisputed",
+          "raw_event": {
+            "event_id": "invocation-002",
+            "event_type": "service_invocation",
+            "source_id": "synthetic-process-tracing",
+            "process_execution_id": "investigate-execution-002",
+            "process_definition_key": "investigate",
+            "service_instance_id": "claims-admin-prod",
+            "event_time": "2026-10-30T10:20:00Z",
+            "ingestion_time": "2026-10-30T10:20:04Z"
+          }
+        }
+      ]
+    }
+  }
+}

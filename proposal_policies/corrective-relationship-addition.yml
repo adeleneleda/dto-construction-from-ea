@@ -1,0 +1,53 @@
+# Proposal eligibility policy for corrective architectural feedback
+# (Activity 4b, Checkpoint 3).
+#
+# States when a dependency conformance interpretation may give rise to a
+# candidate architectural change proposal, and which modifications the
+# proposal generator supports. These are conservative design decisions for
+# this prototype, not empirically established architectural rules.
+#
+# The policy does not modify anything. A proposal it allows is a candidate
+# for practitioner review, never an architectural fact.
+
+id: corrective-relationship-addition
+version: "1.0"
+
+feedback_type: corrective
+operation: add_relationship
+
+# Only these interpretation classifications can lead to a proposal. Every
+# other classification gets a recorded, withheld eligibility assessment.
+eligible_classifications:
+  - potential_missing_relationship
+
+# Relationship additions the generator supports: (type, source type, target type).
+supported_relationships:
+  - type: ServingRelationship
+    source_type: ApplicationService
+    target_type: BusinessProcess
+
+evidence:
+  # Disputed evidence identities (more than one distinct payload for the same
+  # source and event ID, known at the assessment time) never count towards
+  # the semantic rule's evidence requirements. The remaining undisputed
+  # evidence must meet those requirements on its own.
+  exclude_disputed: true
+
+alternative_patterns:
+  # When the semantic rule's alternative patterns find a path in the
+  # originating EA model, the interaction may already be represented. The
+  # direct relationship stays "potentially missing", but no proposal is
+  # generated automatically: the finding is flagged for semantic
+  # investigation instead. A pattern that is not found does not establish
+  # that no other representation exists.
+  on_detected: semantic_investigation_required
+
+review:
+  # Every proposal stays pending practitioner review.
+  required: true
+
+limitations:
+  - An observed invocation does not establish architectural necessity.
+  - Only the semantic rule's predefined alternative architectural patterns were assessed.
+  - The evidence threshold establishes eligibility for proposing a candidate, not that the relationship is permanently or universally valid.
+  - Practitioner review is required before any architectural modification.

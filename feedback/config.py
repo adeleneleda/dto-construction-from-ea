@@ -5,18 +5,23 @@ feedback interpreter to an existing purpose profile: which observation type
 it reads, which semantic rule applies, when an observation is relevant to
 the DTO, and in which architectural resolution context each operational
 identity role is resolved. A semantic rule (semantic_rules/*.yml) states
-which direct relationship an observation may be compared with.
+which direct relationship an observation may be compared with. A proposal
+policy (proposal_policies/*.yml, Checkpoint 3) states when an
+interpretation may lead to a candidate architectural change proposal, and
+which proposals the generator supports.
 """
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import yaml
 
 from archimate.model import DIRECTIONS
+from fingerprint import content_fingerprint
 
 ROOT = Path(__file__).resolve().parent.parent
 RULE_DIR = ROOT / "semantic_rules"
+POLICY_DIR = ROOT / "proposal_policies"
 DEFAULT_FEEDBACK = ROOT / "purpose_profiles" / "service_exposure.feedback.yml"
 
 # Where an operational identity role may be resolved.
@@ -65,6 +70,38 @@ class SemanticRule:
 
 
 @dataclass(frozen=True)
+class SupportedRelationship:
+    type: str
+    source_type: str
+    target_type: str
+
+
+@dataclass(frozen=True)
+class ProposalPolicy:
+    id: str
+    version: str
+    feedback_type: str                 # FEEDBACK_TYPES
+    operation: str                     # OPERATIONS
+    eligible_classifications: tuple
+    supported_relationships: tuple     # SupportedRelationship
+    exclude_disputed_evidence: bool
+    on_alternative_pattern: str        # ON_ALTERNATIVE_PATTERN
+    review_required: bool
+    limitations: tuple = ()
+
+    def supports(self, rel_type, source_type, target_type):
+        return SupportedRelationship(rel_type, source_type, target_type) in \
+            self.supported_relationships
+
+
+# What this prototype's proposal generator implements; a policy asking for
+# anything else is refused when it is loaded.
+FEEDBACK_TYPES = ("corrective",)
+OPERATIONS = ("add_relationship",)
+ON_ALTERNATIVE_PATTERN = ("semantic_investigation_required",)
+
+
+@dataclass(frozen=True)
 class FeedbackConfig:
     id: str
     version: str
@@ -76,6 +113,15 @@ class FeedbackConfig:
     relevance_role: str
     relevance_target: str              # 'anchor'
     identity_resolution: dict          # role -> RESOLUTION_CONTEXTS
+    proposal_policy: ProposalPolicy | None = None
+
+
+def config_fingerprint(config):
+    """Content fingerprint of a parsed configuration dataclass (feedback
+    configuration, semantic rule, proposal policy, observation binding).
+    Computed from the parsed content, so it also covers objects changed in
+    memory, and changes whenever the content does, whatever its version."""
+    return content_fingerprint(asdict(config))
 
 
 def _require(mapping, key, where):
@@ -136,6 +182,48 @@ def load_semantic_rule(path):
     )
 
 
+def load_proposal_policy(path):
+    """Read and validate a proposal eligibility policy YAML file."""
+    with open(path, encoding="utf-8") as f:
+        raw = yaml.safe_load(f) or {}
+    where = str(path)
+
+    policy = ProposalPolicy(
+        id=_require(raw, "id", where),
+        version=str(_require(raw, "version", where)),
+        feedback_type=_require(raw, "feedback_type", where),
+        operation=_require(raw, "operation", where),
+        eligible_classifications=tuple(_require(raw, "eligible_classifications", where) or ()),
+        supported_relationships=tuple(
+            SupportedRelationship(
+                type=_require(r, "type", f"{where}: supported_relationships"),
+                source_type=_require(r, "source_type", f"{where}: supported_relationships"),
+                target_type=_require(r, "target_type", f"{where}: supported_relationships"))
+            for r in _require(raw, "supported_relationships", where) or ()),
+        exclude_disputed_evidence=_require(_require(raw, "evidence", where), "exclude_disputed",
+                                           f"{where}: evidence"),
+        on_alternative_pattern=_require(_require(raw, "alternative_patterns", where),
+                                        "on_detected", f"{where}: alternative_patterns"),
+        review_required=_require(_require(raw, "review", where), "required", f"{where}: review"),
+        limitations=tuple(raw.get("limitations") or ()),
+    )
+    if policy.feedback_type not in FEEDBACK_TYPES:
+        raise ValueError(f"{where}: feedback_type must be one of {FEEDBACK_TYPES}")
+    if policy.operation not in OPERATIONS:
+        raise ValueError(f"{where}: operation must be one of {OPERATIONS}")
+    if policy.on_alternative_pattern not in ON_ALTERNATIVE_PATTERN:
+        raise ValueError(f"{where}: alternative_patterns.on_detected must be one of "
+                         f"{ON_ALTERNATIVE_PATTERN}")
+    if policy.exclude_disputed_evidence is not True:
+        raise ValueError(f"{where}: evidence.exclude_disputed must be true; disputed evidence "
+                         f"cannot support a proposal")
+    if policy.review_required is not True:
+        raise ValueError(f"{where}: review.required must be true; every proposal is reviewed")
+    if not policy.supported_relationships or not policy.eligible_classifications:
+        raise ValueError(f"{where}: needs supported_relationships and eligible_classifications")
+    return policy
+
+
 def load_feedback_config(path=DEFAULT_FEEDBACK):
     """Read and validate a feedback configuration, with its semantic rule."""
     with open(path, encoding="utf-8") as f:
@@ -171,6 +259,10 @@ def load_feedback_config(path=DEFAULT_FEEDBACK):
         raise ValueError(f"{where}: the relevance role '{relevance_role}' must be resolved "
                          f"in {SELECTED_SCOPE}")
 
+    corrective = raw.get("corrective_feedback") or {}
+    policy = (load_proposal_policy(POLICY_DIR / corrective["proposal_policy"])
+              if corrective.get("proposal_policy") else None)
+
     return FeedbackConfig(
         id=_require(raw, "id", where),
         version=str(_require(raw, "version", where)),
@@ -182,4 +274,5 @@ def load_feedback_config(path=DEFAULT_FEEDBACK):
         relevance_role=relevance_role,
         relevance_target=relevance_target,
         identity_resolution=resolution,
+        proposal_policy=policy,
     )

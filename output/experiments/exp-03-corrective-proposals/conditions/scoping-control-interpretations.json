@@ -1,0 +1,9 @@
+{
+  "interpreter": "service_health",
+  "interpreter_version": "1.0",
+  "purpose_profile": "service_exposure",
+  "purpose_profile_version": "1.1",
+  "input": "scoping-control-evidence.json",
+  "as_of": "2026-10-30T11:01:00Z",
+  "interpretations": []
+}

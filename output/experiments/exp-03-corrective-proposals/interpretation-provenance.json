@@ -1,0 +1,1257 @@
+{
+  "policy": "subject_id names the architectural subjects and is stable across conditions; interpretation_id is the sha256 of the record's canonical JSON, including its analytical context and evidence payloads.",
+  "by_subject": {
+    "dependency_conformance:id-46909:ambiguous:claim-review": [
+      {
+        "scenario": "G-negative-controls",
+        "interpretation_id": "interpretation:2add24a544ea7ee86222b8b690a28e6e033ea5bbea5258898e37ec063333593d",
+        "classification": "ambiguous_identity",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      }
+    ],
+    "dependency_conformance:id-46909:id-46627": [
+      {
+        "scenario": "A-documented-dependency",
+        "interpretation_id": "interpretation:87f9e9132679b858895061910a5e66d7c3c6f828ad78b47ae3e476f1125b09c7",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+        "selected_scope_fingerprint": "e08d1a39ee5df503d054ecf70b7e5a529de19eef03b1cd231bf6ae38411ac69e",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "B-architectural-omission",
+        "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "C-scoping-omission",
+        "interpretation_id": "interpretation:5f0eacaa634e79a19f86251cac60ce5e92e71efad45d0975f14e1f6eff1b60c0",
+        "classification": "outside_selected_scope",
+        "originating_ea_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+        "selected_scope_fingerprint": "563d4cf5ddd5b63f90aafa28d9173c12de1ddf72b20f5a65e39af4af189ebb27",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "D-conflict-only",
+        "interpretation_id": "interpretation:e56761ebbc66aad98df0e076be6265f9fb175e64e437a44ad936d43c3a972ec1",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-101"
+        ]
+      },
+      {
+        "scenario": "D-conflict-only-reversed",
+        "interpretation_id": "interpretation:e56761ebbc66aad98df0e076be6265f9fb175e64e437a44ad936d43c3a972ec1",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-101"
+        ]
+      },
+      {
+        "scenario": "E-conflict-and-undisputed",
+        "interpretation_id": "interpretation:b457c604976430ba0a58f4241d37da9dc6692096e8cc3365de377e1ae0be2d82",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-101"
+        ]
+      },
+      {
+        "scenario": "E-conflict-and-insufficient",
+        "interpretation_id": "interpretation:dd87e1d137e6b47250803e1e39cab1f8a3deea975d643f1c42a86efc1dcc461e",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-101"
+        ]
+      },
+      {
+        "scenario": "F1-alternative-realizing-component",
+        "interpretation_id": "interpretation:f91f1bb1d71838260c632b0da6cc057b81df445c26f85fc6a1f2e1f882520cb2",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "8457c2206912e1e2179a06454d5c81728e3dc82ba9cb55c86ba82efe0b416e7e",
+        "selected_scope_fingerprint": "0c69facd1848f18f5fec7015c2c86f0e47d35aa943e25169d7b3887818e23b57",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "F2-alternative-composite-parent",
+        "interpretation_id": "interpretation:ba9a94e78784438ecde771a06bdba8f311044508718b4b1903738ad1d567f9e0",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc",
+        "selected_scope_fingerprint": "ea378f22fa2f93af1b533f59c7dc1254232500769042d69f5382d0d5dc250499",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "G-negative-controls",
+        "interpretation_id": "interpretation:cd41ccc25b6f62546cef48719a3945a7fe16f9a1188746ced1895dfd74a285e5",
+        "classification": "insufficient_evidence",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "H-duplicates-only",
+        "interpretation_id": "interpretation:311edc01384ad237150406460157f7cabd7f28d6423f7ea9db17bdb982f9851f",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "H-duplicates-and-distinct",
+        "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+        "classification": "potential_missing_relationship",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      }
+    ],
+    "dependency_conformance:id-46909:id-46659": [
+      {
+        "scenario": "A-documented-dependency",
+        "interpretation_id": "interpretation:f10615d8f9fe39f87b8d3b7b804bed11fc3eec0fed379d0347a32e63bb947d89",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+        "selected_scope_fingerprint": "e08d1a39ee5df503d054ecf70b7e5a529de19eef03b1cd231bf6ae38411ac69e",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "B-architectural-omission",
+        "interpretation_id": "interpretation:1295286c0efff98e77cab7942e038d1366d89f6ebed090fb85ce7a64ce442452",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "C-scoping-omission",
+        "interpretation_id": "interpretation:42c4c3f9cc58b519365b6ab8f2091f3988faea3b52ff2a3e42eb88c148fbec6a",
+        "classification": "outside_selected_scope",
+        "originating_ea_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+        "selected_scope_fingerprint": "563d4cf5ddd5b63f90aafa28d9173c12de1ddf72b20f5a65e39af4af189ebb27",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "D-conflict-only",
+        "interpretation_id": "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-101"
+        ]
+      },
+      {
+        "scenario": "D-conflict-only-reversed",
+        "interpretation_id": "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-101"
+        ]
+      },
+      {
+        "scenario": "E-conflict-and-undisputed",
+        "interpretation_id": "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-101"
+        ]
+      },
+      {
+        "scenario": "E-conflict-and-insufficient",
+        "interpretation_id": "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-101"
+        ]
+      },
+      {
+        "scenario": "F1-alternative-realizing-component",
+        "interpretation_id": "interpretation:f7e7b7c9d32b0bd4d552718ea0c923a53ffde6c916781930c513f4d624a01779",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "8457c2206912e1e2179a06454d5c81728e3dc82ba9cb55c86ba82efe0b416e7e",
+        "selected_scope_fingerprint": "0c69facd1848f18f5fec7015c2c86f0e47d35aa943e25169d7b3887818e23b57",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "F2-alternative-composite-parent",
+        "interpretation_id": "interpretation:e8c28c4fdfa0db5fbca6c14f8a55600afdff86ba5655abceecab7888c2420e7d",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc",
+        "selected_scope_fingerprint": "ea378f22fa2f93af1b533f59c7dc1254232500769042d69f5382d0d5dc250499",
+        "disputed_evidence_ids": []
+      },
+      {
+        "scenario": "G-negative-controls",
+        "interpretation_id": "interpretation:ca669fcb6c1b9d3d0af8eb036046db644efed07e7e933e920b632be17adb3690",
+        "classification": "documented_dependency",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:nc-validate"
+        ]
+      }
+    ],
+    "dependency_conformance:id-46909:id-46667": [
+      {
+        "scenario": "G-negative-controls",
+        "interpretation_id": "interpretation:bfabbbf823e51a32902dc3b1ea773029cd050daf8ff9ed7f6068a2c75623c487",
+        "classification": "unsupported_relationship_pattern",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      }
+    ],
+    "dependency_conformance:id-46909:unresolved:assess-fraud-risk": [
+      {
+        "scenario": "G-negative-controls",
+        "interpretation_id": "interpretation:b8e8e862c41cfb089591ff257eb4ee7c85ca692c82392932aa62e68f04a21202",
+        "classification": "unresolved_identity",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      }
+    ],
+    "dependency_conformance:id-46909:unresolved:legacy-intake": [
+      {
+        "scenario": "G-negative-controls",
+        "interpretation_id": "interpretation:f7240e11e1f2f8a018e01ab5e73c8c7461cea931e822bb0d2abff728a3757032",
+        "classification": "unresolved_identity",
+        "originating_ea_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+        "disputed_evidence_ids": []
+      }
+    ]
+  },
+  "analytical_contexts": {
+    "A-documented-dependency": {
+      "interpretation:87f9e9132679b858895061910a5e66d7c3c6f828ad78b47ae3e476f1125b09c7": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+        },
+        "selected_scope": {
+          "fingerprint": "e08d1a39ee5df503d054ecf70b7e5a529de19eef03b1cd231bf6ae38411ac69e",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "2ba26bc92053627483360e6bceff5345502c15321d6ee48090228011b7e414dc"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:f10615d8f9fe39f87b8d3b7b804bed11fc3eec0fed379d0347a32e63bb947d89": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+        },
+        "selected_scope": {
+          "fingerprint": "e08d1a39ee5df503d054ecf70b7e5a529de19eef03b1cd231bf6ae38411ac69e",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "2ba26bc92053627483360e6bceff5345502c15321d6ee48090228011b7e414dc"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "B-architectural-omission": {
+      "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:1295286c0efff98e77cab7942e038d1366d89f6ebed090fb85ce7a64ce442452": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "C-scoping-omission": {
+      "interpretation:5f0eacaa634e79a19f86251cac60ce5e92e71efad45d0975f14e1f6eff1b60c0": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+        },
+        "selected_scope": {
+          "fingerprint": "563d4cf5ddd5b63f90aafa28d9173c12de1ddf72b20f5a65e39af4af189ebb27",
+          "traversal_rules_sha256": "955545e5cac4d4d22e58913f395e0cbd42d2cb235a35654f1a668ef78f581709"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "32296d0eea77631fb5e75c1f819ae67cb8e87484e989d87d9d8dd2a1c4163cf6"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:42c4c3f9cc58b519365b6ab8f2091f3988faea3b52ff2a3e42eb88c148fbec6a": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+        },
+        "selected_scope": {
+          "fingerprint": "563d4cf5ddd5b63f90aafa28d9173c12de1ddf72b20f5a65e39af4af189ebb27",
+          "traversal_rules_sha256": "955545e5cac4d4d22e58913f395e0cbd42d2cb235a35654f1a668ef78f581709"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "32296d0eea77631fb5e75c1f819ae67cb8e87484e989d87d9d8dd2a1c4163cf6"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "D-conflict-only": {
+      "interpretation:e56761ebbc66aad98df0e076be6265f9fb175e64e437a44ad936d43c3a972ec1": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "D-conflict-only-reversed": {
+      "interpretation:e56761ebbc66aad98df0e076be6265f9fb175e64e437a44ad936d43c3a972ec1": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "E-conflict-and-undisputed": {
+      "interpretation:b457c604976430ba0a58f4241d37da9dc6692096e8cc3365de377e1ae0be2d82": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "E-conflict-and-insufficient": {
+      "interpretation:dd87e1d137e6b47250803e1e39cab1f8a3deea975d643f1c42a86efc1dcc461e": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:a911014a69238a5efc1262a06e0c199dbdd7c86ec94fc49602b31aa82de13f2f": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "F1-alternative-realizing-component": {
+      "interpretation:f91f1bb1d71838260c632b0da6cc057b81df445c26f85fc6a1f2e1f882520cb2": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "fixture-alt-realizing-component",
+          "sha256": "8457c2206912e1e2179a06454d5c81728e3dc82ba9cb55c86ba82efe0b416e7e"
+        },
+        "selected_scope": {
+          "fingerprint": "0c69facd1848f18f5fec7015c2c86f0e47d35aa943e25169d7b3887818e23b57",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "f32454b116b0bc85b6ed47728439a80e847a3f33aa51eb02be1558a702b50944"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:f7e7b7c9d32b0bd4d552718ea0c923a53ffde6c916781930c513f4d624a01779": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "fixture-alt-realizing-component",
+          "sha256": "8457c2206912e1e2179a06454d5c81728e3dc82ba9cb55c86ba82efe0b416e7e"
+        },
+        "selected_scope": {
+          "fingerprint": "0c69facd1848f18f5fec7015c2c86f0e47d35aa943e25169d7b3887818e23b57",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "f32454b116b0bc85b6ed47728439a80e847a3f33aa51eb02be1558a702b50944"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "F2-alternative-composite-parent": {
+      "interpretation:ba9a94e78784438ecde771a06bdba8f311044508718b4b1903738ad1d567f9e0": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "fixture-alt-composite-parent",
+          "sha256": "d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc"
+        },
+        "selected_scope": {
+          "fingerprint": "ea378f22fa2f93af1b533f59c7dc1254232500769042d69f5382d0d5dc250499",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "927c37ba14af5d4c849ccbab5ab5280e01095ff5d1c644f9f2e8710c1f200741"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:e8c28c4fdfa0db5fbca6c14f8a55600afdff86ba5655abceecab7888c2420e7d": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "fixture-alt-composite-parent",
+          "sha256": "d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc"
+        },
+        "selected_scope": {
+          "fingerprint": "ea378f22fa2f93af1b533f59c7dc1254232500769042d69f5382d0d5dc250499",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "927c37ba14af5d4c849ccbab5ab5280e01095ff5d1c644f9f2e8710c1f200741"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "G-negative-controls": {
+      "interpretation:2add24a544ea7ee86222b8b690a28e6e033ea5bbea5258898e37ec063333593d": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:cd41ccc25b6f62546cef48719a3945a7fe16f9a1188746ced1895dfd74a285e5": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:ca669fcb6c1b9d3d0af8eb036046db644efed07e7e933e920b632be17adb3690": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:bfabbbf823e51a32902dc3b1ea773029cd050daf8ff9ed7f6068a2c75623c487": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:b8e8e862c41cfb089591ff257eb4ee7c85ca692c82392932aa62e68f04a21202": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
+      "interpretation:f7240e11e1f2f8a018e01ab5e73c8c7461cea931e822bb0d2abff728a3757032": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "H-duplicates-only": {
+      "interpretation:311edc01384ad237150406460157f7cabd7f28d6423f7ea9db17bdb982f9851f": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    "H-duplicates-and-distinct": {
+      "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    }
+  }
+}

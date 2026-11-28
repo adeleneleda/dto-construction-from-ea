@@ -1,12 +1,12 @@
 {
   "interpreter": "dependency_conformance",
-  "interpreter_version": "1.0",
+  "interpreter_version": "1.1",
   "purpose_profile": "service_exposure",
   "purpose_profile_version": "1.1",
   "construction_id": "service-exposure",
   "feedback_configuration": {
     "id": "service_exposure-dependency-conformance",
-    "version": "1.0"
+    "version": "1.1"
   },
   "semantic_rule": {
     "id": "service-invocation-to-serving",
@@ -21,8 +21,10 @@
   "interpretations": [
     {
       "id": "dependency_conformance:id-46909:id-46627",
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
       "interpreter": "dependency_conformance",
-      "interpreter_version": "1.0",
+      "interpreter_version": "1.1",
       "classification": "potential_missing_relationship",
       "purpose_profile": {
         "id": "service_exposure",
@@ -31,7 +33,7 @@
       "construction_id": "service-exposure",
       "feedback_configuration": {
         "id": "service_exposure-dependency-conformance",
-        "version": "1.0"
+        "version": "1.1"
       },
       "originating_ea_model": {
         "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
@@ -139,6 +141,26 @@
         "synthetic-process-tracing:invocation-002"
       ],
       "insufficient_evidence": [],
+      "evidence_assessment": {
+        "undisputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ],
+        "disputed_evidence_ids": [],
+        "payloads": [
+          {
+            "evidence_id": "synthetic-process-tracing:invocation-001",
+            "payload_fingerprint": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+            "status": "undisputed"
+          },
+          {
+            "evidence_id": "synthetic-process-tracing:invocation-002",
+            "payload_fingerprint": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+            "status": "undisputed"
+          }
+        ],
+        "disputes": []
+      },
       "process_execution_ids": [
         "investigate-execution-001",
         "investigate-execution-002"
@@ -147,6 +169,44 @@
       "last_observed_at": "2026-10-30T10:20:00Z",
       "known_since": "2026-10-30T10:20:04Z",
       "as_of": "2026-10-30T11:01:00Z",
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
       "rationale": "Accepted operational observations show executions of Investigate (id-46627, BusinessProcess) invoking Claims Administration (id-46909, ApplicationService). Both identities are resolved and the evidence meets rule service-invocation-to-serving v1.0, but the expected direct ServingRelationship from Claims Administration to Investigate is not represented in the originating EA model (sha256 85d6d8e8e72f…). This is a candidate discrepancy for investigation; it does not establish that the EA model is incorrect.",
       "limitations": [
         "An observed invocation does not establish architectural necessity.",
@@ -162,8 +222,10 @@
     },
     {
       "id": "dependency_conformance:id-46909:id-46659",
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:1295286c0efff98e77cab7942e038d1366d89f6ebed090fb85ce7a64ce442452",
       "interpreter": "dependency_conformance",
-      "interpreter_version": "1.0",
+      "interpreter_version": "1.1",
       "classification": "documented_dependency",
       "purpose_profile": {
         "id": "service_exposure",
@@ -172,7 +234,7 @@
       "construction_id": "service-exposure",
       "feedback_configuration": {
         "id": "service_exposure-dependency-conformance",
-        "version": "1.0"
+        "version": "1.1"
       },
       "originating_ea_model": {
         "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
@@ -283,6 +345,20 @@
         "synthetic-process-tracing:invocation-003"
       ],
       "insufficient_evidence": [],
+      "evidence_assessment": {
+        "undisputed_evidence_ids": [
+          "synthetic-process-tracing:invocation-003"
+        ],
+        "disputed_evidence_ids": [],
+        "payloads": [
+          {
+            "evidence_id": "synthetic-process-tracing:invocation-003",
+            "payload_fingerprint": "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0",
+            "status": "undisputed"
+          }
+        ],
+        "disputes": []
+      },
       "process_execution_ids": [
         "validate-execution-001"
       ],
@@ -290,6 +366,44 @@
       "last_observed_at": "2026-10-30T10:10:00Z",
       "known_since": "2026-10-30T10:10:03Z",
       "as_of": "2026-10-30T11:01:00Z",
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
       "rationale": "Accepted operational observations show executions of Validate (id-46659, BusinessProcess) invoking Claims Administration (id-46909, ApplicationService). The expected direct ServingRelationship from Claims Administration to Validate (id-46975) is in the selected architectural subset. No missing-relationship discrepancy is established.",
       "limitations": [
         "An observed invocation does not establish architectural necessity.",

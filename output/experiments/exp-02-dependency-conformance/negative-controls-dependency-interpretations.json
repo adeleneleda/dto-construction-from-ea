@@ -1,12 +1,12 @@
 {
   "interpreter": "dependency_conformance",
-  "interpreter_version": "1.0",
+  "interpreter_version": "1.1",
   "purpose_profile": "service_exposure",
   "purpose_profile_version": "1.1",
   "construction_id": "service-exposure",
   "feedback_configuration": {
     "id": "service_exposure-dependency-conformance",
-    "version": "1.0"
+    "version": "1.1"
   },
   "semantic_rule": {
     "id": "service-invocation-to-serving",
@@ -21,8 +21,10 @@
   "interpretations": [
     {
       "id": "dependency_conformance:id-46909:ambiguous:claim-review",
+      "subject_id": "dependency_conformance:id-46909:ambiguous:claim-review",
+      "interpretation_id": "interpretation:2add24a544ea7ee86222b8b690a28e6e033ea5bbea5258898e37ec063333593d",
       "interpreter": "dependency_conformance",
-      "interpreter_version": "1.0",
+      "interpreter_version": "1.1",
       "classification": "ambiguous_identity",
       "purpose_profile": {
         "id": "service_exposure",
@@ -31,7 +33,7 @@
       "construction_id": "service-exposure",
       "feedback_configuration": {
         "id": "service_exposure-dependency-conformance",
-        "version": "1.0"
+        "version": "1.1"
       },
       "originating_ea_model": {
         "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
@@ -120,6 +122,20 @@
         "synthetic-process-tracing:nc-ambiguous-process"
       ],
       "insufficient_evidence": [],
+      "evidence_assessment": {
+        "undisputed_evidence_ids": [
+          "synthetic-process-tracing:nc-ambiguous-process"
+        ],
+        "disputed_evidence_ids": [],
+        "payloads": [
+          {
+            "evidence_id": "synthetic-process-tracing:nc-ambiguous-process",
+            "payload_fingerprint": "c426d78ebea60094eb1302f027dfdf14b1897b821b49256770eb200707cc9637",
+            "status": "undisputed"
+          }
+        ],
+        "disputes": []
+      },
       "process_execution_ids": [
         "claim-review-execution-101"
       ],
@@ -127,6 +143,44 @@
       "last_observed_at": "2026-10-30T10:40:00Z",
       "known_since": "2026-10-30T10:40:02Z",
       "as_of": "2026-10-30T11:01:00Z",
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
       "rationale": "One or more operational identities cannot be resolved unambiguously to EA elements, so no relationship conclusion can be established.",
       "limitations": [
         "An observed invocation does not establish architectural necessity.",
@@ -142,8 +196,10 @@
     },
     {
       "id": "dependency_conformance:id-46909:id-46627",
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:cd41ccc25b6f62546cef48719a3945a7fe16f9a1188746ced1895dfd74a285e5",
       "interpreter": "dependency_conformance",
-      "interpreter_version": "1.0",
+      "interpreter_version": "1.1",
       "classification": "insufficient_evidence",
       "purpose_profile": {
         "id": "service_exposure",
@@ -152,7 +208,7 @@
       "construction_id": "service-exposure",
       "feedback_configuration": {
         "id": "service_exposure-dependency-conformance",
-        "version": "1.0"
+        "version": "1.1"
       },
       "originating_ea_model": {
         "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
@@ -236,11 +292,63 @@
           "reason": "does not report process_execution_id"
         }
       ],
+      "evidence_assessment": {
+        "undisputed_evidence_ids": [
+          "synthetic-process-tracing:nc-no-execution"
+        ],
+        "disputed_evidence_ids": [],
+        "payloads": [
+          {
+            "evidence_id": "synthetic-process-tracing:nc-no-execution",
+            "payload_fingerprint": "1607f9e73d6a3e8c46fc8708602bb8b6da4d3db7092d1f4336a8fabdf47385df",
+            "status": "undisputed"
+          }
+        ],
+        "disputes": []
+      },
       "process_execution_ids": [],
       "first_observed_at": "2026-10-30T10:37:00Z",
       "last_observed_at": "2026-10-30T10:37:00Z",
       "known_since": "2026-10-30T10:37:02Z",
       "as_of": "2026-10-30T11:01:00Z",
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
       "rationale": "The accepted observations do not meet the semantic rule's evidence requirements, so no relationship conclusion is drawn.",
       "limitations": [
         "An observed invocation does not establish architectural necessity.",
@@ -256,8 +364,10 @@
     },
     {
       "id": "dependency_conformance:id-46909:id-46659",
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:ca669fcb6c1b9d3d0af8eb036046db644efed07e7e933e920b632be17adb3690",
       "interpreter": "dependency_conformance",
-      "interpreter_version": "1.0",
+      "interpreter_version": "1.1",
       "classification": "documented_dependency",
       "purpose_profile": {
         "id": "service_exposure",
@@ -266,7 +376,7 @@
       "construction_id": "service-exposure",
       "feedback_configuration": {
         "id": "service_exposure-dependency-conformance",
-        "version": "1.0"
+        "version": "1.1"
       },
       "originating_ea_model": {
         "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
@@ -377,13 +487,80 @@
         "synthetic-process-tracing:nc-validate"
       ],
       "insufficient_evidence": [],
+      "evidence_assessment": {
+        "undisputed_evidence_ids": [],
+        "disputed_evidence_ids": [
+          "synthetic-process-tracing:nc-validate"
+        ],
+        "payloads": [
+          {
+            "evidence_id": "synthetic-process-tracing:nc-validate",
+            "payload_fingerprint": "5dea17458bdaf374b7bd9732ba5c612d98704937969a343f003c85a989376c68",
+            "status": "disputed"
+          },
+          {
+            "evidence_id": "synthetic-process-tracing:nc-validate",
+            "payload_fingerprint": "743ba1993e0cb13a5f8c334bf59725cd0581f74ebcb7a26fa48d65ee34e82bd5",
+            "status": "disputed"
+          }
+        ],
+        "disputes": [
+          {
+            "evidence_id": "synthetic-process-tracing:nc-validate",
+            "disputed_since": "2026-10-30T10:36:02Z",
+            "competing_payload_fingerprints": [
+              "5dea17458bdaf374b7bd9732ba5c612d98704937969a343f003c85a989376c68",
+              "743ba1993e0cb13a5f8c334bf59725cd0581f74ebcb7a26fa48d65ee34e82bd5"
+            ]
+          }
+        ]
+      },
       "process_execution_ids": [
-        "validate-execution-101"
+        "validate-execution-101",
+        "validate-execution-999"
       ],
       "first_observed_at": "2026-10-30T10:36:00Z",
       "last_observed_at": "2026-10-30T10:36:00Z",
       "known_since": "2026-10-30T10:36:02Z",
       "as_of": "2026-10-30T11:01:00Z",
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
       "rationale": "Accepted operational observations show executions of Validate (id-46659, BusinessProcess) invoking Claims Administration (id-46909, ApplicationService). The expected direct ServingRelationship from Claims Administration to Validate (id-46975) is in the selected architectural subset. No missing-relationship discrepancy is established.",
       "limitations": [
         "An observed invocation does not establish architectural necessity.",
@@ -393,12 +570,16 @@
         "Only the direct candidate relationship and the rule's alternative patterns were checked; ArchiMate relationship derivation was not applied.",
         "The observations are synthetic and were not collected from an organisation."
       ],
-      "unresolved_conditions": []
+      "unresolved_conditions": [
+        "Evidence synthetic-process-tracing:nc-validate is disputed: the source reported 2 different payloads for the same event (disputed since 2026-10-30T10:36:02Z); it cannot independently support corrective feedback."
+      ]
     },
     {
       "id": "dependency_conformance:id-46909:id-46667",
+      "subject_id": "dependency_conformance:id-46909:id-46667",
+      "interpretation_id": "interpretation:bfabbbf823e51a32902dc3b1ea773029cd050daf8ff9ed7f6068a2c75623c487",
       "interpreter": "dependency_conformance",
-      "interpreter_version": "1.0",
+      "interpreter_version": "1.1",
       "classification": "unsupported_relationship_pattern",
       "purpose_profile": {
         "id": "service_exposure",
@@ -407,7 +588,7 @@
       "construction_id": "service-exposure",
       "feedback_configuration": {
         "id": "service_exposure-dependency-conformance",
-        "version": "1.0"
+        "version": "1.1"
       },
       "originating_ea_model": {
         "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
@@ -488,6 +669,20 @@
         "synthetic-process-tracing:nc-function-target"
       ],
       "insufficient_evidence": [],
+      "evidence_assessment": {
+        "undisputed_evidence_ids": [
+          "synthetic-process-tracing:nc-function-target"
+        ],
+        "disputed_evidence_ids": [],
+        "payloads": [
+          {
+            "evidence_id": "synthetic-process-tracing:nc-function-target",
+            "payload_fingerprint": "9c48559c69bbd5a229a2368ce5312d7f59e674d76f10f24de48bf94ae7b09394",
+            "status": "undisputed"
+          }
+        ],
+        "disputes": []
+      },
       "process_execution_ids": [
         "claims-handling-execution-101"
       ],
@@ -495,6 +690,44 @@
       "last_observed_at": "2026-10-30T10:41:00Z",
       "known_since": "2026-10-30T10:41:02Z",
       "as_of": "2026-10-30T11:01:00Z",
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
       "rationale": "The resolved architectural elements do not form an element combination the semantic rule supports, so no relationship conclusion is drawn.",
       "limitations": [
         "An observed invocation does not establish architectural necessity.",
@@ -510,8 +743,10 @@
     },
     {
       "id": "dependency_conformance:id-46909:unresolved:assess-fraud-risk",
+      "subject_id": "dependency_conformance:id-46909:unresolved:assess-fraud-risk",
+      "interpretation_id": "interpretation:b8e8e862c41cfb089591ff257eb4ee7c85ca692c82392932aa62e68f04a21202",
       "interpreter": "dependency_conformance",
-      "interpreter_version": "1.0",
+      "interpreter_version": "1.1",
       "classification": "unresolved_identity",
       "purpose_profile": {
         "id": "service_exposure",
@@ -520,7 +755,7 @@
       "construction_id": "service-exposure",
       "feedback_configuration": {
         "id": "service_exposure-dependency-conformance",
-        "version": "1.0"
+        "version": "1.1"
       },
       "originating_ea_model": {
         "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
@@ -591,6 +826,20 @@
         "synthetic-process-tracing:nc-unmapped-process"
       ],
       "insufficient_evidence": [],
+      "evidence_assessment": {
+        "undisputed_evidence_ids": [
+          "synthetic-process-tracing:nc-unmapped-process"
+        ],
+        "disputed_evidence_ids": [],
+        "payloads": [
+          {
+            "evidence_id": "synthetic-process-tracing:nc-unmapped-process",
+            "payload_fingerprint": "27d091cfdb4cf91d8e70f592f2929465ba6487938923d629c29df35f180f90f4",
+            "status": "undisputed"
+          }
+        ],
+        "disputes": []
+      },
       "process_execution_ids": [
         "fraud-check-execution-101"
       ],
@@ -598,6 +847,44 @@
       "last_observed_at": "2026-10-30T10:38:00Z",
       "known_since": "2026-10-30T10:38:02Z",
       "as_of": "2026-10-30T11:01:00Z",
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
       "rationale": "One or more operational identities cannot be resolved unambiguously to EA elements, so no relationship conclusion can be established.",
       "limitations": [
         "An observed invocation does not establish architectural necessity.",
@@ -613,8 +900,10 @@
     },
     {
       "id": "dependency_conformance:id-46909:unresolved:legacy-intake",
+      "subject_id": "dependency_conformance:id-46909:unresolved:legacy-intake",
+      "interpretation_id": "interpretation:f7240e11e1f2f8a018e01ab5e73c8c7461cea931e822bb0d2abff728a3757032",
       "interpreter": "dependency_conformance",
-      "interpreter_version": "1.0",
+      "interpreter_version": "1.1",
       "classification": "unresolved_identity",
       "purpose_profile": {
         "id": "service_exposure",
@@ -623,7 +912,7 @@
       "construction_id": "service-exposure",
       "feedback_configuration": {
         "id": "service_exposure-dependency-conformance",
-        "version": "1.0"
+        "version": "1.1"
       },
       "originating_ea_model": {
         "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
@@ -704,6 +993,20 @@
         "synthetic-process-tracing:nc-stale-mapping"
       ],
       "insufficient_evidence": [],
+      "evidence_assessment": {
+        "undisputed_evidence_ids": [
+          "synthetic-process-tracing:nc-stale-mapping"
+        ],
+        "disputed_evidence_ids": [],
+        "payloads": [
+          {
+            "evidence_id": "synthetic-process-tracing:nc-stale-mapping",
+            "payload_fingerprint": "28ee93aad58429eda2f20378071638c3a6b9951a1fc59c9bd631d6d8a52fb419",
+            "status": "undisputed"
+          }
+        ],
+        "disputes": []
+      },
       "process_execution_ids": [
         "legacy-intake-execution-101"
       ],
@@ -711,6 +1014,44 @@
       "last_observed_at": "2026-10-30T10:39:00Z",
       "known_since": "2026-10-30T10:39:02Z",
       "as_of": "2026-10-30T11:01:00Z",
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-negative-controls-v1",
+          "fingerprint": "d0bdb228b51adf882c397755bda6fe819cb568239f3e8cf2e9e35582f538ffea"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      },
       "rationale": "One or more operational identities cannot be resolved unambiguously to EA elements, so no relationship conclusion can be established.",
       "limitations": [
         "An observed invocation does not establish architectural necessity.",

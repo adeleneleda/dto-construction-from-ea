@@ -1,0 +1,64 @@
+# Controlled fixture (Checkpoint 3, scenario I): the semantic rule with its
+# id and declared version unchanged but its content modified (a second
+# required process execution). Used only to show that proposal validation
+# detects changed rule contents by fingerprint; never used to interpret.
+#
+# Architectural semantic rule (Activity 4b, Checkpoint 2).
+#
+# States when an accepted service_invocation observation may be compared
+# with a direct ServingRelationship. The rule never asserts that the
+# relationship exists or is missing; the dependency_conformance interpreter
+# only classifies what the architectural knowledge does and does not show.
+
+id: service-invocation-to-serving
+version: "1.0"
+
+description: >
+  An observed invocation of an application service by an execution of a
+  business process may be evidence for considering a Serving relationship
+  from the application service to the business process.
+
+observation_type: service_invocation
+
+# Operational identity roles the observation must carry, and the ArchiMate
+# type each must resolve to.
+required_identities:
+  service:
+    architectural_type: ApplicationService
+  process:
+    architectural_type: BusinessProcess
+
+# The direct relationship the observation is compared with.
+candidate_relationship:
+  type: ServingRelationship
+  source: service
+  target: process
+
+# Minimum evidence conditions. A single valid observation from a concrete
+# process execution is enough to raise a discrepancy for investigation; it is
+# never enough to establish a durable dependency.
+evidence_requirements:
+  required_observation_fields:
+    - process_execution_id
+  min_distinct_process_executions: 2
+
+# Other ways the model might already represent the interaction. They are
+# checked and reported, but never change the classification: the rule is
+# about the direct relationship only, and this is not ArchiMate derivation.
+alternative_patterns:
+  - id: realizing-component-serves-process
+    description: An application component realizing the service serves the process.
+    path:
+      - {relationship: RealizationRelationship, direction: incoming, element_type: ApplicationComponent}
+      - {relationship: ServingRelationship, direction: outgoing, element_type: BusinessProcess}
+  - id: serves-composite-parent-process
+    description: The service serves a business process composed of the observed process.
+    path:
+      - {relationship: ServingRelationship, direction: outgoing, element_type: BusinessProcess}
+      - {relationship: CompositionRelationship, direction: outgoing, element_type: BusinessProcess}
+
+limitations:
+  - An observed invocation does not establish architectural necessity.
+  - The observation may represent an exceptional interaction.
+  - Alternative architectural representations may exist beyond the patterns checked.
+  - Semantic review is required before architectural modification.

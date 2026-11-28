@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "selected_ea_subgraph",
+  "source": {
+    "model_id": "fixture-alt-composite-parent",
+    "model_name": "Fixture: service serves composite parent process",
+    "file": "alt-composite-parent.archimate",
+    "model_version": null,
+    "sha256": "d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc"
+  },
+  "selection": {
+    "purpose": "service_exposure",
+    "start_element_id": "id-46909",
+    "rule_set": "traversal-rules.yml",
+    "rule_set_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102",
+    "max_depth": null
+  },
+  "elements": [
+    {
+      "id": "id-46608",
+      "type": "BusinessProcess",
+      "name": "Handle Claim",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR2",
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46659",
+      "type": "BusinessProcess",
+      "name": "Validate",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46909",
+      "type": "ApplicationService",
+      "name": "Claims Administration",
+      "documentation": null,
+      "properties": {},
+      "level": 0,
+      "selected_by": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fixture-rel-serves-handle-claim",
+      "type": "ServingRelationship",
+      "source_id": "id-46909",
+      "target_id": "id-46608",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46658",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46659",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR3"
+      ]
+    },
+    {
+      "id": "id-46975",
+      "type": "ServingRelationship",
+      "source_id": "id-46909",
+      "target_id": "id-46659",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR2"
+      ]
+    }
+  ]
+}

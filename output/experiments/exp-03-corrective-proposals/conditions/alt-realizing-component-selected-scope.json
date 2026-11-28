@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "selected_ea_subgraph",
+  "source": {
+    "model_id": "fixture-alt-realizing-component",
+    "model_name": "Fixture: realizing component serves process",
+    "file": "alt-realizing-component.archimate",
+    "model_version": null,
+    "sha256": "8457c2206912e1e2179a06454d5c81728e3dc82ba9cb55c86ba82efe0b416e7e"
+  },
+  "selection": {
+    "purpose": "service_exposure",
+    "start_element_id": "id-46909",
+    "rule_set": "traversal-rules.yml",
+    "rule_set_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102",
+    "max_depth": null
+  },
+  "elements": [
+    {
+      "id": "id-46659",
+      "type": "BusinessProcess",
+      "name": "Validate",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46909",
+      "type": "ApplicationService",
+      "name": "Claims Administration",
+      "documentation": null,
+      "properties": {},
+      "level": 0,
+      "selected_by": []
+    },
+    {
+      "id": "id-46918",
+      "type": "ApplicationComponent",
+      "name": "Home & Away Policy Administration",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR1"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "id-46975",
+      "type": "ServingRelationship",
+      "source_id": "id-46909",
+      "target_id": "id-46659",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR2"
+      ]
+    },
+    {
+      "id": "id-46995",
+      "type": "RealizationRelationship",
+      "source_id": "id-46918",
+      "target_id": "id-46909",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR1"
+      ]
+    }
+  ]
+}

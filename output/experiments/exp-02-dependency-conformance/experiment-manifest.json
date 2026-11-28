@@ -50,7 +50,7 @@
     },
     "feedback": {
       "file": "purpose_profiles/service_exposure.feedback.yml",
-      "sha256": "3478e03e8257d72125e49e7b6c6ea0177a53d178301e94650c0fb4048e570106"
+      "sha256": "ce3a8eb0163b69f65bc4f046d1321801ea56368f8568e30397b4002af5418c6a"
     },
     "invocation_binding": {
       "file": "bindings/process-tracing.yml",

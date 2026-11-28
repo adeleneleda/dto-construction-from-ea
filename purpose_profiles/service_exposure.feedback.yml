@@ -1,5 +1,5 @@
 # Corrective architectural feedback configuration for the service_exposure
-# purpose profile (Activity 4b, Checkpoint 2).
+# purpose profile (Activity 4b, Checkpoints 2 and 3).
 #
 # Kept apart from service_exposure.yml so the profile used to construct the
 # DTO (Activities 1-3) and the skeletons built from it stay unchanged. It
@@ -7,7 +7,9 @@
 # DTO contains.
 
 id: service_exposure-dependency-conformance
-version: "1.0"
+# 1.1 (Checkpoint 3): adds corrective_feedback.proposal_policy; the
+# interpretation settings are unchanged from 1.0.
+version: "1.1"
 
 # The purpose profile (and version) whose DTOs this configuration applies to.
 purpose_profile:
@@ -33,3 +35,8 @@ relevance:
 identity_resolution:
   service: selected_scope
   process: originating_ea_model
+
+# Corrective feedback (Checkpoint 3): when an interpretation may lead to a
+# candidate architectural change proposal, and which proposals are supported.
+corrective_feedback:
+  proposal_policy: corrective-relationship-addition.yml   # in proposal_policies/

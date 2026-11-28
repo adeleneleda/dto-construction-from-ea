@@ -1,0 +1,212 @@
+{
+  "scenario": "G-negative-controls",
+  "rejected": [
+    {
+      "event_id": "nc-missing-service",
+      "rejection": "invalid",
+      "error": "Event does not follow the interaction_observation contract; missing ['service_instance_id']",
+      "raw_event": {
+        "event_id": "nc-missing-service",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "investigate-execution-101",
+        "process_definition_key": "investigate",
+        "event_time": "2026-10-30T10:30:00Z",
+        "ingestion_time": "2026-10-30T10:30:02Z"
+      }
+    },
+    {
+      "event_id": "nc-naive-timestamp",
+      "rejection": "invalid",
+      "error": "Timezone is required: '2026-10-30T10:31:00'",
+      "raw_event": {
+        "event_id": "nc-naive-timestamp",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "investigate-execution-102",
+        "process_definition_key": "investigate",
+        "service_instance_id": "claims-admin-prod",
+        "event_time": "2026-10-30T10:31:00",
+        "ingestion_time": "2026-10-30T10:31:02Z"
+      }
+    },
+    {
+      "event_id": "nc-wrong-source",
+      "rejection": "invalid",
+      "error": "Unexpected evidence source 'unbound-tracer' in event nc-wrong-source (binding process-tracing-negative-controls-v1 expects 'synthetic-process-tracing')",
+      "raw_event": {
+        "event_id": "nc-wrong-source",
+        "event_type": "service_invocation",
+        "source_id": "unbound-tracer",
+        "process_execution_id": "investigate-execution-103",
+        "process_definition_key": "investigate",
+        "service_instance_id": "claims-admin-prod",
+        "event_time": "2026-10-30T10:32:00Z",
+        "ingestion_time": "2026-10-30T10:32:02Z"
+      }
+    },
+    {
+      "event_id": "nc-wrong-type",
+      "rejection": "invalid",
+      "error": "Event nc-wrong-type is a 'service_health' observation, not 'service_invocation'",
+      "raw_event": {
+        "event_id": "nc-wrong-type",
+        "event_type": "service_health",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "investigate-execution-104",
+        "process_definition_key": "investigate",
+        "service_instance_id": "claims-admin-prod",
+        "event_time": "2026-10-30T10:33:00Z",
+        "ingestion_time": "2026-10-30T10:33:02Z"
+      }
+    },
+    {
+      "event_id": "nc-other-service",
+      "rejection": "not_relevant",
+      "error": "Event nc-other-service: service identity 'printing-prod' is not mapped to the DTO anchor id-46909; the observation is outside this DTO's observation scope",
+      "raw_event": {
+        "event_id": "nc-other-service",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "investigate-execution-105",
+        "process_definition_key": "investigate",
+        "service_instance_id": "printing-prod",
+        "event_time": "2026-10-30T10:34:00Z",
+        "ingestion_time": "2026-10-30T10:34:02Z"
+      }
+    },
+    {
+      "event_id": "nc-unmapped-service",
+      "rejection": "not_relevant",
+      "error": "Event nc-unmapped-service: service identity 'fraud-scoring-prod' is not mapped to the DTO anchor id-46909; the observation is outside this DTO's observation scope",
+      "raw_event": {
+        "event_id": "nc-unmapped-service",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "investigate-execution-106",
+        "process_definition_key": "investigate",
+        "service_instance_id": "fraud-scoring-prod",
+        "event_time": "2026-10-30T10:35:00Z",
+        "ingestion_time": "2026-10-30T10:35:02Z"
+      }
+    }
+  ],
+  "registration": [
+    {
+      "evidence_id": "synthetic-process-tracing:nc-validate",
+      "outcome": "created"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:nc-validate",
+      "outcome": "duplicate"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:nc-validate",
+      "outcome": "conflict"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:nc-no-execution",
+      "outcome": "created"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:nc-unmapped-process",
+      "outcome": "created"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:nc-stale-mapping",
+      "outcome": "created"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:nc-ambiguous-process",
+      "outcome": "created"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:nc-function-target",
+      "outcome": "created"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "synthetic-process-tracing:nc-validate",
+      "stored_event": {
+        "event_id": "nc-validate",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "validate-execution-101",
+        "process_definition_key": "validate",
+        "service_instance_id": "claims-admin-prod",
+        "event_time": "2026-10-30T10:36:00Z",
+        "ingestion_time": "2026-10-30T10:36:02Z"
+      },
+      "incoming_event": {
+        "event_id": "nc-validate",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "validate-execution-999",
+        "process_definition_key": "validate",
+        "service_instance_id": "claims-admin-prod",
+        "event_time": "2026-10-30T10:36:00Z",
+        "ingestion_time": "2026-10-30T10:36:02Z"
+      }
+    }
+  ],
+  "results": [
+    {
+      "subject_id": "dependency_conformance:id-46909:ambiguous:claim-review",
+      "classification": "ambiguous_identity",
+      "eligibility_outcome": "unresolved_identity",
+      "reasons": [
+        "'ambiguous_identity' draws no relationship conclusion, so no corrective proposal applies.",
+        "process identity is not resolved to an element of the originating EA model"
+      ]
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "classification": "insufficient_evidence",
+      "eligibility_outcome": "insufficient_undisputed_evidence",
+      "reasons": [
+        "'insufficient_evidence' draws no relationship conclusion, so no corrective proposal applies.",
+        "The interpretation cites no supporting evidence.",
+        "0 distinct process execution(s) in undisputed evidence; rule service-invocation-to-serving needs at least 1. Excluded: synthetic-process-tracing:nc-no-execution."
+      ]
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "classification": "documented_dependency",
+      "eligibility_outcome": "not_applicable",
+      "reasons": [
+        "The candidate relationship is already represented in the selected scope (id-46975); no corrective relationship addition applies.",
+        "0 distinct process execution(s) in undisputed evidence; rule service-invocation-to-serving needs at least 1. Excluded: synthetic-process-tracing:nc-validate.",
+        "The originating EA model already has id-46975."
+      ]
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:id-46667",
+      "classification": "unsupported_relationship_pattern",
+      "eligibility_outcome": "unsupported_relationship_pattern",
+      "reasons": [
+        "'unsupported_relationship_pattern' draws no relationship conclusion, so no corrective proposal applies.",
+        "process id-46667 is a BusinessFunction, not a BusinessProcess"
+      ]
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:unresolved:assess-fraud-risk",
+      "classification": "unresolved_identity",
+      "eligibility_outcome": "unresolved_identity",
+      "reasons": [
+        "'unresolved_identity' draws no relationship conclusion, so no corrective proposal applies.",
+        "process identity is not resolved to an element of the originating EA model"
+      ]
+    },
+    {
+      "subject_id": "dependency_conformance:id-46909:unresolved:legacy-intake",
+      "classification": "unresolved_identity",
+      "eligibility_outcome": "unresolved_identity",
+      "reasons": [
+        "'unresolved_identity' draws no relationship conclusion, so no corrective proposal applies.",
+        "process identity is not resolved to an element of the originating EA model"
+      ]
+    }
+  ],
+  "proposals": []
+}

@@ -41,7 +41,7 @@ def detect(model_path, scope, skeleton, feedback_path, binding_path, events_path
     context = load_resolution_context(model_path, scope, skeleton)
     store = EvidenceStore()
     rejected, outcomes = register_all(read_events(events_path), validator, store)
-    interpretations = interpret_dependencies(list(store), binding, feedback, scope, skeleton,
+    interpretations = interpret_dependencies(store.versions(), binding, feedback, scope, skeleton,
                                              context, as_of)
     name = Path(events_path).name
     return (evidence_report(binding, name, store, rejected, outcomes),

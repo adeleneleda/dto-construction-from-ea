@@ -1,0 +1,107 @@
+{
+  "construction_id": "service-exposure",
+  "constructor_version": "1.0",
+  "source": {
+    "model_id": "fixture-alt-composite-parent",
+    "model_sha256": "d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc",
+    "selected_scope": "alt-composite-parent-selected-scope.json",
+    "selected_scope_sha256": "07ddc83fb0282f5a3fa4f5e3133c112678fa41286569b9ce22a947402a504a28",
+    "traversal_rules": "traversal-rules.yml",
+    "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+  },
+  "purpose_profile": {
+    "id": "service_exposure",
+    "version": "1.1",
+    "file": "service_exposure.yml",
+    "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+  },
+  "anchor": {
+    "ea_reference": {
+      "model_id": "fixture-alt-composite-parent",
+      "concept_id": "id-46909"
+    }
+  },
+  "operational_requirements": [
+    {
+      "type": "ServiceInstance",
+      "ea_reference": {
+        "model_id": "fixture-alt-composite-parent",
+        "concept_id": "id-46909"
+      },
+      "identity_binding": "unresolved"
+    }
+  ],
+  "attribute_schemas": [
+    {
+      "target_type": "ServiceInstance",
+      "attributes": [
+        {
+          "name": "health_status",
+          "datatype": "enum",
+          "allowed_values": [
+            "healthy",
+            "degraded",
+            "unavailable"
+          ],
+          "evidence_required": true
+        }
+      ]
+    }
+  ],
+  "architectural_context": {
+    "directly_served_processes": [
+      {
+        "element_id": "id-46608",
+        "relationship_id": "fixture-rel-serves-handle-claim"
+      },
+      {
+        "element_id": "id-46659",
+        "relationship_id": "id-46975"
+      }
+    ],
+    "realizing_components": []
+  },
+  "behavior": {
+    "interpreter": "service_health",
+    "on_state": {
+      "health_status": [
+        "degraded",
+        "unavailable"
+      ]
+    },
+    "interpretation": "potentially_exposed",
+    "limitations": [
+      "do_not_infer_actual_disruption",
+      "do_not_infer_component_wide_impact"
+    ]
+  },
+  "information_gaps": [
+    {
+      "id": "GAP01",
+      "kind": "missing_identity_binding",
+      "requirement": "runtime_service_identity",
+      "target": "id-46909",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP02",
+      "kind": "missing_observation_source",
+      "requirement": "health_observation_source",
+      "attribute": "health_status",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP03",
+      "kind": "unverified_event_semantics",
+      "requirement": "health_event_semantics",
+      "attribute": "health_status",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP04",
+      "kind": "missing_ea_context",
+      "context": "realizing_components",
+      "status": "unresolved"
+    }
+  ]
+}

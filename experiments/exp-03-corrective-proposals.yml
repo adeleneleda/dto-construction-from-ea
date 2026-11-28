@@ -1,0 +1,361 @@
+# Corrective architectural change proposal generation and validation
+# (Activity 4b, Checkpoint 3).
+#
+# Each scenario registers invocation observations against one DTO
+# (an architectural condition built with the unchanged Checkpoint 1
+# pipeline), interprets them (dependency conformance), assesses each
+# interpretation's eligibility for a corrective proposal, generates
+# proposals for eligible ones, and validates them. Revalidation then checks
+# one generated proposal against deliberately changed contexts.
+#
+# conditions, shared, scenarios and revalidation are inputs. ground_truth
+# and expected_outcomes are evaluation metadata: they are read only by
+# experiments.proposal_conditions.evaluate_proposals, never by eligibility
+# assessment, proposal generation or validation.
+
+id: exp-03-corrective-proposals
+description: >
+  Show that a justified potential architectural discrepancy can be turned into
+  a traceable, structurally admissible corrective change proposal pending
+  practitioner review, and that no proposal is generated when the evidence is
+  disputed or insufficient, the relationship is documented or merely outside
+  the selected scope, an alternative architectural representation needs
+  semantic investigation, or the analytical context has changed.
+
+# Identical for every condition and scenario (as exp-02).
+shared:
+  purpose_profile: purpose_profiles/service_exposure.yml
+  purpose_profile_id: service_exposure
+  purpose_profile_version: "1.1"
+  anchor:
+    id: id-46909
+    name: Claims Administration
+    type: ApplicationService
+  binding: bindings/service-monitor.yml
+  events: synthetic-logs/test-01-single-degradation.jsonl
+  as_of: "2026-10-30T11:01:00Z"
+  feedback: purpose_profiles/service_exposure.feedback.yml
+  invocation_binding: bindings/process-tracing.yml
+  invocation_events: synthetic-logs/service-invocation.jsonl
+
+# Architectural conditions: a DTO constructed from a model with traversal rules.
+conditions:
+  reference:
+    model: ArchiSurance.archimate
+    model_sha256: 91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c
+    traversal_rules: traversal-rules.yml
+  experimental:
+    model: output/experiments/exp-01-removed-serving-relationship/experimental-ea-model.archimate
+    model_sha256: 85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1
+    traversal_rules: traversal-rules.yml
+  scoping-control:
+    model: ArchiSurance.archimate
+    model_sha256: 91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c
+    traversal_rules: experiments/traversal-rules-scoping-control.yml
+  # Hand-written fixture models (not derived from ArchiSurance): no direct
+  # Serving from Claims Administration to Investigate, but one of the
+  # semantic rule's alternative patterns is present.
+  alt-realizing-component:
+    model: experiments/fixtures/alt-realizing-component.archimate
+    model_sha256: 8457c2206912e1e2179a06454d5c81728e3dc82ba9cb55c86ba82efe0b416e7e
+    traversal_rules: traversal-rules.yml
+  alt-composite-parent:
+    model: experiments/fixtures/alt-composite-parent.archimate
+    model_sha256: d611f6f4db06cd64242643d693aa103071fd28888bebcf9b5d83726f6ae214dc
+    traversal_rules: traversal-rules.yml
+
+# invocation_binding defaults to shared.invocation_binding.
+scenarios:
+  A-documented-dependency:
+    condition: reference
+    invocation_events: synthetic-logs/service-invocation.jsonl
+  B-architectural-omission:
+    condition: experimental
+    invocation_events: synthetic-logs/service-invocation.jsonl
+  C-scoping-omission:
+    condition: scoping-control
+    invocation_events: synthetic-logs/service-invocation.jsonl
+  # invocation-101: one payload says Investigate, the other Validate.
+  D-conflict-only:
+    condition: experimental
+    invocation_events: synthetic-logs/service-invocation-conflict-only.jsonl
+  D-conflict-only-reversed:
+    condition: experimental
+    invocation_events: synthetic-logs/service-invocation-conflict-only-reversed.jsonl
+  # The same conflict plus undisputed invocation-102 (Investigate, with an execution ID).
+  E-conflict-and-undisputed:
+    condition: experimental
+    invocation_events: synthetic-logs/service-invocation-conflict-and-undisputed.jsonl
+  # The same conflict plus undisputed invocation-103 without an execution ID.
+  E-conflict-and-insufficient:
+    condition: experimental
+    invocation_events: synthetic-logs/service-invocation-conflict-and-insufficient.jsonl
+  F1-alternative-realizing-component:
+    condition: alt-realizing-component
+    invocation_events: synthetic-logs/service-invocation.jsonl
+  F2-alternative-composite-parent:
+    condition: alt-composite-parent
+    invocation_events: synthetic-logs/service-invocation.jsonl
+  G-negative-controls:
+    condition: experimental
+    invocation_binding: bindings/process-tracing-negative-controls.yml
+    invocation_events: synthetic-logs/service-invocation-negative-controls.jsonl
+  H-duplicates-only:
+    condition: experimental
+    invocation_events: synthetic-logs/service-invocation-duplicates-only.jsonl
+  H-duplicates-and-distinct:
+    condition: experimental
+    invocation_events: synthetic-logs/service-invocation-duplicates-and-distinct.jsonl
+
+# Scenario I: a generated proposal validated again in a changed context.
+# Each change is applied by the experiment, never by the mechanism.
+revalidation:
+  I0-unchanged:
+    proposal_from: B-architectural-omission
+  I1-different-ea-model:
+    proposal_from: B-architectural-omission
+    condition: reference                 # the DTO and complete model of another condition
+  I2-modified-semantic-rule:
+    proposal_from: B-architectural-omission
+    semantic_rule: experiments/fixtures/service-invocation-to-serving-modified.yml
+  I3-modified-observation-binding:
+    proposal_from: B-architectural-omission
+    invocation_binding: experiments/fixtures/process-tracing-modified.yml
+  I4-inconsistent-interpretation-provenance:
+    proposal_from: B-architectural-omission
+    alter_interpretation: {rationale: "Altered after the proposal was generated."}
+  I5-missing-supporting-evidence:
+    proposal_from: B-architectural-omission
+    remove_evidence: [synthetic-process-tracing:invocation-002]
+  # A conflicting payload for invocation-001 becomes known at 11:30.
+  I6-newly-disputed-evidence:
+    proposal_from: B-architectural-omission
+    additional_events: synthetic-logs/service-invocation-late-conflict.jsonl
+    as_of: "2026-10-30T11:31:00Z"
+  I6-newly-disputed-evidence-historical:
+    proposal_from: B-architectural-omission
+    additional_events: synthetic-logs/service-invocation-late-conflict.jsonl
+    as_of: "2026-10-30T11:01:00Z"        # before the conflict was known
+  I7-newly-disputed-sole-evidence:
+    proposal_from: H-duplicates-only
+    additional_events: synthetic-logs/service-invocation-late-conflict.jsonl
+    as_of: "2026-10-30T11:31:00Z"
+  I8-relationship-differs-from-interpretation:
+    proposal_from: B-architectural-omission
+    alter_proposal: {target_ea_id: id-46659, target_name: Validate}   # proposal_id recomputed
+
+ground_truth:
+  evaluation_only: true
+  architectural_omission:
+    condition: experimental
+    removed_relationship: id-46934      # see exp-01
+    type: ServingRelationship
+    source: id-46909                    # Claims Administration
+    target: id-46627                    # Investigate
+
+# Stated in advance from the semantic rule, the proposal policy, the
+# traversal rules and the models, not copied from generated results.
+expected_outcomes:
+  scenarios:
+    A-documented-dependency:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: documented_dependency
+        dependency_conformance:id-46909:id-46659: documented_dependency
+      eligibility:
+        dependency_conformance:id-46909:id-46627: not_applicable
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: []
+      proposals: []
+    B-architectural-omission:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+        dependency_conformance:id-46909:id-46659: documented_dependency
+      eligibility:
+        dependency_conformance:id-46909:id-46627: eligible
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: []
+      proposals:
+        - relationship: {type: ServingRelationship, source_ea_id: id-46909, target_ea_id: id-46627}
+          supporting_evidence_ids: [synthetic-process-tracing:invocation-001, synthetic-process-tracing:invocation-002]
+          validation_status: valid_within_supported_constraints
+          review_status: pending
+    C-scoping-omission:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: outside_selected_scope
+        dependency_conformance:id-46909:id-46659: outside_selected_scope
+      eligibility:
+        dependency_conformance:id-46909:id-46627: not_applicable
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: []
+      proposals: []
+    D-conflict-only:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+        dependency_conformance:id-46909:id-46659: documented_dependency
+      eligibility:
+        dependency_conformance:id-46909:id-46627: insufficient_undisputed_evidence
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: [synthetic-process-tracing:invocation-101]
+      proposals: []
+    D-conflict-only-reversed:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+        dependency_conformance:id-46909:id-46659: documented_dependency
+      eligibility:
+        dependency_conformance:id-46909:id-46627: insufficient_undisputed_evidence
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: [synthetic-process-tracing:invocation-101]
+      proposals: []
+    E-conflict-and-undisputed:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+        dependency_conformance:id-46909:id-46659: documented_dependency
+      eligibility:
+        dependency_conformance:id-46909:id-46627: eligible
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: [synthetic-process-tracing:invocation-101]
+      proposals:
+        - relationship: {type: ServingRelationship, source_ea_id: id-46909, target_ea_id: id-46627}
+          supporting_evidence_ids: [synthetic-process-tracing:invocation-102]
+          validation_status: valid_within_supported_constraints
+          review_status: pending
+    E-conflict-and-insufficient:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+        dependency_conformance:id-46909:id-46659: documented_dependency
+      eligibility:
+        dependency_conformance:id-46909:id-46627: insufficient_undisputed_evidence
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: [synthetic-process-tracing:invocation-101]
+      proposals: []
+    F1-alternative-realizing-component:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+        dependency_conformance:id-46909:id-46659: documented_dependency
+      eligibility:
+        dependency_conformance:id-46909:id-46627: semantic_investigation_required
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: []
+      proposals: []
+    F2-alternative-composite-parent:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+        dependency_conformance:id-46909:id-46659: documented_dependency
+      eligibility:
+        dependency_conformance:id-46909:id-46627: semantic_investigation_required
+        dependency_conformance:id-46909:id-46659: not_applicable
+      disputed_evidence_ids: []
+      proposals: []
+    G-negative-controls:
+      interpretations:
+        dependency_conformance:id-46909:id-46659: documented_dependency
+        dependency_conformance:id-46909:id-46627: insufficient_evidence
+        dependency_conformance:id-46909:unresolved:assess-fraud-risk: unresolved_identity
+        dependency_conformance:id-46909:unresolved:legacy-intake: unresolved_identity
+        dependency_conformance:id-46909:ambiguous:claim-review: ambiguous_identity
+        dependency_conformance:id-46909:id-46667: unsupported_relationship_pattern
+      eligibility:
+        dependency_conformance:id-46909:id-46659: not_applicable
+        dependency_conformance:id-46909:id-46627: insufficient_undisputed_evidence
+        dependency_conformance:id-46909:unresolved:assess-fraud-risk: unresolved_identity
+        dependency_conformance:id-46909:unresolved:legacy-intake: unresolved_identity
+        dependency_conformance:id-46909:ambiguous:claim-review: unresolved_identity
+        dependency_conformance:id-46909:id-46667: unsupported_relationship_pattern
+      disputed_evidence_ids: [synthetic-process-tracing:nc-validate]
+      rejected:
+        nc-missing-service: invalid
+        nc-naive-timestamp: invalid
+        nc-wrong-source: invalid
+        nc-wrong-type: invalid
+        nc-other-service: not_relevant
+        nc-unmapped-service: not_relevant
+      proposals: []
+    H-duplicates-only:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+      eligibility:
+        dependency_conformance:id-46909:id-46627: eligible
+      disputed_evidence_ids: []
+      registration:
+        - [synthetic-process-tracing:invocation-001, created]
+        - [synthetic-process-tracing:invocation-001, duplicate]
+        - [synthetic-process-tracing:invocation-001, duplicate]
+      proposals:
+        - relationship: {type: ServingRelationship, source_ea_id: id-46909, target_ea_id: id-46627}
+          supporting_evidence_ids: [synthetic-process-tracing:invocation-001]
+          validation_status: valid_within_supported_constraints
+          review_status: pending
+    H-duplicates-and-distinct:
+      interpretations:
+        dependency_conformance:id-46909:id-46627: potential_missing_relationship
+      eligibility:
+        dependency_conformance:id-46909:id-46627: eligible
+      disputed_evidence_ids: []
+      registration:
+        - [synthetic-process-tracing:invocation-001, created]
+        - [synthetic-process-tracing:invocation-001, duplicate]
+        - [synthetic-process-tracing:invocation-002, created]
+        - [synthetic-process-tracing:invocation-001, duplicate]
+        - [synthetic-process-tracing:invocation-002, duplicate]
+      proposals:
+        - relationship: {type: ServingRelationship, source_ea_id: id-46909, target_ea_id: id-46627}
+          supporting_evidence_ids: [synthetic-process-tracing:invocation-001, synthetic-process-tracing:invocation-002]
+          validation_status: valid_within_supported_constraints
+          review_status: pending
+  # Reversing the arrival order changes nothing downstream of registration.
+  order_independent: [D-conflict-only, D-conflict-only-reversed]
+  # Equivalent analytical inputs give the same exact records.
+  same_proposal: [B-architectural-omission, H-duplicates-and-distinct]
+  # Repeating eligibility and generation in a scenario adds no proposal.
+  repeated_generation_outcome: duplicate
+  # Same subject, distinguishable records.
+  interpretation_provenance:
+    subject_id: dependency_conformance:id-46909:id-46627
+    scenarios: [A-documented-dependency, B-architectural-omission, C-scoping-omission]
+  alternative_patterns:
+    F1-alternative-realizing-component:
+      detected: [realizing-component-serves-process]
+      relationships: [fixture-rel-component-serves-investigate, id-46995]
+    F2-alternative-composite-parent:
+      detected: [serves-composite-parent-process]
+      relationships: [fixture-rel-serves-handle-claim, id-46626]
+  revalidation:
+    I0-unchanged:
+      status: valid_within_supported_constraints
+      failed_checks_include: []
+    I1-different-ea-model:
+      status: stale
+      failed_checks_include: [model_fingerprint, no_equivalent_direct_relationship, interpretation_context_current, selected_scope_fingerprint, dto_skeleton_fingerprint, eligibility_reproducible]
+    I2-modified-semantic-rule:
+      status: stale
+      failed_checks_include: [semantic_rule_fingerprint, feedback_configuration_fingerprint, interpretation_context_current, eligibility_reproducible]
+    I3-modified-observation-binding:
+      status: stale
+      failed_checks_include: [observation_binding_fingerprint, interpretation_context_current, eligibility_reproducible]
+    I4-inconsistent-interpretation-provenance:
+      status: invalid
+      failed_checks_include: [interpretation_intact, eligibility_reproducible]
+    I5-missing-supporting-evidence:
+      status: stale
+      failed_checks_include: [evidence_resolvable, eligibility_reproducible]
+    I6-newly-disputed-evidence:
+      status: stale
+      failed_checks_include: [evidence_undisputed]
+    I6-newly-disputed-evidence-historical:
+      status: valid_within_supported_constraints
+      failed_checks_include: []
+    I7-newly-disputed-sole-evidence:
+      status: stale
+      failed_checks_include: [evidence_undisputed, evidence_meets_rule, eligibility_reproducible]
+    I8-relationship-differs-from-interpretation:
+      status: invalid
+      failed_checks_include: [evidence_relevant_to_subjects, interpretation_concerns_subjects, interpretation_supports_candidate, proposal_consistent_with_eligibility]
+  # Checkpoint 1 and 2 results, unchanged.
+  potentially_exposed:
+    reference: [id-46627, id-46643, id-46659]
+    experimental: [id-46643, id-46659]
+    scoping-control: []
+  information_gaps:
+    reference: [missing_identity_binding, missing_observation_source, unverified_event_semantics]
+    experimental: [missing_identity_binding, missing_observation_source, unverified_event_semantics]
+    scoping-control: [missing_identity_binding, missing_observation_source, unverified_event_semantics, missing_ea_context]

@@ -1,0 +1,104 @@
+{
+  "binding_id": "process-tracing-v1",
+  "observation_type": "service_invocation",
+  "events": "service-invocation.jsonl",
+  "accepted": [
+    {
+      "id": "synthetic-process-tracing:invocation-001",
+      "source_id": "synthetic-process-tracing",
+      "source_event_id": "invocation-001",
+      "observation_type": "service_invocation",
+      "operational_identities": {
+        "service": "claims-admin-prod",
+        "process": "investigate"
+      },
+      "correlation": {
+        "process_execution_id": "investigate-execution-001"
+      },
+      "event_time": "2026-10-30T10:00:00Z",
+      "ingestion_time": "2026-10-30T10:00:05Z",
+      "binding_id": "process-tracing-v1",
+      "evidence_kind": "synthetic_process_trace_interaction",
+      "raw_event": {
+        "event_id": "invocation-001",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "investigate-execution-001",
+        "process_definition_key": "investigate",
+        "service_instance_id": "claims-admin-prod",
+        "event_time": "2026-10-30T10:00:00Z",
+        "ingestion_time": "2026-10-30T10:00:05Z"
+      }
+    },
+    {
+      "id": "synthetic-process-tracing:invocation-002",
+      "source_id": "synthetic-process-tracing",
+      "source_event_id": "invocation-002",
+      "observation_type": "service_invocation",
+      "operational_identities": {
+        "service": "claims-admin-prod",
+        "process": "investigate"
+      },
+      "correlation": {
+        "process_execution_id": "investigate-execution-002"
+      },
+      "event_time": "2026-10-30T10:20:00Z",
+      "ingestion_time": "2026-10-30T10:20:04Z",
+      "binding_id": "process-tracing-v1",
+      "evidence_kind": "synthetic_process_trace_interaction",
+      "raw_event": {
+        "event_id": "invocation-002",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "investigate-execution-002",
+        "process_definition_key": "investigate",
+        "service_instance_id": "claims-admin-prod",
+        "event_time": "2026-10-30T10:20:00Z",
+        "ingestion_time": "2026-10-30T10:20:04Z"
+      }
+    },
+    {
+      "id": "synthetic-process-tracing:invocation-003",
+      "source_id": "synthetic-process-tracing",
+      "source_event_id": "invocation-003",
+      "observation_type": "service_invocation",
+      "operational_identities": {
+        "service": "claims-admin-prod",
+        "process": "validate"
+      },
+      "correlation": {
+        "process_execution_id": "validate-execution-001"
+      },
+      "event_time": "2026-10-30T10:10:00Z",
+      "ingestion_time": "2026-10-30T10:10:03Z",
+      "binding_id": "process-tracing-v1",
+      "evidence_kind": "synthetic_process_trace_interaction",
+      "raw_event": {
+        "event_id": "invocation-003",
+        "event_type": "service_invocation",
+        "source_id": "synthetic-process-tracing",
+        "process_execution_id": "validate-execution-001",
+        "process_definition_key": "validate",
+        "service_instance_id": "claims-admin-prod",
+        "event_time": "2026-10-30T10:10:00Z",
+        "ingestion_time": "2026-10-30T10:10:03Z"
+      }
+    }
+  ],
+  "registration": [
+    {
+      "evidence_id": "synthetic-process-tracing:invocation-001",
+      "outcome": "created"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:invocation-002",
+      "outcome": "created"
+    },
+    {
+      "evidence_id": "synthetic-process-tracing:invocation-003",
+      "outcome": "created"
+    }
+  ],
+  "conflicts": [],
+  "rejected": []
+}

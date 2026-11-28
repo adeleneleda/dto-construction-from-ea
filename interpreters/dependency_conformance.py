@@ -23,19 +23,41 @@ identities that could not be resolved) the interpreter classifies:
 Only the last four withhold any relationship conclusion. Nothing here
 changes the model, the selected scope or the skeleton; an interpretation is
 a traceable finding, not a change proposal.
+
+Evidence (Checkpoint 3): the interpreter reads every distinct payload it is
+given (EvidenceStore.versions()), assessed at as_of by
+runtime.evidence_assessment, so the payload that happened to arrive first
+is not preferred. An evidence identity with several payloads known at as_of
+is disputed: each payload is interpreted for the subject it names, the
+classification is drawn as before (a historical record of what was
+inferred), and evidence_assessment states which supporting evidence is
+disputed. Whether undisputed evidence alone is sufficient for corrective
+feedback is decided by feedback.eligibility, not here.
+
+Identity (Checkpoint 3): `id` (also `subject_id`) names the architectural
+subjects and stays the same across conditions, so interpretations of the
+same subjects can be compared. `interpretation_id` identifies one exact
+record: the sha256 of its canonical JSON (fingerprint.canonical_json), which
+includes the analytical context (model, scope, skeleton, purpose profile,
+feedback configuration, semantic rule, binding, interpreter, as_of), the
+supporting payloads and their dispute status. No generation timestamp is
+included, so equivalent inputs give the same interpretation_id.
 """
 
 from dataclasses import asdict, dataclass, field
 
 from archimate.archi_file import load_model
-from feedback.config import SELECTED_SCOPE
-from fingerprint import sha256_of
+from feedback.config import SELECTED_SCOPE, config_fingerprint
+from fingerprint import content_fingerprint, sha256_of
 from runtime.evidence import parse_timestamp
+from runtime.evidence_assessment import DISPUTED, assess_evidence, payload_fingerprint
 from runtime.identity import AMBIGUOUS, RESOLVED, UNRESOLVED, resolve_identity
 from runtime.validator import check_same_model
 
 INTERPRETER = "dependency_conformance"
-INTERPRETER_VERSION = "1.0"
+# 1.1 (Checkpoint 3): every distinct payload is read, disputes are reported,
+# and records carry subject_id, interpretation_id and analytical_context.
+INTERPRETER_VERSION = "1.1"
 
 DOCUMENTED_DEPENDENCY = "documented_dependency"
 OUTSIDE_SELECTED_SCOPE = "outside_selected_scope"
@@ -98,7 +120,9 @@ def load_resolution_context(model_path, scope_data, skeleton):
 
 @dataclass
 class DependencyInterpretation:
-    id: str
+    id: str                                  # the subject: stable across conditions
+    subject_id: str                          # = id
+    interpretation_id: str                   # this exact record (interpretation_record_id)
     interpreter: str
     interpreter_version: str
     classification: str
@@ -114,14 +138,49 @@ class DependencyInterpretation:
     relationship_assessment: dict | None     # None when no relationship was assessed
     supporting_evidence_ids: list[str]
     insufficient_evidence: list[dict]        # [{"evidence_id", "reason"}]
+    evidence_assessment: dict                # disputed and undisputed evidence of this subject
     process_execution_ids: list[str]
     first_observed_at: str
     last_observed_at: str
     known_since: str
     as_of: str
+    analytical_context: dict                 # analytical_context()
     rationale: str
     limitations: list[str] = field(default_factory=list)
     unresolved_conditions: list[str] = field(default_factory=list)
+
+
+def interpretation_record_id(record):
+    """The exact-record reference of an interpretation (a dict, as
+    serialised): its content fingerprint, without interpretation_id itself."""
+    return "interpretation:" + content_fingerprint(
+        {k: v for k, v in record.items() if k != "interpretation_id"})
+
+
+def analytical_context(binding, feedback, scope_data, skeleton, context, as_of):
+    """Everything besides the evidence that an interpretation depends on, by
+    content identity. File sha256 values recorded by earlier activities are
+    reused (model, traversal rules, purpose profile); parsed configuration
+    and in-memory artefacts get content fingerprints."""
+    profile = skeleton.get("purpose_profile", {})
+    rule = feedback.semantic_rule
+    return {
+        "interpreter": {"id": INTERPRETER, "version": INTERPRETER_VERSION},
+        "originating_ea_model": {"model_id": context.model_id, "sha256": context.sha256},
+        "selected_scope": {
+            "fingerprint": content_fingerprint(scope_data),
+            "traversal_rules_sha256": scope_data.get("selection", {}).get("rule_set_sha256")},
+        "dto_skeleton": {"construction_id": skeleton.get("construction_id"),
+                         "fingerprint": content_fingerprint(skeleton)},
+        "purpose_profile": {"id": profile.get("id"), "version": profile.get("version"),
+                            "sha256": profile.get("sha256")},
+        "feedback_configuration": {"id": feedback.id, "version": feedback.version,
+                                   "fingerprint": config_fingerprint(feedback)},
+        "semantic_rule": {"id": rule.id, "version": rule.version,
+                          "fingerprint": config_fingerprint(rule)},
+        "observation_binding": {"id": binding.id, "fingerprint": config_fingerprint(binding)},
+        "as_of": as_of,
+    }
 
 
 def _scope_elements(scope_data):
@@ -133,12 +192,12 @@ def _scope_relationships(scope_data):
                  for r in scope_data["relationships"])
 
 
-def _direct(relationships, rel_type, source_id, target_id):
+def direct_relationships(relationships, rel_type, source_id, target_id):
     return sorted(r[0] for r in relationships
                   if r[1] == rel_type and r[2] == source_id and r[3] == target_id)
 
 
-def _paths(relationships, elements, start, end, steps):
+def pattern_paths(relationships, elements, start, end, steps):
     """Relationship ID paths from start to end following the pattern steps."""
     frontier = [(start, [])]
     for step in steps:
@@ -169,8 +228,8 @@ def _assess_relationship(rule, subjects, scope_rels, scope_elements, context):
     candidate = rule.candidate_relationship
     source, target = subjects[candidate.source]["ea_id"], subjects[candidate.target]["ea_id"]
     model_rels = context.relationships
-    in_scope = _direct(scope_rels, candidate.type, source, target)
-    in_model = _direct(model_rels, candidate.type, source, target)
+    in_scope = direct_relationships(scope_rels, candidate.type, source, target)
+    in_model = direct_relationships(model_rels, candidate.type, source, target)
     return {
         "type": candidate.type,
         "source_role": candidate.source,
@@ -182,7 +241,8 @@ def _assess_relationship(rule, subjects, scope_rels, scope_elements, context):
         "selected_scope_relationship_ids": in_scope,
         "originating_ea_relationship_ids": in_model,
         # Same type, opposite direction: never counts as the candidate.
-        "reverse_direction_relationship_ids": _direct(model_rels, candidate.type, target, source),
+        "reverse_direction_relationship_ids": direct_relationships(model_rels, candidate.type,
+                                                                   target, source),
         # Relationships of other types between the two elements, either direction.
         "other_direct_relationships": [
             {"id": r[0], "type": r[1], "source_ea_id": r[2], "target_ea_id": r[3]}
@@ -190,8 +250,10 @@ def _assess_relationship(rule, subjects, scope_rels, scope_elements, context):
             if {r[2], r[3]} == {source, target} and r[1] != candidate.type],
         "alternative_patterns": [
             {"id": p.id, "description": p.description,
-             "originating_ea_paths": _paths(model_rels, context.elements, source, target, p.path),
-             "selected_scope_paths": _paths(scope_rels, scope_elements, source, target, p.path)}
+             "originating_ea_paths": pattern_paths(model_rels, context.elements, source, target,
+                                                   p.path),
+             "selected_scope_paths": pattern_paths(scope_rels, scope_elements, source, target,
+                                                   p.path)}
             for p in rule.alternative_patterns],
     }
 
@@ -248,18 +310,15 @@ def interpret_dependencies(records, binding, feedback, scope_data, skeleton, con
     roles = list(rule.required_identities)
     scope_elements, scope_rels = _scope_elements(scope_data), _scope_relationships(scope_data)
     contexts = {SELECTED_SCOPE: scope_elements}
-    as_of_dt = parse_timestamp(as_of)
+    analytical = analytical_context(binding, feedback, scope_data, skeleton, context, as_of)
 
-    # Accepted evidence known and in effect by as_of; each evidence ID once.
-    eligible = {}
-    for record in records:
-        if (parse_timestamp(record.ingestion_time) <= as_of_dt
-                and parse_timestamp(record.event_time) <= as_of_dt):
-            eligible.setdefault(record.id, record)
+    # Accepted evidence known and in effect by as_of: every distinct payload,
+    # identical repeats once, disputed identities marked.
+    evidence = assess_evidence(records, as_of)
 
     # 1. Resolve identities and group the evidence by subject.
     groups = {}
-    for record in sorted(eligible.values(), key=lambda r: (parse_timestamp(r.event_time), r.id)):
+    for record in evidence.records:
         if record.observation_type != rule.observation_type:
             key = ("unsupported", record.observation_type,
                    *(record.operational_identities.get(r, "") for r in roles))
@@ -282,16 +341,41 @@ def interpret_dependencies(records, binding, feedback, scope_data, skeleton, con
     results = []
     for key, group in groups.items():
         results.append(_interpret_group(key, group, rule, roles, feedback, skeleton,
-                                        scope_elements, scope_rels, context, as_of))
+                                        scope_elements, scope_rels, context, as_of, evidence,
+                                        analytical))
     return sorted(results, key=lambda r: r.id)
 
 
+def _evidence_assessment(records, evidence, conditions):
+    """Which of a subject's evidence is disputed at as_of, with the payloads
+    read for this subject and, for disputed identities, all competing ones."""
+    ids = list(dict.fromkeys(r.id for r in records))
+    disputed = [i for i in ids if evidence.status(i) == DISPUTED]
+    for i in disputed:
+        identity = evidence.identities[i]
+        conditions.append(
+            f"Evidence {i} is disputed: the source reported {len(identity.payload_fingerprints)} "
+            f"different payloads for the same event (disputed since {identity.disputed_since}); it "
+            f"cannot independently support corrective feedback.")
+    return {
+        "undisputed_evidence_ids": [i for i in ids if i not in disputed],
+        "disputed_evidence_ids": disputed,
+        "payloads": [{"evidence_id": r.id, "payload_fingerprint": payload_fingerprint(r),
+                      "status": evidence.status(r.id)} for r in records],
+        "disputes": [{"evidence_id": i,
+                      "disputed_since": evidence.identities[i].disputed_since,
+                      "competing_payload_fingerprints":
+                          evidence.identities[i].payload_fingerprints}
+                     for i in disputed],
+    }
+
+
 def _interpret_group(key, group, rule, roles, feedback, skeleton, scope_elements, scope_rels,
-                     context, as_of):
+                     context, as_of, evidence, analytical):
     records = group["records"]
     limitations = [*rule.limitations, *INTERPRETER_LIMITATIONS]
     conditions, assessment, insufficient = [], None, []
-    supporting = [r.id for r in records]
+    supporting = list(dict.fromkeys(r.id for r in records))
     subjects = {}
 
     if group["resolutions"] is None:
@@ -336,8 +420,12 @@ def _interpret_group(key, group, rule, roles, feedback, skeleton, scope_elements
     executions = sorted({r.correlation.get("process_execution_id") for r in records
                          if r.correlation.get("process_execution_id")})
     profile = skeleton.get("purpose_profile", {})
-    return DependencyInterpretation(
-        id=f"{INTERPRETER}:" + ":".join(key),
+    subject_id = f"{INTERPRETER}:" + ":".join(key)
+    evidence_assessment = _evidence_assessment(records, evidence, conditions)
+    interpretation = DependencyInterpretation(
+        id=subject_id,
+        subject_id=subject_id,
+        interpretation_id="",
         interpreter=INTERPRETER,
         interpreter_version=INTERPRETER_VERSION,
         classification=classification,
@@ -358,15 +446,19 @@ def _interpret_group(key, group, rule, roles, feedback, skeleton, scope_elements
         relationship_assessment=assessment,
         supporting_evidence_ids=supporting,
         insufficient_evidence=insufficient,
+        evidence_assessment=evidence_assessment,
         process_execution_ids=executions,
         first_observed_at=min((r.event_time for r in records), key=parse_timestamp),
         last_observed_at=max((r.event_time for r in records), key=parse_timestamp),
         known_since=max((r.ingestion_time for r in records), key=parse_timestamp),
         as_of=as_of,
+        analytical_context=analytical,
         rationale=rationale,
         limitations=limitations,
         unresolved_conditions=conditions,
     )
+    interpretation.interpretation_id = interpretation_record_id(asdict(interpretation))
+    return interpretation
 
 
 def _assess_evidence(records, rule, subjects, scope_rels, scope_elements, context, conditions):
@@ -377,8 +469,9 @@ def _assess_evidence(records, rule, subjects, scope_rels, scope_elements, contex
     for r in records:
         missing = [f for f in requirements.required_observation_fields if not r.correlation.get(f)]
         if missing:
-            insufficient.append({"evidence_id": r.id,
-                                 "reason": f"does not report {', '.join(missing)}"})
+            item = {"evidence_id": r.id, "reason": f"does not report {', '.join(missing)}"}
+            if item not in insufficient:
+                insufficient.append(item)
         else:
             qualifying.append(r)
     executions = {r.correlation.get("process_execution_id") or r.id for r in qualifying}
@@ -400,7 +493,8 @@ def _assess_evidence(records, rule, subjects, scope_rels, scope_elements, contex
         conditions.append("Semantic review is required to decide whether the interaction "
                           "warrants an architectural relationship.")
     rationale = _relationship_rationale(classification, rule, subjects, assessment, context)
-    return classification, assessment, rationale, [r.id for r in qualifying], insufficient
+    return (classification, assessment, rationale, list(dict.fromkeys(r.id for r in qualifying)),
+            insufficient)
 
 
 def interpretation_report(interpretations, feedback, skeleton, context, as_of, input_name=None):

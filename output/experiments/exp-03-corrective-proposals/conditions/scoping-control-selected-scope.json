@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "selected_ea_subgraph",
+  "source": {
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "model_name": "ArchiSurance 3.1 Case Study (revised)",
+    "file": "ArchiSurance.archimate",
+    "model_version": null,
+    "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+  },
+  "selection": {
+    "purpose": "service_exposure",
+    "start_element_id": "id-46909",
+    "rule_set": "traversal-rules-scoping-control.yml",
+    "rule_set_sha256": "955545e5cac4d4d22e58913f395e0cbd42d2cb235a35654f1a668ef78f581709",
+    "max_depth": null
+  },
+  "elements": [
+    {
+      "id": "id-46630",
+      "type": "BusinessFunction",
+      "name": "Underwriting",
+      "documentation": null,
+      "properties": {},
+      "level": 2,
+      "selected_by": [
+        "TR4"
+      ]
+    },
+    {
+      "id": "id-46667",
+      "type": "BusinessFunction",
+      "name": "Claims Handling",
+      "documentation": null,
+      "properties": {},
+      "level": 2,
+      "selected_by": [
+        "TR4"
+      ]
+    },
+    {
+      "id": "id-46909",
+      "type": "ApplicationService",
+      "name": "Claims Administration",
+      "documentation": null,
+      "properties": {},
+      "level": 0,
+      "selected_by": []
+    },
+    {
+      "id": "id-46918",
+      "type": "ApplicationComponent",
+      "name": "Home & Away Policy Administration",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "TR1"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "id-46973",
+      "type": "ServingRelationship",
+      "source_id": "id-46918",
+      "target_id": "id-46667",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR4"
+      ]
+    },
+    {
+      "id": "id-46984",
+      "type": "ServingRelationship",
+      "source_id": "id-46918",
+      "target_id": "id-46630",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR4"
+      ]
+    },
+    {
+      "id": "id-46995",
+      "type": "RealizationRelationship",
+      "source_id": "id-46918",
+      "target_id": "id-46909",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "TR1"
+      ]
+    }
+  ]
+}

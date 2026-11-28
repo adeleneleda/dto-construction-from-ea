@@ -101,7 +101,7 @@ def main():
         parser.exit(1, "error: no accepted observations to interpret\n")
 
     as_of = args.as_of or max((r.ingestion_time for r in store), key=parse_timestamp)
-    interpretations = interpret_dependencies(list(store), binding, feedback, scope, skeleton,
+    interpretations = interpret_dependencies(store.versions(), binding, feedback, scope, skeleton,
                                              context, as_of)
     for i in interpretations:
         print(f"{i.classification}: {i.id} ({len(i.supporting_evidence_ids)} supporting)")

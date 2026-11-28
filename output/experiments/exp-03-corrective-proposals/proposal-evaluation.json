@@ -1,0 +1,1596 @@
+{
+  "experiment_id": "exp-03-corrective-proposals",
+  "passed": true,
+  "summary": {
+    "A-documented-dependency": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "not_applicable",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": []
+    },
+    "B-architectural-omission": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "eligible",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": [
+        {
+          "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+          "validation": "valid_within_supported_constraints"
+        }
+      ]
+    },
+    "C-scoping-omission": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "not_applicable",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": []
+    },
+    "D-conflict-only": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": []
+    },
+    "D-conflict-only-reversed": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": []
+    },
+    "E-conflict-and-undisputed": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "eligible",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": [
+        {
+          "proposal_id": "proposal:ee19d566451242b63cdb0725732d5e9ed88c45d6a2ce66d563d962382c940126",
+          "validation": "valid_within_supported_constraints"
+        }
+      ]
+    },
+    "E-conflict-and-insufficient": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": []
+    },
+    "F1-alternative-realizing-component": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": []
+    },
+    "F2-alternative-composite-parent": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "proposals": []
+    },
+    "G-negative-controls": {
+      "eligibility": {
+        "dependency_conformance:id-46909:ambiguous:claim-review": "unresolved_identity",
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable",
+        "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern",
+        "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+        "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity"
+      },
+      "proposals": []
+    },
+    "H-duplicates-only": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "eligible"
+      },
+      "proposals": [
+        {
+          "proposal_id": "proposal:d8385b2eadc72fc26f52df708fe9d751767e442a729c8ad06815218c0b15a0d0",
+          "validation": "valid_within_supported_constraints"
+        }
+      ]
+    },
+    "H-duplicates-and-distinct": {
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "eligible"
+      },
+      "proposals": [
+        {
+          "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+          "validation": "valid_within_supported_constraints"
+        }
+      ]
+    }
+  },
+  "revalidation": {
+    "I0-unchanged": "valid_within_supported_constraints",
+    "I1-different-ea-model": "stale",
+    "I2-modified-semantic-rule": "stale",
+    "I3-modified-observation-binding": "stale",
+    "I4-inconsistent-interpretation-provenance": "invalid",
+    "I5-missing-supporting-evidence": "stale",
+    "I6-newly-disputed-evidence": "stale",
+    "I6-newly-disputed-evidence-historical": "valid_within_supported_constraints",
+    "I7-newly-disputed-sole-evidence": "stale",
+    "I8-relationship-differs-from-interpretation": "invalid"
+  },
+  "checks": [
+    {
+      "check": "A-documented-dependency: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "documented_dependency",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "documented_dependency",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "passed": true
+    },
+    {
+      "check": "A-documented-dependency: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "not_applicable",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "not_applicable",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "A-documented-dependency: disputed evidence",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "A-documented-dependency: proposals",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "A-documented-dependency: repeated generation adds no proposal",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "A-documented-dependency: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "A-documented-dependency: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "B-architectural-omission: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "passed": true
+    },
+    {
+      "check": "B-architectural-omission: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "eligible",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "eligible",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "B-architectural-omission: disputed evidence",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "B-architectural-omission: proposals",
+      "expected": [
+        {
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ],
+          "validation_status": "valid_within_supported_constraints",
+          "review_status": "pending"
+        }
+      ],
+      "observed": [
+        {
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ],
+          "validation_status": "valid_within_supported_constraints",
+          "review_status": "pending"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "B-architectural-omission: repeated generation adds no proposal",
+      "expected": [
+        "duplicate"
+      ],
+      "observed": [
+        "duplicate"
+      ],
+      "passed": true
+    },
+    {
+      "check": "B-architectural-omission: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "B-architectural-omission: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "C-scoping-omission: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "outside_selected_scope",
+        "dependency_conformance:id-46909:id-46659": "outside_selected_scope"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "outside_selected_scope",
+        "dependency_conformance:id-46909:id-46659": "outside_selected_scope"
+      },
+      "passed": true
+    },
+    {
+      "check": "C-scoping-omission: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "not_applicable",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "not_applicable",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "C-scoping-omission: disputed evidence",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "C-scoping-omission: proposals",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "C-scoping-omission: repeated generation adds no proposal",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "C-scoping-omission: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "C-scoping-omission: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only: disputed evidence",
+      "expected": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "observed": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only: proposals",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only: repeated generation adds no proposal",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only-reversed: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only-reversed: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only-reversed: disputed evidence",
+      "expected": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "observed": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only-reversed: proposals",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only-reversed: repeated generation adds no proposal",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only-reversed: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "D-conflict-only-reversed: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-undisputed: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-undisputed: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "eligible",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "eligible",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-undisputed: disputed evidence",
+      "expected": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "observed": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-undisputed: proposals",
+      "expected": [
+        {
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-102"
+          ],
+          "validation_status": "valid_within_supported_constraints",
+          "review_status": "pending"
+        }
+      ],
+      "observed": [
+        {
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-102"
+          ],
+          "validation_status": "valid_within_supported_constraints",
+          "review_status": "pending"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-undisputed: repeated generation adds no proposal",
+      "expected": [
+        "duplicate"
+      ],
+      "observed": [
+        "duplicate"
+      ],
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-undisputed: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-undisputed: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-insufficient: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-insufficient: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-insufficient: disputed evidence",
+      "expected": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "observed": [
+        "synthetic-process-tracing:invocation-101"
+      ],
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-insufficient: proposals",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-insufficient: repeated generation adds no proposal",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-insufficient: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "E-conflict-and-insufficient: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: disputed evidence",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: proposals",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: repeated generation adds no proposal",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency"
+      },
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: disputed evidence",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: proposals",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: repeated generation adds no proposal",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "G-negative-controls: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46659": "documented_dependency",
+        "dependency_conformance:id-46909:id-46627": "insufficient_evidence",
+        "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+        "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity",
+        "dependency_conformance:id-46909:ambiguous:claim-review": "ambiguous_identity",
+        "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:ambiguous:claim-review": "ambiguous_identity",
+        "dependency_conformance:id-46909:id-46627": "insufficient_evidence",
+        "dependency_conformance:id-46909:id-46659": "documented_dependency",
+        "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern",
+        "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+        "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity"
+      },
+      "passed": true
+    },
+    {
+      "check": "G-negative-controls: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46659": "not_applicable",
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+        "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity",
+        "dependency_conformance:id-46909:ambiguous:claim-review": "unresolved_identity",
+        "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:ambiguous:claim-review": "unresolved_identity",
+        "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+        "dependency_conformance:id-46909:id-46659": "not_applicable",
+        "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern",
+        "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+        "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity"
+      },
+      "passed": true
+    },
+    {
+      "check": "G-negative-controls: disputed evidence",
+      "expected": [
+        "synthetic-process-tracing:nc-validate"
+      ],
+      "observed": [
+        "synthetic-process-tracing:nc-validate"
+      ],
+      "passed": true
+    },
+    {
+      "check": "G-negative-controls: proposals",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "G-negative-controls: rejected observations",
+      "expected": {
+        "nc-missing-service": "invalid",
+        "nc-naive-timestamp": "invalid",
+        "nc-wrong-source": "invalid",
+        "nc-wrong-type": "invalid",
+        "nc-other-service": "not_relevant",
+        "nc-unmapped-service": "not_relevant"
+      },
+      "observed": {
+        "nc-missing-service": "invalid",
+        "nc-naive-timestamp": "invalid",
+        "nc-wrong-source": "invalid",
+        "nc-wrong-type": "invalid",
+        "nc-other-service": "not_relevant",
+        "nc-unmapped-service": "not_relevant"
+      },
+      "passed": true
+    },
+    {
+      "check": "G-negative-controls: repeated generation adds no proposal",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "G-negative-controls: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "G-negative-controls: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-only: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship"
+      },
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-only: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "eligible"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "eligible"
+      },
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-only: disputed evidence",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-only: proposals",
+      "expected": [
+        {
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001"
+          ],
+          "validation_status": "valid_within_supported_constraints",
+          "review_status": "pending"
+        }
+      ],
+      "observed": [
+        {
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001"
+          ],
+          "validation_status": "valid_within_supported_constraints",
+          "review_status": "pending"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-only: registration",
+      "expected": [
+        [
+          "synthetic-process-tracing:invocation-001",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:invocation-001",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:invocation-001",
+          "duplicate"
+        ]
+      ],
+      "observed": [
+        [
+          "synthetic-process-tracing:invocation-001",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:invocation-001",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:invocation-001",
+          "duplicate"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-only: repeated generation adds no proposal",
+      "expected": [
+        "duplicate"
+      ],
+      "observed": [
+        "duplicate"
+      ],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-only: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-only: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-and-distinct: interpretations",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "potential_missing_relationship"
+      },
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-and-distinct: eligibility",
+      "expected": {
+        "dependency_conformance:id-46909:id-46627": "eligible"
+      },
+      "observed": {
+        "dependency_conformance:id-46909:id-46627": "eligible"
+      },
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-and-distinct: disputed evidence",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-and-distinct: proposals",
+      "expected": [
+        {
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ],
+          "validation_status": "valid_within_supported_constraints",
+          "review_status": "pending"
+        }
+      ],
+      "observed": [
+        {
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ],
+          "validation_status": "valid_within_supported_constraints",
+          "review_status": "pending"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-and-distinct: registration",
+      "expected": [
+        [
+          "synthetic-process-tracing:invocation-001",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:invocation-001",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:invocation-002",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:invocation-001",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:invocation-002",
+          "duplicate"
+        ]
+      ],
+      "observed": [
+        [
+          "synthetic-process-tracing:invocation-001",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:invocation-001",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:invocation-002",
+          "created"
+        ],
+        [
+          "synthetic-process-tracing:invocation-001",
+          "duplicate"
+        ],
+        [
+          "synthetic-process-tracing:invocation-002",
+          "duplicate"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-and-distinct: repeated generation adds no proposal",
+      "expected": [
+        "duplicate"
+      ],
+      "observed": [
+        "duplicate"
+      ],
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-and-distinct: model, scope and skeleton unchanged",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true
+      },
+      "passed": true
+    },
+    {
+      "check": "H-duplicates-and-distinct: every withheld assessment states its reasons",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "arrival order does not change evidence-assessment",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "arrival order does not change interpretations",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "arrival order does not change eligibility",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "arrival order does not change proposals",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "same analytical inputs give the same proposal_id: B-architectural-omission = H-duplicates-and-distinct",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "interpretations of the same subject share subject_id",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "check": "interpretations of the same subject have distinct interpretation_id",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: alternative patterns",
+      "expected": {
+        "detected": [
+          "realizing-component-serves-process"
+        ],
+        "relationships": [
+          "fixture-rel-component-serves-investigate",
+          "id-46995"
+        ]
+      },
+      "observed": {
+        "detected": [
+          "realizing-component-serves-process"
+        ],
+        "relationships": [
+          "fixture-rel-component-serves-investigate",
+          "id-46995"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "F1-alternative-realizing-component: direct relationship still potentially missing",
+      "expected": "potential_missing_relationship",
+      "observed": "potential_missing_relationship",
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: alternative patterns",
+      "expected": {
+        "detected": [
+          "serves-composite-parent-process"
+        ],
+        "relationships": [
+          "fixture-rel-serves-handle-claim",
+          "id-46626"
+        ]
+      },
+      "observed": {
+        "detected": [
+          "serves-composite-parent-process"
+        ],
+        "relationships": [
+          "fixture-rel-serves-handle-claim",
+          "id-46626"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "F2-alternative-composite-parent: direct relationship still potentially missing",
+      "expected": "potential_missing_relationship",
+      "observed": "potential_missing_relationship",
+      "passed": true
+    },
+    {
+      "check": "I0-unchanged: revalidation",
+      "expected": {
+        "status": "valid_within_supported_constraints",
+        "failed_checks_include": []
+      },
+      "observed": {
+        "status": "valid_within_supported_constraints",
+        "failed_checks_include": []
+      },
+      "passed": true
+    },
+    {
+      "check": "I1-different-ea-model: revalidation",
+      "expected": {
+        "status": "stale",
+        "failed_checks_include": [
+          "model_fingerprint",
+          "no_equivalent_direct_relationship",
+          "interpretation_context_current",
+          "selected_scope_fingerprint",
+          "dto_skeleton_fingerprint",
+          "eligibility_reproducible"
+        ]
+      },
+      "observed": {
+        "status": "stale",
+        "failed_checks_include": [
+          "model_fingerprint",
+          "no_equivalent_direct_relationship",
+          "interpretation_context_current",
+          "selected_scope_fingerprint",
+          "dto_skeleton_fingerprint",
+          "eligibility_reproducible"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "I2-modified-semantic-rule: revalidation",
+      "expected": {
+        "status": "stale",
+        "failed_checks_include": [
+          "semantic_rule_fingerprint",
+          "feedback_configuration_fingerprint",
+          "interpretation_context_current",
+          "eligibility_reproducible"
+        ]
+      },
+      "observed": {
+        "status": "stale",
+        "failed_checks_include": [
+          "semantic_rule_fingerprint",
+          "feedback_configuration_fingerprint",
+          "interpretation_context_current",
+          "eligibility_reproducible"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "I3-modified-observation-binding: revalidation",
+      "expected": {
+        "status": "stale",
+        "failed_checks_include": [
+          "observation_binding_fingerprint",
+          "interpretation_context_current",
+          "eligibility_reproducible"
+        ]
+      },
+      "observed": {
+        "status": "stale",
+        "failed_checks_include": [
+          "observation_binding_fingerprint",
+          "interpretation_context_current",
+          "eligibility_reproducible"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "I4-inconsistent-interpretation-provenance: revalidation",
+      "expected": {
+        "status": "invalid",
+        "failed_checks_include": [
+          "interpretation_intact",
+          "eligibility_reproducible"
+        ]
+      },
+      "observed": {
+        "status": "invalid",
+        "failed_checks_include": [
+          "interpretation_intact",
+          "eligibility_reproducible"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "I5-missing-supporting-evidence: revalidation",
+      "expected": {
+        "status": "stale",
+        "failed_checks_include": [
+          "evidence_resolvable",
+          "eligibility_reproducible"
+        ]
+      },
+      "observed": {
+        "status": "stale",
+        "failed_checks_include": [
+          "evidence_resolvable",
+          "eligibility_reproducible"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "I6-newly-disputed-evidence: revalidation",
+      "expected": {
+        "status": "stale",
+        "failed_checks_include": [
+          "evidence_undisputed"
+        ]
+      },
+      "observed": {
+        "status": "stale",
+        "failed_checks_include": [
+          "evidence_undisputed"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "I6-newly-disputed-evidence-historical: revalidation",
+      "expected": {
+        "status": "valid_within_supported_constraints",
+        "failed_checks_include": []
+      },
+      "observed": {
+        "status": "valid_within_supported_constraints",
+        "failed_checks_include": []
+      },
+      "passed": true
+    },
+    {
+      "check": "I7-newly-disputed-sole-evidence: revalidation",
+      "expected": {
+        "status": "stale",
+        "failed_checks_include": [
+          "evidence_undisputed",
+          "evidence_meets_rule",
+          "eligibility_reproducible"
+        ]
+      },
+      "observed": {
+        "status": "stale",
+        "failed_checks_include": [
+          "evidence_undisputed",
+          "evidence_meets_rule",
+          "eligibility_reproducible"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "I8-relationship-differs-from-interpretation: revalidation",
+      "expected": {
+        "status": "invalid",
+        "failed_checks_include": [
+          "evidence_relevant_to_subjects",
+          "interpretation_concerns_subjects",
+          "interpretation_supports_candidate",
+          "proposal_consistent_with_eligibility"
+        ]
+      },
+      "observed": {
+        "status": "invalid",
+        "failed_checks_include": [
+          "evidence_relevant_to_subjects",
+          "interpretation_concerns_subjects",
+          "interpretation_supports_candidate",
+          "proposal_consistent_with_eligibility"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "architectural omission: proposal matches the removed relationship",
+      "expected": [
+        {
+          "type": "ServingRelationship",
+          "source_ea_id": "id-46909",
+          "target_ea_id": "id-46627"
+        }
+      ],
+      "observed": [
+        {
+          "type": "ServingRelationship",
+          "source_ea_id": "id-46909",
+          "target_ea_id": "id-46627"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "every proposal is pending review",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "reference: potentially exposed",
+      "expected": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "check": "experimental: potentially exposed",
+      "expected": [
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "check": "scoping-control: potentially exposed",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "reference: information gaps",
+      "expected": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "observed": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "passed": true
+    },
+    {
+      "check": "experimental: information gaps",
+      "expected": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "observed": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "passed": true
+    },
+    {
+      "check": "scoping-control: information gaps",
+      "expected": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics",
+        "missing_ea_context"
+      ],
+      "observed": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics",
+        "missing_ea_context"
+      ],
+      "passed": true
+    },
+    {
+      "check": "reference: unchanged by discrepancy detection",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "passed": true
+    },
+    {
+      "check": "experimental: unchanged by discrepancy detection",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "passed": true
+    },
+    {
+      "check": "scoping-control: unchanged by discrepancy detection",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "passed": true
+    },
+    {
+      "check": "alt-realizing-component: unchanged by discrepancy detection",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "passed": true
+    },
+    {
+      "check": "alt-composite-parent: unchanged by discrepancy detection",
+      "expected": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "observed": {
+        "ea_model": true,
+        "selected-scope": true,
+        "dto-skeleton": true,
+        "evidence": true,
+        "interpretations": true
+      },
+      "passed": true
+    }
+  ]
+}

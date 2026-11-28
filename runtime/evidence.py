@@ -4,6 +4,7 @@ Each record states one attribute value for one service instance, with the
 event it came from, so later interpretation can be traced back to the source.
 """
 
+import json
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -142,3 +143,16 @@ class EvidenceStore:
             return DUPLICATE
         self.conflicts.append({"key": key, "stored": existing, "incoming": record})
         return CONFLICT
+
+    def versions(self):
+        """Every distinct payload received, as records: the stored one for each
+        key and each conflicting one, identical repeats once. Which payload
+        arrived first carries no weight here; see runtime.evidence_assessment."""
+        seen, result = set(), []
+        for record in [*self._records.values(), *(c["incoming"] for c in self.conflicts)]:
+            marker = (record.source_id, record.source_event_id,
+                      json.dumps(record.raw_event, sort_keys=True))
+            if marker not in seen:
+                seen.add(marker)
+                result.append(record)
+        return result
