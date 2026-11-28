@@ -1,0 +1,1291 @@
+{
+  "REQ1": {
+    "title": "Systematic and repeatable construction",
+    "cp5_assessment": "demonstrated_within_evaluated_scope",
+    "declared_assessment": "demonstrated_within_evaluated_scope",
+    "assessment": "demonstrated_within_evaluated_scope",
+    "rationale": "Two purpose configurations with different anchors, traversal rules, contexts, operational entities and attribute kinds are constructed from the same EA model by the same construction step, deterministically. Requirement-specific operationalisation status is now assessed separately from the construction-time skeleton. Reconstruction from a corrected model is shown for service exposure only, and scope adequacy is not evaluated.",
+    "criteria_by_assessment": {
+      "not_evaluated": [
+        "REQ1.6"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ1.1",
+        "REQ1.2",
+        "REQ1.3",
+        "REQ1.4",
+        "REQ1.5",
+        "REQ1.7"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ1.1",
+        "question": "Are scope and digital model derived from explicit specifications rather than manual selection?",
+        "criterion": "Purpose profile, anchor and traversal rules alone determine the selected scope, operational requirements and attribute schemas, for both purposes.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "A1",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "A8",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "construction.*",
+            "freshness": "fresh",
+            "count": 33,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Two purpose profiles and two rule sets on one model; four element types can be loaded into a scope."
+      },
+      {
+        "id": "REQ1.2",
+        "question": "Does the derived representation follow changes in architectural knowledge and scoping configuration?",
+        "criterion": "Removing a relationship or restricting the rules changes scope, served processes and findings as specified.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "A2",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "A3",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "Two controlled variations of one model, service exposure only."
+      },
+      {
+        "id": "REQ1.3",
+        "question": "Can the representation be reconstructed from an updated EA model without manual patching?",
+        "criterion": "The unchanged method re-derives scope and skeleton from the corrected model.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "A4",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F3",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "One update of one relationship, service exposure only; the process performance DTO was not reconstructed from a modified model."
+      },
+      {
+        "id": "REQ1.4",
+        "question": "Is construction deterministic under equivalent inputs?",
+        "criterion": "Repeated runs give byte-identical scope and skeleton files for both purposes.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "A5",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "reproducibility.construction*",
+            "freshness": "fresh",
+            "count": 6,
+            "status": "passed"
+          }
+        ],
+        "limitations": "One environment; no cross-platform reproduction."
+      },
+      {
+        "id": "REQ1.5",
+        "question": "Are unsatisfied construction requirements identified, and is their operational status distinguished from the construction-time record?",
+        "criterion": "Missing context and unbound requirements become information gaps; a separate assessment records, per gap and per operational requirement, binding configuration, binding validation and requirement-specific evidence, without modifying the skeleton.",
+        "cp5_assessment": "partially_demonstrated",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "A6",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "operationalisation_assessment.*",
+            "freshness": "fresh",
+            "count": 34,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Assessment rules are written per gap kind for two operational entity types; gaps are deliberately never closed in the skeleton; evidence relevance rules are design decisions, not validated against practice."
+      },
+      {
+        "id": "REQ1.6",
+        "question": "Is the selected scope adequate or optimal for the purpose?",
+        "criterion": "Practitioner or analytical assessment of scope adequacy.",
+        "cp5_assessment": "not_evaluated",
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no freshly executed evidence (not observable or not implemented)",
+        "evidence": [],
+        "limitations": "Correct execution of traversal rules is not evidence of adequate or optimal scoping."
+      },
+      {
+        "id": "REQ1.7",
+        "question": "Does construction support distinct purposes from the same EA model?",
+        "criterion": "Two purposes yield different scopes, operational entity types, applicability (anchor vs context), observed/derived attribute schemas, gaps and capabilities, with architectural and configuration provenance, and the EA model is unchanged.",
+        "cp5_assessment": null,
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "construction.*",
+            "freshness": "fresh",
+            "count": 33,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "regression.exp-05.*",
+            "freshness": "fresh",
+            "count": 12,
+            "status": "passed"
+          },
+          {
+            "type": "historical",
+            "reference": "output/experiments/exp-05-process-performance-construction/construction-evaluation.json",
+            "freshness": "historical",
+            "status": "historical"
+          }
+        ],
+        "limitations": "Purpose and anchor change together, so the effect of purpose alone is not isolated; two purposes only."
+      }
+    ]
+  },
+  "REQ2": {
+    "title": "Operational integration and interpretation",
+    "cp5_assessment": "demonstrated_within_evaluated_scope",
+    "declared_assessment": "demonstrated_within_evaluated_scope",
+    "assessment": "demonstrated_within_evaluated_scope",
+    "rationale": "State, interaction and lifecycle observations are integrated through validated bindings; lifecycle observations are correlated into executions with derived attributes; individual and aggregate interpretations follow explicit policies; both operational purposes run through one orchestration; readiness, evidence and analytical coverage are distinguished. All observations are synthetic; live operation and usefulness are not evaluated.",
+    "criteria_by_assessment": {
+      "not_evaluated": [
+        "REQ2.6",
+        "REQ2.7"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ2.1",
+        "REQ2.2",
+        "REQ2.3",
+        "REQ2.4",
+        "REQ2.5",
+        "REQ2.8",
+        "REQ2.9",
+        "REQ2.10"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ2.1",
+        "question": "Are operational observations integrated only through validated bindings?",
+        "criterion": "Bindings are checked against scope and skeleton; invalid observations are rejected with reasons; an invalid binding yields no validation or readiness claim.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "B1",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B8",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B9",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "check",
+            "reference": "operationalisation_assessment.invalid-binding.gaps",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "check",
+            "reference": "operationalisation_assessment.invalid-binding.interpretation",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "Three event contracts (status transition, interaction, lifecycle); one source per binding."
+      },
+      {
+        "id": "REQ2.2",
+        "question": "Are observations, representations and interpretations kept distinct and temporally consistent?",
+        "criterion": "Late knowledge affects only later views; an interpretation is produced only from representations established at its assessment time; later-known evidence does not change historical conclusions.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "B1",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B3",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B4",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B7",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "replay.*",
+            "freshness": "fresh",
+            "count": 10,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "safeguards.interpretation_time*",
+            "freshness": "fresh",
+            "count": 2,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Knowledge time is source-reported; retrospective metadata and record identifiers legitimately change when later evidence is added."
+      },
+      {
+        "id": "REQ2.3",
+        "question": "Are duplicate, conflicting and insufficient evidence handled explicitly?",
+        "criterion": "Duplicates count once at registration and at the interpreter boundary; conflicts are flagged; insufficient evidence draws no conclusion.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "B5",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B6",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C5",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "safeguards.duplicate*",
+            "freshness": "fresh",
+            "count": 4,
+            "status": "passed"
+          },
+          {
+            "type": "check",
+            "reference": "operationalisation_assessment.conflicting-lifecycle.interpretation",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "Conflicts are detected, never resolved; a redelivery with changed ingestion metadata is treated as a conflict (documented limitation)."
+      },
+      {
+        "id": "REQ2.4",
+        "question": "Are operational identities resolved explicitly, including failures?",
+        "criterion": "Reviewed mappings resolve identities; unresolved, ambiguous, out-of-scope and not-applicable identities are distinguished.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "B10",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C6",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "safeguards.identity_classification*",
+            "freshness": "fresh",
+            "count": 2,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Mappings are configured by hand; \"outside the selected scope\" does not assert existence in the complete model."
+      },
+      {
+        "id": "REQ2.5",
+        "question": "Do interpretations place observations in architectural context without overclaiming?",
+        "criterion": "Exposure is potential, not disruption; performance findings compare durations with configured thresholds and claim no causes; absence of observations is not reported as absence of executions.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "B2",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B12",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C1",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C2",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C3",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B11",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "process_performance.*",
+            "freshness": "fresh",
+            "count": 7,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Three interpreters with fixed semantics; thresholds are illustrative."
+      },
+      {
+        "id": "REQ2.6",
+        "question": "Does the DTO operate continuously on real operational data?",
+        "criterion": "Live or real-world operational integration.",
+        "cp5_assessment": "not_evaluated",
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no freshly executed evidence (not observable or not implemented)",
+        "evidence": [],
+        "limitations": "Synthetic logs replayed at fixed analytical times."
+      },
+      {
+        "id": "REQ2.7",
+        "question": "Are the interpretations meaningful to practitioners?",
+        "criterion": "Practitioner assessment of interpretations.",
+        "cp5_assessment": "not_evaluated",
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no freshly executed evidence (not observable or not implemented)",
+        "evidence": [],
+        "limitations": "No practitioner involvement."
+      },
+      {
+        "id": "REQ2.8",
+        "question": "Can operational entities with observed and derived attributes be established from correlated observations?",
+        "criterion": "Start and completion observations of the same execution are correlated; status and duration are derived from event times; incomplete, unresolved, inconsistent and disputed lifecycles yield no duration.",
+        "cp5_assessment": null,
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "process_performance.*",
+            "freshness": "fresh",
+            "count": 7,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "regression.exp-06.*",
+            "freshness": "fresh",
+            "count": 9,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "operationalisation_assessment.completion-without-start*",
+            "freshness": "fresh",
+            "count": 4,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Source-local execution identity; no cross-source or case-level correlation."
+      },
+      {
+        "id": "REQ2.9",
+        "question": "Do both purposes run through a shared operationalisation path?",
+        "criterion": "Both DTOs are operationalised through the same orchestration entry points and declared interpreters; the established service health interpretations are reproduced.",
+        "cp5_assessment": null,
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "operationalisation_paths.*",
+            "freshness": "fresh",
+            "count": 20,
+            "status": "passed"
+          }
+        ],
+        "limitations": "One operational entity type per skeleton; steps 2-5 delegate to purpose-specific runtimes; the corrective feedback pipeline is not routed through it."
+      },
+      {
+        "id": "REQ2.10",
+        "question": "Is operational readiness distinguished from evidence and analytical coverage?",
+        "criterion": "Configured, validated, evidenced and analytically covered states are reported separately across the nine assessment scenarios.",
+        "cp5_assessment": null,
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "operationalisation_assessment.*",
+            "freshness": "fresh",
+            "count": 34,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Synthetic scenarios; requirement-relevance rules are design decisions."
+      }
+    ]
+  },
+  "REQ3": {
+    "title": "Architectural feedback",
+    "cp5_assessment": "demonstrated_within_evaluated_scope",
+    "declared_assessment": "demonstrated_within_evaluated_scope",
+    "assessment": "demonstrated_within_evaluated_scope",
+    "rationale": "The Checkpoint 5 feedback evaluation is reproduced unchanged against the current version for the service exposure purpose and the one supported corrective operation. Feedback is not implemented for process performance, so no cross-purpose feedback reuse is claimed.",
+    "criteria_by_assessment": {
+      "not_demonstrated": [
+        "REQ3.8"
+      ],
+      "not_evaluated": [
+        "REQ3.7"
+      ],
+      "partially_demonstrated": [
+        "REQ3.4"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ3.1",
+        "REQ3.2",
+        "REQ3.3",
+        "REQ3.5",
+        "REQ3.6"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ3.1",
+        "question": "Can operational evidence reveal potential architectural omissions and distinguish them from scoping omissions?",
+        "criterion": "Identical evidence is classified documented, potentially missing or outside the selected scope according to the architecture.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "C1",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C2",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C3",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C4",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "C7",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "One semantic rule and two alternative patterns; service exposure only."
+      },
+      {
+        "id": "REQ3.2",
+        "question": "Are proposals generated only when the evidence and architecture justify one?",
+        "criterion": "Eligibility withholds proposals for documented, out-of-scope, disputed, insufficient and alternatively represented cases.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "D1",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D2",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D3",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D4",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D5",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D6",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D7",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D10",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "The evidence threshold is a design choice."
+      },
+      {
+        "id": "REQ3.3",
+        "question": "Is a proposal revalidated when its context changes?",
+        "criterion": "Validation distinguishes invalid content from stale context.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "D8",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D9",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "Structural, evidential and provenance checks only."
+      },
+      {
+        "id": "REQ3.4",
+        "question": "Is architectural modification human-mediated?",
+        "criterion": "Only an explicit review decision for the exact proposal content authorises application.",
+        "cp5_assessment": "partially_demonstrated",
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "E1",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E2",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E3",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E4",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E5",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "The review is simulated; reviewer authenticity is not established."
+      },
+      {
+        "id": "REQ3.5",
+        "question": "Is an accepted change applied safely?",
+        "criterion": "Application-time revalidation refuses stale, invalid, unsupported, duplicate and corrupt cases.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "E6",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E7",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E8",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E9",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E10",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E11",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E12",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "One supported operation; no concurrency control."
+      },
+      {
+        "id": "REQ3.6",
+        "question": "Does the feedback close the loop?",
+        "criterion": "The new model version is reconstructed into a DTO whose coverage is restored under unchanged evidence.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "F1",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F2",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F4",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F5",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F6",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F7",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F8",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F9",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "Controlled counterfactual replay."
+      },
+      {
+        "id": "REQ3.7",
+        "question": "Do practitioners accept the feedback, and does it improve the organisation?",
+        "criterion": "Practitioner acceptance and organisational effect.",
+        "cp5_assessment": "not_evaluated",
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no freshly executed evidence (not observable or not implemented)",
+        "evidence": [],
+        "limitations": "Simulated review; fictional organisation."
+      },
+      {
+        "id": "REQ3.8",
+        "question": "Is architectural feedback reused across purposes?",
+        "criterion": "Process performance evidence informs architectural feedback through the same feedback mechanisms.",
+        "cp5_assessment": null,
+        "declared_assessment": "not_demonstrated",
+        "assessment": "not_demonstrated",
+        "evidence_status": "no freshly executed evidence (not observable or not implemented)",
+        "evidence": [],
+        "limitations": "Not implemented for process performance; the feedback pipeline is specific to invocation evidence and ServingRelationship additions."
+      }
+    ]
+  },
+  "REQ4": {
+    "title": "Traceability",
+    "cp5_assessment": "demonstrated_within_evaluated_scope",
+    "declared_assessment": "demonstrated_within_evaluated_scope",
+    "assessment": "demonstrated_within_evaluated_scope",
+    "rationale": "The feedback chain and the process performance interpretation chain are checked at presence, resolution, semantic consistency and reconstructability levels, with forged negative controls for both. Withheld, refused and disputed cases are retained with reasons but not traced end to end.",
+    "criteria_by_assessment": {
+      "partially_demonstrated": [
+        "REQ4.5"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ4.1",
+        "REQ4.2",
+        "REQ4.3",
+        "REQ4.4",
+        "REQ4.6"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ4.1",
+        "question": "Can the applied relationship be traced back to the evidence that motivated it?",
+        "criterion": "Backward chain resolves and is consistent down to undisputed evidence.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "F10",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "check",
+            "reference": "traceability.service_exposure_feedback.chain",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "The main feedback scenario only."
+      },
+      {
+        "id": "REQ4.2",
+        "question": "Can the applied change be traced forward to the restored interpretations?",
+        "criterion": "Forward chain resolves and is consistent from the corrected model to updated eligibility.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "F10",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "The main feedback scenario only."
+      },
+      {
+        "id": "REQ4.3",
+        "question": "Are inconsistent references detected, not merely accepted because an identifier exists?",
+        "criterion": "Forged references with recomputed identifiers are detected by semantic consistency checks, in both chains.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "check",
+            "reference": "traceability.service_exposure_feedback.negative_controls",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "traceability.process_performance.negative_control.*",
+            "freshness": "fresh",
+            "count": 7,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Thirteen designed controls (six feedback, seven process performance); not an exhaustive adversarial evaluation."
+      },
+      {
+        "id": "REQ4.4",
+        "question": "Can the referenced decisions be reproduced from their inputs?",
+        "criterion": "Feedback decisions, scopes, skeletons and interpretations are re-derived identically; durations are recomputed from event times.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "A4",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "F10",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "check",
+            "reference": "traceability.process_performance.semantic_checks",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "Reproduced in the same environment."
+      },
+      {
+        "id": "REQ4.5",
+        "question": "Is traceability ensured across every prototype operation?",
+        "criterion": "End-to-end tracing of withheld proposals, refused applications, disputed executions and other purposes.",
+        "cp5_assessment": "partially_demonstrated",
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "D10",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E12",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "check",
+            "reference": "traceability.process_performance.semantic_checks",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "Both purposes are now traced, but withheld, refused, rejected and disputed cases are retained with reasons and references, not traced end to end; excluded executions are only checked to be retained and not to contribute."
+      },
+      {
+        "id": "REQ4.6",
+        "question": "Can a process performance interpretation be traced from the architectural process to the aggregate result?",
+        "criterion": "BusinessProcess, context, specification, binding, observations, execution, lifecycle, attributes, duration, policy, finding and aggregate are semantically consistent.",
+        "cp5_assessment": null,
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "check",
+            "reference": "traceability.process_performance.semantic_checks",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "check",
+            "reference": "traceability.process_performance.provenance",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "The main scenario's complete executions; one policy."
+      }
+    ]
+  },
+  "REQ5": {
+    "title": "Configurability, reuse and extensibility",
+    "cp5_assessment": "partially_demonstrated",
+    "declared_assessment": "partially_demonstrated",
+    "assessment": "partially_demonstrated",
+    "rationale": "Cross-purpose reuse is now demonstrated within the evaluated scope - the construction mechanisms, evidence management, temporal and conflict assessment, identity resolution, registry, orchestration and assessment structure serve two distinct purposes, and analytical policy varies independently of operational facts. Extension to a new purpose required new purpose-specific runtime, binding and interpreter code, other observation types and feedback operations are not generally extensible by configuration, and reuse across organisations is not evaluated. The requirement as described in Checkpoint 5 includes these, so it remains partially demonstrated.",
+    "criteria_by_assessment": {
+      "not_evaluated": [
+        "REQ5.4"
+      ],
+      "partially_demonstrated": [
+        "REQ5.1",
+        "REQ5.6",
+        "REQ5.8"
+      ],
+      "demonstrated_within_evaluated_scope": [
+        "REQ5.2",
+        "REQ5.3",
+        "REQ5.5",
+        "REQ5.7",
+        "REQ5.9"
+      ]
+    },
+    "criteria": [
+      {
+        "id": "REQ5.1",
+        "question": "Are reusable mechanisms separated from purpose- and organisation-specific specifications?",
+        "criterion": "Component-level assessment from source comparison with Checkpoint 5, actual invocation paths and configuration contents.",
+        "cp5_assessment": "partially_demonstrated",
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "reuse.component.*",
+            "freshness": "fresh",
+            "count": 22,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "reuse.invocation.*",
+            "freshness": "fresh",
+            "count": 21,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Separation is shown across two purposes in one organisation; interpreters, runtimes, contracts and supported types remain code; organisation-specific separation is not evaluated."
+      },
+      {
+        "id": "REQ5.2",
+        "question": "Do configuration changes take effect, and are they detected?",
+        "criterion": "Traversal rules, architectural knowledge, bindings and performance policies change the results they govern, and only those.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "A3",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "A2",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "D8",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "E7",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "cp5_scenario",
+            "reference": "B10",
+            "freshness": "fresh",
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "policy_variation.*",
+            "freshness": "fresh",
+            "count": 25,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Controlled variations; thresholds illustrative."
+      },
+      {
+        "id": "REQ5.3",
+        "question": "Can the same purpose be reused for another anchor without changing mechanisms?",
+        "criterion": "A second ApplicationService gets its own scope, skeleton and findings with only a new binding and observations.",
+        "cp5_assessment": "demonstrated_within_evaluated_scope",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "cp5_scenario",
+            "reference": "A7",
+            "freshness": "fresh",
+            "status": "passed"
+          }
+        ],
+        "limitations": "One additional anchor; anchor selection qualifications from Checkpoint 5 apply."
+      },
+      {
+        "id": "REQ5.4",
+        "question": "Can the method be applied to another organisation's EA model?",
+        "criterion": "Construction and interpretation on a different organisational model.",
+        "cp5_assessment": "not_evaluated",
+        "declared_assessment": "not_evaluated",
+        "assessment": "not_evaluated",
+        "evidence_status": "no freshly executed evidence (not observable or not implemented)",
+        "evidence": [],
+        "limitations": "Only ArchiSurance."
+      },
+      {
+        "id": "REQ5.5",
+        "question": "Can another DTO purpose be supported?",
+        "criterion": "A second purpose profile, operational representation and interpreter, constructed and operationalised from the same EA model.",
+        "cp5_assessment": "not_demonstrated",
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "construction.*",
+            "freshness": "fresh",
+            "count": 33,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "process_performance.*",
+            "freshness": "fresh",
+            "count": 7,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "regression.exp-06.*",
+            "freshness": "fresh",
+            "count": 9,
+            "status": "passed"
+          }
+        ],
+        "limitations": "One additional purpose; it required new purpose-specific implementation; arbitrary purposes are not supported."
+      },
+      {
+        "id": "REQ5.6",
+        "question": "Can other observation types, semantic rules or feedback operations be added?",
+        "criterion": "Extension of contracts, rules or operations.",
+        "cp5_assessment": "not_demonstrated",
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "reuse.extension*",
+            "freshness": "fresh",
+            "count": 2,
+            "status": "passed"
+          }
+        ],
+        "limitations": "A lifecycle observation type was added through new code and a registry entry; no new semantic rule or feedback operation was added; contracts and operations remain code constants."
+      },
+      {
+        "id": "REQ5.7",
+        "question": "Are construction mechanisms reused across purposes?",
+        "criterion": "Loader, traversal and scope builder unchanged; profile schema and constructor extended compatibly; Checkpoint 5 outputs unchanged.",
+        "cp5_assessment": null,
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "reuse.component.*",
+            "freshness": "fresh",
+            "count": 22,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "regression.exp-0*",
+            "freshness": "fresh",
+            "count": 37,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Extensions to the profile schema and constructor were needed for context applicability and attribute semantics."
+      },
+      {
+        "id": "REQ5.8",
+        "question": "Are operationalisation mechanisms reused across purposes?",
+        "criterion": "Evidence store, temporal and conflict assessment, registry, orchestration and assessment structure are shared at run time; runtime semantics are purpose-specific.",
+        "cp5_assessment": null,
+        "declared_assessment": "partially_demonstrated",
+        "assessment": "partially_demonstrated",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "operationalisation_paths.*",
+            "freshness": "fresh",
+            "count": 20,
+            "status": "passed"
+          },
+          {
+            "type": "checks",
+            "reference": "reuse.invocation.*",
+            "freshness": "fresh",
+            "count": 21,
+            "status": "passed"
+          }
+        ],
+        "limitations": "Shared at the level of evidence management, orchestration and dispatch; bindings, correlation, derivation and interpretation are purpose-specific code; one entity type per skeleton."
+      },
+      {
+        "id": "REQ5.9",
+        "question": "Is analytical policy separable from operational facts?",
+        "criterion": "Varying only a threshold changes only policy-dependent interpretations and their provenance.",
+        "cp5_assessment": null,
+        "declared_assessment": "demonstrated_within_evaluated_scope",
+        "assessment": "demonstrated_within_evaluated_scope",
+        "evidence_status": "all freshly executed evidence passed",
+        "evidence": [
+          {
+            "type": "checks",
+            "reference": "policy_variation.*",
+            "freshness": "fresh",
+            "count": 25,
+            "status": "passed"
+          }
+        ],
+        "limitations": "One process, three illustrative thresholds."
+      }
+    ]
+  }
+}

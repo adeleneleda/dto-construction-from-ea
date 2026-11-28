@@ -20,6 +20,10 @@ eligible, the mean and the proportion are 'insufficient_data', never zero.
 When no threshold applies, threshold assessment is 'unavailable'. No
 observed execution means no evidence, not evidence that none occurred.
 
+Input safeguards (Checkpoint 6C): executions established at another as_of
+are rejected; identical repeated execution records count once and
+conflicting records under one execution identity are rejected (see _check).
+
 Out of scope: causes of delays, forecasting, simulation, sequence or
 conformance checking, case-level correlation and anomaly detection.
 """
@@ -28,6 +32,7 @@ from dataclasses import dataclass, field
 
 from fingerprint import content_fingerprint
 from interpreters.performance_policy import STRICTLY_GREATER_THAN, UNAVAILABLE, check_policy_applies
+from runtime.evidence import parse_timestamp
 from runtime.process_execution import (
     COMPLETE, COMPLETED_AT, DISPUTED_LIFECYCLE, INCOMPLETE, INCONSISTENT, OPERATIONAL_TYPE,
     STARTED_AT, UNRESOLVED, execution_fingerprint,
@@ -108,7 +113,23 @@ def _threshold(policy, ea_id):
             **policy.reference()}
 
 
-def _check(skeleton, executions, policy):
+def _check(skeleton, executions, policy, as_of):
+    """The checked inputs: (requirements, skeleton fingerprint, executions,
+    identical duplicates collapsed).
+
+    Interpretation-time consistency (Checkpoint 6C): every execution must have
+    been established at the requested as_of (the same instant). A
+    representation established at a later time may hold evidence that was not
+    yet known at an earlier as_of (e.g. a completion), so it is rejected rather
+    than reinterpreted or filtered; re-establish the executions at as_of
+    instead.
+
+    Execution identity (Checkpoint 6C): each execution contributes at most
+    once. Records repeated with identical content collapse to one; two
+    different records under the same execution identity are rejected as
+    inconsistent. This concerns runtime records supplied directly to the
+    interpreter; duplicate operational observations are already handled by
+    evidence registration (runtime.evidence.EvidenceStore)."""
     behavior = skeleton.get("behavior") or {}
     if behavior.get("interpreter") != INTERPRETER:
         raise InterpretationError(
@@ -119,6 +140,8 @@ def _check(skeleton, executions, policy):
                     if r["type"] == OPERATIONAL_TYPE}
     if not requirements:
         raise InterpretationError(f"The skeleton declares no {OPERATIONAL_TYPE} requirement")
+    as_of_dt = parse_timestamp(as_of)
+    unique, seen = [], {}
     for e in executions:
         if e["construction"]["skeleton_fingerprint"] != fingerprint:
             raise InterpretationError(f"{e['id']} was established for another DTO construction")
@@ -126,14 +149,27 @@ def _check(skeleton, executions, policy):
             raise InterpretationError(
                 f"{e['id']} corresponds to {e['ea_reference']['concept_id']}, which has no "
                 f"{OPERATIONAL_TYPE} requirement")
+        if parse_timestamp(e["as_of"]) != as_of_dt:
+            raise InterpretationError(
+                f"{e['id']} was established at {e['as_of']}, not at the requested as_of {as_of}; "
+                "a representation from another assessment time is not reinterpreted")
+        content = execution_fingerprint(e)
+        if e["id"] in seen:
+            if seen[e["id"]] != content:
+                raise InterpretationError(
+                    f"Inconsistent records for execution {e['id']}: two different "
+                    "representations under the same execution identity")
+            continue
+        seen[e["id"]] = content
+        unique.append(e)
     if policy is not None:
         check_policy_applies(policy, skeleton)
-    return requirements, fingerprint
+    return requirements, fingerprint, unique
 
 
 def interpret_performance(skeleton, graph, executions, policy, as_of):
     """(findings, summaries) for executions established at as_of."""
-    requirements, fingerprint = _check(skeleton, executions, policy)
+    requirements, fingerprint, executions = _check(skeleton, executions, policy, as_of)
     behavior = skeleton["behavior"]
     construction = {"construction_id": skeleton.get("construction_id"),
                     "skeleton_fingerprint": fingerprint}

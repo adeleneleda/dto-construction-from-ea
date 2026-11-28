@@ -1,0 +1,530 @@
+{
+  "checks": [
+    {
+      "id": "regression.exp-01.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-01.expected_outcomes",
+      "expected": [
+        17,
+        17
+      ],
+      "observed": [
+        17,
+        17
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-01.matches_committed",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-01.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-02.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-02.expected_outcomes",
+      "expected": [
+        23,
+        23
+      ],
+      "observed": [
+        23,
+        23
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-02.matches_committed",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-02.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-03.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-03.expected_outcomes",
+      "expected": [
+        121,
+        121
+      ],
+      "observed": [
+        121,
+        121
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-03.matches_committed",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-03.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-04.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-04.expected_outcomes",
+      "expected": [
+        46,
+        46
+      ],
+      "observed": [
+        46,
+        46
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-04.matches_committed",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-04.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.historical_record_preserved",
+      "expected": [
+        28,
+        28
+      ],
+      "observed": [
+        28,
+        28
+      ],
+      "passed": true,
+      "note": "committed Checkpoint 6A record, not regenerated"
+    },
+    {
+      "id": "regression.exp-05.current_exit_code",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.current_outcomes",
+      "expected": [
+        27,
+        28
+      ],
+      "observed": [
+        27,
+        28
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.only_intentional_difference",
+      "expected": [
+        "process-performance: dispatch status"
+      ],
+      "observed": [
+        "process-performance: dispatch status"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.intentional_difference_values",
+      "expected": [
+        "not_implemented",
+        "missing_runtime_input"
+      ],
+      "observed": [
+        "not_implemented",
+        "missing_runtime_input"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.byte_identical_construction_outputs",
+      "expected": [
+        "experiment-manifest.json",
+        "process-performance-dto-skeleton.json",
+        "process-performance-selected-scope.json",
+        "service-exposure-dto-skeleton.json",
+        "service-exposure-selected-scope.json"
+      ],
+      "observed": [
+        "experiment-manifest.json",
+        "process-performance-dto-skeleton.json",
+        "process-performance-selected-scope.json",
+        "service-exposure-dto-skeleton.json",
+        "service-exposure-selected-scope.json"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.differing_outputs",
+      "expected": [
+        "construction-evaluation.json",
+        "cross-purpose-construction-comparison.json",
+        "cross-purpose-construction-comparison.md"
+      ],
+      "observed": [
+        "construction-evaluation.json",
+        "cross-purpose-construction-comparison.json",
+        "cross-purpose-construction-comparison.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.declared_interpreter_rejects_missing_runtime_input",
+      "expected": [
+        "missing_runtime_input",
+        "process_performance",
+        0
+      ],
+      "observed": [
+        "missing_runtime_input",
+        "process_performance",
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.interpreter_now_implemented",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.mechanism_fingerprints_changed_since_6a_record",
+      "expected": [
+        "construction/constructor.py",
+        "interpreters/registry.py"
+      ],
+      "observed": [
+        "construction/constructor.py",
+        "interpreters/registry.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.recorded_fingerprints_match_sources",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.expected_outcomes",
+      "expected": [
+        58,
+        58
+      ],
+      "observed": [
+        58,
+        58
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.differing_outputs",
+      "expected": [
+        "experiment-manifest.json"
+      ],
+      "observed": [
+        "experiment-manifest.json"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.manifest_differences_are_legitimate",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "differing_fields": [
+        "construction_implementation.construction_sources_modified_since_commit",
+        "construction_implementation.git_commit",
+        "reuse.groups.purpose-specific: process performance (new).interpreters/process_performance.py.sha256",
+        "reuse.groups.purpose-specific: process performance (new).runtime/lifecycle.py.sha256"
+      ]
+    },
+    {
+      "id": "regression.exp-06.recorded_fingerprints_match_sources",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.committed_manifest_generated_before_6b_commit",
+      "expected": [
+        "c57f4233e130d7fd53a795346df88cc83ffc690f",
+        true
+      ],
+      "observed": [
+        "c57f4233e130d7fd53a795346df88cc83ffc690f",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.execution_count_from_raw_fixture",
+      "expected": [
+        17,
+        16,
+        8
+      ],
+      "observed": [
+        17,
+        16,
+        8
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.count_correction_disclosed",
+      "expected": [
+        true,
+        9
+      ],
+      "observed": [
+        true,
+        9
+      ],
+      "passed": true
+    }
+  ],
+  "exp06_count_correction": {
+    "raw_fixture_executions": [
+      "synthetic-process-monitor/capture-information/execution-001",
+      "synthetic-process-monitor/investigate/execution-001",
+      "synthetic-process-monitor/investigate/execution-002",
+      "synthetic-process-monitor/investigate/execution-003",
+      "synthetic-process-monitor/investigate/execution-004",
+      "synthetic-process-monitor/pay/execution-001",
+      "synthetic-process-monitor/validate/execution-001",
+      "synthetic-process-monitor/validate/execution-002"
+    ],
+    "spec_commits": [
+      "d87023353c919677637986c6d0e3b8c1be4a96f3"
+    ],
+    "note": "The original expectation of 9 executions was corrected to 8 before the 6B commit; the correction and its reason are recorded in the specification. The original value was never committed, so the first execution's failure is documented only by that note."
+  },
+  "experiments": {
+    "exp-01": {
+      "executions": [
+        {
+          "command": "python run_experiment.py experiments/exp-01-removed-serving-relationship.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 17,
+          "checks_total": 17,
+          "stderr_tail": []
+        },
+        {
+          "command": "python run_experiment.py experiments/exp-01-removed-serving-relationship.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 17,
+          "checks_total": 17,
+          "stderr_tail": []
+        }
+      ],
+      "runs_identical": true,
+      "differences_from_committed_record": {
+        "byte_differences": [],
+        "semantic_differences": [],
+        "only_in_first": [],
+        "only_in_second": []
+      }
+    },
+    "exp-02": {
+      "executions": [
+        {
+          "command": "python run_feedback_experiment.py experiments/exp-02-dependency-conformance.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 23,
+          "checks_total": 23,
+          "stderr_tail": []
+        },
+        {
+          "command": "python run_feedback_experiment.py experiments/exp-02-dependency-conformance.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 23,
+          "checks_total": 23,
+          "stderr_tail": []
+        }
+      ],
+      "runs_identical": true,
+      "differences_from_committed_record": {
+        "byte_differences": [],
+        "semantic_differences": [],
+        "only_in_first": [],
+        "only_in_second": []
+      }
+    },
+    "exp-03": {
+      "executions": [
+        {
+          "command": "python run_proposal_experiment.py experiments/exp-03-corrective-proposals.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 121,
+          "checks_total": 121,
+          "stderr_tail": []
+        },
+        {
+          "command": "python run_proposal_experiment.py experiments/exp-03-corrective-proposals.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 121,
+          "checks_total": 121,
+          "stderr_tail": []
+        }
+      ],
+      "runs_identical": true,
+      "differences_from_committed_record": {
+        "byte_differences": [],
+        "semantic_differences": [],
+        "only_in_first": [],
+        "only_in_second": []
+      }
+    },
+    "exp-04": {
+      "executions": [
+        {
+          "command": "python run_feedback_loop_experiment.py experiments/exp-04-architectural-feedback-loop.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 46,
+          "checks_total": 46,
+          "stderr_tail": []
+        },
+        {
+          "command": "python run_feedback_loop_experiment.py experiments/exp-04-architectural-feedback-loop.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 46,
+          "checks_total": 46,
+          "stderr_tail": []
+        }
+      ],
+      "runs_identical": true,
+      "differences_from_committed_record": {
+        "byte_differences": [],
+        "semantic_differences": [],
+        "only_in_first": [
+          "corrected/corrected-archi-verification.json"
+        ],
+        "only_in_second": []
+      }
+    },
+    "exp-05": {
+      "executions": [
+        {
+          "command": "python run_process_construction_experiment.py experiments/exp-05-process-performance-construction.yml --output-dir <scratch>",
+          "exit_code": 1,
+          "checks_met": 27,
+          "checks_total": 28,
+          "stderr_tail": [
+            "error: expected outcomes not met: process-performance: dispatch status"
+          ]
+        },
+        {
+          "command": "python run_process_construction_experiment.py experiments/exp-05-process-performance-construction.yml --output-dir <scratch>",
+          "exit_code": 1,
+          "checks_met": 27,
+          "checks_total": 28,
+          "stderr_tail": [
+            "error: expected outcomes not met: process-performance: dispatch status"
+          ]
+        }
+      ],
+      "runs_identical": true,
+      "differences_from_committed_record": {
+        "byte_differences": [
+          "construction-evaluation.json",
+          "cross-purpose-construction-comparison.json",
+          "cross-purpose-construction-comparison.md"
+        ],
+        "semantic_differences": [
+          "construction-evaluation.json",
+          "cross-purpose-construction-comparison.json",
+          "cross-purpose-construction-comparison.md"
+        ],
+        "only_in_first": [],
+        "only_in_second": []
+      }
+    },
+    "exp-06": {
+      "executions": [
+        {
+          "command": "python run_process_performance_experiment.py experiments/exp-06-process-performance-operationalisation.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 58,
+          "checks_total": 58,
+          "stderr_tail": []
+        },
+        {
+          "command": "python run_process_performance_experiment.py experiments/exp-06-process-performance-operationalisation.yml --output-dir <scratch>",
+          "exit_code": 0,
+          "checks_met": 58,
+          "checks_total": 58,
+          "stderr_tail": []
+        }
+      ],
+      "runs_identical": true,
+      "differences_from_committed_record": {
+        "byte_differences": [
+          "experiment-manifest.json"
+        ],
+        "semantic_differences": [
+          "experiment-manifest.json"
+        ],
+        "only_in_first": [],
+        "only_in_second": []
+      }
+    }
+  },
+  "exp05_note": "The committed exp-05 outputs are the Checkpoint 6A record (28/28, process_performance not_implemented). Rerun now, 27/28 of those historical checks pass; the one difference is the intentional dispatch change, evaluated by the version-aware regression checks above. It is not an unexplained regression and the historical record is not overwritten."
+}

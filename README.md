@@ -1480,7 +1480,101 @@ short summary in `performance-summary.md`.
   no causal analysis, forecasting or anomaly detection.
 - The assessment is replayed at explicit times. This is not stream
   processing.
-- REQ5 is not re-assessed here; that belongs to 6C.
+- REQ5 is not re-assessed here; that belongs to 6C (section 13).
+
+## 13. Cross-purpose research evaluation (WP2, Checkpoint 6C)
+
+Checkpoint 6C evaluates the current artefact across both purposes. It adds no
+capability.
+
+```sh
+uv run python run_cross_purpose_evaluation.py   # writes output/evaluation-cross-purpose/
+```
+
+**Historical records stay unchanged.** `output/evaluation/` (Checkpoint 5) and
+every committed experiment output (exp-05 as of 6A, exp-06 as of 6B) are
+preserved. The runner reruns all six experiments twice into scratch
+directories and compares them with those records.
+
+**Specification.** Expectations are in
+[evaluation/cross-purpose-evaluation.yml](evaluation/cross-purpose-evaluation.yml),
+written by hand before the first run.
+
+**Requirements baseline.** REQ1–REQ5 follow the Checkpoint 5 descriptions and
+criteria. The manuscript wording is to be reconciled separately.
+
+**Assessment rule.** Each criterion's evidence is classified as fresh,
+historical, skipped, or failed or missing.
+- Failed or missing evidence fails the criterion.
+- Skipped evidence caps it at *partially demonstrated*. This fixes the
+  Checkpoint 5 limitation where skipped evidence kept a declared passing
+  assessment.
+- Historical evidence alone never demonstrates a criterion.
+
+| Output | Content |
+|---|---|
+| `research-evaluation-summary.md` | paper-oriented summary and tables 1–8 |
+| `regression-results.json` | exp-01–06 against their records; version-aware exp-05 and exp-06 checks; the exp-06 count verified from the raw fixture |
+| `cross-purpose-comparison.{json,md}` | both constructions, shared elements, operationalisation responsibilities (shared code vs. equivalent purpose-specific code) |
+| `process-performance-results.json` | main scenario recomputed from the raw fixture and from the runtime |
+| `policy-variation-results.json` | Investigate threshold A/B/C with everything else held constant |
+| `operationalisation-assessment-results.json` | nine scenarios, including an explicit invalid binding; precise requirement counts |
+| `semantic-traceability-evaluation.json` | feedback chain (Checkpoint 5, unchanged) and process performance chain, each with forged negative controls |
+| `safeguard-results.json` | the 6C safeguards against the 6B interpreter; historical replay; the redelivery limitation |
+| `reproducibility-evaluation.json` | runs compared by artefact type, test results, Archi command-line verification (environment-dependent) |
+| `reuse-assessment.{json,md}` | per component: source vs. Checkpoint 5 and files actually executed per purpose (`evaluation/invocation_probe.py`) |
+| `requirements-assessment.{json,md}`, `claims-evidence-matrix.{json,md}` | REQ1–REQ5 against Checkpoint 5; supported and unsupported claims |
+| `threats-to-validity.md` | hand-written |
+
+### Safeguards added in 6C
+
+- **Interpretation time:** `interpret_performance` rejects executions
+  established at a different `as_of` from the one requested.
+  - Before this change, executions established at 18:00 and interpreted as of
+    12:00 reported Investigate as 3 complete with a 3900 s mean, using
+    completions not yet known at 12:00.
+  - The correct result at 12:00 is 2 complete with a 3150 s mean.
+- **Duplicate execution records:** identical records supplied to the
+  interpreter count once. Different records under one execution identity are
+  rejected. Duplicate *observations* were already handled by the evidence
+  store.
+- **Identity rejections:** `classify_identity_rejection` in
+  [runtime/lifecycle.py](runtime/lifecycle.py) refines the unchanged rejection
+  categories into four classes:
+  - `unresolved_identity_no_mapping`;
+  - `ambiguous_identity`;
+  - `mapped_target_outside_selected_scope` (existence in the complete model is
+    not asserted);
+  - `in_scope_target_without_operational_requirement`.
+
+None of these changes the committed exp-06 outputs. Only the exp-06
+manifest's source fingerprints of the two changed files differ, and
+`test_exp06_is_reproducible` checks exactly that.
+
+### Documented, not changed
+
+- **Historical replay.** Replaying an earlier `as_of` after later evidence has
+  been registered gives the same analytical conclusions. Execution records
+  still list `evidence_known_after_as_of`, which changes their fingerprints
+  and the identifiers of findings and summaries derived from them.
+- **Redelivery.** The evidence identity policy compares complete payloads. A
+  redelivery of the same fact with a changed `ingestion_time` is a conflict:
+  the execution becomes disputed and loses its duration. Separating
+  operational facts from delivery metadata is a possible future improvement.
+
+### Results
+
+- REQ1–REQ4 are *demonstrated within the evaluated scope*.
+- REQ1.5 moves from partially demonstrated to demonstrated. The requirement-specific
+  operationalisation assessment now records binding and evidence status per
+  gap and per operational requirement.
+- REQ5 stays *partially demonstrated*, though it is strengthened:
+  - Shown: cross-purpose reuse of the construction mechanisms, of evidence
+    management, of orchestration and dispatch, and policy separability.
+  - Not shown: the new purpose needed purpose-specific implementation, other
+    feedback operations are not extensible by configuration, and other
+    organisations are not evaluated.
+- Corrective feedback is demonstrated for service exposure only.
 
 ## Purpose profiles
 
@@ -1533,6 +1627,12 @@ inconsistent and zero durations, out-of-order and late evidence, arrival
 order), the interpreter (strict threshold, aggregates, insufficient data,
 missing and invalid policies, evidence references), the orchestration, the
 operationalisation assessment for both purposes and exp-06 reproducibility.
+
+`tests/test_cross_purpose_safeguards.py` covers the Checkpoint 6C safeguards
+(interpretation time, duplicate execution records, historical replay, identity
+classification). `tests/test_cross_purpose_evaluation.py` covers the 6C
+assessment rule, the independent recomputation from the raw fixture and
+agreement between the committed JSON and Markdown outputs.
 
 `tests/test_research_evaluation.py` covers the Checkpoint 5 evaluation:
 traceability checks and negative controls, the additional anchor, the

@@ -66,7 +66,10 @@ def _archi_version():
 
 def record_environment(paths):
     """paths: name -> file, fingerprinted as inputs of the evaluation."""
-    changed = [line[3:] for line in (_git("status", "--porcelain") or "").splitlines()
+    # Not _git(): stripping the whole output would drop the leading status column of the
+    # first line (" M path") and shift its path by one character (fixed in Checkpoint 6C).
+    status = _run(["git", "status", "--porcelain"])
+    changed = [line[3:] for line in (status.stdout if status.returncode == 0 else "").splitlines()
                if line and not line.endswith(".DS_Store")
                and not line[3:].startswith("output/evaluation")]
     uv = _run(["uv", "--version"]) if _which("uv") else None

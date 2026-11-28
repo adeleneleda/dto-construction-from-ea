@@ -1,0 +1,850 @@
+# Cross-purpose research evaluation specification (WP2, Checkpoint 6C).
+#
+# Evaluates the current artefact across both demonstrated DTO purposes
+# (service exposure with corrective feedback; process performance). It adds
+# no capability. The Checkpoint 5 evaluation (evaluation/research-evaluation.yml,
+# output/evaluation/) and every committed experiment output are historical
+# records of earlier artefact versions and are not modified.
+#
+# Everything under `expected` was written by hand before the runner was first
+# executed: from the raw fixtures (minutes x 60), the policy files, the
+# ArchiSurance model and the Checkpoint 5 / 6A / 6B specifications. The runner
+# reads it only when evaluating; it never derives an expectation from an
+# output.
+#
+# Requirement criteria follow the REQ1-REQ5 descriptions and criteria of
+# Checkpoint 5 (evaluation/research-evaluation.yml). The manuscript's exact
+# requirement wording was not available; it is to be reconciled separately.
+# Criteria keep their Checkpoint 5 identifiers; new criteria are numbered
+# after them. Each records its Checkpoint 5 assessment (`cp5_assessment`) where
+# one exists.
+#
+# Evidence references in criteria:
+#   check: <id>              one check computed by this evaluation
+#   checks_prefix: <prefix>  every check whose id starts with prefix (>= 1)
+#   cp5_scenario: <id>       a Checkpoint 5 scenario, re-evaluated against the
+#                            current version from fresh executions
+#   test: <node or prefix>   pytest results from a fresh run
+#   historical: <path>       a committed record of an earlier version; context
+#                            only, never counted as fresh evidence
+#
+# Assessment rule (addresses the Checkpoint 5 limitation that skipped evidence
+# could retain a declared passing assessment):
+#   any linked evidence failed or missing          -> failed
+#   any linked evidence skipped or unavailable     -> at most partially_demonstrated,
+#                                                     labelled as such
+#   only historical evidence, or none              -> declared assessment must be
+#                                                     not_evaluated or not_demonstrated
+#   otherwise                                      -> the declared assessment
+# Declared assessments are never upgraded. There is no score.
+
+id: cross-purpose-evaluation
+version: "1.0"
+
+baselines:
+  checkpoint_5: d19110538a1da7299b2ae5d58545ba3ec3ce9d0a
+  checkpoint_6a: c57f4233e130d7fd53a795346df88cc83ffc690f
+  checkpoint_6b: d87023353c919677637986c6d0e3b8c1be4a96f3
+
+assessment_categories:
+  demonstrated_within_evaluated_scope: The criterion is met by freshly executed evidence in the evaluated scenarios; broader applicability is not claimed.
+  partially_demonstrated: Part of the criterion is met by freshly executed evidence; another part is not, rests on inspection only, or depends on skipped evidence.
+  not_demonstrated: Not met, or assessed by inspection or reasoning only; no executed evidence demonstrates it.
+  not_evaluated: Outside what this evaluation can observe (e.g. real organisations, practitioners).
+  failed: Executed evidence contradicts the expected outcome, or the evidence could not be found.
+
+model:
+  file: ArchiSurance.archimate
+  sha256: 91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c
+
+# --- 7. Current-version regression -------------------------------------------------
+regression:
+  exp-01: {checks: 17, exit_code: 0, matches_committed: true}
+  exp-02: {checks: 23, exit_code: 0, matches_committed: true}
+  exp-03: {checks: 121, exit_code: 0, matches_committed: true}
+  exp-04: {checks: 46, exit_code: 0, matches_committed: true,
+           # written only when Archi is passed to the runner
+           optional_committed_outputs: [corrected/corrected-archi-verification.json]}
+  exp-05:
+    historical:   # the Checkpoint 6A record, committed and preserved
+      checks_met: 28
+      checks_total: 28
+    current:      # version-aware: the interpreter was implemented in 6B
+      exit_code: 1
+      checks_met: 27
+      checks_total: 28
+      unmet_checks: ["process-performance: dispatch status"]
+      unmet_expected_observed: [not_implemented, missing_runtime_input]
+      byte_identical_outputs: [experiment-manifest.json, process-performance-dto-skeleton.json,
+                               process-performance-selected-scope.json,
+                               service-exposure-dto-skeleton.json,
+                               service-exposure-selected-scope.json]
+      differing_outputs: [construction-evaluation.json, cross-purpose-construction-comparison.json,
+                          cross-purpose-construction-comparison.md]
+      dispatch_status: missing_runtime_input
+      dispatch_interpreter: process_performance      # declared; no fallback
+      dispatch_records: 0
+      registry_entry_implemented: true
+      mechanisms_changed_since_6a_record: [construction/constructor.py, interpreters/registry.py]
+  exp-06:
+    checks: 58
+    exit_code: 0
+    differing_outputs: [experiment-manifest.json]
+    # git state of the run, and the fingerprints of files changed by 6C safeguards
+    manifest_fields_allowed_to_differ: [construction_implementation.git_commit,
+                                        construction_implementation.construction_sources_modified_since_commit]
+    sources_changed_in_6c: [interpreters/process_performance.py, runtime/lifecycle.py]
+    committed_manifest_git_commit: c57f4233e130d7fd53a795346df88cc83ffc690f
+    # Independent count from the raw main fixture: distinct
+    # (source_id, process_definition_key, process_execution_id):
+    # investigate 001-004 (4), validate 001-002 (2), capture-information 001 (1), pay 001 (1).
+    execution_count_from_raw_fixture: 8
+    lines_in_main_fixture: 17
+    distinct_event_payloads: 16
+    original_specified_execution_count: 9
+    correction_note_present_in_spec: true
+
+  # Checkpoint 5 additional-anchor demonstration (output/evaluation/additional-anchor/).
+  # Corrected after the first 6C execution (disclosed deviation): the original
+  # expectation was a byte-identical result. The record embeds the source
+  # fingerprints of the mechanisms it used, and four of them were extended in
+  # WP2; every other field must be identical, and the new fingerprints must
+  # match the sources.
+  additional_anchor:
+    original_expectation: byte_identical
+    fingerprints_allowed_to_differ: [construction/constructor.py, construction/profile.py,
+                                     experiments/conditions.py, runtime/evidence.py]
+
+# --- 8. Cross-purpose construction -------------------------------------------------
+construction:
+  service-exposure:
+    profile: [service_exposure, "1.1"]
+    anchor: {id: id-46909, type: ApplicationService, name: Claims Administration}
+    scope: {elements: 8, relationships: 9}
+    relationship_types: [CompositionRelationship, RealizationRelationship, ServingRelationship]
+    traversal_rules: [TR1, TR2, TR3, TR4, TR5]
+    contexts: [directly_served_processes, realizing_components]
+    operational_type: ServiceInstance
+    applicability: anchor
+    requirement_targets: [id-46909]
+    attributes: {health_status: unspecified}       # kinds were introduced in 6A; not declared here
+    information_gaps: 3
+    interpreter: service_health
+  process-performance:
+    profile: [process_performance, "1.0"]
+    anchor: {id: id-46608, type: BusinessProcess, name: Handle Claim}
+    scope: {elements: 6, relationships: 5}
+    relationship_types: [CompositionRelationship]
+    traversal_rules: [PP1]
+    contexts: [constituent_processes]
+    operational_type: ProcessExecution
+    applicability: context:constituent_processes
+    requirement_targets: [id-46294, id-46627, id-46641, id-46643, id-46659]
+    attributes: {process_execution_id: identity, started_at: observed, completed_at: observed,
+                 execution_status: derived, duration_seconds: derived}
+    information_gaps: 9
+    interpreter: process_performance
+  shared_elements:
+    id-46627: {name: Investigate, service_exposure: {context: directly_served_processes, relationship: id-46934, operational_requirement: false, exposure_target_in_exp01_reference: true},
+               process_performance: {context: constituent_processes, relationship: id-46626, operational_requirement: ProcessExecution}}
+    id-46643: {name: Notify Additional Stakeholders, service_exposure: {context: directly_served_processes, relationship: id-46986, operational_requirement: false, exposure_target_in_exp01_reference: true},
+               process_performance: {context: constituent_processes, relationship: id-46642, operational_requirement: ProcessExecution}}
+    id-46659: {name: Validate, service_exposure: {context: directly_served_processes, relationship: id-46975, operational_requirement: false, exposure_target_in_exp01_reference: true},
+               process_performance: {context: constituent_processes, relationship: id-46658, operational_requirement: ProcessExecution}}
+  # Handle Claim: parent context (TR3 include_parent_only) in one, anchor in the other.
+  id-46608_in_both_scopes: true
+  model_unchanged: true
+
+# --- 9. Cross-purpose operationalisation --------------------------------------------
+operationalisation_paths:
+  service_exposure_reproduces_exp01_reference_interpretations: true
+  # Shared implementation objects observed at run time in both runtimes.
+  shared_classes: {store: EvidenceStore}
+  purpose_specific_classes:
+    service-exposure: {validator: BindingValidator, runtime: ServiceInstanceRuntime, assessor: ServiceInstanceAssessor}
+    process-performance: {validator: LifecycleValidator, runtime: ProcessExecutionRuntime, assessor: ProcessExecutionAssessor}
+  dispatch:
+    service-exposure: {interpreter: service_health, status: completed}
+    process-performance: {interpreter: process_performance, status: completed}
+  multiple_entity_types_refused: true
+  # The corrective feedback runners keep their previous execution path.
+  feedback_runners_not_using_shared_orchestration: [run_feedback_experiment.py, run_proposal_experiment.py,
+                                                    run_feedback_loop_experiment.py, experiments/feedback_loop.py]
+
+# --- 10. Process performance results (main scenario, as of 2026-10-30T18:00Z) ------
+process_performance:
+  as_of: "2026-10-30T18:00:00Z"
+  executions:
+    # [definition key, execution id, process ea id, duration s or null, lifecycle]
+    - [investigate, execution-001, id-46627, 2700, complete]
+    - [investigate, execution-002, id-46627, 3600, complete]
+    - [investigate, execution-003, id-46627, 5400, complete]
+    - [investigate, execution-004, id-46627, null, incomplete]
+    - [validate, execution-001, id-46659, 1200, complete]
+    - [validate, execution-002, id-46659, 2400, complete]
+    - [capture-information, execution-001, id-46641, 600, complete]
+    - [pay, execution-001, id-46294, 1200, complete]
+  summaries:
+    # completed, incomplete, mean s, threshold s, threshold source, exceeding, denominator
+    id-46627: [3, 1, 3900, 3600, default, 1, 3]
+    id-46659: [2, 0, 1800, 1800, process_specific, 1, 2]
+    id-46641: [1, 0, 600, 3600, default, 0, 1]
+    id-46294: [1, 0, 1200, 3600, default, 0, 1]
+    id-46643: [0, 0, null, 3600, default, null, 0]
+  at_threshold_not_exceeding: [investigate, execution-002]
+  no_data_process: {id: id-46643, coverage: no_observed_executions, duration: insufficient_data}
+
+# --- 11. Controlled performance policy variation -----------------------------------
+policy_variation:
+  base_policy: performance_policies/process-performance-thresholds.yml
+  varied_process: id-46627
+  investigate_durations: [2700, 3600, 5400]
+  conditions:
+    A: {investigate_threshold: 1800, exceeding: 3, denominator: 3}
+    B: {investigate_threshold: 3600, exceeding: 1, denominator: 3}
+    C: {investigate_threshold: 5400, exceeding: 0, denominator: 3}
+  investigate_mean_seconds: 3900
+  # Other processes keep the base policy's thresholds (the override is process-specific).
+  other_processes_unchanged: {id-46659: "1/2", id-46641: "0/1", id-46294: "0/1", id-46643: null}
+
+# --- 12. Operationalisation assessment ---------------------------------------------
+operationalisation_assessment:
+  scenarios:
+    no-binding:
+      gaps: all_unresolved_not_configured
+      coverage: all_unresolved_not_configured
+      interpretation: not_performed
+    invalid-binding:          # experiments/fixtures/process-lifecycle-invalid-binding.yml
+      gaps: all_unresolved_binding_not_validated
+      coverage: all_unresolved_binding_not_validated
+      interpretation: not_performed
+      binding_error_contains: "not reviewed: ['map-investigate']"
+    valid-binding-no-observations:
+      gaps: all_configured_validated_no_evidence_observed
+      coverage: all_configured_validated_no_evidence_observed
+      interpretation: {status: completed, investigate: [0, null]}   # [known executions, mean]
+    start-only:
+      gaps: {GAP01: configured_validated_no_evidence_observed, GAP02: configured_validated_no_evidence_observed,
+             GAP03: supported_by_observed_evidence, GAP04: configured_validated_no_evidence_observed,
+             GAP05: configured_validated_no_evidence_observed, GAP06: supported_by_observed_evidence,
+             GAP07: supported_by_observed_evidence, GAP08: configured_validated_no_evidence_observed,
+             GAP09: evidence_insufficient}
+      coverage: {id-46294: configured_validated_no_evidence_observed, id-46627: configured_validated_no_evidence_observed,
+                 id-46641: supported_by_observed_evidence, id-46643: configured_validated_no_evidence_observed,
+                 id-46659: configured_validated_no_evidence_observed}
+      interpretation: {status: completed, investigate: [0, null]}
+    correlated-lifecycle:      # the main scenario
+      gaps: {GAP01: supported_by_observed_evidence, GAP02: supported_by_observed_evidence,
+             GAP03: supported_by_observed_evidence, GAP04: configured_validated_no_evidence_observed,
+             GAP05: supported_by_observed_evidence, GAP06: supported_by_observed_evidence,
+             GAP07: supported_by_observed_evidence, GAP08: supported_by_observed_evidence,
+             GAP09: supported_by_observed_evidence}
+      coverage: {id-46294: supported_by_observed_evidence, id-46627: supported_by_observed_evidence,
+                 id-46641: supported_by_observed_evidence, id-46643: configured_validated_no_evidence_observed,
+                 id-46659: supported_by_observed_evidence}
+      interpretation: {status: completed, investigate: [4, 3900]}
+    completion-without-start:  # temporal fixture at 10:45: only tl-001 (completion of ooo-001) is known
+      gaps: {GAP01: configured_validated_no_evidence_observed, GAP02: supported_by_observed_evidence,
+             GAP03: configured_validated_no_evidence_observed, GAP04: configured_validated_no_evidence_observed,
+             GAP05: configured_validated_no_evidence_observed, GAP06: supported_by_observed_evidence,
+             GAP07: configured_validated_no_evidence_observed, GAP08: supported_by_observed_evidence,
+             GAP09: evidence_insufficient}
+      coverage: {id-46627: supported_by_observed_evidence}
+      derived_values_established: {id-46627: {execution_status: 0, duration_seconds: 0}}
+      interpretation: {status: completed, investigate: [1, null]}
+    conflicting-lifecycle:     # negative-control events nc-001..nc-008 only (three disputed executions)
+      gaps: {GAP01: configured_validated_no_evidence_observed, GAP02: supported_by_observed_evidence,
+             GAP03: configured_validated_no_evidence_observed, GAP04: configured_validated_no_evidence_observed,
+             GAP05: configured_validated_no_evidence_observed, GAP06: supported_by_observed_evidence,
+             GAP07: supported_by_observed_evidence, GAP08: supported_by_observed_evidence,
+             GAP09: evidence_conflicting}
+      coverage: {id-46627: supported_by_observed_evidence}
+      derived_values_established: {id-46627: {execution_status: 0, duration_seconds: 0}}
+      interpretation: {status: completed, investigate: [3, null], investigate_disputed: 3}
+    mapped-process-without-observations:   # Notify in the main scenario
+      gaps: {GAP04: configured_validated_no_evidence_observed}
+      coverage: {id-46643: configured_validated_no_evidence_observed}
+      mapping_valid: true
+    service-health-monitoring:   # exp-01 reference observations, service exposure DTO
+      gaps: {GAP01: supported_by_observed_evidence, GAP02: supported_by_observed_evidence,
+             GAP03: supported_by_observed_evidence}
+      coverage: {id-46909: supported_by_observed_evidence}
+      interpretation: {status: completed}
+  requirement_counts:
+    correlated-lifecycle:
+      original_construction_gaps: 9
+      additional_operational_coverage_criteria: 5
+      total_assessed_records: 14
+      records_with_validated_binding: 14
+      records_with_relevant_observed_evidence: 12
+      records_configured_without_evidence: 2
+      records_unresolved: 0
+    start-only:
+      total_assessed_records: 14
+      records_with_relevant_observed_evidence: 4
+      records_with_insufficient_evidence: 1
+      records_configured_without_evidence: 9
+  skeleton_unchanged_in_every_scenario: true
+
+# --- 13. Semantic traceability -------------------------------------------------------
+traceability:
+  service_exposure_feedback:
+    # Checkpoint 5 evaluation, unchanged, on a fresh exp-04 run.
+    all_checks_pass: true
+    negative_controls: [wrong-interpretation, evidence-of-another-subject,
+                        mismatched-model-fingerprint, review-of-other-proposal-version,
+                        missing-artefact, altered-artefact]
+    negative_controls_all_detected: true
+  process_performance:
+    exp06_semantic_checks: 103
+    exp06_semantic_failures: 0
+    provenance_checks_all_pass: true
+    negative_controls:
+      # name: [detected by the evaluation, rejected by the interpreter when supplied as input]
+      start-evidence-of-another-execution: [true, not_an_interpreter_input]
+      completion-evidence-of-another-process: [true, not_an_interpreter_input]
+      duration-inconsistent-with-timestamps: [true, false]
+      threshold-inconsistent-with-policy: [true, not_an_interpreter_input]
+      aggregate-includes-incomplete-execution: [true, not_an_interpreter_input]
+      interpretation-at-wrong-assessment-time: [true, true]
+      interpretation-of-wrong-construction: [true, true]
+
+# --- 14 / 6.3. Historical replay -----------------------------------------------------
+replay:
+  # For each as_of: evidence restricted to what was known at as_of vs all evidence.
+  main: ["2026-10-30T08:35:00Z", "2026-10-30T10:30:00Z", "2026-10-30T12:00:00Z", "2026-10-30T18:00:00Z"]
+  temporal: ["2026-10-31T10:45:00Z", "2026-10-31T11:30:00Z", "2026-10-31T13:30:00Z",
+             "2026-10-31T14:30:00Z", "2026-10-31T21:00:00Z"]
+  analytical_conclusions_equal: true
+  # Corrected after the first execution (disclosed deviation). The original
+  # expectation assumed metadata differs wherever later evidence exists (every
+  # time but the last of each fixture). Retrospective metadata
+  # (evidence_known_after_as_of) is attached only to executions that already
+  # exist at as_of; at 11:30 and 14:30 on 2026-10-31 the later evidence
+  # concerns executions not yet known (late-conflict-001 starts at 12:00,
+  # future-001 is effective at 20:00), so nothing differs there.
+  retrospective_metadata_differs_at_original_expectation: ["2026-10-30T08:35:00Z", "2026-10-30T10:30:00Z",
+                                      "2026-10-30T12:00:00Z", "2026-10-31T10:45:00Z", "2026-10-31T11:30:00Z",
+                                      "2026-10-31T13:30:00Z", "2026-10-31T14:30:00Z"]
+  retrospective_metadata_differs_at: ["2026-10-30T08:35:00Z", "2026-10-30T10:30:00Z", "2026-10-30T12:00:00Z",
+                                      "2026-10-31T10:45:00Z", "2026-10-31T13:30:00Z"]
+
+# --- 6. Safeguards -----------------------------------------------------------------
+safeguards:
+  interpretation_time:
+    later_representation_rejected: true
+    accepted_by_6b_interpreter: true
+  duplicate_executions:
+    # main executions supplied twice
+    current: {investigate_known: 4, investigate_denominator: 3, investigate_mean: 3900}
+    pre_6c: {investigate_known: 8, investigate_denominator: 6, investigate_mean: 3900}
+    conflicting_rejected: true
+    conflicting_accepted_by_6b_interpreter: true
+  identity_classification:
+    nc-017: null
+    nc-018: unresolved_identity_no_mapping
+    nc-019: ambiguous_identity
+    nc-020: mapped_target_outside_selected_scope
+    nc-021: in_scope_target_without_operational_requirement
+    nc-022: null
+    nc-023: null
+    nc-024: null
+  redelivery:
+    # pe-002 redelivered with a later ingestion_time, everything else identical
+    store_conflicts: 1
+    investigate_execution_001_lifecycle: disputed
+    investigate_complete: 2
+    investigate_mean_seconds: 4500
+
+# --- 15. Reuse and extensibility --------------------------------------------------
+# Classification relative to the Checkpoint 5 commit:
+#   reused_unchanged                 same bytes as Checkpoint 5
+#   extended_through_configuration   unchanged code; new configuration files only
+#   extended_reusable_implementation modified code, purpose-independent extension
+#   newly_implemented_shared         new code used by both purposes
+#   newly_implemented_purpose_specific  new code used by one purpose
+#   not_applicable                   not used by process performance
+reuse:
+  components:
+    EA loader:
+      files: [archimate/archi_file.py, archimate/model.py]
+      classification: reused_unchanged
+      used_by: [service-exposure, process-performance]
+    Traversal engine:
+      files: [selection/traversal.py, selection/rules.py]
+      classification: reused_unchanged
+      configuration: [traversal-rules.yml, traversal-rules-process-performance.yml]
+      used_by: [service-exposure, process-performance]
+    Scope builder:
+      files: [selection/scope_file.py]
+      classification: reused_unchanged
+      used_by: [service-exposure, process-performance]
+    Purpose profile schema:
+      files: [construction/profile.py]
+      classification: extended_reusable_implementation
+      note: Context-based applicability (context:<name>) and attribute semantics (kind, unit, required, derived_from) added; backward compatible.
+      configuration: [purpose_profiles/service_exposure.yml, purpose_profiles/process_performance.yml]
+      used_by: [service-exposure, process-performance]
+    DTO constructor:
+      files: [construction/constructor.py]
+      classification: extended_reusable_implementation
+      note: One requirement or gap per resolved context element, applies_via provenance, duplicate-applicability safeguard, implementation provenance.
+      used_by: [service-exposure, process-performance]
+    Operational entity applicability:
+      files: [construction/profile.py, construction/constructor.py]
+      classification: extended_reusable_implementation
+      note: Anchor applicability (Checkpoint 5) plus context applicability (6A).
+      used_by: [service-exposure, process-performance]
+    Attribute specifications:
+      files: [construction/profile.py]
+      classification: extended_reusable_implementation
+      note: Observed, derived and identity kinds are declared in the profile; derivation rules live in the purpose-specific runtime.
+      used_by: [service-exposure, process-performance]
+    Shared construction entry point:
+      files: [experiments/conditions.py]
+      classification: extended_reusable_implementation
+      note: construct_condition extracted from run_condition; run_condition dispatches through the registry.
+      used_by: [service-exposure, process-performance]
+    Binding validation helpers:
+      files: [runtime/validator.py]
+      classification: reused_unchanged
+      note: check_same_model and REVIEWED_STATUSES reused by the lifecycle validator; BindingValidator itself is service-health specific.
+      used_by: [service-exposure, process-performance]
+    Evidence store:
+      files: [runtime/evidence.py]
+      classification: extended_reusable_implementation
+      note: One evidence-kind entry added for (process_monitoring, process_lifecycle); store, duplicate and conflict logic unchanged.
+      used_by: [service-exposure, process-performance]
+    Evidence conflict assessment and temporal filtering:
+      files: [runtime/evidence_assessment.py]
+      classification: reused_unchanged
+      used_by: [service-exposure, process-performance]
+    Identity resolution:
+      files: [runtime/identity.py]
+      classification: reused_unchanged
+      used_by: [process-performance]
+      note: Used by the lifecycle binding and by corrective feedback (dependency conformance), not by the service health path, which binds a single identity.
+    Runtime orchestration:
+      files: [runtime/orchestration.py]
+      classification: newly_implemented_shared
+      note: Shared steps; steps 2-5 delegate to one runtime per operational entity type.
+      used_by: [service-exposure, process-performance]
+    Interpreter registry:
+      files: [interpreters/registry.py]
+      classification: newly_implemented_shared
+      used_by: [service-exposure, process-performance]
+    Operationalisation assessment:
+      files: [runtime/operationalisation.py]
+      classification: newly_implemented_shared
+      note: Shared representation and summary; purpose-specific assessor rules.
+      used_by: [service-exposure, process-performance]
+    Service health runtime:
+      files: [ingest_events.py, runtime/binding.py, runtime/service_instance.py, runtime/state.py]
+      classification: reused_unchanged
+      used_by: [service-exposure]
+    Lifecycle contract and binding:
+      files: [runtime/lifecycle.py]
+      classification: newly_implemented_purpose_specific
+      configuration: [bindings/process-lifecycle.yml]
+      used_by: [process-performance]
+    Process execution runtime:
+      files: [runtime/process_execution.py]
+      classification: newly_implemented_purpose_specific
+      used_by: [process-performance]
+    Service health interpreter:
+      files: [interpreters/service_health.py]
+      classification: reused_unchanged
+      used_by: [service-exposure]
+    Process performance interpreter:
+      files: [interpreters/process_performance.py]
+      classification: newly_implemented_purpose_specific
+      used_by: [process-performance]
+    Performance policy:
+      files: [interpreters/performance_policy.py]
+      classification: newly_implemented_purpose_specific
+      configuration: [performance_policies/process-performance-thresholds.yml]
+      used_by: [process-performance]
+    Corrective architectural feedback:
+      files: [interpreters/dependency_conformance.py, runtime/invocation.py, feedback/config.py, feedback/eligibility.py,
+              feedback/proposals.py, feedback/proposal_validation.py, feedback/review.py, feedback/application.py,
+              archimate/model_update.py]
+      classification: not_applicable
+      note: Reused unchanged for service exposure (exp-02 to exp-04); not implemented for process performance. runtime/invocation.py also supplies the not-relevant error reused by the lifecycle binding.
+      used_by: [service-exposure-feedback]
+
+# --- 16. Requirements --------------------------------------------------------------
+requirements:
+  REQ1:
+    title: Systematic and repeatable construction
+    cp5_assessment: demonstrated_within_evaluated_scope
+    assessment: demonstrated_within_evaluated_scope
+    rationale: Two purpose configurations with different anchors, traversal rules, contexts, operational entities and attribute kinds are constructed from the same EA model by the same construction step, deterministically. Requirement-specific operationalisation status is now assessed separately from the construction-time skeleton. Reconstruction from a corrected model is shown for service exposure only, and scope adequacy is not evaluated.
+    criteria:
+      - id: REQ1.1
+        question: Are scope and digital model derived from explicit specifications rather than manual selection?
+        criterion: Purpose profile, anchor and traversal rules alone determine the selected scope, operational requirements and attribute schemas, for both purposes.
+        evidence: [{cp5_scenario: A1}, {cp5_scenario: A8}, {checks_prefix: "construction."}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Two purpose profiles and two rule sets on one model; four element types can be loaded into a scope.
+      - id: REQ1.2
+        question: Does the derived representation follow changes in architectural knowledge and scoping configuration?
+        criterion: Removing a relationship or restricting the rules changes scope, served processes and findings as specified.
+        evidence: [{cp5_scenario: A2}, {cp5_scenario: A3}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Two controlled variations of one model, service exposure only.
+      - id: REQ1.3
+        question: Can the representation be reconstructed from an updated EA model without manual patching?
+        criterion: The unchanged method re-derives scope and skeleton from the corrected model.
+        evidence: [{cp5_scenario: A4}, {cp5_scenario: F3}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: One update of one relationship, service exposure only; the process performance DTO was not reconstructed from a modified model.
+      - id: REQ1.4
+        question: Is construction deterministic under equivalent inputs?
+        criterion: Repeated runs give byte-identical scope and skeleton files for both purposes.
+        evidence: [{cp5_scenario: A5}, {checks_prefix: "reproducibility.construction"}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: One environment; no cross-platform reproduction.
+      - id: REQ1.5
+        question: Are unsatisfied construction requirements identified, and is their operational status distinguished from the construction-time record?
+        criterion: Missing context and unbound requirements become information gaps; a separate assessment records, per gap and per operational requirement, binding configuration, binding validation and requirement-specific evidence, without modifying the skeleton.
+        evidence: [{cp5_scenario: A6}, {checks_prefix: "operationalisation_assessment."}]
+        cp5_assessment: partially_demonstrated
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Assessment rules are written per gap kind for two operational entity types; gaps are deliberately never closed in the skeleton; evidence relevance rules are design decisions, not validated against practice.
+      - id: REQ1.6
+        question: Is the selected scope adequate or optimal for the purpose?
+        criterion: Practitioner or analytical assessment of scope adequacy.
+        evidence: []
+        cp5_assessment: not_evaluated
+        assessment: not_evaluated
+        limitations: Correct execution of traversal rules is not evidence of adequate or optimal scoping.
+      - id: REQ1.7
+        question: Does construction support distinct purposes from the same EA model?
+        criterion: Two purposes yield different scopes, operational entity types, applicability (anchor vs context), observed/derived attribute schemas, gaps and capabilities, with architectural and configuration provenance, and the EA model is unchanged.
+        evidence: [{checks_prefix: "construction."}, {checks_prefix: "regression.exp-05."}, {historical: output/experiments/exp-05-process-performance-construction/construction-evaluation.json}]
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Purpose and anchor change together, so the effect of purpose alone is not isolated; two purposes only.
+  REQ2:
+    title: Operational integration and interpretation
+    cp5_assessment: demonstrated_within_evaluated_scope
+    assessment: demonstrated_within_evaluated_scope
+    rationale: State, interaction and lifecycle observations are integrated through validated bindings; lifecycle observations are correlated into executions with derived attributes; individual and aggregate interpretations follow explicit policies; both operational purposes run through one orchestration; readiness, evidence and analytical coverage are distinguished. All observations are synthetic; live operation and usefulness are not evaluated.
+    criteria:
+      - id: REQ2.1
+        question: Are operational observations integrated only through validated bindings?
+        criterion: Bindings are checked against scope and skeleton; invalid observations are rejected with reasons; an invalid binding yields no validation or readiness claim.
+        evidence: [{cp5_scenario: B1}, {cp5_scenario: B8}, {cp5_scenario: B9}, {check: "operationalisation_assessment.invalid-binding.gaps"}, {check: "operationalisation_assessment.invalid-binding.interpretation"}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Three event contracts (status transition, interaction, lifecycle); one source per binding.
+      - id: REQ2.2
+        question: Are observations, representations and interpretations kept distinct and temporally consistent?
+        criterion: Late knowledge affects only later views; an interpretation is produced only from representations established at its assessment time; later-known evidence does not change historical conclusions.
+        evidence: [{cp5_scenario: B1}, {cp5_scenario: B3}, {cp5_scenario: B4}, {cp5_scenario: B7}, {checks_prefix: "replay."}, {checks_prefix: "safeguards.interpretation_time"}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Knowledge time is source-reported; retrospective metadata and record identifiers legitimately change when later evidence is added.
+      - id: REQ2.3
+        question: Are duplicate, conflicting and insufficient evidence handled explicitly?
+        criterion: Duplicates count once at registration and at the interpreter boundary; conflicts are flagged; insufficient evidence draws no conclusion.
+        evidence: [{cp5_scenario: B5}, {cp5_scenario: B6}, {cp5_scenario: C5}, {checks_prefix: "safeguards.duplicate"}, {check: "operationalisation_assessment.conflicting-lifecycle.interpretation"}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Conflicts are detected, never resolved; a redelivery with changed ingestion metadata is treated as a conflict (documented limitation).
+      - id: REQ2.4
+        question: Are operational identities resolved explicitly, including failures?
+        criterion: Reviewed mappings resolve identities; unresolved, ambiguous, out-of-scope and not-applicable identities are distinguished.
+        evidence: [{cp5_scenario: B10}, {cp5_scenario: C6}, {checks_prefix: "safeguards.identity_classification"}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Mappings are configured by hand; "outside the selected scope" does not assert existence in the complete model.
+      - id: REQ2.5
+        question: Do interpretations place observations in architectural context without overclaiming?
+        criterion: Exposure is potential, not disruption; performance findings compare durations with configured thresholds and claim no causes; absence of observations is not reported as absence of executions.
+        evidence: [{cp5_scenario: B2}, {cp5_scenario: B12}, {cp5_scenario: C1}, {cp5_scenario: C2}, {cp5_scenario: C3}, {cp5_scenario: B11}, {checks_prefix: "process_performance."}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Three interpreters with fixed semantics; thresholds are illustrative.
+      - id: REQ2.6
+        question: Does the DTO operate continuously on real operational data?
+        criterion: Live or real-world operational integration.
+        evidence: []
+        cp5_assessment: not_evaluated
+        assessment: not_evaluated
+        limitations: Synthetic logs replayed at fixed analytical times.
+      - id: REQ2.7
+        question: Are the interpretations meaningful to practitioners?
+        criterion: Practitioner assessment of interpretations.
+        evidence: []
+        cp5_assessment: not_evaluated
+        assessment: not_evaluated
+        limitations: No practitioner involvement.
+      - id: REQ2.8
+        question: Can operational entities with observed and derived attributes be established from correlated observations?
+        criterion: Start and completion observations of the same execution are correlated; status and duration are derived from event times; incomplete, unresolved, inconsistent and disputed lifecycles yield no duration.
+        evidence: [{checks_prefix: "process_performance."}, {checks_prefix: "regression.exp-06."}, {checks_prefix: "operationalisation_assessment.completion-without-start"}]
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Source-local execution identity; no cross-source or case-level correlation.
+      - id: REQ2.9
+        question: Do both purposes run through a shared operationalisation path?
+        criterion: Both DTOs are operationalised through the same orchestration entry points and declared interpreters; the established service health interpretations are reproduced.
+        evidence: [{checks_prefix: "operationalisation_paths."}]
+        assessment: demonstrated_within_evaluated_scope
+        limitations: One operational entity type per skeleton; steps 2-5 delegate to purpose-specific runtimes; the corrective feedback pipeline is not routed through it.
+      - id: REQ2.10
+        question: Is operational readiness distinguished from evidence and analytical coverage?
+        criterion: Configured, validated, evidenced and analytically covered states are reported separately across the nine assessment scenarios.
+        evidence: [{checks_prefix: "operationalisation_assessment."}]
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Synthetic scenarios; requirement-relevance rules are design decisions.
+  REQ3:
+    title: Architectural feedback
+    cp5_assessment: demonstrated_within_evaluated_scope
+    assessment: demonstrated_within_evaluated_scope
+    rationale: The Checkpoint 5 feedback evaluation is reproduced unchanged against the current version for the service exposure purpose and the one supported corrective operation. Feedback is not implemented for process performance, so no cross-purpose feedback reuse is claimed.
+    criteria:
+      - id: REQ3.1
+        question: Can operational evidence reveal potential architectural omissions and distinguish them from scoping omissions?
+        criterion: Identical evidence is classified documented, potentially missing or outside the selected scope according to the architecture.
+        evidence: [{cp5_scenario: C1}, {cp5_scenario: C2}, {cp5_scenario: C3}, {cp5_scenario: C4}, {cp5_scenario: C7}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: One semantic rule and two alternative patterns; service exposure only.
+      - id: REQ3.2
+        question: Are proposals generated only when the evidence and architecture justify one?
+        criterion: Eligibility withholds proposals for documented, out-of-scope, disputed, insufficient and alternatively represented cases.
+        evidence: [{cp5_scenario: D1}, {cp5_scenario: D2}, {cp5_scenario: D3}, {cp5_scenario: D4}, {cp5_scenario: D5}, {cp5_scenario: D6}, {cp5_scenario: D7}, {cp5_scenario: D10}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: The evidence threshold is a design choice.
+      - id: REQ3.3
+        question: Is a proposal revalidated when its context changes?
+        criterion: Validation distinguishes invalid content from stale context.
+        evidence: [{cp5_scenario: D8}, {cp5_scenario: D9}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Structural, evidential and provenance checks only.
+      - id: REQ3.4
+        question: Is architectural modification human-mediated?
+        criterion: Only an explicit review decision for the exact proposal content authorises application.
+        evidence: [{cp5_scenario: E1}, {cp5_scenario: E2}, {cp5_scenario: E3}, {cp5_scenario: E4}, {cp5_scenario: E5}]
+        cp5_assessment: partially_demonstrated
+        assessment: partially_demonstrated
+        limitations: The review is simulated; reviewer authenticity is not established.
+      - id: REQ3.5
+        question: Is an accepted change applied safely?
+        criterion: Application-time revalidation refuses stale, invalid, unsupported, duplicate and corrupt cases.
+        evidence: [{cp5_scenario: E6}, {cp5_scenario: E7}, {cp5_scenario: E8}, {cp5_scenario: E9}, {cp5_scenario: E10}, {cp5_scenario: E11}, {cp5_scenario: E12}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: One supported operation; no concurrency control.
+      - id: REQ3.6
+        question: Does the feedback close the loop?
+        criterion: The new model version is reconstructed into a DTO whose coverage is restored under unchanged evidence.
+        evidence: [{cp5_scenario: F1}, {cp5_scenario: F2}, {cp5_scenario: F4}, {cp5_scenario: F5}, {cp5_scenario: F6}, {cp5_scenario: F7}, {cp5_scenario: F8}, {cp5_scenario: F9}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Controlled counterfactual replay.
+      - id: REQ3.7
+        question: Do practitioners accept the feedback, and does it improve the organisation?
+        criterion: Practitioner acceptance and organisational effect.
+        evidence: []
+        cp5_assessment: not_evaluated
+        assessment: not_evaluated
+        limitations: Simulated review; fictional organisation.
+      - id: REQ3.8
+        question: Is architectural feedback reused across purposes?
+        criterion: Process performance evidence informs architectural feedback through the same feedback mechanisms.
+        evidence: []
+        assessment: not_demonstrated
+        limitations: Not implemented for process performance; the feedback pipeline is specific to invocation evidence and ServingRelationship additions.
+  REQ4:
+    title: Traceability
+    cp5_assessment: demonstrated_within_evaluated_scope
+    assessment: demonstrated_within_evaluated_scope
+    rationale: The feedback chain and the process performance interpretation chain are checked at presence, resolution, semantic consistency and reconstructability levels, with forged negative controls for both. Withheld, refused and disputed cases are retained with reasons but not traced end to end.
+    criteria:
+      - id: REQ4.1
+        question: Can the applied relationship be traced back to the evidence that motivated it?
+        criterion: Backward chain resolves and is consistent down to undisputed evidence.
+        evidence: [{cp5_scenario: F10}, {check: "traceability.service_exposure_feedback.chain"}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: The main feedback scenario only.
+      - id: REQ4.2
+        question: Can the applied change be traced forward to the restored interpretations?
+        criterion: Forward chain resolves and is consistent from the corrected model to updated eligibility.
+        evidence: [{cp5_scenario: F10}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: The main feedback scenario only.
+      - id: REQ4.3
+        question: Are inconsistent references detected, not merely accepted because an identifier exists?
+        criterion: Forged references with recomputed identifiers are detected by semantic consistency checks, in both chains.
+        evidence: [{check: "traceability.service_exposure_feedback.negative_controls"}, {checks_prefix: "traceability.process_performance.negative_control."}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Thirteen designed controls (six feedback, seven process performance); not an exhaustive adversarial evaluation.
+      - id: REQ4.4
+        question: Can the referenced decisions be reproduced from their inputs?
+        criterion: Feedback decisions, scopes, skeletons and interpretations are re-derived identically; durations are recomputed from event times.
+        evidence: [{cp5_scenario: A4}, {cp5_scenario: F10}, {check: "traceability.process_performance.semantic_checks"}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Reproduced in the same environment.
+      - id: REQ4.5
+        question: Is traceability ensured across every prototype operation?
+        criterion: End-to-end tracing of withheld proposals, refused applications, disputed executions and other purposes.
+        evidence: [{cp5_scenario: D10}, {cp5_scenario: E12}, {check: "traceability.process_performance.semantic_checks"}]
+        cp5_assessment: partially_demonstrated
+        assessment: partially_demonstrated
+        limitations: Both purposes are now traced, but withheld, refused, rejected and disputed cases are retained with reasons and references, not traced end to end; excluded executions are only checked to be retained and not to contribute.
+      - id: REQ4.6
+        question: Can a process performance interpretation be traced from the architectural process to the aggregate result?
+        criterion: BusinessProcess, context, specification, binding, observations, execution, lifecycle, attributes, duration, policy, finding and aggregate are semantically consistent.
+        evidence: [{check: "traceability.process_performance.semantic_checks"}, {check: "traceability.process_performance.provenance"}]
+        assessment: demonstrated_within_evaluated_scope
+        limitations: The main scenario's complete executions; one policy.
+  REQ5:
+    title: Configurability, reuse and extensibility
+    cp5_assessment: partially_demonstrated
+    assessment: partially_demonstrated
+    rationale: Cross-purpose reuse is now demonstrated within the evaluated scope - the construction mechanisms, evidence management, temporal and conflict assessment, identity resolution, registry, orchestration and assessment structure serve two distinct purposes, and analytical policy varies independently of operational facts. Extension to a new purpose required new purpose-specific runtime, binding and interpreter code, other observation types and feedback operations are not generally extensible by configuration, and reuse across organisations is not evaluated. The requirement as described in Checkpoint 5 includes these, so it remains partially demonstrated.
+    criteria:
+      - id: REQ5.1
+        question: Are reusable mechanisms separated from purpose- and organisation-specific specifications?
+        criterion: Component-level assessment from source comparison with Checkpoint 5, actual invocation paths and configuration contents.
+        evidence: [{checks_prefix: "reuse.component."}, {checks_prefix: "reuse.invocation."}]
+        cp5_assessment: partially_demonstrated
+        assessment: partially_demonstrated
+        limitations: Separation is shown across two purposes in one organisation; interpreters, runtimes, contracts and supported types remain code; organisation-specific separation is not evaluated.
+      - id: REQ5.2
+        question: Do configuration changes take effect, and are they detected?
+        criterion: Traversal rules, architectural knowledge, bindings and performance policies change the results they govern, and only those.
+        evidence: [{cp5_scenario: A3}, {cp5_scenario: A2}, {cp5_scenario: D8}, {cp5_scenario: E7}, {cp5_scenario: B10}, {checks_prefix: "policy_variation."}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Controlled variations; thresholds illustrative.
+      - id: REQ5.3
+        question: Can the same purpose be reused for another anchor without changing mechanisms?
+        criterion: A second ApplicationService gets its own scope, skeleton and findings with only a new binding and observations.
+        evidence: [{cp5_scenario: A7}]
+        cp5_assessment: demonstrated_within_evaluated_scope
+        assessment: demonstrated_within_evaluated_scope
+        limitations: One additional anchor; anchor selection qualifications from Checkpoint 5 apply.
+      - id: REQ5.4
+        question: Can the method be applied to another organisation's EA model?
+        criterion: Construction and interpretation on a different organisational model.
+        evidence: []
+        cp5_assessment: not_evaluated
+        assessment: not_evaluated
+        limitations: Only ArchiSurance.
+      - id: REQ5.5
+        question: Can another DTO purpose be supported?
+        criterion: A second purpose profile, operational representation and interpreter, constructed and operationalised from the same EA model.
+        evidence: [{checks_prefix: "construction."}, {checks_prefix: "process_performance."}, {checks_prefix: "regression.exp-06."}]
+        cp5_assessment: not_demonstrated
+        assessment: demonstrated_within_evaluated_scope
+        limitations: One additional purpose; it required new purpose-specific implementation; arbitrary purposes are not supported.
+      - id: REQ5.6
+        question: Can other observation types, semantic rules or feedback operations be added?
+        criterion: Extension of contracts, rules or operations.
+        evidence: [{checks_prefix: "reuse.extension"}]
+        cp5_assessment: not_demonstrated
+        assessment: partially_demonstrated
+        limitations: A lifecycle observation type was added through new code and a registry entry; no new semantic rule or feedback operation was added; contracts and operations remain code constants.
+      - id: REQ5.7
+        question: Are construction mechanisms reused across purposes?
+        criterion: Loader, traversal and scope builder unchanged; profile schema and constructor extended compatibly; Checkpoint 5 outputs unchanged.
+        evidence: [{checks_prefix: "reuse.component."}, {checks_prefix: "regression.exp-0"}]
+        assessment: demonstrated_within_evaluated_scope
+        limitations: Extensions to the profile schema and constructor were needed for context applicability and attribute semantics.
+      - id: REQ5.8
+        question: Are operationalisation mechanisms reused across purposes?
+        criterion: Evidence store, temporal and conflict assessment, registry, orchestration and assessment structure are shared at run time; runtime semantics are purpose-specific.
+        evidence: [{checks_prefix: "operationalisation_paths."}, {checks_prefix: "reuse.invocation."}]
+        assessment: partially_demonstrated
+        limitations: Shared at the level of evidence management, orchestration and dispatch; bindings, correlation, derivation and interpretation are purpose-specific code; one entity type per skeleton.
+      - id: REQ5.9
+        question: Is analytical policy separable from operational facts?
+        criterion: Varying only a threshold changes only policy-dependent interpretations and their provenance.
+        evidence: [{checks_prefix: "policy_variation."}]
+        assessment: demonstrated_within_evaluated_scope
+        limitations: One process, three illustrative thresholds.
+
+# --- 17. Claims ----------------------------------------------------------------------
+claims:
+  - claim: Purpose-specific DTO representations are constructed systematically from EA models through explicit construction specifications.
+    criteria: [REQ1.1, REQ1.4, REQ1.7]
+    qualification: Two purpose configurations on ArchiSurance; one environment.
+  - claim: Different operational representations (ServiceInstance, ProcessExecution) are derived from the same EA model.
+    criteria: [REQ1.7, REQ5.5]
+    qualification: Purpose and anchor change together.
+  - claim: The same purpose is reused for a different anchor without changing mechanisms.
+    criteria: [REQ5.3]
+    qualification: One additional anchor in the same model.
+  - claim: Construction mechanisms are reused across purposes.
+    criteria: [REQ5.7]
+    qualification: Profile schema and constructor were extended compatibly.
+  - claim: Operationalisation mechanisms are reused across purposes.
+    criteria: [REQ2.9, REQ5.8]
+    qualification: Evidence management, orchestration and dispatch are shared; runtime semantics are purpose-specific.
+  - claim: Operational and analytical semantics remain purpose-specific under shared methodological responsibilities.
+    criteria: [REQ2.9, REQ5.1]
+    qualification: Shown for two purposes.
+  - claim: Operational attributes are observed or derived, and derived values are established only from sufficient evidence.
+    criteria: [REQ2.8]
+    qualification: Lifecycle durations from event times; source-local identity.
+  - claim: Analytical policy is separable from operational facts.
+    criteria: [REQ5.9]
+    qualification: Threshold variation for one process.
+  - claim: Operationalisation is assessed per construction requirement, separately from the skeleton.
+    criteria: [REQ1.5, REQ2.10]
+    qualification: Rules per gap kind; synthetic scenarios.
+  - claim: Construction, interpretation and feedback are semantically traceable.
+    criteria: [REQ4.1, REQ4.3, REQ4.4, REQ4.6]
+    qualification: Main scenarios; withheld, refused and disputed cases not traced end to end.
+  - claim: Corrective architectural feedback is evidence-aware.
+    criteria: [REQ3.1, REQ3.2]
+    qualification: Service exposure, one semantic rule.
+  - claim: Accepted changes are revalidated at application time.
+    criteria: [REQ3.3, REQ3.5]
+    qualification: One supported operation.
+  - claim: Human-mediated architectural evolution informs DTO reconstruction.
+    criteria: [REQ3.4, REQ3.6, REQ1.3]
+    qualification: Simulated review; controlled counterfactual replay.
+  # Unsupported claims: listed so they cannot be read into the results.
+  - claim: The method constructs DTOs for arbitrary purposes.
+    criteria: []
+    unsupported: Two purposes were demonstrated; the second required new implementation.
+  - claim: The method generalises across organisations.
+    criteria: [REQ5.4]
+    unsupported: One fictional organisational model.
+  - claim: The DTO synchronises with live operations.
+    criteria: [REQ2.6]
+    unsupported: Synthetic observations replayed at fixed times.
+  - claim: Practitioners accept the interpretations or the feedback.
+    criteria: [REQ2.7, REQ3.7]
+    unsupported: No practitioner involvement; simulated review.
+  - claim: The performance thresholds are validated organisational standards.
+    criteria: []
+    unsupported: Thresholds are illustrative.
+  - claim: The DTO explains causes of process delays.
+    criteria: []
+    unsupported: Durations are compared with thresholds; no causal analysis.
+  - claim: The DTO improves organisational performance.
+    criteria: [REQ3.7]
+    unsupported: No deployment or organisational outcome measured.
+  - claim: The method is superior to other DTO construction methods.
+    criteria: []
+    unsupported: No comparative evaluation.
+  - claim: The derived architectural scope is complete or optimal.
+    criteria: [REQ1.6]
+    unsupported: Scope adequacy not evaluated.
+  - claim: Corrective architectural feedback is reused across both purposes.
+    criteria: [REQ3.8]
+    unsupported: Feedback is implemented for service exposure only.

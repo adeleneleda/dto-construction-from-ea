@@ -1,0 +1,1194 @@
+{
+  "checks": [
+    {
+      "id": "reuse.component.EA loader",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "archimate/archi_file.py": "unchanged",
+        "archimate/model.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.EA loader",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Traversal engine",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "selection/traversal.py": "unchanged",
+        "selection/rules.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Traversal engine",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Scope builder",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "selection/scope_file.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Scope builder",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Purpose profile schema",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "construction/profile.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Purpose profile schema",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.DTO constructor",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "construction/constructor.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.DTO constructor",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Operational entity applicability",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "construction/profile.py": "modified",
+        "construction/constructor.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Operational entity applicability",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Attribute specifications",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "construction/profile.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Attribute specifications",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Shared construction entry point",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "experiments/conditions.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Shared construction entry point",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Binding validation helpers",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "runtime/validator.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Binding validation helpers",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Evidence store",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "runtime/evidence.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Evidence store",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Evidence conflict assessment and temporal filtering",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "runtime/evidence_assessment.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Evidence conflict assessment and temporal filtering",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Identity resolution",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "runtime/identity.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Identity resolution",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Runtime orchestration",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_shared",
+      "status": {
+        "runtime/orchestration.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Runtime orchestration",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Interpreter registry",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_shared",
+      "status": {
+        "interpreters/registry.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Interpreter registry",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Operationalisation assessment",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_shared",
+      "status": {
+        "runtime/operationalisation.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Operationalisation assessment",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Service health runtime",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "ingest_events.py": "unchanged",
+        "runtime/binding.py": "unchanged",
+        "runtime/service_instance.py": "unchanged",
+        "runtime/state.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Service health runtime",
+      "expected": [
+        "service-exposure"
+      ],
+      "observed": [
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Lifecycle contract and binding",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_purpose_specific",
+      "status": {
+        "runtime/lifecycle.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Lifecycle contract and binding",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Process execution runtime",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_purpose_specific",
+      "status": {
+        "runtime/process_execution.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Process execution runtime",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Service health interpreter",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "interpreters/service_health.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Service health interpreter",
+      "expected": [
+        "service-exposure"
+      ],
+      "observed": [
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Process performance interpreter",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_purpose_specific",
+      "status": {
+        "interpreters/process_performance.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Process performance interpreter",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Performance policy",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_purpose_specific",
+      "status": {
+        "interpreters/performance_policy.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Performance policy",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Corrective architectural feedback",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "not_applicable",
+      "status": {
+        "interpreters/dependency_conformance.py": "unchanged",
+        "runtime/invocation.py": "unchanged",
+        "feedback/config.py": "unchanged",
+        "feedback/eligibility.py": "unchanged",
+        "feedback/proposals.py": "unchanged",
+        "feedback/proposal_validation.py": "unchanged",
+        "feedback/review.py": "unchanged",
+        "feedback/application.py": "unchanged",
+        "archimate/model_update.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.extension.lifecycle_contract_added_in_code",
+      "expected": [
+        true,
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        true,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.extension.no_new_feedback_operation_or_semantic_rule",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    }
+  ],
+  "baseline_commit": "d19110538a1da7299b2ae5d58545ba3ec3ce9d0a",
+  "components": {
+    "EA loader": {
+      "files": [
+        "archimate/archi_file.py",
+        "archimate/model.py"
+      ],
+      "classification": "reused_unchanged",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "archimate/archi_file.py": "unchanged",
+        "archimate/model.py": "unchanged"
+      },
+      "status_since_6b": {
+        "archimate/archi_file.py": "unchanged",
+        "archimate/model.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "archimate/archi_file.py",
+          "archimate/model.py"
+        ],
+        "process-performance": [
+          "archimate/archi_file.py",
+          "archimate/model.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Traversal engine": {
+      "files": [
+        "selection/traversal.py",
+        "selection/rules.py"
+      ],
+      "classification": "reused_unchanged",
+      "configuration": [
+        "traversal-rules.yml",
+        "traversal-rules-process-performance.yml"
+      ],
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "selection/traversal.py": "unchanged",
+        "selection/rules.py": "unchanged"
+      },
+      "status_since_6b": {
+        "selection/traversal.py": "unchanged",
+        "selection/rules.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "selection/rules.py",
+          "selection/traversal.py"
+        ],
+        "process-performance": [
+          "selection/rules.py",
+          "selection/traversal.py"
+        ]
+      },
+      "configuration_sha256": {
+        "traversal-rules.yml": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102",
+        "traversal-rules-process-performance.yml": "716ea03090b3956a6ba16d4ff17b5c3c9b21d8c8afee93c75b4da3e92c5dae78"
+      }
+    },
+    "Scope builder": {
+      "files": [
+        "selection/scope_file.py"
+      ],
+      "classification": "reused_unchanged",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "selection/scope_file.py": "unchanged"
+      },
+      "status_since_6b": {
+        "selection/scope_file.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "selection/scope_file.py"
+        ],
+        "process-performance": [
+          "selection/scope_file.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Purpose profile schema": {
+      "files": [
+        "construction/profile.py"
+      ],
+      "classification": "extended_reusable_implementation",
+      "note": "Context-based applicability (context:<name>) and attribute semantics (kind, unit, required, derived_from) added; backward compatible.",
+      "configuration": [
+        "purpose_profiles/service_exposure.yml",
+        "purpose_profiles/process_performance.yml"
+      ],
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "construction/profile.py": "modified"
+      },
+      "status_since_6b": {
+        "construction/profile.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "construction/profile.py"
+        ],
+        "process-performance": [
+          "construction/profile.py"
+        ]
+      },
+      "configuration_sha256": {
+        "purpose_profiles/service_exposure.yml": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8",
+        "purpose_profiles/process_performance.yml": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411"
+      }
+    },
+    "DTO constructor": {
+      "files": [
+        "construction/constructor.py"
+      ],
+      "classification": "extended_reusable_implementation",
+      "note": "One requirement or gap per resolved context element, applies_via provenance, duplicate-applicability safeguard, implementation provenance.",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "construction/constructor.py": "modified"
+      },
+      "status_since_6b": {
+        "construction/constructor.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "construction/constructor.py"
+        ],
+        "process-performance": [
+          "construction/constructor.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Operational entity applicability": {
+      "files": [
+        "construction/profile.py",
+        "construction/constructor.py"
+      ],
+      "classification": "extended_reusable_implementation",
+      "note": "Anchor applicability (Checkpoint 5) plus context applicability (6A).",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "construction/profile.py": "modified",
+        "construction/constructor.py": "modified"
+      },
+      "status_since_6b": {
+        "construction/profile.py": "unchanged",
+        "construction/constructor.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "construction/constructor.py",
+          "construction/profile.py"
+        ],
+        "process-performance": [
+          "construction/constructor.py",
+          "construction/profile.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Attribute specifications": {
+      "files": [
+        "construction/profile.py"
+      ],
+      "classification": "extended_reusable_implementation",
+      "note": "Observed, derived and identity kinds are declared in the profile; derivation rules live in the purpose-specific runtime.",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "construction/profile.py": "modified"
+      },
+      "status_since_6b": {
+        "construction/profile.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "construction/profile.py"
+        ],
+        "process-performance": [
+          "construction/profile.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Shared construction entry point": {
+      "files": [
+        "experiments/conditions.py"
+      ],
+      "classification": "extended_reusable_implementation",
+      "note": "construct_condition extracted from run_condition; run_condition dispatches through the registry.",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "experiments/conditions.py": "modified"
+      },
+      "status_since_6b": {
+        "experiments/conditions.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "experiments/conditions.py"
+        ],
+        "process-performance": [
+          "experiments/conditions.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Binding validation helpers": {
+      "files": [
+        "runtime/validator.py"
+      ],
+      "classification": "reused_unchanged",
+      "note": "check_same_model and REVIEWED_STATUSES reused by the lifecycle validator; BindingValidator itself is service-health specific.",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "runtime/validator.py": "unchanged"
+      },
+      "status_since_6b": {
+        "runtime/validator.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "runtime/validator.py"
+        ],
+        "process-performance": [
+          "runtime/validator.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Evidence store": {
+      "files": [
+        "runtime/evidence.py"
+      ],
+      "classification": "extended_reusable_implementation",
+      "note": "One evidence-kind entry added for (process_monitoring, process_lifecycle); store, duplicate and conflict logic unchanged.",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "runtime/evidence.py": "modified"
+      },
+      "status_since_6b": {
+        "runtime/evidence.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "runtime/evidence.py"
+        ],
+        "process-performance": [
+          "runtime/evidence.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Evidence conflict assessment and temporal filtering": {
+      "files": [
+        "runtime/evidence_assessment.py"
+      ],
+      "classification": "reused_unchanged",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "runtime/evidence_assessment.py": "unchanged"
+      },
+      "status_since_6b": {
+        "runtime/evidence_assessment.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "runtime/evidence_assessment.py"
+        ],
+        "process-performance": [
+          "runtime/evidence_assessment.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Identity resolution": {
+      "files": [
+        "runtime/identity.py"
+      ],
+      "classification": "reused_unchanged",
+      "used_by": [
+        "process-performance"
+      ],
+      "note": "Used by the lifecycle binding and by corrective feedback (dependency conformance), not by the service health path, which binds a single identity.",
+      "status_since_checkpoint_5": {
+        "runtime/identity.py": "unchanged"
+      },
+      "status_since_6b": {
+        "runtime/identity.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [],
+        "process-performance": [
+          "runtime/identity.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Runtime orchestration": {
+      "files": [
+        "runtime/orchestration.py"
+      ],
+      "classification": "newly_implemented_shared",
+      "note": "Shared steps; steps 2-5 delegate to one runtime per operational entity type.",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "runtime/orchestration.py": "added"
+      },
+      "status_since_6b": {
+        "runtime/orchestration.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "runtime/orchestration.py"
+        ],
+        "process-performance": [
+          "runtime/orchestration.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Interpreter registry": {
+      "files": [
+        "interpreters/registry.py"
+      ],
+      "classification": "newly_implemented_shared",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "interpreters/registry.py": "added"
+      },
+      "status_since_6b": {
+        "interpreters/registry.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "interpreters/registry.py"
+        ],
+        "process-performance": [
+          "interpreters/registry.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Operationalisation assessment": {
+      "files": [
+        "runtime/operationalisation.py"
+      ],
+      "classification": "newly_implemented_shared",
+      "note": "Shared representation and summary; purpose-specific assessor rules.",
+      "used_by": [
+        "service-exposure",
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "runtime/operationalisation.py": "added"
+      },
+      "status_since_6b": {
+        "runtime/operationalisation.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "runtime/operationalisation.py"
+        ],
+        "process-performance": [
+          "runtime/operationalisation.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Service health runtime": {
+      "files": [
+        "ingest_events.py",
+        "runtime/binding.py",
+        "runtime/service_instance.py",
+        "runtime/state.py"
+      ],
+      "classification": "reused_unchanged",
+      "used_by": [
+        "service-exposure"
+      ],
+      "status_since_checkpoint_5": {
+        "ingest_events.py": "unchanged",
+        "runtime/binding.py": "unchanged",
+        "runtime/service_instance.py": "unchanged",
+        "runtime/state.py": "unchanged"
+      },
+      "status_since_6b": {
+        "ingest_events.py": "unchanged",
+        "runtime/binding.py": "unchanged",
+        "runtime/service_instance.py": "unchanged",
+        "runtime/state.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "ingest_events.py",
+          "runtime/binding.py",
+          "runtime/service_instance.py",
+          "runtime/state.py"
+        ],
+        "process-performance": []
+      },
+      "configuration_sha256": {}
+    },
+    "Lifecycle contract and binding": {
+      "files": [
+        "runtime/lifecycle.py"
+      ],
+      "classification": "newly_implemented_purpose_specific",
+      "configuration": [
+        "bindings/process-lifecycle.yml"
+      ],
+      "used_by": [
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "runtime/lifecycle.py": "added"
+      },
+      "status_since_6b": {
+        "runtime/lifecycle.py": "modified"
+      },
+      "files_executed": {
+        "service-exposure": [],
+        "process-performance": [
+          "runtime/lifecycle.py"
+        ]
+      },
+      "configuration_sha256": {
+        "bindings/process-lifecycle.yml": "6d2665ab80fedea4cbff8227c708f6e4bb86110e29441ca98084a7f40852a2a2"
+      }
+    },
+    "Process execution runtime": {
+      "files": [
+        "runtime/process_execution.py"
+      ],
+      "classification": "newly_implemented_purpose_specific",
+      "used_by": [
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "runtime/process_execution.py": "added"
+      },
+      "status_since_6b": {
+        "runtime/process_execution.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [],
+        "process-performance": [
+          "runtime/process_execution.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Service health interpreter": {
+      "files": [
+        "interpreters/service_health.py"
+      ],
+      "classification": "reused_unchanged",
+      "used_by": [
+        "service-exposure"
+      ],
+      "status_since_checkpoint_5": {
+        "interpreters/service_health.py": "unchanged"
+      },
+      "status_since_6b": {
+        "interpreters/service_health.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [
+          "interpreters/service_health.py"
+        ],
+        "process-performance": []
+      },
+      "configuration_sha256": {}
+    },
+    "Process performance interpreter": {
+      "files": [
+        "interpreters/process_performance.py"
+      ],
+      "classification": "newly_implemented_purpose_specific",
+      "used_by": [
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "interpreters/process_performance.py": "added"
+      },
+      "status_since_6b": {
+        "interpreters/process_performance.py": "modified"
+      },
+      "files_executed": {
+        "service-exposure": [],
+        "process-performance": [
+          "interpreters/process_performance.py"
+        ]
+      },
+      "configuration_sha256": {}
+    },
+    "Performance policy": {
+      "files": [
+        "interpreters/performance_policy.py"
+      ],
+      "classification": "newly_implemented_purpose_specific",
+      "configuration": [
+        "performance_policies/process-performance-thresholds.yml"
+      ],
+      "used_by": [
+        "process-performance"
+      ],
+      "status_since_checkpoint_5": {
+        "interpreters/performance_policy.py": "added"
+      },
+      "status_since_6b": {
+        "interpreters/performance_policy.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [],
+        "process-performance": [
+          "interpreters/performance_policy.py"
+        ]
+      },
+      "configuration_sha256": {
+        "performance_policies/process-performance-thresholds.yml": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+      }
+    },
+    "Corrective architectural feedback": {
+      "files": [
+        "interpreters/dependency_conformance.py",
+        "runtime/invocation.py",
+        "feedback/config.py",
+        "feedback/eligibility.py",
+        "feedback/proposals.py",
+        "feedback/proposal_validation.py",
+        "feedback/review.py",
+        "feedback/application.py",
+        "archimate/model_update.py"
+      ],
+      "classification": "not_applicable",
+      "note": "Reused unchanged for service exposure (exp-02 to exp-04); not implemented for process performance. runtime/invocation.py also supplies the not-relevant error reused by the lifecycle binding.",
+      "used_by": [
+        "service-exposure-feedback"
+      ],
+      "status_since_checkpoint_5": {
+        "interpreters/dependency_conformance.py": "unchanged",
+        "runtime/invocation.py": "unchanged",
+        "feedback/config.py": "unchanged",
+        "feedback/eligibility.py": "unchanged",
+        "feedback/proposals.py": "unchanged",
+        "feedback/proposal_validation.py": "unchanged",
+        "feedback/review.py": "unchanged",
+        "feedback/application.py": "unchanged",
+        "archimate/model_update.py": "unchanged"
+      },
+      "status_since_6b": {
+        "interpreters/dependency_conformance.py": "unchanged",
+        "runtime/invocation.py": "unchanged",
+        "feedback/config.py": "unchanged",
+        "feedback/eligibility.py": "unchanged",
+        "feedback/proposals.py": "unchanged",
+        "feedback/proposal_validation.py": "unchanged",
+        "feedback/review.py": "unchanged",
+        "feedback/application.py": "unchanged",
+        "archimate/model_update.py": "unchanged"
+      },
+      "files_executed": {
+        "service-exposure": [],
+        "process-performance": []
+      },
+      "configuration_sha256": {}
+    }
+  },
+  "extension_effort": {
+    "purpose specifications": [
+      "A purpose_profiles/process_performance.yml"
+    ],
+    "traversal rules": [
+      "A traversal-rules-process-performance.yml"
+    ],
+    "observation contracts and bindings": [
+      "A bindings/process-lifecycle-negative-controls.yml",
+      "A bindings/process-lifecycle.yml"
+    ],
+    "analytical policy configuration": [
+      "A performance_policies/process-performance-thresholds.yml"
+    ],
+    "synthetic evidence fixtures": [
+      "A synthetic-logs/process-lifecycle-main.jsonl",
+      "A synthetic-logs/process-lifecycle-negative-controls.jsonl",
+      "A synthetic-logs/process-lifecycle-temporal.jsonl"
+    ],
+    "reusable construction extensions": [
+      "M construction/constructor.py",
+      "M construction/profile.py",
+      "M experiments/conditions.py"
+    ],
+    "reusable orchestration and dispatch": [
+      "M interpret.py",
+      "A interpreters/registry.py",
+      "M runtime/evidence.py",
+      "A runtime/operationalisation.py",
+      "A runtime/orchestration.py"
+    ],
+    "purpose-specific runtime logic": [
+      "A runtime/lifecycle.py",
+      "A runtime/process_execution.py"
+    ],
+    "purpose-specific interpretation logic": [
+      "A interpreters/performance_policy.py",
+      "A interpreters/process_performance.py"
+    ],
+    "experiment specifications and runners": [
+      "A experiments/exp-05-process-performance-construction.yml",
+      "A experiments/exp-06-process-performance-operationalisation.yml",
+      "A run_process_construction_experiment.py",
+      "A run_process_performance_experiment.py"
+    ],
+    "tests": [
+      "A tests/test_process_performance_construction.py",
+      "A tests/test_process_performance_operationalisation.py",
+      "M tests/test_research_evaluation.py"
+    ],
+    "documentation": [
+      "M .gitignore",
+      "M README.md"
+    ],
+    "committed experiment outputs": [
+      "A output/experiments/exp-05-process-performance-construction/construction-evaluation.json",
+      "A output/experiments/exp-05-process-performance-construction/cross-purpose-construction-comparison.json",
+      "A output/experiments/exp-05-process-performance-construction/cross-purpose-construction-comparison.md",
+      "A output/experiments/exp-05-process-performance-construction/experiment-manifest.json",
+      "A output/experiments/exp-05-process-performance-construction/process-performance-dto-skeleton.json",
+      "A output/experiments/exp-05-process-performance-construction/process-performance-selected-scope.json",
+      "A output/experiments/exp-05-process-performance-construction/service-exposure-dto-skeleton.json",
+      "A output/experiments/exp-05-process-performance-construction/service-exposure-selected-scope.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/accepted-evidence.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/binding-validation.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/evidence-assessments.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/experiment-manifest.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/lifecycle-assessments.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/negative-control-results.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/operationalisation-assessment.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/performance-evaluation.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/performance-interpretations.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/performance-summary.md",
+      "A output/experiments/exp-06-process-performance-operationalisation/performance-trace.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/process-executions.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/process-performance-dto-skeleton.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/process-performance-selected-scope.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/rejected-evidence.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/service-exposure-dto-skeleton.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/service-exposure-results.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/service-exposure-selected-scope.json",
+      "A output/experiments/exp-06-process-performance-operationalisation/temporal-control-results.json"
+    ]
+  },
+  "note": "Classification uses source comparison with the Checkpoint 5 commit and the files actually executed on each purpose's construction-to-assessment path (evaluation/invocation_probe.py). File counts describe the extension; they are not a measure of reuse effectiveness."
+}

@@ -1,0 +1,901 @@
+{
+  "construction": {
+    "checks": [
+      {
+        "id": "construction.service-exposure.profile",
+        "expected": [
+          "service_exposure",
+          "1.1"
+        ],
+        "observed": [
+          "service_exposure",
+          "1.1"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.anchor",
+        "expected": {
+          "id": "id-46909",
+          "type": "ApplicationService",
+          "name": "Claims Administration"
+        },
+        "observed": {
+          "id": "id-46909",
+          "type": "ApplicationService",
+          "name": "Claims Administration"
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.scope",
+        "expected": {
+          "elements": 8,
+          "relationships": 9
+        },
+        "observed": {
+          "elements": 8,
+          "relationships": 9
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.relationship_types",
+        "expected": [
+          "CompositionRelationship",
+          "RealizationRelationship",
+          "ServingRelationship"
+        ],
+        "observed": [
+          "CompositionRelationship",
+          "RealizationRelationship",
+          "ServingRelationship"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.traversal_rules",
+        "expected": [
+          "TR1",
+          "TR2",
+          "TR3",
+          "TR4",
+          "TR5"
+        ],
+        "observed": [
+          "TR1",
+          "TR2",
+          "TR3",
+          "TR4",
+          "TR5"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.contexts",
+        "expected": [
+          "directly_served_processes",
+          "realizing_components"
+        ],
+        "observed": [
+          "directly_served_processes",
+          "realizing_components"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.operational_type",
+        "expected": "ServiceInstance",
+        "observed": "ServiceInstance",
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.applicability",
+        "expected": "anchor",
+        "observed": "anchor",
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.requirement_targets",
+        "expected": [
+          "id-46909"
+        ],
+        "observed": [
+          "id-46909"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.attributes",
+        "expected": {
+          "health_status": "unspecified"
+        },
+        "observed": {
+          "health_status": "unspecified"
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.information_gaps",
+        "expected": 3,
+        "observed": 3,
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.interpreter",
+        "expected": "service_health",
+        "observed": "service_health",
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.provenance",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "construction.service-exposure.profile_anchor_type_matches",
+        "expected": "ApplicationService",
+        "observed": "ApplicationService",
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.profile",
+        "expected": [
+          "process_performance",
+          "1.0"
+        ],
+        "observed": [
+          "process_performance",
+          "1.0"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.anchor",
+        "expected": {
+          "id": "id-46608",
+          "type": "BusinessProcess",
+          "name": "Handle Claim"
+        },
+        "observed": {
+          "id": "id-46608",
+          "type": "BusinessProcess",
+          "name": "Handle Claim"
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.scope",
+        "expected": {
+          "elements": 6,
+          "relationships": 5
+        },
+        "observed": {
+          "elements": 6,
+          "relationships": 5
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.relationship_types",
+        "expected": [
+          "CompositionRelationship"
+        ],
+        "observed": [
+          "CompositionRelationship"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.traversal_rules",
+        "expected": [
+          "PP1"
+        ],
+        "observed": [
+          "PP1"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.contexts",
+        "expected": [
+          "constituent_processes"
+        ],
+        "observed": [
+          "constituent_processes"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.operational_type",
+        "expected": "ProcessExecution",
+        "observed": "ProcessExecution",
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.applicability",
+        "expected": "context:constituent_processes",
+        "observed": "context:constituent_processes",
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.requirement_targets",
+        "expected": [
+          "id-46294",
+          "id-46627",
+          "id-46641",
+          "id-46643",
+          "id-46659"
+        ],
+        "observed": [
+          "id-46294",
+          "id-46627",
+          "id-46641",
+          "id-46643",
+          "id-46659"
+        ],
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.attributes",
+        "expected": {
+          "process_execution_id": "identity",
+          "started_at": "observed",
+          "completed_at": "observed",
+          "execution_status": "derived",
+          "duration_seconds": "derived"
+        },
+        "observed": {
+          "process_execution_id": "identity",
+          "started_at": "observed",
+          "completed_at": "observed",
+          "execution_status": "derived",
+          "duration_seconds": "derived"
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.information_gaps",
+        "expected": 9,
+        "observed": 9,
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.interpreter",
+        "expected": "process_performance",
+        "observed": "process_performance",
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.provenance",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "construction.process-performance.profile_anchor_type_matches",
+        "expected": "BusinessProcess",
+        "observed": "BusinessProcess",
+        "passed": true
+      },
+      {
+        "id": "construction.shared_element.id-46627",
+        "expected": {
+          "name": "Investigate",
+          "service_exposure": {
+            "context": "directly_served_processes",
+            "relationship": "id-46934",
+            "operational_requirement": false,
+            "exposure_target_in_exp01_reference": true
+          },
+          "process_performance": {
+            "context": "constituent_processes",
+            "relationship": "id-46626",
+            "operational_requirement": "ProcessExecution"
+          }
+        },
+        "observed": {
+          "name": "Investigate",
+          "service_exposure": {
+            "context": "directly_served_processes",
+            "relationship": "id-46934",
+            "operational_requirement": false,
+            "exposure_target_in_exp01_reference": true
+          },
+          "process_performance": {
+            "context": "constituent_processes",
+            "relationship": "id-46626",
+            "operational_requirement": "ProcessExecution"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.shared_element.id-46643",
+        "expected": {
+          "name": "Notify Additional Stakeholders",
+          "service_exposure": {
+            "context": "directly_served_processes",
+            "relationship": "id-46986",
+            "operational_requirement": false,
+            "exposure_target_in_exp01_reference": true
+          },
+          "process_performance": {
+            "context": "constituent_processes",
+            "relationship": "id-46642",
+            "operational_requirement": "ProcessExecution"
+          }
+        },
+        "observed": {
+          "name": "Notify Additional Stakeholders",
+          "service_exposure": {
+            "context": "directly_served_processes",
+            "relationship": "id-46986",
+            "operational_requirement": false,
+            "exposure_target_in_exp01_reference": true
+          },
+          "process_performance": {
+            "context": "constituent_processes",
+            "relationship": "id-46642",
+            "operational_requirement": "ProcessExecution"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.shared_element.id-46659",
+        "expected": {
+          "name": "Validate",
+          "service_exposure": {
+            "context": "directly_served_processes",
+            "relationship": "id-46975",
+            "operational_requirement": false,
+            "exposure_target_in_exp01_reference": true
+          },
+          "process_performance": {
+            "context": "constituent_processes",
+            "relationship": "id-46658",
+            "operational_requirement": "ProcessExecution"
+          }
+        },
+        "observed": {
+          "name": "Validate",
+          "service_exposure": {
+            "context": "directly_served_processes",
+            "relationship": "id-46975",
+            "operational_requirement": false,
+            "exposure_target_in_exp01_reference": true
+          },
+          "process_performance": {
+            "context": "constituent_processes",
+            "relationship": "id-46658",
+            "operational_requirement": "ProcessExecution"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "construction.handle_claim_in_both_scopes",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "construction.model_unchanged",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      }
+    ],
+    "rows": {
+      "service-exposure": {
+        "organisational_concern": "Business processes potentially exposed to degraded application services",
+        "profile": [
+          "service_exposure",
+          "1.1"
+        ],
+        "anchor": {
+          "id": "id-46909",
+          "type": "ApplicationService",
+          "name": "Claims Administration"
+        },
+        "scope": {
+          "elements": 8,
+          "relationships": 9
+        },
+        "relationship_types": [
+          "CompositionRelationship",
+          "RealizationRelationship",
+          "ServingRelationship"
+        ],
+        "traversal_rules": [
+          "TR1",
+          "TR2",
+          "TR3",
+          "TR4",
+          "TR5"
+        ],
+        "contexts": [
+          "directly_served_processes",
+          "realizing_components"
+        ],
+        "operational_type": "ServiceInstance",
+        "applicability": "anchor",
+        "requirement_targets": [
+          "id-46909"
+        ],
+        "attributes": {
+          "health_status": "unspecified"
+        },
+        "information_gaps": 3,
+        "interpreter": "service_health",
+        "gap_kinds": [
+          "missing_identity_binding",
+          "missing_observation_source",
+          "unverified_event_semantics"
+        ],
+        "analytical_interpretation": "potentially_exposed",
+        "behavior_limitations": [
+          "do_not_infer_actual_disruption",
+          "do_not_infer_component_wide_impact"
+        ]
+      },
+      "process-performance": {
+        "organisational_concern": "Execution durations of the constituent processes of claims handling",
+        "profile": [
+          "process_performance",
+          "1.0"
+        ],
+        "anchor": {
+          "id": "id-46608",
+          "type": "BusinessProcess",
+          "name": "Handle Claim"
+        },
+        "scope": {
+          "elements": 6,
+          "relationships": 5
+        },
+        "relationship_types": [
+          "CompositionRelationship"
+        ],
+        "traversal_rules": [
+          "PP1"
+        ],
+        "contexts": [
+          "constituent_processes"
+        ],
+        "operational_type": "ProcessExecution",
+        "applicability": "context:constituent_processes",
+        "requirement_targets": [
+          "id-46294",
+          "id-46627",
+          "id-46641",
+          "id-46643",
+          "id-46659"
+        ],
+        "attributes": {
+          "process_execution_id": "identity",
+          "started_at": "observed",
+          "completed_at": "observed",
+          "execution_status": "derived",
+          "duration_seconds": "derived"
+        },
+        "information_gaps": 9,
+        "interpreter": "process_performance",
+        "gap_kinds": [
+          "missing_identity_binding",
+          "missing_identity_binding",
+          "missing_identity_binding",
+          "missing_identity_binding",
+          "missing_identity_binding",
+          "missing_observation_source",
+          "unverified_event_semantics",
+          "unverified_event_semantics",
+          "missing_correlation_binding"
+        ],
+        "analytical_interpretation": "prolonged_execution",
+        "behavior_limitations": [
+          "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+          "do_not_infer_causes_of_prolonged_execution",
+          "do_not_forecast_or_simulate"
+        ]
+      }
+    },
+    "shared_elements": {
+      "id-46627": {
+        "name": "Investigate",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46934",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46626",
+          "operational_requirement": "ProcessExecution"
+        }
+      },
+      "id-46643": {
+        "name": "Notify Additional Stakeholders",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46986",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46642",
+          "operational_requirement": "ProcessExecution"
+        }
+      },
+      "id-46659": {
+        "name": "Validate",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46975",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46658",
+          "operational_requirement": "ProcessExecution"
+        }
+      }
+    },
+    "note": "Purpose and anchor change together; the comparison shows systematic construction under two distinct purpose configurations, not the isolated effect of purpose."
+  },
+  "operationalisation_paths": {
+    "checks": [
+      {
+        "id": "operationalisation_paths.service_exposure_reproduces_exp01_reference",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.service-exposure.dispatch",
+        "expected": {
+          "interpreter": "service_health",
+          "status": "completed"
+        },
+        "observed": {
+          "interpreter": "service_health",
+          "status": "completed"
+        },
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.service-exposure.purpose_specific_classes",
+        "expected": {
+          "validator": "BindingValidator",
+          "runtime": "ServiceInstanceRuntime",
+          "assessor": "ServiceInstanceAssessor"
+        },
+        "observed": {
+          "validator": "BindingValidator",
+          "runtime": "ServiceInstanceRuntime",
+          "assessor": "ServiceInstanceAssessor"
+        },
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.process-performance.dispatch",
+        "expected": {
+          "interpreter": "process_performance",
+          "status": "completed"
+        },
+        "observed": {
+          "interpreter": "process_performance",
+          "status": "completed"
+        },
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.process-performance.purpose_specific_classes",
+        "expected": {
+          "validator": "LifecycleValidator",
+          "runtime": "ProcessExecutionRuntime",
+          "assessor": "ProcessExecutionAssessor"
+        },
+        "observed": {
+          "validator": "LifecycleValidator",
+          "runtime": "ProcessExecutionRuntime",
+          "assessor": "ProcessExecutionAssessor"
+        },
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.shared_evidence_store_class",
+        "expected": [
+          "EvidenceStore",
+          "EvidenceStore"
+        ],
+        "observed": [
+          "EvidenceStore",
+          "EvidenceStore"
+        ],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.same_store_implementation",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.multiple_entity_types_refused",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.feedback_pipeline_keeps_previous_path",
+        "expected": [
+          "experiments/feedback_loop.py",
+          "run_feedback_experiment.py",
+          "run_feedback_loop_experiment.py",
+          "run_proposal_experiment.py"
+        ],
+        "observed": [
+          "experiments/feedback_loop.py",
+          "run_feedback_experiment.py",
+          "run_feedback_loop_experiment.py",
+          "run_proposal_experiment.py"
+        ],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Loading and validating construction artefacts",
+        "expected": [
+          "runtime/orchestration.py",
+          "runtime/validator.py"
+        ],
+        "observed": [
+          "runtime/orchestration.py",
+          "runtime/validator.py"
+        ],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Binding configuration and validation",
+        "expected": [
+          "runtime/validator.py"
+        ],
+        "observed": [
+          "runtime/validator.py"
+        ],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Operational identity resolution",
+        "expected": [],
+        "observed": [],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Observation validation",
+        "expected": [],
+        "observed": [],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Evidence registration",
+        "expected": [
+          "runtime/evidence.py"
+        ],
+        "observed": [
+          "runtime/evidence.py"
+        ],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Duplicate and conflict assessment",
+        "expected": [
+          "runtime/evidence.py"
+        ],
+        "observed": [
+          "runtime/evidence.py"
+        ],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Temporal availability",
+        "expected": [],
+        "observed": [],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Runtime representation construction",
+        "expected": [],
+        "observed": [],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Interpreter selection",
+        "expected": [
+          "interpreters/registry.py"
+        ],
+        "observed": [
+          "interpreters/registry.py"
+        ],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Traceable interpretation generation",
+        "expected": [],
+        "observed": [],
+        "passed": true
+      },
+      {
+        "id": "operationalisation_paths.responsibility.Operationalisation assessment",
+        "expected": [
+          "runtime/operationalisation.py"
+        ],
+        "observed": [
+          "runtime/operationalisation.py"
+        ],
+        "passed": true
+      }
+    ],
+    "responsibilities": [
+      {
+        "responsibility": "Loading and validating construction artefacts",
+        "service_exposure": "runtime.orchestration.load_construction",
+        "process_performance": "runtime.orchestration.load_construction",
+        "shared_implementation_files": [
+          "runtime/orchestration.py",
+          "runtime/validator.py"
+        ],
+        "classification": "shared implementation"
+      },
+      {
+        "responsibility": "Binding configuration and validation",
+        "service_exposure": "runtime.binding + runtime.validator.BindingValidator",
+        "process_performance": "runtime.lifecycle.LifecycleValidator (reuses check_same_model, REVIEWED_STATUSES)",
+        "shared_implementation_files": [
+          "runtime/validator.py"
+        ],
+        "classification": "shared implementation"
+      },
+      {
+        "responsibility": "Operational identity resolution",
+        "service_exposure": "single bound identity (runtime.validator.BindingValidator)",
+        "process_performance": "runtime.identity.resolve_identity via LifecycleValidator",
+        "shared_implementation_files": [],
+        "classification": "conceptually equivalent, purpose-specific implementation"
+      },
+      {
+        "responsibility": "Observation validation",
+        "service_exposure": "BindingValidator.validate_event",
+        "process_performance": "LifecycleValidator.validate_event",
+        "shared_implementation_files": [],
+        "classification": "conceptually equivalent, purpose-specific implementation"
+      },
+      {
+        "responsibility": "Evidence registration",
+        "service_exposure": "runtime.evidence.EvidenceStore",
+        "process_performance": "runtime.evidence.EvidenceStore",
+        "shared_implementation_files": [
+          "runtime/evidence.py"
+        ],
+        "classification": "shared implementation"
+      },
+      {
+        "responsibility": "Duplicate and conflict assessment",
+        "service_exposure": "EvidenceStore; runtime.state contradictions",
+        "process_performance": "EvidenceStore; runtime.evidence_assessment.assess_evidence",
+        "shared_implementation_files": [
+          "runtime/evidence.py"
+        ],
+        "classification": "shared implementation"
+      },
+      {
+        "responsibility": "Temporal availability",
+        "service_exposure": "runtime.state (bitemporal known_since)",
+        "process_performance": "runtime.evidence_assessment.is_known",
+        "shared_implementation_files": [],
+        "classification": "conceptually equivalent, purpose-specific implementation"
+      },
+      {
+        "responsibility": "Runtime representation construction",
+        "service_exposure": "ServiceInstanceRegistry + StateHistory",
+        "process_performance": "runtime.process_execution.establish_executions",
+        "shared_implementation_files": [],
+        "classification": "conceptually equivalent, purpose-specific implementation"
+      },
+      {
+        "responsibility": "Interpreter selection",
+        "service_exposure": "interpreters.registry.dispatch",
+        "process_performance": "interpreters.registry.dispatch",
+        "shared_implementation_files": [
+          "interpreters/registry.py"
+        ],
+        "classification": "shared implementation"
+      },
+      {
+        "responsibility": "Traceable interpretation generation",
+        "service_exposure": "interpreters.service_health",
+        "process_performance": "interpreters.process_performance + performance_policy",
+        "shared_implementation_files": [],
+        "classification": "conceptually equivalent, purpose-specific implementation"
+      },
+      {
+        "responsibility": "Operationalisation assessment",
+        "service_exposure": "runtime.operationalisation (ServiceInstanceAssessor)",
+        "process_performance": "runtime.operationalisation (ProcessExecutionAssessor)",
+        "shared_implementation_files": [
+          "runtime/operationalisation.py"
+        ],
+        "classification": "shared implementation"
+      }
+    ],
+    "files_executed": {
+      "service-exposure": [
+        "archimate/archi_file.py",
+        "archimate/model.py",
+        "construction/constructor.py",
+        "construction/profile.py",
+        "experiments/conditions.py",
+        "fingerprint.py",
+        "ingest_events.py",
+        "interpreters/registry.py",
+        "interpreters/service_health.py",
+        "runtime/binding.py",
+        "runtime/evidence.py",
+        "runtime/evidence_assessment.py",
+        "runtime/operationalisation.py",
+        "runtime/orchestration.py",
+        "runtime/service_instance.py",
+        "runtime/state.py",
+        "runtime/validator.py",
+        "selection/rules.py",
+        "selection/scope_file.py",
+        "selection/traversal.py"
+      ],
+      "process-performance": [
+        "archimate/archi_file.py",
+        "archimate/model.py",
+        "construction/constructor.py",
+        "construction/profile.py",
+        "experiments/conditions.py",
+        "fingerprint.py",
+        "interpreters/performance_policy.py",
+        "interpreters/process_performance.py",
+        "interpreters/registry.py",
+        "runtime/evidence.py",
+        "runtime/evidence_assessment.py",
+        "runtime/identity.py",
+        "runtime/lifecycle.py",
+        "runtime/operationalisation.py",
+        "runtime/orchestration.py",
+        "runtime/process_execution.py",
+        "runtime/validator.py",
+        "selection/rules.py",
+        "selection/scope_file.py",
+        "selection/traversal.py"
+      ]
+    },
+    "files_executed_by_both": [
+      "archimate/archi_file.py",
+      "archimate/model.py",
+      "construction/constructor.py",
+      "construction/profile.py",
+      "experiments/conditions.py",
+      "fingerprint.py",
+      "interpreters/registry.py",
+      "runtime/evidence.py",
+      "runtime/evidence_assessment.py",
+      "runtime/operationalisation.py",
+      "runtime/orchestration.py",
+      "runtime/validator.py",
+      "selection/rules.py",
+      "selection/scope_file.py",
+      "selection/traversal.py"
+    ],
+    "limitation": "One operational entity type per skeleton (multiple instances of it are supported). The corrective feedback pipeline (exp-02 to exp-04) keeps its previous execution path."
+  }
+}

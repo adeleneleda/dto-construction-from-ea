@@ -419,6 +419,36 @@ class LifecycleValidator:
         )
 
 
+# Finer classification of identity-related rejections (Checkpoint 6C). The
+# rejection categories above are unchanged; this refines them from the
+# recorded identity resolution without re-resolving anything. "Outside the
+# selected scope" says only that the mapped target is not among the selected
+# elements: whether it exists in the complete EA model is not verified here.
+IDENTITY_NO_MAPPING = "unresolved_identity_no_mapping"
+IDENTITY_AMBIGUOUS = "ambiguous_identity"
+IDENTITY_OUTSIDE_SCOPE = "mapped_target_outside_selected_scope"
+IDENTITY_NO_REQUIREMENT = "in_scope_target_without_operational_requirement"
+
+
+def classify_identity_rejection(rejection):
+    """The identity classification of a rejection record from
+    register_lifecycle_events, or None when the rejection is not about identity
+    (invalid observations)."""
+    if rejection["rejection"] == REJECTED_NOT_RELEVANT:
+        return IDENTITY_NO_REQUIREMENT
+    if rejection["rejection"] != REJECTED_UNRESOLVED_IDENTITY:
+        return None
+    resolution = rejection["identity_resolution"]
+    if resolution["status"] == "ambiguous":
+        return IDENTITY_AMBIGUOUS
+    if not resolution["mapping_ids"]:
+        return IDENTITY_NO_MAPPING
+    if resolution["candidates"] and not any(c["in_resolution_context"]
+                                            for c in resolution["candidates"]):
+        return IDENTITY_OUTSIDE_SCOPE
+    raise ValueError(f"Unclassifiable identity rejection: {resolution}")
+
+
 def register_lifecycle_events(events, validator, store):
     """Validate each event at the boundary and register the accepted ones in
     store (runtime.evidence.EvidenceStore: identical repeats are duplicates,

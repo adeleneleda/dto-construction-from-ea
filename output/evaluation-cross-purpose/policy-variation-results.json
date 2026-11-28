@@ -1,0 +1,314 @@
+{
+  "checks": [
+    {
+      "id": "policy_variation.A.exceedances",
+      "expected": [
+        3,
+        3
+      ],
+      "observed": [
+        3,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.mean_unchanged",
+      "expected": 3900,
+      "observed": 3900.0,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.durations_unchanged",
+      "expected": [
+        2700,
+        3600,
+        5400
+      ],
+      "observed": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.executions_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.supporting_evidence_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.other_processes_unchanged",
+      "expected": {
+        "id-46659": "1/2",
+        "id-46641": "0/1",
+        "id-46294": "0/1",
+        "id-46643": null
+      },
+      "observed": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.other_summaries_analytically_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.policy_provenance_recorded",
+      "expected": "9c20fcc94c216cc4b1b6ebb92dc1329b83c8229eae23e5c3a502f44ba25c33c5",
+      "observed": "9c20fcc94c216cc4b1b6ebb92dc1329b83c8229eae23e5c3a502f44ba25c33c5",
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.exceedances",
+      "expected": [
+        1,
+        3
+      ],
+      "observed": [
+        1,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.mean_unchanged",
+      "expected": 3900,
+      "observed": 3900.0,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.durations_unchanged",
+      "expected": [
+        2700,
+        3600,
+        5400
+      ],
+      "observed": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.executions_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.supporting_evidence_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.other_processes_unchanged",
+      "expected": {
+        "id-46659": "1/2",
+        "id-46641": "0/1",
+        "id-46294": "0/1",
+        "id-46643": null
+      },
+      "observed": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.other_summaries_analytically_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.policy_provenance_recorded",
+      "expected": "5b37484942f39fc67e1d9bd8eb6238a8470dd01dafd738b3b656f6023cbbc5f3",
+      "observed": "5b37484942f39fc67e1d9bd8eb6238a8470dd01dafd738b3b656f6023cbbc5f3",
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.exceedances",
+      "expected": [
+        0,
+        3
+      ],
+      "observed": [
+        0,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.mean_unchanged",
+      "expected": 3900,
+      "observed": 3900.0,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.durations_unchanged",
+      "expected": [
+        2700,
+        3600,
+        5400
+      ],
+      "observed": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.executions_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.supporting_evidence_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.other_processes_unchanged",
+      "expected": {
+        "id-46659": "1/2",
+        "id-46641": "0/1",
+        "id-46294": "0/1",
+        "id-46643": null
+      },
+      "observed": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.other_summaries_analytically_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.policy_provenance_recorded",
+      "expected": "2befa7b118cd184af67d7bfdf2bd847654204656d7386a9547a0c468e158d131",
+      "observed": "2befa7b118cd184af67d7bfdf2bd847654204656d7386a9547a0c468e158d131",
+      "passed": true
+    },
+    {
+      "id": "policy_variation.policy_fingerprints_distinct",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    }
+  ],
+  "as_of": "2026-10-30T18:00:00Z",
+  "base_policy": "performance_policies/process-performance-thresholds.yml",
+  "base_policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6",
+  "varied_process": "id-46627",
+  "conditions": {
+    "A": {
+      "policy_id": "process-performance-thresholds-synthetic-variation-A",
+      "policy_fingerprint": "9c20fcc94c216cc4b1b6ebb92dc1329b83c8229eae23e5c3a502f44ba25c33c5",
+      "investigate_threshold_seconds": 1800,
+      "investigate_durations": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "exceeding": 3,
+      "denominator": 3,
+      "proportion": "3/3",
+      "mean_seconds": 3900.0,
+      "exceeding_execution_ids": [
+        "process-execution/synthetic-process-monitor/investigate/execution-001",
+        "process-execution/synthetic-process-monitor/investigate/execution-002",
+        "process-execution/synthetic-process-monitor/investigate/execution-003"
+      ],
+      "other_processes": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      }
+    },
+    "B": {
+      "policy_id": "process-performance-thresholds-synthetic-variation-B",
+      "policy_fingerprint": "5b37484942f39fc67e1d9bd8eb6238a8470dd01dafd738b3b656f6023cbbc5f3",
+      "investigate_threshold_seconds": 3600,
+      "investigate_durations": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "exceeding": 1,
+      "denominator": 3,
+      "proportion": "1/3",
+      "mean_seconds": 3900.0,
+      "exceeding_execution_ids": [
+        "process-execution/synthetic-process-monitor/investigate/execution-003"
+      ],
+      "other_processes": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      }
+    },
+    "C": {
+      "policy_id": "process-performance-thresholds-synthetic-variation-C",
+      "policy_fingerprint": "2befa7b118cd184af67d7bfdf2bd847654204656d7386a9547a0c468e158d131",
+      "investigate_threshold_seconds": 5400,
+      "investigate_durations": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "exceeding": 0,
+      "denominator": 3,
+      "proportion": "0/3",
+      "mean_seconds": 3900.0,
+      "exceeding_execution_ids": [],
+      "other_processes": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      }
+    }
+  },
+  "held_constant": [
+    "EA model",
+    "purpose profile",
+    "anchor",
+    "traversal rules",
+    "DTO skeleton",
+    "lifecycle binding",
+    "lifecycle observations",
+    "ProcessExecution representations",
+    "assessment time",
+    "default threshold and the Validate threshold"
+  ],
+  "note": "The variation uses a process-specific override for Investigate, so the default threshold and the other processes are unaffected. Under B the threshold value equals the base default, but its source becomes process_specific. Thresholds are illustrative, not organisational standards."
+}

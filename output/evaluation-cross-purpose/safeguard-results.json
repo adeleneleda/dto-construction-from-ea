@@ -1,0 +1,369 @@
+{
+  "safeguards": {
+    "checks": [
+      {
+        "id": "safeguards.interpretation_time.later_representation_rejected",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "safeguards.interpretation_time.accepted_by_6b_interpreter",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "safeguards.duplicate_executions.identical_count_once",
+        "expected": [
+          4,
+          3,
+          3900
+        ],
+        "observed": [
+          4,
+          3,
+          3900.0
+        ],
+        "passed": true
+      },
+      {
+        "id": "safeguards.duplicate_executions.inflated_by_6b_interpreter",
+        "expected": [
+          8,
+          6,
+          3900
+        ],
+        "observed": [
+          8,
+          6,
+          3900.0
+        ],
+        "passed": true
+      },
+      {
+        "id": "safeguards.duplicate_executions.conflicting_rejected",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "safeguards.duplicate_executions.conflicting_accepted_by_6b_interpreter",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "safeguards.identity_classification.negative_controls",
+        "expected": {
+          "nc-017": null,
+          "nc-018": "unresolved_identity_no_mapping",
+          "nc-019": "ambiguous_identity",
+          "nc-020": "mapped_target_outside_selected_scope",
+          "nc-021": "in_scope_target_without_operational_requirement",
+          "nc-022": null,
+          "nc-023": null,
+          "nc-024": null
+        },
+        "observed": {
+          "nc-017": null,
+          "nc-018": "unresolved_identity_no_mapping",
+          "nc-019": "ambiguous_identity",
+          "nc-020": "mapped_target_outside_selected_scope",
+          "nc-021": "in_scope_target_without_operational_requirement",
+          "nc-022": null,
+          "nc-023": null,
+          "nc-024": null
+        },
+        "passed": true
+      },
+      {
+        "id": "safeguards.identity_classification.rejection_categories_unchanged",
+        "expected": {
+          "nc-017": "invalid",
+          "nc-018": "unresolved_identity",
+          "nc-019": "unresolved_identity",
+          "nc-020": "unresolved_identity",
+          "nc-021": "not_relevant",
+          "nc-022": "invalid",
+          "nc-023": "invalid",
+          "nc-024": "invalid"
+        },
+        "observed": {
+          "nc-017": "invalid",
+          "nc-018": "unresolved_identity",
+          "nc-019": "unresolved_identity",
+          "nc-020": "unresolved_identity",
+          "nc-021": "not_relevant",
+          "nc-022": "invalid",
+          "nc-023": "invalid",
+          "nc-024": "invalid"
+        },
+        "passed": true
+      },
+      {
+        "id": "safeguards.redelivery.changed_metadata_treated_as_conflict",
+        "expected": [
+          1,
+          "disputed",
+          2,
+          4500
+        ],
+        "observed": [
+          1,
+          "disputed",
+          2,
+          4500.0
+        ],
+        "passed": true
+      }
+    ],
+    "interpretation_time": {
+      "requested_as_of": "2026-10-30T12:00:00Z",
+      "representation_as_of": "2026-10-30T18:00:00Z",
+      "current": {
+        "rejected": true,
+        "message": "process-execution/synthetic-process-monitor/pay/execution-001 was established at 2026-10-30T18:00:00Z, not at the requested as_of 2026-10-30T12:00:00Z; a representation from another assessment time is not reinterpreted"
+      },
+      "6b_interpreter_result_for_investigate": {
+        "known": 4,
+        "complete": 3,
+        "denominator": 3,
+        "mean": 3900.0
+      },
+      "correct_result_from_representation_established_at_requested_time": {
+        "known": 3,
+        "complete": 2,
+        "denominator": 2,
+        "mean": 3150.0
+      }
+    },
+    "duplicate_executions": {
+      "main_executions_supplied_twice": {
+        "current": {
+          "known": 4,
+          "complete": 3,
+          "denominator": 3,
+          "mean": 3900.0
+        },
+        "6b": {
+          "known": 8,
+          "complete": 6,
+          "denominator": 6,
+          "mean": 3900.0
+        }
+      },
+      "conflicting_record": {
+        "current_rejected": true,
+        "6b_accepted": true
+      },
+      "distinction": "Duplicate operational observations are handled at registration by the evidence store; this safeguard concerns runtime execution records supplied directly to the interpreter."
+    },
+    "identity_classification": {
+      "nc-017": null,
+      "nc-018": "unresolved_identity_no_mapping",
+      "nc-019": "ambiguous_identity",
+      "nc-020": "mapped_target_outside_selected_scope",
+      "nc-021": "in_scope_target_without_operational_requirement",
+      "nc-022": null,
+      "nc-023": null,
+      "nc-024": null
+    },
+    "redelivery": {
+      "redelivered_event": {
+        "event_id": "pe-002",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T09:45:00Z",
+        "ingestion_time": "2026-10-30T09:50:00Z"
+      },
+      "lifecycle": "disputed",
+      "investigate_summary": {
+        "complete": 2,
+        "mean_seconds": 4500.0
+      },
+      "limitation": "The evidence identity policy compares complete payloads, so a redelivery of the same operational fact with changed delivery metadata (here ingestion_time) is a conflicting payload: the evidence identity becomes disputed and the execution loses its duration. Distinguishing operational facts (event type, execution, event time) from delivery metadata (ingestion time, transport) is a possible future improvement; it was not redesigned in 6C."
+    }
+  },
+  "replay": {
+    "checks": [
+      {
+        "id": "replay.main.2026-10-30T08:35:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.main.2026-10-30T10:30:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.main.2026-10-30T12:00:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.main.2026-10-30T18:00:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.temporal.2026-10-31T10:45:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.temporal.2026-10-31T11:30:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.temporal.2026-10-31T13:30:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.temporal.2026-10-31T14:30:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.temporal.2026-10-31T21:00:00Z.analytical_conclusions_equal",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "id": "replay.retrospective_metadata_differs_at",
+        "expected": [
+          "2026-10-30T08:35:00Z",
+          "2026-10-30T10:30:00Z",
+          "2026-10-30T12:00:00Z",
+          "2026-10-31T10:45:00Z",
+          "2026-10-31T13:30:00Z"
+        ],
+        "observed": [
+          "2026-10-30T08:35:00Z",
+          "2026-10-30T10:30:00Z",
+          "2026-10-30T12:00:00Z",
+          "2026-10-31T10:45:00Z",
+          "2026-10-31T13:30:00Z"
+        ],
+        "passed": true
+      }
+    ],
+    "replays": [
+      {
+        "fixture": "main",
+        "as_of": "2026-10-30T08:35:00Z",
+        "eligible_events": 1,
+        "all_events": 17,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [
+          "synthetic-process-monitor:pe-013"
+        ],
+        "record_identifiers_equal": true,
+        "executions_byte_equal": false
+      },
+      {
+        "fixture": "main",
+        "as_of": "2026-10-30T10:30:00Z",
+        "eligible_events": 8,
+        "all_events": 17,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [
+          "synthetic-process-monitor:pe-004"
+        ],
+        "record_identifiers_equal": true,
+        "executions_byte_equal": false
+      },
+      {
+        "fixture": "main",
+        "as_of": "2026-10-30T12:00:00Z",
+        "eligible_events": 10,
+        "all_events": 17,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [
+          "synthetic-process-monitor:pe-006"
+        ],
+        "record_identifiers_equal": true,
+        "executions_byte_equal": false
+      },
+      {
+        "fixture": "main",
+        "as_of": "2026-10-30T18:00:00Z",
+        "eligible_events": 17,
+        "all_events": 17,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [],
+        "record_identifiers_equal": true,
+        "executions_byte_equal": true
+      },
+      {
+        "fixture": "temporal",
+        "as_of": "2026-10-31T10:45:00Z",
+        "eligible_events": 1,
+        "all_events": 6,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [
+          "synthetic-process-monitor:tl-002"
+        ],
+        "record_identifiers_equal": true,
+        "executions_byte_equal": false
+      },
+      {
+        "fixture": "temporal",
+        "as_of": "2026-10-31T11:30:00Z",
+        "eligible_events": 2,
+        "all_events": 6,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [],
+        "record_identifiers_equal": true,
+        "executions_byte_equal": true
+      },
+      {
+        "fixture": "temporal",
+        "as_of": "2026-10-31T13:30:00Z",
+        "eligible_events": 4,
+        "all_events": 6,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [
+          "synthetic-process-monitor:tl-005"
+        ],
+        "record_identifiers_equal": false,
+        "executions_byte_equal": false
+      },
+      {
+        "fixture": "temporal",
+        "as_of": "2026-10-31T14:30:00Z",
+        "eligible_events": 5,
+        "all_events": 6,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [],
+        "record_identifiers_equal": true,
+        "executions_byte_equal": true
+      },
+      {
+        "fixture": "temporal",
+        "as_of": "2026-10-31T21:00:00Z",
+        "eligible_events": 6,
+        "all_events": 6,
+        "analytical_conclusions_equal": true,
+        "later_known_evidence_referenced": [],
+        "record_identifiers_equal": true,
+        "executions_byte_equal": true
+      }
+    ],
+    "distinction": "Analytical conclusions (lifecycle assessments, observed attributes, derived durations, findings, aggregates and the operationalisation assessment) at a historical as_of are identical whether only the evidence eligible then, or all evidence known later, is registered. Retrospective metadata differs: execution records list evidence_known_after_as_of (evidence the replay environment holds but did not use), which changes their content fingerprints and therefore the identifiers of findings and summaries derived from them. Byte-identical historical artefacts are not expected when the evidence snapshot has changed."
+  }
+}

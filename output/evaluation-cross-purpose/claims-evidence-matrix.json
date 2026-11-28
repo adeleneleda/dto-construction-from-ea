@@ -1,0 +1,386 @@
+[
+  {
+    "claim": "Purpose-specific DTO representations are constructed systematically from EA models through explicit construction specifications.",
+    "criteria": [
+      "REQ1.1",
+      "REQ1.4",
+      "REQ1.7"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ1.1": "demonstrated_within_evaluated_scope",
+      "REQ1.4": "demonstrated_within_evaluated_scope",
+      "REQ1.7": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "A1",
+      "A5",
+      "A8",
+      "construction.*",
+      "output/experiments/exp-05-process-performance-construction/construction-evaluation.json",
+      "regression.exp-05.*",
+      "reproducibility.construction*"
+    ],
+    "qualification": "Two purpose configurations on ArchiSurance; one environment."
+  },
+  {
+    "claim": "Different operational representations (ServiceInstance, ProcessExecution) are derived from the same EA model.",
+    "criteria": [
+      "REQ1.7",
+      "REQ5.5"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ1.7": "demonstrated_within_evaluated_scope",
+      "REQ5.5": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "construction.*",
+      "output/experiments/exp-05-process-performance-construction/construction-evaluation.json",
+      "process_performance.*",
+      "regression.exp-05.*",
+      "regression.exp-06.*"
+    ],
+    "qualification": "Purpose and anchor change together."
+  },
+  {
+    "claim": "The same purpose is reused for a different anchor without changing mechanisms.",
+    "criteria": [
+      "REQ5.3"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ5.3": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "A7"
+    ],
+    "qualification": "One additional anchor in the same model."
+  },
+  {
+    "claim": "Construction mechanisms are reused across purposes.",
+    "criteria": [
+      "REQ5.7"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ5.7": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "regression.exp-0*",
+      "reuse.component.*"
+    ],
+    "qualification": "Profile schema and constructor were extended compatibly."
+  },
+  {
+    "claim": "Operationalisation mechanisms are reused across purposes.",
+    "criteria": [
+      "REQ2.9",
+      "REQ5.8"
+    ],
+    "status": "partially_demonstrated",
+    "supported": true,
+    "linked_assessments": {
+      "REQ2.9": "demonstrated_within_evaluated_scope",
+      "REQ5.8": "partially_demonstrated"
+    },
+    "evidence": [
+      "operationalisation_paths.*",
+      "reuse.invocation.*"
+    ],
+    "qualification": "Evidence management, orchestration and dispatch are shared; runtime semantics are purpose-specific."
+  },
+  {
+    "claim": "Operational and analytical semantics remain purpose-specific under shared methodological responsibilities.",
+    "criteria": [
+      "REQ2.9",
+      "REQ5.1"
+    ],
+    "status": "partially_demonstrated",
+    "supported": true,
+    "linked_assessments": {
+      "REQ2.9": "demonstrated_within_evaluated_scope",
+      "REQ5.1": "partially_demonstrated"
+    },
+    "evidence": [
+      "operationalisation_paths.*",
+      "reuse.component.*",
+      "reuse.invocation.*"
+    ],
+    "qualification": "Shown for two purposes."
+  },
+  {
+    "claim": "Operational attributes are observed or derived, and derived values are established only from sufficient evidence.",
+    "criteria": [
+      "REQ2.8"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ2.8": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "operationalisation_assessment.completion-without-start*",
+      "process_performance.*",
+      "regression.exp-06.*"
+    ],
+    "qualification": "Lifecycle durations from event times; source-local identity."
+  },
+  {
+    "claim": "Analytical policy is separable from operational facts.",
+    "criteria": [
+      "REQ5.9"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ5.9": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "policy_variation.*"
+    ],
+    "qualification": "Threshold variation for one process."
+  },
+  {
+    "claim": "Operationalisation is assessed per construction requirement, separately from the skeleton.",
+    "criteria": [
+      "REQ1.5",
+      "REQ2.10"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ1.5": "demonstrated_within_evaluated_scope",
+      "REQ2.10": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "A6",
+      "operationalisation_assessment.*"
+    ],
+    "qualification": "Rules per gap kind; synthetic scenarios."
+  },
+  {
+    "claim": "Construction, interpretation and feedback are semantically traceable.",
+    "criteria": [
+      "REQ4.1",
+      "REQ4.3",
+      "REQ4.4",
+      "REQ4.6"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ4.1": "demonstrated_within_evaluated_scope",
+      "REQ4.3": "demonstrated_within_evaluated_scope",
+      "REQ4.4": "demonstrated_within_evaluated_scope",
+      "REQ4.6": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "A4",
+      "F10",
+      "traceability.process_performance.negative_control.*",
+      "traceability.process_performance.provenance",
+      "traceability.process_performance.semantic_checks",
+      "traceability.service_exposure_feedback.chain",
+      "traceability.service_exposure_feedback.negative_controls"
+    ],
+    "qualification": "Main scenarios; withheld, refused and disputed cases not traced end to end."
+  },
+  {
+    "claim": "Corrective architectural feedback is evidence-aware.",
+    "criteria": [
+      "REQ3.1",
+      "REQ3.2"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ3.1": "demonstrated_within_evaluated_scope",
+      "REQ3.2": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C7",
+      "D1",
+      "D10",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7"
+    ],
+    "qualification": "Service exposure, one semantic rule."
+  },
+  {
+    "claim": "Accepted changes are revalidated at application time.",
+    "criteria": [
+      "REQ3.3",
+      "REQ3.5"
+    ],
+    "status": "demonstrated_within_evaluated_scope",
+    "supported": true,
+    "linked_assessments": {
+      "REQ3.3": "demonstrated_within_evaluated_scope",
+      "REQ3.5": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "D8",
+      "D9",
+      "E10",
+      "E11",
+      "E12",
+      "E6",
+      "E7",
+      "E8",
+      "E9"
+    ],
+    "qualification": "One supported operation."
+  },
+  {
+    "claim": "Human-mediated architectural evolution informs DTO reconstruction.",
+    "criteria": [
+      "REQ3.4",
+      "REQ3.6",
+      "REQ1.3"
+    ],
+    "status": "partially_demonstrated",
+    "supported": true,
+    "linked_assessments": {
+      "REQ3.4": "partially_demonstrated",
+      "REQ3.6": "demonstrated_within_evaluated_scope",
+      "REQ1.3": "demonstrated_within_evaluated_scope"
+    },
+    "evidence": [
+      "A4",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9"
+    ],
+    "qualification": "Simulated review; controlled counterfactual replay."
+  },
+  {
+    "claim": "The method constructs DTOs for arbitrary purposes.",
+    "criteria": [],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {},
+    "qualification": "Two purposes were demonstrated; the second required new implementation."
+  },
+  {
+    "claim": "The method generalises across organisations.",
+    "criteria": [
+      "REQ5.4"
+    ],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {
+      "REQ5.4": "not_evaluated"
+    },
+    "qualification": "One fictional organisational model."
+  },
+  {
+    "claim": "The DTO synchronises with live operations.",
+    "criteria": [
+      "REQ2.6"
+    ],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {
+      "REQ2.6": "not_evaluated"
+    },
+    "qualification": "Synthetic observations replayed at fixed times."
+  },
+  {
+    "claim": "Practitioners accept the interpretations or the feedback.",
+    "criteria": [
+      "REQ2.7",
+      "REQ3.7"
+    ],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {
+      "REQ2.7": "not_evaluated",
+      "REQ3.7": "not_evaluated"
+    },
+    "qualification": "No practitioner involvement; simulated review."
+  },
+  {
+    "claim": "The performance thresholds are validated organisational standards.",
+    "criteria": [],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {},
+    "qualification": "Thresholds are illustrative."
+  },
+  {
+    "claim": "The DTO explains causes of process delays.",
+    "criteria": [],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {},
+    "qualification": "Durations are compared with thresholds; no causal analysis."
+  },
+  {
+    "claim": "The DTO improves organisational performance.",
+    "criteria": [
+      "REQ3.7"
+    ],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {
+      "REQ3.7": "not_evaluated"
+    },
+    "qualification": "No deployment or organisational outcome measured."
+  },
+  {
+    "claim": "The method is superior to other DTO construction methods.",
+    "criteria": [],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {},
+    "qualification": "No comparative evaluation."
+  },
+  {
+    "claim": "The derived architectural scope is complete or optimal.",
+    "criteria": [
+      "REQ1.6"
+    ],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {
+      "REQ1.6": "not_evaluated"
+    },
+    "qualification": "Scope adequacy not evaluated."
+  },
+  {
+    "claim": "Corrective architectural feedback is reused across both purposes.",
+    "criteria": [
+      "REQ3.8"
+    ],
+    "status": "unsupported",
+    "supported": false,
+    "linked_assessments": {
+      "REQ3.8": "not_demonstrated"
+    },
+    "qualification": "Feedback is implemented for service exposure only."
+  }
+]

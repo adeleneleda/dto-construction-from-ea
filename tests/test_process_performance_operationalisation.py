@@ -628,10 +628,25 @@ def test_exp06_is_reproducible(tmp_path):
     new = json.loads((tmp_path / "experiment-manifest.json").read_text())
     old = json.loads((EXP06 / "experiment-manifest.json").read_text())
 
+    # exp-06 stays committed as the Checkpoint 6B record. Checkpoint 6C added input
+    # safeguards to the interpreter and an identity classification helper to the
+    # lifecycle module; every output is unchanged, and the only manifest difference is
+    # the recorded fingerprint of exactly these files, which must match their sources.
+    changed_in_6c = {"interpreters/process_performance.py", "runtime/lifecycle.py"}
+
     def stable(m):
         impl = {k: v for k, v in m["construction_implementation"].items()
                 if k not in ("git_commit", "construction_sources_modified_since_commit")}
-        return {**m, "construction_implementation": impl}
+        groups = {g: {p: ({**r, "sha256": None} if p in changed_in_6c else r)
+                      for p, r in files.items()} for g, files in m["reuse"]["groups"].items()}
+        return {**m, "construction_implementation": impl, "reuse": {**m["reuse"],
+                                                                     "groups": groups}}
     assert stable(new) == stable(old)
+    differing = sorted(p for g, files in new["reuse"]["groups"].items() for p, r in files.items()
+                       if r["sha256"] != old["reuse"]["groups"][g][p]["sha256"])
+    assert set(differing) <= changed_in_6c
+    for g, files in new["reuse"]["groups"].items():
+        for p, r in files.items():
+            assert r["sha256"] == sha256_of(ROOT / p), p
     for path, digest in old["construction_implementation"]["source_sha256"].items():
         assert sha256_of(ROOT / path) == digest, path

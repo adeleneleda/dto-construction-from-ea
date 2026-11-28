@@ -1,0 +1,647 @@
+{
+  "checks": [
+    {
+      "id": "process_performance.independent.executions",
+      "expected": [
+        [
+          "capture-information",
+          "execution-001",
+          "id-46641",
+          600,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-001",
+          "id-46627",
+          2700,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-002",
+          "id-46627",
+          3600,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-003",
+          "id-46627",
+          5400,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-004",
+          "id-46627",
+          null,
+          "incomplete"
+        ],
+        [
+          "pay",
+          "execution-001",
+          "id-46294",
+          1200,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-001",
+          "id-46659",
+          1200,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-002",
+          "id-46659",
+          2400,
+          "complete"
+        ]
+      ],
+      "observed": [
+        [
+          "capture-information",
+          "execution-001",
+          "id-46641",
+          600.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-001",
+          "id-46627",
+          2700.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-002",
+          "id-46627",
+          3600.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-003",
+          "id-46627",
+          5400.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-004",
+          "id-46627",
+          null,
+          "incomplete"
+        ],
+        [
+          "pay",
+          "execution-001",
+          "id-46294",
+          1200.0,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-001",
+          "id-46659",
+          1200.0,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-002",
+          "id-46659",
+          2400.0,
+          "complete"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.independent.summaries",
+      "expected": {
+        "id-46627": [
+          3,
+          1,
+          3900,
+          3600,
+          "default",
+          1,
+          3
+        ],
+        "id-46659": [
+          2,
+          0,
+          1800,
+          1800,
+          "process_specific",
+          1,
+          2
+        ],
+        "id-46641": [
+          1,
+          0,
+          600,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46294": [
+          1,
+          0,
+          1200,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46643": [
+          0,
+          0,
+          null,
+          3600,
+          "default",
+          null,
+          0
+        ]
+      },
+      "observed": {
+        "id-46294": [
+          1,
+          0,
+          1200.0,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46627": [
+          3,
+          1,
+          3900.0,
+          3600,
+          "default",
+          1,
+          3
+        ],
+        "id-46641": [
+          1,
+          0,
+          600.0,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46643": [
+          0,
+          0,
+          null,
+          3600,
+          "default",
+          null,
+          0
+        ],
+        "id-46659": [
+          2,
+          0,
+          1800.0,
+          1800,
+          "process_specific",
+          1,
+          2
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "process_performance.runtime.executions",
+      "expected": [
+        [
+          "capture-information",
+          "execution-001",
+          "id-46641",
+          600,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-001",
+          "id-46627",
+          2700,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-002",
+          "id-46627",
+          3600,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-003",
+          "id-46627",
+          5400,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-004",
+          "id-46627",
+          null,
+          "incomplete"
+        ],
+        [
+          "pay",
+          "execution-001",
+          "id-46294",
+          1200,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-001",
+          "id-46659",
+          1200,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-002",
+          "id-46659",
+          2400,
+          "complete"
+        ]
+      ],
+      "observed": [
+        [
+          "capture-information",
+          "execution-001",
+          "id-46641",
+          600.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-001",
+          "id-46627",
+          2700.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-002",
+          "id-46627",
+          3600.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-003",
+          "id-46627",
+          5400.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-004",
+          "id-46627",
+          null,
+          "incomplete"
+        ],
+        [
+          "pay",
+          "execution-001",
+          "id-46294",
+          1200.0,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-001",
+          "id-46659",
+          1200.0,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-002",
+          "id-46659",
+          2400.0,
+          "complete"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.runtime.summaries",
+      "expected": {
+        "id-46627": [
+          3,
+          1,
+          3900,
+          3600,
+          "default",
+          1,
+          3
+        ],
+        "id-46659": [
+          2,
+          0,
+          1800,
+          1800,
+          "process_specific",
+          1,
+          2
+        ],
+        "id-46641": [
+          1,
+          0,
+          600,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46294": [
+          1,
+          0,
+          1200,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46643": [
+          0,
+          0,
+          null,
+          3600,
+          "default",
+          null,
+          0
+        ]
+      },
+      "observed": {
+        "id-46294": [
+          1,
+          0,
+          1200.0,
+          3600.0,
+          "default",
+          0,
+          1
+        ],
+        "id-46627": [
+          3,
+          1,
+          3900.0,
+          3600.0,
+          "default",
+          1,
+          3
+        ],
+        "id-46641": [
+          1,
+          0,
+          600.0,
+          3600.0,
+          "default",
+          0,
+          1
+        ],
+        "id-46643": [
+          0,
+          0,
+          null,
+          3600.0,
+          "default",
+          null,
+          0
+        ],
+        "id-46659": [
+          2,
+          0,
+          1800.0,
+          1800.0,
+          "process_specific",
+          1,
+          2
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "process_performance.equality_at_threshold_is_not_exceedance",
+      "expected": [
+        3600,
+        3600,
+        false
+      ],
+      "observed": [
+        3600.0,
+        3600.0,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.no_data_handling",
+      "expected": [
+        "no_observed_executions",
+        "insufficient_data",
+        null,
+        0
+      ],
+      "observed": [
+        "no_observed_executions",
+        "insufficient_data",
+        null,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.incomplete_excluded_from_statistics",
+      "expected": [
+        [
+          "incomplete"
+        ],
+        false
+      ],
+      "observed": [
+        [
+          "incomplete"
+        ],
+        false
+      ],
+      "passed": true
+    }
+  ],
+  "as_of": "2026-10-30T18:00:00Z",
+  "policy": {
+    "policy_id": "process-performance-thresholds-synthetic",
+    "policy_version": "1.0",
+    "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+    "policy_file": "process-performance-thresholds.yml",
+    "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+  },
+  "independent_executions": [
+    [
+      "capture-information",
+      "execution-001",
+      "id-46641",
+      600.0,
+      "complete"
+    ],
+    [
+      "investigate",
+      "execution-001",
+      "id-46627",
+      2700.0,
+      "complete"
+    ],
+    [
+      "investigate",
+      "execution-002",
+      "id-46627",
+      3600.0,
+      "complete"
+    ],
+    [
+      "investigate",
+      "execution-003",
+      "id-46627",
+      5400.0,
+      "complete"
+    ],
+    [
+      "investigate",
+      "execution-004",
+      "id-46627",
+      null,
+      "incomplete"
+    ],
+    [
+      "pay",
+      "execution-001",
+      "id-46294",
+      1200.0,
+      "complete"
+    ],
+    [
+      "validate",
+      "execution-001",
+      "id-46659",
+      1200.0,
+      "complete"
+    ],
+    [
+      "validate",
+      "execution-002",
+      "id-46659",
+      2400.0,
+      "complete"
+    ]
+  ],
+  "independent_summaries": {
+    "id-46294": [
+      1,
+      0,
+      1200.0,
+      3600,
+      "default",
+      0,
+      1
+    ],
+    "id-46627": [
+      3,
+      1,
+      3900.0,
+      3600,
+      "default",
+      1,
+      3
+    ],
+    "id-46641": [
+      1,
+      0,
+      600.0,
+      3600,
+      "default",
+      0,
+      1
+    ],
+    "id-46643": [
+      0,
+      0,
+      null,
+      3600,
+      "default",
+      null,
+      0
+    ],
+    "id-46659": [
+      2,
+      0,
+      1800.0,
+      1800,
+      "process_specific",
+      1,
+      2
+    ]
+  },
+  "runtime_summaries": {
+    "id-46294": [
+      1,
+      0,
+      1200.0,
+      3600.0,
+      "default",
+      0,
+      1
+    ],
+    "id-46627": [
+      3,
+      1,
+      3900.0,
+      3600.0,
+      "default",
+      1,
+      3
+    ],
+    "id-46641": [
+      1,
+      0,
+      600.0,
+      3600.0,
+      "default",
+      0,
+      1
+    ],
+    "id-46643": [
+      0,
+      0,
+      null,
+      3600.0,
+      "default",
+      null,
+      0
+    ],
+    "id-46659": [
+      2,
+      0,
+      1800.0,
+      1800.0,
+      "process_specific",
+      1,
+      2
+    ]
+  },
+  "terminology": "'running' is reported as an incomplete observed lifecycle: a start is observed and no completion is known at as_of. It does not establish that the execution is still physically active. 'no_observed_executions' is an absence of evidence, not evidence that no execution occurred."
+}

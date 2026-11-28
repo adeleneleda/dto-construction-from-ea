@@ -1,0 +1,475 @@
+{
+  "focal_target": "id-46627",
+  "conditions": {
+    "reference": {
+      "model": {
+        "file": "ArchiSurance.archimate",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "anchor_serving_relationships": {
+        "id-46934": "id-46627",
+        "id-46975": "id-46659",
+        "id-46986": "id-46643"
+      },
+      "focal_relationship": [
+        {
+          "id": "id-46934",
+          "provenance": "original model content"
+        }
+      ],
+      "selected_elements": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "selected_relationships": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46934",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "operational_requirements": [
+        {
+          "type": "ServiceInstance",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46909"
+          },
+          "identity_binding": "unresolved"
+        }
+      ],
+      "attribute_schemas": [
+        {
+          "target_type": "ServiceInstance",
+          "attributes": [
+            {
+              "name": "health_status",
+              "datatype": "enum",
+              "allowed_values": [
+                "healthy",
+                "degraded",
+                "unavailable"
+              ],
+              "evidence_required": true
+            }
+          ]
+        }
+      ],
+      "information_gaps": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "operational_state": {
+        "service_instances": 1,
+        "evidence_records": 1,
+        "state_assertions": 1,
+        "coverage_at_as_of": [
+          "covered"
+        ],
+        "health_state": [
+          "degraded"
+        ]
+      },
+      "exposure": {
+        "id-46627": "id-46934",
+        "id-46659": "id-46975",
+        "id-46643": "id-46986"
+      },
+      "dependency": {
+        "id-46627": {
+          "classification": "documented_dependency",
+          "relationship_ids": [
+            "id-46934"
+          ]
+        },
+        "id-46659": {
+          "classification": "documented_dependency",
+          "relationship_ids": [
+            "id-46975"
+          ]
+        }
+      },
+      "eligibility": {
+        "id-46627": "not_applicable",
+        "id-46659": "not_applicable"
+      },
+      "corrective_proposals": 0
+    },
+    "experimental": {
+      "model": {
+        "file": "experimental-ea-model.archimate",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "anchor_serving_relationships": {
+        "id-46975": "id-46659",
+        "id-46986": "id-46643"
+      },
+      "focal_relationship": [],
+      "selected_elements": [
+        "id-46608",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "selected_relationships": [
+        "id-46642",
+        "id-46658",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "operational_requirements": [
+        {
+          "type": "ServiceInstance",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46909"
+          },
+          "identity_binding": "unresolved"
+        }
+      ],
+      "attribute_schemas": [
+        {
+          "target_type": "ServiceInstance",
+          "attributes": [
+            {
+              "name": "health_status",
+              "datatype": "enum",
+              "allowed_values": [
+                "healthy",
+                "degraded",
+                "unavailable"
+              ],
+              "evidence_required": true
+            }
+          ]
+        }
+      ],
+      "information_gaps": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "operational_state": {
+        "service_instances": 1,
+        "evidence_records": 1,
+        "state_assertions": 1,
+        "coverage_at_as_of": [
+          "covered"
+        ],
+        "health_state": [
+          "degraded"
+        ]
+      },
+      "exposure": {
+        "id-46659": "id-46975",
+        "id-46643": "id-46986"
+      },
+      "dependency": {
+        "id-46627": {
+          "classification": "potential_missing_relationship",
+          "relationship_ids": []
+        },
+        "id-46659": {
+          "classification": "documented_dependency",
+          "relationship_ids": [
+            "id-46975"
+          ]
+        }
+      },
+      "eligibility": {
+        "id-46627": "eligible",
+        "id-46659": "not_applicable"
+      },
+      "corrective_proposals": 1
+    },
+    "corrected": {
+      "model": {
+        "file": "corrected-ea-model.archimate",
+        "sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd"
+      },
+      "anchor_serving_relationships": {
+        "id-46975": "id-46659",
+        "id-46986": "id-46643",
+        "id-910d45a6d2c54333311ee0af24798742": "id-46627"
+      },
+      "focal_relationship": [
+        {
+          "id": "id-910d45a6d2c54333311ee0af24798742",
+          "provenance": {
+            "dto-feedback:proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+            "dto-feedback:review_decision_id": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a",
+            "dto-feedback:review_type": "simulated",
+            "dto-feedback:applied_at": "2026-10-30T12:05:00Z"
+          }
+        }
+      ],
+      "selected_elements": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "selected_relationships": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995",
+        "id-910d45a6d2c54333311ee0af24798742"
+      ],
+      "operational_requirements": [
+        {
+          "type": "ServiceInstance",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46909"
+          },
+          "identity_binding": "unresolved"
+        }
+      ],
+      "attribute_schemas": [
+        {
+          "target_type": "ServiceInstance",
+          "attributes": [
+            {
+              "name": "health_status",
+              "datatype": "enum",
+              "allowed_values": [
+                "healthy",
+                "degraded",
+                "unavailable"
+              ],
+              "evidence_required": true
+            }
+          ]
+        }
+      ],
+      "information_gaps": [
+        "missing_identity_binding",
+        "missing_observation_source",
+        "unverified_event_semantics"
+      ],
+      "operational_state": {
+        "service_instances": 1,
+        "evidence_records": 1,
+        "state_assertions": 1,
+        "coverage_at_as_of": [
+          "covered"
+        ],
+        "health_state": [
+          "degraded"
+        ]
+      },
+      "exposure": {
+        "id-46659": "id-46975",
+        "id-46643": "id-46986",
+        "id-46627": "id-910d45a6d2c54333311ee0af24798742"
+      },
+      "dependency": {
+        "id-46627": {
+          "classification": "documented_dependency",
+          "relationship_ids": [
+            "id-910d45a6d2c54333311ee0af24798742"
+          ]
+        },
+        "id-46659": {
+          "classification": "documented_dependency",
+          "relationship_ids": [
+            "id-46975"
+          ]
+        }
+      },
+      "eligibility": {
+        "id-46627": "not_applicable",
+        "id-46659": "not_applicable"
+      },
+      "corrective_proposals": 0
+    }
+  },
+  "findings": {
+    "preserved": [
+      "id-46643",
+      "id-46659"
+    ],
+    "lost_without_correction": [
+      "id-46627"
+    ],
+    "restored_by_correction": [
+      "id-46627"
+    ],
+    "new_in_corrected": [],
+    "supporting_relationship_unchanged_for_preserved": true,
+    "restored_finding_cites_applied_relationship": true,
+    "restored_finding_does_not_cite_removed_relationship": true,
+    "applied_relationship_id": "id-910d45a6d2c54333311ee0af24798742",
+    "removed_relationship_id (evaluation only)": "id-46934"
+  },
+  "ablation": {
+    "comparison": "The same incomplete architecture operated without corrective feedback (experimental condition) and after the complete feedback loop (corrected condition), with identical evidence and configuration.",
+    "differences": {
+      "anchor_serving_relationships": {
+        "without_correction": {
+          "id-46975": "id-46659",
+          "id-46986": "id-46643"
+        },
+        "with_correction": {
+          "id-46975": "id-46659",
+          "id-46986": "id-46643",
+          "id-910d45a6d2c54333311ee0af24798742": "id-46627"
+        }
+      },
+      "selected_elements": {
+        "without_correction": [
+          "id-46608",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "with_correction": [
+          "id-46608",
+          "id-46627",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ]
+      },
+      "selected_relationships": {
+        "without_correction": [
+          "id-46642",
+          "id-46658",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ],
+        "with_correction": [
+          "id-46626",
+          "id-46642",
+          "id-46658",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995",
+          "id-910d45a6d2c54333311ee0af24798742"
+        ]
+      },
+      "exposure": {
+        "without_correction": {
+          "id-46659": "id-46975",
+          "id-46643": "id-46986"
+        },
+        "with_correction": {
+          "id-46659": "id-46975",
+          "id-46643": "id-46986",
+          "id-46627": "id-910d45a6d2c54333311ee0af24798742"
+        }
+      },
+      "dependency": {
+        "without_correction": {
+          "id-46627": {
+            "classification": "potential_missing_relationship",
+            "relationship_ids": []
+          },
+          "id-46659": {
+            "classification": "documented_dependency",
+            "relationship_ids": [
+              "id-46975"
+            ]
+          }
+        },
+        "with_correction": {
+          "id-46627": {
+            "classification": "documented_dependency",
+            "relationship_ids": [
+              "id-910d45a6d2c54333311ee0af24798742"
+            ]
+          },
+          "id-46659": {
+            "classification": "documented_dependency",
+            "relationship_ids": [
+              "id-46975"
+            ]
+          }
+        }
+      },
+      "eligibility": {
+        "without_correction": {
+          "id-46627": "eligible",
+          "id-46659": "not_applicable"
+        },
+        "with_correction": {
+          "id-46627": "not_applicable",
+          "id-46659": "not_applicable"
+        }
+      },
+      "corrective_proposals": {
+        "without_correction": 1,
+        "with_correction": 0
+      }
+    },
+    "unchanged": [
+      "operational_requirements",
+      "attribute_schemas",
+      "information_gaps",
+      "operational_state"
+    ],
+    "nature": "Controlled component-level (ablation-style) comparison of the contribution of corrective feedback. Not a comparison with other DTO construction methods."
+  },
+  "isolation": {
+    "held_constant": {
+      "purpose profile": true,
+      "anchor": true,
+      "traversal rules": true,
+      "operational specifications": true,
+      "health observation binding": true,
+      "invocation observation binding and identity mappings": true,
+      "health evidence": true,
+      "invocation evidence": true,
+      "semantic rule": true,
+      "feedback configuration and proposal policy": true,
+      "analytical replay time": true
+    },
+    "necessarily_changing": {
+      "EA model sha256": true,
+      "selected scope fingerprint": true,
+      "DTO skeleton fingerprint": true,
+      "dependency interpretation ids": true
+    },
+    "construction_id": [
+      "service-exposure"
+    ],
+    "note": "Controlled counterfactual replay: the same historical evidence interpreted against three architectural representations at the same analytical time. Not live synchronisation. The construction_id is the profile id in every condition; constructions are distinguished by their model, scope and skeleton fingerprints."
+  }
+}

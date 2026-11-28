@@ -1,0 +1,5423 @@
+{
+  "checkpoint_5_scenarios_current_version": [
+    {
+      "id": "A1",
+      "group": "A. Construction",
+      "title": "Reference architectural model",
+      "expected": "8 elements and 9 relationships selected; Investigate, Notify Additional Stakeholders and Validate directly served.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference selected elements",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46608",
+            "id-46627",
+            "id-46630",
+            "id-46643",
+            "id-46659",
+            "id-46667",
+            "id-46909",
+            "id-46918"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference selected relationships",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46626",
+            "id-46642",
+            "id-46658",
+            "id-46934",
+            "id-46973",
+            "id-46975",
+            "id-46984",
+            "id-46986",
+            "id-46995"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference directly served processes",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46627",
+            "id-46643",
+            "id-46659"
+          ]
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_valid_application_service_anchor_generates_skeleton",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "group": "A. Construction",
+      "title": "Incomplete architectural model",
+      "expected": "7 elements and 7 relationships; Investigate leaves the scope and its exposure finding is no longer established.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: experimental selected elements",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46608",
+            "id-46630",
+            "id-46643",
+            "id-46659",
+            "id-46667",
+            "id-46909",
+            "id-46918"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: experimental selected relationships",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46642",
+            "id-46658",
+            "id-46973",
+            "id-46975",
+            "id-46984",
+            "id-46986",
+            "id-46995"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: experimental directly served processes",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46643",
+            "id-46659"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: findings no longer established",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46627"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "group": "A. Construction",
+      "title": "Restricted architectural scope",
+      "expected": "Restricted rules select 4 elements and 3 relationships and add a missing_ea_context gap.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: scoping-control: selected scope",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "elements": [
+              "id-46630",
+              "id-46667",
+              "id-46909",
+              "id-46918"
+            ],
+            "relationships": [
+              "id-46973",
+              "id-46984",
+              "id-46995"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: scoping-control: information gaps",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "missing_identity_binding",
+            "missing_observation_source",
+            "unverified_event_semantics",
+            "missing_ea_context"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "group": "A. Construction",
+      "title": "Reconstruction from corrected EA",
+      "expected": "Corrected scope equals the reference scope except for the new relationship id; skeleton equivalent to the reference.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: selected elements",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46608",
+            "id-46627",
+            "id-46630",
+            "id-46643",
+            "id-46659",
+            "id-46667",
+            "id-46909",
+            "id-46918"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: selected relationships besides the applied one",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46626",
+            "id-46642",
+            "id-46658",
+            "id-46973",
+            "id-46975",
+            "id-46984",
+            "id-46986",
+            "id-46995"
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: applied relationship selected",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: reconstruction",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "skeleton_equivalent_to_reference": true,
+            "previous_artefacts_unchanged": true
+          }
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "traceability.reconstructability",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "group": "A. Construction",
+      "title": "Repeatability under equivalent inputs",
+      "expected": "Repeated construction and every experiment rerun give byte-identical outputs.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_repeated_construction_is_identical",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_repeated_cli_runs_write_identical_files",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "reproducibility.experiments",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "group": "A. Construction",
+      "title": "Unsatisfied construction requirements",
+      "expected": "Missing context and unbound requirements become information gaps; an invalid or incompatible anchor is refused.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_missing_realizing_component_creates_information_gap",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_invalid_anchor_id_fails_with_unresolved_reference",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_business_process_anchor_is_rejected_as_incompatible",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: reference: information gaps",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "missing_identity_binding",
+            "missing_observation_source",
+            "unverified_event_semantics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "group": "A. Construction",
+      "title": "Another anchor, same purpose",
+      "expected": "Customer Administration yields its own scope, skeleton and exposure findings without engine changes.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_same_profile_applies_to_another_application_service",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "additional_anchor",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "group": "A. Construction",
+      "title": "Traversal semantics",
+      "expected": "Realizing components included, component-level serving not treated as service exposure, invalid rules refused.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_realizing_components_are_included",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_component_level_serving_does_not_imply_service_exposure",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_all_directly_served_business_processes_are_included",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_rules.py",
+          "status": "passed",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Valid service health observation",
+      "expected": "Evidence record with provenance; assertion cites its evidence.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_evidence_record",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_assertion_from_sample_evidence",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_view_cites_its_evidence",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_sample_event_is_eligible",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Service degradation",
+      "expected": "potentially_exposed findings for every directly served BusinessProcess; anchor degraded at as_of.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_degradation_exposes_directly_served_processes",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_unavailable_also_triggers",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference anchor health_status",
+          "status": "passed",
+          "count": 1,
+          "observed": "degraded"
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-01: reference potentially exposed",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46627",
+            "id-46643",
+            "id-46659"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Recovery or changed service health",
+      "expected": "Healthy produces no finding; earlier findings stay as historical.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_recovery_keeps_findings_as_historical",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_healthy_produces_no_finding",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_history_is_kept_not_overwritten",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "additional_anchor",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Missing operational evidence",
+      "expected": "No state before the first observation; no service instance without operational data.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_nothing_known_yet",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_before_first_observation",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dto_constructor.py::test_missing_operational_data_creates_no_service_instance",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Duplicate observations",
+      "expected": "Duplicates registered once and add no support.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_repeated_event_is_not_duplicated",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_duplicate_observation_is_registered_once",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_identical_duplicates_are_one_undisputed_payload",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: H-duplicates-only: registration",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            [
+              "synthetic-process-tracing:invocation-001",
+              "created"
+            ],
+            [
+              "synthetic-process-tracing:invocation-001",
+              "duplicate"
+            ],
+            [
+              "synthetic-process-tracing:invocation-001",
+              "duplicate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Conflicting observations",
+      "expected": "Conflicting payloads dispute the identity; contradictory states are unresolved.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_conflicting_payload_is_flagged",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_same_time_different_status_is_a_contradiction",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_contradiction_is_unresolved",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_conflicting_payloads_dispute_the_identity",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_arrival_order_does_not_matter",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Late observations and temporal handling",
+      "expected": "Bitemporal state; future-effective and not-yet-known evidence not interpreted; late conflicts affect only later assessments.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_bitemporal_state",
+          "status": "passed",
+          "count": 5
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_state.py::test_correction_with_same_effective_time_wins_once_known",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_future_effective_assertion_is_not_interpreted_yet",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_conflict_discovered_later_does_not_affect_earlier_assessment",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_payload_ingested_before_its_event_time_counts_from_the_event_time",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_evidence_assessment.py::test_disputed_since_is_when_the_second_payload_counts",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_only_evidence_known_by_as_of_is_interpreted",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Invalid bindings",
+      "expected": "Unreviewed, mistargeted, unrequired or incompatible bindings are refused.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_unreviewed_binding_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_target_missing_from_scope_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_target_of_wrong_type_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_target_must_be_skeleton_anchor",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_target_must_be_required_by_skeleton",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_unknown_event_contract_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_binding_values_must_be_allowed_by_skeleton",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_binding_validator.py::test_skeleton_from_other_model_is_rejected",
+          "status": "passed",
+          "count": 2
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_unreviewed_mapping_is_rejected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_binding_without_anchor_mapping_is_rejected",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Invalid observations",
+      "expected": "Missing fields, wrong source, naive timestamps and wrong types are rejected.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_invalid_events_are_rejected",
+          "status": "passed",
+          "count": 8
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_invalid_event_creates_no_state",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_invalid_observations_are_rejected",
+          "status": "passed",
+          "count": 8
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: negative controls: rejected",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "nc-missing-service": "invalid",
+            "nc-naive-timestamp": "invalid",
+            "nc-wrong-source": "invalid",
+            "nc-wrong-type": "invalid",
+            "nc-other-service": "not_relevant",
+            "nc-unmapped-service": "not_relevant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Unresolved or ambiguous operational identities",
+      "expected": "Unmapped, stale and ambiguous identities resolve to nothing.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_identity_resolution.py",
+          "status": "passed",
+          "count": 9
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_runtime.py::test_unbound_identity_is_rejected_by_registry",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Relevant and irrelevant interaction observations",
+      "expected": "Other services' observations are not relevant; processes outside the scope are still accepted for feedback.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_observations_of_other_services_are_not_relevant",
+          "status": "passed",
+          "count": 2
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_process_outside_selected_scope_is_accepted",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_invocation_is_not_health_evidence",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_invocation_evidence.py::test_invocations_leave_health_state_unchanged",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "additional_anchor",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "group": "B. Operationalisation and interpretation",
+      "title": "Exposure is not disruption",
+      "expected": "Only directly served BusinessProcesses; actual_disruption is always unknown.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_interpreter.py::test_component_and_functions_are_not_exposed",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_findings_restored_with_the_new_relationship",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "group": "C. Discrepancy detection",
+      "title": "Documented dependency in selected scope",
+      "expected": "documented_dependency (reference condition).",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: reference: id-46909 -> id-46627",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "documented_dependency",
+            "process_in_selected_scope": true,
+            "present_in_selected_scope": true,
+            "present_in_originating_ea": true,
+            "relationship_ids": [
+              "id-46934"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ]
+          }
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_documented_dependency_in_selected_scope",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "group": "C. Discrepancy detection",
+      "title": "Documented dependency outside selected scope",
+      "expected": "outside_selected_scope for both observed processes (scoping control).",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: scoping-control: id-46909 -> id-46627",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "outside_selected_scope",
+            "process_in_selected_scope": false,
+            "present_in_selected_scope": false,
+            "present_in_originating_ea": true,
+            "relationship_ids": [
+              "id-46934"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: scoping-control: id-46909 -> id-46659",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "outside_selected_scope",
+            "process_in_selected_scope": false,
+            "present_in_selected_scope": false,
+            "present_in_originating_ea": true,
+            "relationship_ids": [
+              "id-46975"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-003"
+            ]
+          }
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_documented_dependency_outside_selected_scope",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "group": "C. Discrepancy detection",
+      "title": "Potential missing direct relationship",
+      "expected": "potential_missing_relationship for Investigate in the experimental condition; Validate stays documented.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: experimental: id-46909 -> id-46627",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "potential_missing_relationship",
+            "process_in_selected_scope": false,
+            "present_in_selected_scope": false,
+            "present_in_originating_ea": false,
+            "relationship_ids": [],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-001",
+              "synthetic-process-tracing:invocation-002"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: experimental: id-46909 -> id-46659",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "classification": "documented_dependency",
+            "process_in_selected_scope": true,
+            "present_in_selected_scope": true,
+            "present_in_originating_ea": true,
+            "relationship_ids": [
+              "id-46975"
+            ],
+            "supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-003"
+            ]
+          }
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_potential_missing_relationship_in_complete_model",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_relationship_direction_is_respected",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "group": "C. Discrepancy detection",
+      "title": "Unsupported relationship pattern",
+      "expected": "unsupported_relationship_pattern for a BusinessFunction target or another observation type.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_unsupported_element_type",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_unsupported_observation_type",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: negative controls: classifications",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:ambiguous:claim-review": "ambiguous_identity",
+            "dependency_conformance:id-46909:id-46627": "insufficient_evidence",
+            "dependency_conformance:id-46909:id-46659": "documented_dependency",
+            "dependency_conformance:id-46909:id-46667": "unsupported_relationship_pattern",
+            "dependency_conformance:id-46909:unresolved:assess-fraud-risk": "unresolved_identity",
+            "dependency_conformance:id-46909:unresolved:legacy-intake": "unresolved_identity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "group": "C. Discrepancy detection",
+      "title": "Insufficient evidence",
+      "expected": "insufficient_evidence without a process execution or below the minimum.",
+      "status": "passed",
+      "coverage": [
+        "automated_test"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_insufficient_evidence_without_process_execution",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_minimum_distinct_executions",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "group": "C. Discrepancy detection",
+      "title": "Unresolved identity",
+      "expected": "unresolved_identity / ambiguous_identity, and no potential_missing_relationship from negative controls.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_unresolved_identity",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_dependency_conformance.py::test_ambiguous_identity",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-02: negative controls: no potential_missing_relationship",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "group": "C. Discrepancy detection",
+      "title": "Alternative architectural representations",
+      "expected": "Each fixture's pattern detected; the direct relationship still potentially missing.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F1-alternative-realizing-component: alternative patterns",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "detected": [
+              "realizing-component-serves-process"
+            ],
+            "relationships": [
+              "fixture-rel-component-serves-investigate",
+              "id-46995"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F1-alternative-realizing-component: direct relationship still potentially missing",
+          "status": "passed",
+          "count": 1,
+          "observed": "potential_missing_relationship"
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F2-alternative-composite-parent: alternative patterns",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "detected": [
+              "serves-composite-parent-process"
+            ],
+            "relationships": [
+              "fixture-rel-serves-handle-claim",
+              "id-46626"
+            ]
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F2-alternative-composite-parent: direct relationship still potentially missing",
+          "status": "passed",
+          "count": 1,
+          "observed": "potential_missing_relationship"
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "group": "D. Corrective proposals",
+      "title": "Eligible potential discrepancy",
+      "expected": "eligible; one Serving id-46909 -> id-46627 proposal, valid, review pending.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: B-architectural-omission: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "eligible",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: B-architectural-omission: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            {
+              "relationship": {
+                "type": "ServingRelationship",
+                "source_ea_id": "id-46909",
+                "target_ea_id": "id-46627"
+              },
+              "supporting_evidence_ids": [
+                "synthetic-process-tracing:invocation-001",
+                "synthetic-process-tracing:invocation-002"
+              ],
+              "validation_status": "valid_within_supported_constraints",
+              "review_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "group": "D. Corrective proposals",
+      "title": "Documented relationship requires no proposal",
+      "expected": "not_applicable; no proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: A-documented-dependency: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "not_applicable",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: A-documented-dependency: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "group": "D. Corrective proposals",
+      "title": "Scoping omission requires no relationship addition",
+      "expected": "not_applicable; no proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: C-scoping-omission: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "not_applicable",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: C-scoping-omission: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "group": "D. Corrective proposals",
+      "title": "Conflict-only evidence",
+      "expected": "insufficient_undisputed_evidence; no proposal; order-independent.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: D-conflict-only: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "insufficient_undisputed_evidence",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: D-conflict-only: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: D-conflict-only-reversed: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: arrival order does not change proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "group": "D. Corrective proposals",
+      "title": "Conflicting evidence with sufficient undisputed evidence",
+      "expected": "a proposal supported only by the undisputed observation; none when that observation is incomplete.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: E-conflict-and-undisputed: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            {
+              "relationship": {
+                "type": "ServingRelationship",
+                "source_ea_id": "id-46909",
+                "target_ea_id": "id-46627"
+              },
+              "supporting_evidence_ids": [
+                "synthetic-process-tracing:invocation-102"
+              ],
+              "validation_status": "valid_within_supported_constraints",
+              "review_status": "pending"
+            }
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: E-conflict-and-insufficient: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "group": "D. Corrective proposals",
+      "title": "Alternative representation requires investigation",
+      "expected": "semantic_investigation_required; no proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F1-alternative-realizing-component: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F2-alternative-composite-parent: eligibility",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "dependency_conformance:id-46909:id-46627": "semantic_investigation_required",
+            "dependency_conformance:id-46909:id-46659": "not_applicable"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F1-alternative-realizing-component: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: F2-alternative-composite-parent: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": []
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "group": "D. Corrective proposals",
+      "title": "Duplicate observations and proposal deduplication",
+      "expected": "duplicates give one proposal; repeated generation is a duplicate; same proposal_id for equivalent inputs.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: H-duplicates-only: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            {
+              "relationship": {
+                "type": "ServingRelationship",
+                "source_ea_id": "id-46909",
+                "target_ea_id": "id-46627"
+              },
+              "supporting_evidence_ids": [
+                "synthetic-process-tracing:invocation-001"
+              ],
+              "validation_status": "valid_within_supported_constraints",
+              "review_status": "pending"
+            }
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: H-duplicates-and-distinct: proposals",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            {
+              "relationship": {
+                "type": "ServingRelationship",
+                "source_ea_id": "id-46909",
+                "target_ea_id": "id-46627"
+              },
+              "supporting_evidence_ids": [
+                "synthetic-process-tracing:invocation-001",
+                "synthetic-process-tracing:invocation-002"
+              ],
+              "validation_status": "valid_within_supported_constraints",
+              "review_status": "pending"
+            }
+          ]
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: checks containing 'repeated generation adds no proposal'",
+          "status": "passed",
+          "count": 12,
+          "observed": null
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: same analytical inputs give the same proposal_id: B-architectural-omission = H-duplicates-and-distinct",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "group": "D. Corrective proposals",
+      "title": "Invalid or stale proposal",
+      "expected": "stale for changed model, rule, binding, missing or newly disputed evidence; invalid for altered content or unsupported requests.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: checks containing ': revalidation'",
+          "status": "passed",
+          "count": 10,
+          "observed": null
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_proposal_validation.py::test_unsupported_proposal_content_is_invalid_even_with_recomputed_id",
+          "status": "passed",
+          "count": 7
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_proposal_validation.py::test_unsupported_relationship_type_is_invalid_even_with_recomputed_id",
+          "status": "passed",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "group": "D. Corrective proposals",
+      "title": "Inconsistent analytical provenance",
+      "expected": "invalid (interpretation_intact fails).",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: I4-inconsistent-interpretation-provenance: revalidation",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "status": "invalid",
+            "failed_checks_include": [
+              "interpretation_intact",
+              "eligibility_reproducible"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "group": "D. Corrective proposals",
+      "title": "Withheld proposals are explained and non-modifying",
+      "expected": "no withheld assessment without reasons; model, scope and skeleton unchanged in every scenario.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: checks containing 'every withheld assessment states its reasons'",
+          "status": "passed",
+          "count": 12,
+          "observed": null
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-03: checks containing 'model, scope and skeleton unchanged'",
+          "status": "passed",
+          "count": 12,
+          "observed": null
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "group": "E. Architectural application",
+      "title": "Valid accepted proposal",
+      "expected": "applied; application-time validation valid; change record references proposal, review and validation.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: application",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "outcome": "applied",
+            "application_validation": "valid_within_supported_constraints",
+            "originating_model_unchanged": true
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: review refers to the exact proposal",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: change record refers to proposal, review and validation",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "group": "E. Architectural application",
+      "title": "Pending proposal",
+      "expected": "review_required.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control pending-proposal",
+          "status": "passed",
+          "expected": "review_required",
+          "observed": "review_required"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control embedded-status-only",
+          "status": "passed",
+          "expected": "review_required",
+          "observed": "review_required"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "group": "E. Architectural application",
+      "title": "Rejected proposal",
+      "expected": "review_rejected; rejection retained.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control rejected-proposal",
+          "status": "passed",
+          "expected": "review_rejected",
+          "observed": "review_rejected"
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: negative controls: rejection retained",
+          "status": "passed",
+          "count": 1,
+          "observed": "rejected"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "group": "E. Architectural application",
+      "title": "Mismatched or unusable review",
+      "expected": "review_mismatch for another proposal; review_invalid for an edited, misdated or timezone-less decision.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control review-of-another-proposal",
+          "status": "passed",
+          "expected": "review_mismatch",
+          "observed": "review_mismatch"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control altered-review-decision",
+          "status": "passed",
+          "expected": "review_invalid",
+          "observed": "review_invalid"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control review-after-application",
+          "status": "passed",
+          "expected": "review_invalid",
+          "observed": "review_invalid"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control review-without-timezone",
+          "status": "passed",
+          "expected": "review_invalid",
+          "observed": "review_invalid"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "group": "E. Architectural application",
+      "title": "Altered proposal",
+      "expected": "review_mismatch with a recomputed id; invalid_proposal without.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control altered-after-review",
+          "status": "passed",
+          "expected": "review_mismatch",
+          "observed": "review_mismatch"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control altered-without-recomputed-id",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "group": "E. Architectural application",
+      "title": "Stale architecture",
+      "expected": "stale_proposal for another model version; model_integrity_failure for an inconsistent context.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control stale-ea-version",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control inconsistent-application-context",
+          "status": "passed",
+          "expected": "model_integrity_failure",
+          "observed": "model_integrity_failure"
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "group": "E. Architectural application",
+      "title": "Changed configuration",
+      "expected": "stale_proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control modified-semantic-rule",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control modified-observation-binding",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control modified-proposal-policy",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "group": "E. Architectural application",
+      "title": "Newly disputed or missing evidence",
+      "expected": "stale_proposal; historically valid; a revised proposal needs its own review.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control late-conflict",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control missing-supporting-evidence",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: late conflict",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "historical_validation": "valid_within_supported_constraints",
+            "application_validation": "stale",
+            "revised_proposal_supporting_evidence_ids": [
+              "synthetic-process-tracing:invocation-002"
+            ],
+            "revised_proposal_validation": "valid_within_supported_constraints",
+            "revised_proposal_with_original_review": "review_mismatch",
+            "revised_proposal_without_review": "review_required"
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: late conflict: revised proposal is distinct, same modification",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "same_candidate_key": true,
+            "same_proposal_id": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "group": "E. Architectural application",
+      "title": "Unsupported operation or malformed proposal",
+      "expected": "unsupported_operation for deletion, element creation, prescriptive feedback, other relationship types; invalid_proposal for schema, candidate key, endpoints, direction.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-operation-delete",
+          "status": "passed",
+          "expected": "unsupported_operation",
+          "observed": "unsupported_operation"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-operation-element",
+          "status": "passed",
+          "expected": "unsupported_operation",
+          "observed": "unsupported_operation"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-feedback-type",
+          "status": "passed",
+          "expected": "unsupported_operation",
+          "observed": "unsupported_operation"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-relationship-type",
+          "status": "passed",
+          "expected": "unsupported_operation",
+          "observed": "unsupported_operation"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control unsupported-schema-version",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control inconsistent-candidate-key",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control missing-endpoint",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control reversed-direction",
+          "status": "passed",
+          "expected": "invalid_proposal",
+          "observed": "invalid_proposal"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "group": "E. Architectural application",
+      "title": "Already documented relationship or new alternative representation",
+      "expected": "stale_proposal.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control relationship-already-documented",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control new-alternative-representation",
+          "status": "passed",
+          "expected": "stale_proposal",
+          "observed": "stale_proposal"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "group": "E. Architectural application",
+      "title": "Repeated application",
+      "expected": "already_applied, with and without the change record.",
+      "status": "passed",
+      "coverage": [
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control repeated-application",
+          "status": "passed",
+          "expected": "already_applied",
+          "observed": "already_applied"
+        },
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control repeated-application-without-record",
+          "status": "passed",
+          "expected": "already_applied",
+          "observed": "already_applied"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "group": "E. Architectural application",
+      "title": "Model integrity failure and output protection",
+      "expected": "model_integrity_failure for a corrupt write; unrelated output files left unchanged.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check",
+        "experiment_control"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_control",
+          "reference": "exp-04 control serialisation-failure",
+          "status": "passed",
+          "expected": "model_integrity_failure",
+          "observed": "model_integrity_failure"
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_application.py::test_semantic_corruption_is_detected",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_application.py::test_existing_unrelated_output_is_not_overwritten",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_application.py::test_temporary_file_does_not_collide_with_an_existing_file",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: negative controls: no model published, originating models unchanged, no change record, no added relationship",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "pending-proposal": true,
+            "embedded-status-only": true,
+            "rejected-proposal": true,
+            "review-of-another-proposal": true,
+            "altered-after-review": true,
+            "altered-without-recomputed-id": true,
+            "altered-review-decision": true,
+            "review-after-application": true,
+            "review-without-timezone": true,
+            "unsupported-operation-delete": true,
+            "unsupported-operation-element": true,
+            "unsupported-feedback-type": true,
+            "unsupported-relationship-type": true,
+            "unsupported-schema-version": true,
+            "inconsistent-candidate-key": true,
+            "missing-endpoint": true,
+            "reversed-direction": true,
+            "stale-ea-version": true,
+            "inconsistent-application-context": true,
+            "relationship-already-documented": true,
+            "new-alternative-representation": true,
+            "repeated-application": true,
+            "repeated-application-without-record": true,
+            "modified-semantic-rule": true,
+            "modified-observation-binding": true,
+            "modified-proposal-policy": true,
+            "missing-supporting-evidence": true,
+            "late-conflict": true,
+            "serialisation-failure": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "New native architectural model produced",
+      "expected": "one added concept, model identity preserved, views unchanged; loadable by the prototype and Archi's command line.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected model",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "model_id_preserved": true,
+            "concepts_added": 1,
+            "concepts_removed": 0,
+            "concepts_changed": 0,
+            "equivalent_direct_relationships": 1,
+            "views_unchanged": true,
+            "loads_with_existing_loader": true
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected model: applied relationship is the added concept",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-910d45a6d2c54333311ee0af24798742"
+          ]
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "archi_cli",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Original and experimental models preserved",
+      "expected": "both pinned fingerprints unchanged.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: originating models unchanged",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_three_model_versions",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Reconstructed scope derived using existing rules",
+      "expected": "new relationship selected by TR2, Handle Claim -> Investigate by TR3.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_investigate_reenters_scope_through_the_applied_relationship",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "traceability.reconstructability",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Operational bindings revalidated",
+      "expected": "both bindings reused unchanged and valid for the new construction.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: bindings",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "treatment": "reused_unchanged_revalidated",
+            "all_valid": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Same evidence replayed",
+      "expected": "identical accepted invocation and health evidence; same analytical time.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: replay",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "same_accepted_invocation_evidence": true,
+            "same_health_evidence": true,
+            "same_as_of": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Missing potential exposure finding restored",
+      "expected": "three findings; Investigate supported by the new relationship; the other two unchanged.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: condition outcomes",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "focal_relationship_present": true,
+            "focal_target_in_scope": true,
+            "selected_elements": 8,
+            "selected_relationships": 9,
+            "potentially_exposed": [
+              "id-46627",
+              "id-46643",
+              "id-46659"
+            ],
+            "focal_exposure_established": true,
+            "health_state": "degraded",
+            "focal_dependency": "documented_dependency",
+            "corrective_proposals": 0
+          }
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: exposure: focal finding supported by the applied relationship",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: exposure: other findings unchanged",
+          "status": "passed",
+          "count": 1,
+          "observed": [
+            "id-46643",
+            "id-46659"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Dependency becomes documented",
+      "expected": "documented_dependency via the new relationship.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: dependency: corrected relationship is the applied one",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "No repeated corrective proposal",
+      "expected": "no proposal in the corrected condition.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_no_new_proposal_after_application",
+          "status": "passed",
+          "count": 1
+        },
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: corrected: condition outcomes",
+          "status": "passed",
+          "count": 1,
+          "observed": {
+            "focal_relationship_present": true,
+            "focal_target_in_scope": true,
+            "selected_elements": 8,
+            "selected_relationships": 9,
+            "potentially_exposed": [
+              "id-46627",
+              "id-46643",
+              "id-46659"
+            ],
+            "focal_exposure_established": true,
+            "health_state": "degraded",
+            "focal_dependency": "documented_dependency",
+            "corrective_proposals": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Historical feedback retained",
+      "expected": "the potential_missing_relationship interpretation, proposal, review and change record remain inspectable.",
+      "status": "passed",
+      "coverage": [
+        "automated_test",
+        "experiment_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: dependency: historical experimental interpretation retained",
+          "status": "passed",
+          "count": 1,
+          "observed": "potential_missing_relationship"
+        },
+        {
+          "type": "automated_test",
+          "reference": "tests/test_feedback_loop_experiment.py::test_dependency_documented_and_history_retained",
+          "status": "passed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "group": "F. Reconstruction and feedback closure",
+      "title": "Semantic traceability of the loop",
+      "expected": "every presence, resolution, consistency and reconstructability check passes; every negative control is detected at its required level.",
+      "status": "passed",
+      "coverage": [
+        "experiment_check",
+        "supplementary_check"
+      ],
+      "evidence": [
+        {
+          "type": "experiment_check",
+          "reference": "exp-04: trace resolves",
+          "status": "passed",
+          "count": 1,
+          "observed": true
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "traceability.chain",
+          "status": "passed"
+        },
+        {
+          "type": "supplementary_check",
+          "reference": "traceability.negative_controls",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "checkpoint_5_supplementary_checks": {
+    "traceability.chain": "passed",
+    "traceability.reconstructability": "passed",
+    "traceability.negative_controls": "passed",
+    "additional_anchor": "passed",
+    "reproducibility.experiments": "passed",
+    "archi_cli": "passed"
+  },
+  "checkpoint_5_supplementary_note": "Checkpoint 5 supplementary checks recomputed on the current version: feedback traceability, additional anchor, reproducibility of exp-01 to exp-04 and, if available, Archi command-line verification.",
+  "cross_purpose_checks": [
+    {
+      "id": "regression.exp-01.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-01.expected_outcomes",
+      "expected": [
+        17,
+        17
+      ],
+      "observed": [
+        17,
+        17
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-01.matches_committed",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-01.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-02.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-02.expected_outcomes",
+      "expected": [
+        23,
+        23
+      ],
+      "observed": [
+        23,
+        23
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-02.matches_committed",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-02.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-03.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-03.expected_outcomes",
+      "expected": [
+        121,
+        121
+      ],
+      "observed": [
+        121,
+        121
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-03.matches_committed",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-03.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-04.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-04.expected_outcomes",
+      "expected": [
+        46,
+        46
+      ],
+      "observed": [
+        46,
+        46
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-04.matches_committed",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-04.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.historical_record_preserved",
+      "expected": [
+        28,
+        28
+      ],
+      "observed": [
+        28,
+        28
+      ],
+      "passed": true,
+      "note": "committed Checkpoint 6A record, not regenerated"
+    },
+    {
+      "id": "regression.exp-05.current_exit_code",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.current_outcomes",
+      "expected": [
+        27,
+        28
+      ],
+      "observed": [
+        27,
+        28
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.only_intentional_difference",
+      "expected": [
+        "process-performance: dispatch status"
+      ],
+      "observed": [
+        "process-performance: dispatch status"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.intentional_difference_values",
+      "expected": [
+        "not_implemented",
+        "missing_runtime_input"
+      ],
+      "observed": [
+        "not_implemented",
+        "missing_runtime_input"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.byte_identical_construction_outputs",
+      "expected": [
+        "experiment-manifest.json",
+        "process-performance-dto-skeleton.json",
+        "process-performance-selected-scope.json",
+        "service-exposure-dto-skeleton.json",
+        "service-exposure-selected-scope.json"
+      ],
+      "observed": [
+        "experiment-manifest.json",
+        "process-performance-dto-skeleton.json",
+        "process-performance-selected-scope.json",
+        "service-exposure-dto-skeleton.json",
+        "service-exposure-selected-scope.json"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.differing_outputs",
+      "expected": [
+        "construction-evaluation.json",
+        "cross-purpose-construction-comparison.json",
+        "cross-purpose-construction-comparison.md"
+      ],
+      "observed": [
+        "construction-evaluation.json",
+        "cross-purpose-construction-comparison.json",
+        "cross-purpose-construction-comparison.md"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.declared_interpreter_rejects_missing_runtime_input",
+      "expected": [
+        "missing_runtime_input",
+        "process_performance",
+        0
+      ],
+      "observed": [
+        "missing_runtime_input",
+        "process_performance",
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.interpreter_now_implemented",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.mechanism_fingerprints_changed_since_6a_record",
+      "expected": [
+        "construction/constructor.py",
+        "interpreters/registry.py"
+      ],
+      "observed": [
+        "construction/constructor.py",
+        "interpreters/registry.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.recorded_fingerprints_match_sources",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-05.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.exit_code",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.expected_outcomes",
+      "expected": [
+        58,
+        58
+      ],
+      "observed": [
+        58,
+        58
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.differing_outputs",
+      "expected": [
+        "experiment-manifest.json"
+      ],
+      "observed": [
+        "experiment-manifest.json"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.manifest_differences_are_legitimate",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "differing_fields": [
+        "construction_implementation.construction_sources_modified_since_commit",
+        "construction_implementation.git_commit",
+        "reuse.groups.purpose-specific: process performance (new).interpreters/process_performance.py.sha256",
+        "reuse.groups.purpose-specific: process performance (new).runtime/lifecycle.py.sha256"
+      ]
+    },
+    {
+      "id": "regression.exp-06.recorded_fingerprints_match_sources",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.committed_manifest_generated_before_6b_commit",
+      "expected": [
+        "c57f4233e130d7fd53a795346df88cc83ffc690f",
+        true
+      ],
+      "observed": [
+        "c57f4233e130d7fd53a795346df88cc83ffc690f",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.runs_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.execution_count_from_raw_fixture",
+      "expected": [
+        17,
+        16,
+        8
+      ],
+      "observed": [
+        17,
+        16,
+        8
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.exp-06.count_correction_disclosed",
+      "expected": [
+        true,
+        9
+      ],
+      "observed": [
+        true,
+        9
+      ],
+      "passed": true
+    },
+    {
+      "id": "traceability.service_exposure_feedback.chain",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "traceability.service_exposure_feedback.reconstructability",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "traceability.service_exposure_feedback.negative_controls",
+      "expected": [
+        [
+          "altered-artefact",
+          "evidence-of-another-subject",
+          "mismatched-model-fingerprint",
+          "missing-artefact",
+          "review-of-other-proposal-version",
+          "wrong-interpretation"
+        ],
+        true
+      ],
+      "observed": [
+        [
+          "altered-artefact",
+          "evidence-of-another-subject",
+          "mismatched-model-fingerprint",
+          "missing-artefact",
+          "review-of-other-proposal-version",
+          "wrong-interpretation"
+        ],
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.construction",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.operationalisation_paths",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.process_performance",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.policy_variation",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.operationalisation_assessment",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.process_performance_traceability",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.replay",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.safeguards",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.evaluation_section.reuse",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.runs_identical.exp-01",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.construction.exp-01",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "reproducibility.runs_identical.exp-02",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.construction.exp-02",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "reproducibility.runs_identical.exp-03",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.construction.exp-03",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "reproducibility.runs_identical.exp-04",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.construction.exp-04",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "reproducibility.runs_identical.exp-05",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.construction.exp-05",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "reproducibility.runs_identical.exp-06",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "reproducibility.construction.exp-06",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.profile",
+      "expected": [
+        "service_exposure",
+        "1.1"
+      ],
+      "observed": [
+        "service_exposure",
+        "1.1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.anchor",
+      "expected": {
+        "id": "id-46909",
+        "type": "ApplicationService",
+        "name": "Claims Administration"
+      },
+      "observed": {
+        "id": "id-46909",
+        "type": "ApplicationService",
+        "name": "Claims Administration"
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.scope",
+      "expected": {
+        "elements": 8,
+        "relationships": 9
+      },
+      "observed": {
+        "elements": 8,
+        "relationships": 9
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.relationship_types",
+      "expected": [
+        "CompositionRelationship",
+        "RealizationRelationship",
+        "ServingRelationship"
+      ],
+      "observed": [
+        "CompositionRelationship",
+        "RealizationRelationship",
+        "ServingRelationship"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.traversal_rules",
+      "expected": [
+        "TR1",
+        "TR2",
+        "TR3",
+        "TR4",
+        "TR5"
+      ],
+      "observed": [
+        "TR1",
+        "TR2",
+        "TR3",
+        "TR4",
+        "TR5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.contexts",
+      "expected": [
+        "directly_served_processes",
+        "realizing_components"
+      ],
+      "observed": [
+        "directly_served_processes",
+        "realizing_components"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.operational_type",
+      "expected": "ServiceInstance",
+      "observed": "ServiceInstance",
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.applicability",
+      "expected": "anchor",
+      "observed": "anchor",
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.requirement_targets",
+      "expected": [
+        "id-46909"
+      ],
+      "observed": [
+        "id-46909"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.attributes",
+      "expected": {
+        "health_status": "unspecified"
+      },
+      "observed": {
+        "health_status": "unspecified"
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.information_gaps",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.interpreter",
+      "expected": "service_health",
+      "observed": "service_health",
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.provenance",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "construction.service-exposure.profile_anchor_type_matches",
+      "expected": "ApplicationService",
+      "observed": "ApplicationService",
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.profile",
+      "expected": [
+        "process_performance",
+        "1.0"
+      ],
+      "observed": [
+        "process_performance",
+        "1.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.anchor",
+      "expected": {
+        "id": "id-46608",
+        "type": "BusinessProcess",
+        "name": "Handle Claim"
+      },
+      "observed": {
+        "id": "id-46608",
+        "type": "BusinessProcess",
+        "name": "Handle Claim"
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.scope",
+      "expected": {
+        "elements": 6,
+        "relationships": 5
+      },
+      "observed": {
+        "elements": 6,
+        "relationships": 5
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.relationship_types",
+      "expected": [
+        "CompositionRelationship"
+      ],
+      "observed": [
+        "CompositionRelationship"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.traversal_rules",
+      "expected": [
+        "PP1"
+      ],
+      "observed": [
+        "PP1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.contexts",
+      "expected": [
+        "constituent_processes"
+      ],
+      "observed": [
+        "constituent_processes"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.operational_type",
+      "expected": "ProcessExecution",
+      "observed": "ProcessExecution",
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.applicability",
+      "expected": "context:constituent_processes",
+      "observed": "context:constituent_processes",
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.requirement_targets",
+      "expected": [
+        "id-46294",
+        "id-46627",
+        "id-46641",
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46294",
+        "id-46627",
+        "id-46641",
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.attributes",
+      "expected": {
+        "process_execution_id": "identity",
+        "started_at": "observed",
+        "completed_at": "observed",
+        "execution_status": "derived",
+        "duration_seconds": "derived"
+      },
+      "observed": {
+        "process_execution_id": "identity",
+        "started_at": "observed",
+        "completed_at": "observed",
+        "execution_status": "derived",
+        "duration_seconds": "derived"
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.information_gaps",
+      "expected": 9,
+      "observed": 9,
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.interpreter",
+      "expected": "process_performance",
+      "observed": "process_performance",
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.provenance",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "construction.process-performance.profile_anchor_type_matches",
+      "expected": "BusinessProcess",
+      "observed": "BusinessProcess",
+      "passed": true
+    },
+    {
+      "id": "construction.shared_element.id-46627",
+      "expected": {
+        "name": "Investigate",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46934",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46626",
+          "operational_requirement": "ProcessExecution"
+        }
+      },
+      "observed": {
+        "name": "Investigate",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46934",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46626",
+          "operational_requirement": "ProcessExecution"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.shared_element.id-46643",
+      "expected": {
+        "name": "Notify Additional Stakeholders",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46986",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46642",
+          "operational_requirement": "ProcessExecution"
+        }
+      },
+      "observed": {
+        "name": "Notify Additional Stakeholders",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46986",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46642",
+          "operational_requirement": "ProcessExecution"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.shared_element.id-46659",
+      "expected": {
+        "name": "Validate",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46975",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46658",
+          "operational_requirement": "ProcessExecution"
+        }
+      },
+      "observed": {
+        "name": "Validate",
+        "service_exposure": {
+          "context": "directly_served_processes",
+          "relationship": "id-46975",
+          "operational_requirement": false,
+          "exposure_target_in_exp01_reference": true
+        },
+        "process_performance": {
+          "context": "constituent_processes",
+          "relationship": "id-46658",
+          "operational_requirement": "ProcessExecution"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "construction.handle_claim_in_both_scopes",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "construction.model_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.service_exposure_reproduces_exp01_reference",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.service-exposure.dispatch",
+      "expected": {
+        "interpreter": "service_health",
+        "status": "completed"
+      },
+      "observed": {
+        "interpreter": "service_health",
+        "status": "completed"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.service-exposure.purpose_specific_classes",
+      "expected": {
+        "validator": "BindingValidator",
+        "runtime": "ServiceInstanceRuntime",
+        "assessor": "ServiceInstanceAssessor"
+      },
+      "observed": {
+        "validator": "BindingValidator",
+        "runtime": "ServiceInstanceRuntime",
+        "assessor": "ServiceInstanceAssessor"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.process-performance.dispatch",
+      "expected": {
+        "interpreter": "process_performance",
+        "status": "completed"
+      },
+      "observed": {
+        "interpreter": "process_performance",
+        "status": "completed"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.process-performance.purpose_specific_classes",
+      "expected": {
+        "validator": "LifecycleValidator",
+        "runtime": "ProcessExecutionRuntime",
+        "assessor": "ProcessExecutionAssessor"
+      },
+      "observed": {
+        "validator": "LifecycleValidator",
+        "runtime": "ProcessExecutionRuntime",
+        "assessor": "ProcessExecutionAssessor"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.shared_evidence_store_class",
+      "expected": [
+        "EvidenceStore",
+        "EvidenceStore"
+      ],
+      "observed": [
+        "EvidenceStore",
+        "EvidenceStore"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.same_store_implementation",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.multiple_entity_types_refused",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.feedback_pipeline_keeps_previous_path",
+      "expected": [
+        "experiments/feedback_loop.py",
+        "run_feedback_experiment.py",
+        "run_feedback_loop_experiment.py",
+        "run_proposal_experiment.py"
+      ],
+      "observed": [
+        "experiments/feedback_loop.py",
+        "run_feedback_experiment.py",
+        "run_feedback_loop_experiment.py",
+        "run_proposal_experiment.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Loading and validating construction artefacts",
+      "expected": [
+        "runtime/orchestration.py",
+        "runtime/validator.py"
+      ],
+      "observed": [
+        "runtime/orchestration.py",
+        "runtime/validator.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Binding configuration and validation",
+      "expected": [
+        "runtime/validator.py"
+      ],
+      "observed": [
+        "runtime/validator.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Operational identity resolution",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Observation validation",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Evidence registration",
+      "expected": [
+        "runtime/evidence.py"
+      ],
+      "observed": [
+        "runtime/evidence.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Duplicate and conflict assessment",
+      "expected": [
+        "runtime/evidence.py"
+      ],
+      "observed": [
+        "runtime/evidence.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Temporal availability",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Runtime representation construction",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Interpreter selection",
+      "expected": [
+        "interpreters/registry.py"
+      ],
+      "observed": [
+        "interpreters/registry.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Traceable interpretation generation",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_paths.responsibility.Operationalisation assessment",
+      "expected": [
+        "runtime/operationalisation.py"
+      ],
+      "observed": [
+        "runtime/operationalisation.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.independent.executions",
+      "expected": [
+        [
+          "capture-information",
+          "execution-001",
+          "id-46641",
+          600,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-001",
+          "id-46627",
+          2700,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-002",
+          "id-46627",
+          3600,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-003",
+          "id-46627",
+          5400,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-004",
+          "id-46627",
+          null,
+          "incomplete"
+        ],
+        [
+          "pay",
+          "execution-001",
+          "id-46294",
+          1200,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-001",
+          "id-46659",
+          1200,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-002",
+          "id-46659",
+          2400,
+          "complete"
+        ]
+      ],
+      "observed": [
+        [
+          "capture-information",
+          "execution-001",
+          "id-46641",
+          600.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-001",
+          "id-46627",
+          2700.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-002",
+          "id-46627",
+          3600.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-003",
+          "id-46627",
+          5400.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-004",
+          "id-46627",
+          null,
+          "incomplete"
+        ],
+        [
+          "pay",
+          "execution-001",
+          "id-46294",
+          1200.0,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-001",
+          "id-46659",
+          1200.0,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-002",
+          "id-46659",
+          2400.0,
+          "complete"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.independent.summaries",
+      "expected": {
+        "id-46627": [
+          3,
+          1,
+          3900,
+          3600,
+          "default",
+          1,
+          3
+        ],
+        "id-46659": [
+          2,
+          0,
+          1800,
+          1800,
+          "process_specific",
+          1,
+          2
+        ],
+        "id-46641": [
+          1,
+          0,
+          600,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46294": [
+          1,
+          0,
+          1200,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46643": [
+          0,
+          0,
+          null,
+          3600,
+          "default",
+          null,
+          0
+        ]
+      },
+      "observed": {
+        "id-46294": [
+          1,
+          0,
+          1200.0,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46627": [
+          3,
+          1,
+          3900.0,
+          3600,
+          "default",
+          1,
+          3
+        ],
+        "id-46641": [
+          1,
+          0,
+          600.0,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46643": [
+          0,
+          0,
+          null,
+          3600,
+          "default",
+          null,
+          0
+        ],
+        "id-46659": [
+          2,
+          0,
+          1800.0,
+          1800,
+          "process_specific",
+          1,
+          2
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "process_performance.runtime.executions",
+      "expected": [
+        [
+          "capture-information",
+          "execution-001",
+          "id-46641",
+          600,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-001",
+          "id-46627",
+          2700,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-002",
+          "id-46627",
+          3600,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-003",
+          "id-46627",
+          5400,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-004",
+          "id-46627",
+          null,
+          "incomplete"
+        ],
+        [
+          "pay",
+          "execution-001",
+          "id-46294",
+          1200,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-001",
+          "id-46659",
+          1200,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-002",
+          "id-46659",
+          2400,
+          "complete"
+        ]
+      ],
+      "observed": [
+        [
+          "capture-information",
+          "execution-001",
+          "id-46641",
+          600.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-001",
+          "id-46627",
+          2700.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-002",
+          "id-46627",
+          3600.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-003",
+          "id-46627",
+          5400.0,
+          "complete"
+        ],
+        [
+          "investigate",
+          "execution-004",
+          "id-46627",
+          null,
+          "incomplete"
+        ],
+        [
+          "pay",
+          "execution-001",
+          "id-46294",
+          1200.0,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-001",
+          "id-46659",
+          1200.0,
+          "complete"
+        ],
+        [
+          "validate",
+          "execution-002",
+          "id-46659",
+          2400.0,
+          "complete"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.runtime.summaries",
+      "expected": {
+        "id-46627": [
+          3,
+          1,
+          3900,
+          3600,
+          "default",
+          1,
+          3
+        ],
+        "id-46659": [
+          2,
+          0,
+          1800,
+          1800,
+          "process_specific",
+          1,
+          2
+        ],
+        "id-46641": [
+          1,
+          0,
+          600,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46294": [
+          1,
+          0,
+          1200,
+          3600,
+          "default",
+          0,
+          1
+        ],
+        "id-46643": [
+          0,
+          0,
+          null,
+          3600,
+          "default",
+          null,
+          0
+        ]
+      },
+      "observed": {
+        "id-46294": [
+          1,
+          0,
+          1200.0,
+          3600.0,
+          "default",
+          0,
+          1
+        ],
+        "id-46627": [
+          3,
+          1,
+          3900.0,
+          3600.0,
+          "default",
+          1,
+          3
+        ],
+        "id-46641": [
+          1,
+          0,
+          600.0,
+          3600.0,
+          "default",
+          0,
+          1
+        ],
+        "id-46643": [
+          0,
+          0,
+          null,
+          3600.0,
+          "default",
+          null,
+          0
+        ],
+        "id-46659": [
+          2,
+          0,
+          1800.0,
+          1800.0,
+          "process_specific",
+          1,
+          2
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "process_performance.equality_at_threshold_is_not_exceedance",
+      "expected": [
+        3600,
+        3600,
+        false
+      ],
+      "observed": [
+        3600.0,
+        3600.0,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.no_data_handling",
+      "expected": [
+        "no_observed_executions",
+        "insufficient_data",
+        null,
+        0
+      ],
+      "observed": [
+        "no_observed_executions",
+        "insufficient_data",
+        null,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "process_performance.incomplete_excluded_from_statistics",
+      "expected": [
+        [
+          "incomplete"
+        ],
+        false
+      ],
+      "observed": [
+        [
+          "incomplete"
+        ],
+        false
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.exceedances",
+      "expected": [
+        3,
+        3
+      ],
+      "observed": [
+        3,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.mean_unchanged",
+      "expected": 3900,
+      "observed": 3900.0,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.durations_unchanged",
+      "expected": [
+        2700,
+        3600,
+        5400
+      ],
+      "observed": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.executions_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.supporting_evidence_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.other_processes_unchanged",
+      "expected": {
+        "id-46659": "1/2",
+        "id-46641": "0/1",
+        "id-46294": "0/1",
+        "id-46643": null
+      },
+      "observed": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.other_summaries_analytically_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.A.policy_provenance_recorded",
+      "expected": "9c20fcc94c216cc4b1b6ebb92dc1329b83c8229eae23e5c3a502f44ba25c33c5",
+      "observed": "9c20fcc94c216cc4b1b6ebb92dc1329b83c8229eae23e5c3a502f44ba25c33c5",
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.exceedances",
+      "expected": [
+        1,
+        3
+      ],
+      "observed": [
+        1,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.mean_unchanged",
+      "expected": 3900,
+      "observed": 3900.0,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.durations_unchanged",
+      "expected": [
+        2700,
+        3600,
+        5400
+      ],
+      "observed": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.executions_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.supporting_evidence_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.other_processes_unchanged",
+      "expected": {
+        "id-46659": "1/2",
+        "id-46641": "0/1",
+        "id-46294": "0/1",
+        "id-46643": null
+      },
+      "observed": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.other_summaries_analytically_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.B.policy_provenance_recorded",
+      "expected": "5b37484942f39fc67e1d9bd8eb6238a8470dd01dafd738b3b656f6023cbbc5f3",
+      "observed": "5b37484942f39fc67e1d9bd8eb6238a8470dd01dafd738b3b656f6023cbbc5f3",
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.exceedances",
+      "expected": [
+        0,
+        3
+      ],
+      "observed": [
+        0,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.mean_unchanged",
+      "expected": 3900,
+      "observed": 3900.0,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.durations_unchanged",
+      "expected": [
+        2700,
+        3600,
+        5400
+      ],
+      "observed": [
+        2700.0,
+        3600.0,
+        5400.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.executions_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.supporting_evidence_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.other_processes_unchanged",
+      "expected": {
+        "id-46659": "1/2",
+        "id-46641": "0/1",
+        "id-46294": "0/1",
+        "id-46643": null
+      },
+      "observed": {
+        "id-46294": "0/1",
+        "id-46641": "0/1",
+        "id-46643": null,
+        "id-46659": "1/2"
+      },
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.other_summaries_analytically_identical",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "policy_variation.C.policy_provenance_recorded",
+      "expected": "2befa7b118cd184af67d7bfdf2bd847654204656d7386a9547a0c468e158d131",
+      "observed": "2befa7b118cd184af67d7bfdf2bd847654204656d7386a9547a0c468e158d131",
+      "passed": true
+    },
+    {
+      "id": "policy_variation.policy_fingerprints_distinct",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.no-binding.gaps",
+      "expected": [
+        "unresolved_not_configured"
+      ],
+      "observed": [
+        "unresolved_not_configured"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.no-binding.coverage",
+      "expected": [
+        "unresolved_not_configured"
+      ],
+      "observed": [
+        "unresolved_not_configured"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.no-binding.interpretation",
+      "expected": "not_performed",
+      "observed": "not_performed",
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.invalid-binding.gaps",
+      "expected": [
+        "unresolved_binding_not_validated"
+      ],
+      "observed": [
+        "unresolved_binding_not_validated"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.invalid-binding.coverage",
+      "expected": [
+        "unresolved_binding_not_validated"
+      ],
+      "observed": [
+        "unresolved_binding_not_validated"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.invalid-binding.interpretation",
+      "expected": "not_performed",
+      "observed": "not_performed",
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.invalid-binding.binding_error",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.valid-binding-no-observations.gaps",
+      "expected": [
+        "configured_validated_no_evidence_observed"
+      ],
+      "observed": [
+        "configured_validated_no_evidence_observed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.valid-binding-no-observations.coverage",
+      "expected": [
+        "configured_validated_no_evidence_observed"
+      ],
+      "observed": [
+        "configured_validated_no_evidence_observed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.valid-binding-no-observations.interpretation",
+      "expected": {
+        "status": "completed",
+        "investigate": [
+          0,
+          null
+        ]
+      },
+      "observed": {
+        "status": "completed",
+        "investigate": [
+          0,
+          null
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.start-only.gaps",
+      "expected": {
+        "GAP01": "configured_validated_no_evidence_observed",
+        "GAP02": "configured_validated_no_evidence_observed",
+        "GAP03": "supported_by_observed_evidence",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "configured_validated_no_evidence_observed",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "configured_validated_no_evidence_observed",
+        "GAP09": "evidence_insufficient"
+      },
+      "observed": {
+        "GAP01": "configured_validated_no_evidence_observed",
+        "GAP02": "configured_validated_no_evidence_observed",
+        "GAP03": "supported_by_observed_evidence",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "configured_validated_no_evidence_observed",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "configured_validated_no_evidence_observed",
+        "GAP09": "evidence_insufficient"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.start-only.coverage",
+      "expected": {
+        "id-46294": "configured_validated_no_evidence_observed",
+        "id-46627": "configured_validated_no_evidence_observed",
+        "id-46641": "supported_by_observed_evidence",
+        "id-46643": "configured_validated_no_evidence_observed",
+        "id-46659": "configured_validated_no_evidence_observed"
+      },
+      "observed": {
+        "id-46294": "configured_validated_no_evidence_observed",
+        "id-46627": "configured_validated_no_evidence_observed",
+        "id-46641": "supported_by_observed_evidence",
+        "id-46643": "configured_validated_no_evidence_observed",
+        "id-46659": "configured_validated_no_evidence_observed"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.start-only.interpretation",
+      "expected": {
+        "status": "completed",
+        "investigate": [
+          0,
+          null
+        ]
+      },
+      "observed": {
+        "status": "completed",
+        "investigate": [
+          0,
+          null
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.correlated-lifecycle.gaps",
+      "expected": {
+        "GAP01": "supported_by_observed_evidence",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "supported_by_observed_evidence",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "supported_by_observed_evidence",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "supported_by_observed_evidence",
+        "GAP09": "supported_by_observed_evidence"
+      },
+      "observed": {
+        "GAP01": "supported_by_observed_evidence",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "supported_by_observed_evidence",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "supported_by_observed_evidence",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "supported_by_observed_evidence",
+        "GAP09": "supported_by_observed_evidence"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.correlated-lifecycle.coverage",
+      "expected": {
+        "id-46294": "supported_by_observed_evidence",
+        "id-46627": "supported_by_observed_evidence",
+        "id-46641": "supported_by_observed_evidence",
+        "id-46643": "configured_validated_no_evidence_observed",
+        "id-46659": "supported_by_observed_evidence"
+      },
+      "observed": {
+        "id-46294": "supported_by_observed_evidence",
+        "id-46627": "supported_by_observed_evidence",
+        "id-46641": "supported_by_observed_evidence",
+        "id-46643": "configured_validated_no_evidence_observed",
+        "id-46659": "supported_by_observed_evidence"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.correlated-lifecycle.interpretation",
+      "expected": {
+        "status": "completed",
+        "investigate": [
+          4,
+          3900
+        ]
+      },
+      "observed": {
+        "status": "completed",
+        "investigate": [
+          4,
+          3900.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.completion-without-start.gaps",
+      "expected": {
+        "GAP01": "configured_validated_no_evidence_observed",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "configured_validated_no_evidence_observed",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "configured_validated_no_evidence_observed",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "configured_validated_no_evidence_observed",
+        "GAP08": "supported_by_observed_evidence",
+        "GAP09": "evidence_insufficient"
+      },
+      "observed": {
+        "GAP01": "configured_validated_no_evidence_observed",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "configured_validated_no_evidence_observed",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "configured_validated_no_evidence_observed",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "configured_validated_no_evidence_observed",
+        "GAP08": "supported_by_observed_evidence",
+        "GAP09": "evidence_insufficient"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.completion-without-start.coverage",
+      "expected": {
+        "id-46627": "supported_by_observed_evidence"
+      },
+      "observed": {
+        "id-46627": "supported_by_observed_evidence"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.completion-without-start.interpretation",
+      "expected": {
+        "status": "completed",
+        "investigate": [
+          1,
+          null
+        ]
+      },
+      "observed": {
+        "status": "completed",
+        "investigate": [
+          1,
+          null
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.completion-without-start.derived_values",
+      "expected": {
+        "id-46627": {
+          "execution_status": 0,
+          "duration_seconds": 0
+        }
+      },
+      "observed": {
+        "id-46627": {
+          "execution_status": 0,
+          "duration_seconds": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.conflicting-lifecycle.gaps",
+      "expected": {
+        "GAP01": "configured_validated_no_evidence_observed",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "configured_validated_no_evidence_observed",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "configured_validated_no_evidence_observed",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "supported_by_observed_evidence",
+        "GAP09": "evidence_conflicting"
+      },
+      "observed": {
+        "GAP01": "configured_validated_no_evidence_observed",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "configured_validated_no_evidence_observed",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "configured_validated_no_evidence_observed",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "supported_by_observed_evidence",
+        "GAP09": "evidence_conflicting"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.conflicting-lifecycle.coverage",
+      "expected": {
+        "id-46627": "supported_by_observed_evidence"
+      },
+      "observed": {
+        "id-46627": "supported_by_observed_evidence"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.conflicting-lifecycle.interpretation",
+      "expected": {
+        "status": "completed",
+        "investigate": [
+          3,
+          null
+        ],
+        "investigate_disputed": 3
+      },
+      "observed": {
+        "status": "completed",
+        "investigate": [
+          3,
+          null
+        ],
+        "investigate_disputed": 3
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.conflicting-lifecycle.derived_values",
+      "expected": {
+        "id-46627": {
+          "execution_status": 0,
+          "duration_seconds": 0
+        }
+      },
+      "observed": {
+        "id-46627": {
+          "execution_status": 0,
+          "duration_seconds": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.mapped-process-without-observations.gaps",
+      "expected": {
+        "GAP04": "configured_validated_no_evidence_observed"
+      },
+      "observed": {
+        "GAP04": "configured_validated_no_evidence_observed"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.mapped-process-without-observations.coverage",
+      "expected": {
+        "id-46643": "configured_validated_no_evidence_observed"
+      },
+      "observed": {
+        "id-46643": "configured_validated_no_evidence_observed"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.mapped-process-without-observations.mapping_valid",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.service-health-monitoring.gaps",
+      "expected": {
+        "GAP01": "supported_by_observed_evidence",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "supported_by_observed_evidence"
+      },
+      "observed": {
+        "GAP01": "supported_by_observed_evidence",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "supported_by_observed_evidence"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.service-health-monitoring.coverage",
+      "expected": {
+        "id-46909": "supported_by_observed_evidence"
+      },
+      "observed": {
+        "id-46909": "supported_by_observed_evidence"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.service-health-monitoring.interpretation",
+      "expected": {
+        "status": "completed"
+      },
+      "observed": {
+        "status": "completed"
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.requirement_counts.correlated-lifecycle",
+      "expected": {
+        "original_construction_gaps": 9,
+        "additional_operational_coverage_criteria": 5,
+        "total_assessed_records": 14,
+        "records_with_validated_binding": 14,
+        "records_with_relevant_observed_evidence": 12,
+        "records_configured_without_evidence": 2,
+        "records_unresolved": 0
+      },
+      "observed": {
+        "original_construction_gaps": 9,
+        "additional_operational_coverage_criteria": 5,
+        "total_assessed_records": 14,
+        "records_with_validated_binding": 14,
+        "records_with_relevant_observed_evidence": 12,
+        "records_configured_without_evidence": 2,
+        "records_unresolved": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.requirement_counts.start-only",
+      "expected": {
+        "total_assessed_records": 14,
+        "records_with_relevant_observed_evidence": 4,
+        "records_with_insufficient_evidence": 1,
+        "records_configured_without_evidence": 9
+      },
+      "observed": {
+        "total_assessed_records": 14,
+        "records_with_relevant_observed_evidence": 4,
+        "records_with_insufficient_evidence": 1,
+        "records_configured_without_evidence": 9
+      },
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.records_reference_skeleton_gaps",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "operationalisation_assessment.skeleton_unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.semantic_checks",
+      "expected": [
+        103,
+        0
+      ],
+      "observed": [
+        103,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.provenance",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.negative_control.start-evidence-of-another-execution",
+      "expected": [
+        true,
+        "not_an_interpreter_input",
+        true
+      ],
+      "observed": [
+        true,
+        "not_an_interpreter_input",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.negative_control.completion-evidence-of-another-process",
+      "expected": [
+        true,
+        "not_an_interpreter_input",
+        true
+      ],
+      "observed": [
+        true,
+        "not_an_interpreter_input",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.negative_control.duration-inconsistent-with-timestamps",
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "observed": [
+        true,
+        false,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.negative_control.threshold-inconsistent-with-policy",
+      "expected": [
+        true,
+        "not_an_interpreter_input",
+        true
+      ],
+      "observed": [
+        true,
+        "not_an_interpreter_input",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.negative_control.aggregate-includes-incomplete-execution",
+      "expected": [
+        true,
+        "not_an_interpreter_input",
+        true
+      ],
+      "observed": [
+        true,
+        "not_an_interpreter_input",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.negative_control.interpretation-at-wrong-assessment-time",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "traceability.process_performance.negative_control.interpretation-of-wrong-construction",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "id": "replay.main.2026-10-30T08:35:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.main.2026-10-30T10:30:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.main.2026-10-30T12:00:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.main.2026-10-30T18:00:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.temporal.2026-10-31T10:45:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.temporal.2026-10-31T11:30:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.temporal.2026-10-31T13:30:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.temporal.2026-10-31T14:30:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.temporal.2026-10-31T21:00:00Z.analytical_conclusions_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "replay.retrospective_metadata_differs_at",
+      "expected": [
+        "2026-10-30T08:35:00Z",
+        "2026-10-30T10:30:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-10-31T10:45:00Z",
+        "2026-10-31T13:30:00Z"
+      ],
+      "observed": [
+        "2026-10-30T08:35:00Z",
+        "2026-10-30T10:30:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-10-31T10:45:00Z",
+        "2026-10-31T13:30:00Z"
+      ],
+      "passed": true
+    },
+    {
+      "id": "safeguards.interpretation_time.later_representation_rejected",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "safeguards.interpretation_time.accepted_by_6b_interpreter",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "safeguards.duplicate_executions.identical_count_once",
+      "expected": [
+        4,
+        3,
+        3900
+      ],
+      "observed": [
+        4,
+        3,
+        3900.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "safeguards.duplicate_executions.inflated_by_6b_interpreter",
+      "expected": [
+        8,
+        6,
+        3900
+      ],
+      "observed": [
+        8,
+        6,
+        3900.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "safeguards.duplicate_executions.conflicting_rejected",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "safeguards.duplicate_executions.conflicting_accepted_by_6b_interpreter",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "safeguards.identity_classification.negative_controls",
+      "expected": {
+        "nc-017": null,
+        "nc-018": "unresolved_identity_no_mapping",
+        "nc-019": "ambiguous_identity",
+        "nc-020": "mapped_target_outside_selected_scope",
+        "nc-021": "in_scope_target_without_operational_requirement",
+        "nc-022": null,
+        "nc-023": null,
+        "nc-024": null
+      },
+      "observed": {
+        "nc-017": null,
+        "nc-018": "unresolved_identity_no_mapping",
+        "nc-019": "ambiguous_identity",
+        "nc-020": "mapped_target_outside_selected_scope",
+        "nc-021": "in_scope_target_without_operational_requirement",
+        "nc-022": null,
+        "nc-023": null,
+        "nc-024": null
+      },
+      "passed": true
+    },
+    {
+      "id": "safeguards.identity_classification.rejection_categories_unchanged",
+      "expected": {
+        "nc-017": "invalid",
+        "nc-018": "unresolved_identity",
+        "nc-019": "unresolved_identity",
+        "nc-020": "unresolved_identity",
+        "nc-021": "not_relevant",
+        "nc-022": "invalid",
+        "nc-023": "invalid",
+        "nc-024": "invalid"
+      },
+      "observed": {
+        "nc-017": "invalid",
+        "nc-018": "unresolved_identity",
+        "nc-019": "unresolved_identity",
+        "nc-020": "unresolved_identity",
+        "nc-021": "not_relevant",
+        "nc-022": "invalid",
+        "nc-023": "invalid",
+        "nc-024": "invalid"
+      },
+      "passed": true
+    },
+    {
+      "id": "safeguards.redelivery.changed_metadata_treated_as_conflict",
+      "expected": [
+        1,
+        "disputed",
+        2,
+        4500
+      ],
+      "observed": [
+        1,
+        "disputed",
+        2,
+        4500.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.EA loader",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "archimate/archi_file.py": "unchanged",
+        "archimate/model.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.EA loader",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Traversal engine",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "selection/traversal.py": "unchanged",
+        "selection/rules.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Traversal engine",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Scope builder",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "selection/scope_file.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Scope builder",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Purpose profile schema",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "construction/profile.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Purpose profile schema",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.DTO constructor",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "construction/constructor.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.DTO constructor",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Operational entity applicability",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "construction/profile.py": "modified",
+        "construction/constructor.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Operational entity applicability",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Attribute specifications",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "construction/profile.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Attribute specifications",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Shared construction entry point",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "experiments/conditions.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Shared construction entry point",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Binding validation helpers",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "runtime/validator.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Binding validation helpers",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Evidence store",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "extended_reusable_implementation",
+      "status": {
+        "runtime/evidence.py": "modified"
+      }
+    },
+    {
+      "id": "reuse.invocation.Evidence store",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Evidence conflict assessment and temporal filtering",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "runtime/evidence_assessment.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Evidence conflict assessment and temporal filtering",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Identity resolution",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "runtime/identity.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Identity resolution",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Runtime orchestration",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_shared",
+      "status": {
+        "runtime/orchestration.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Runtime orchestration",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Interpreter registry",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_shared",
+      "status": {
+        "interpreters/registry.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Interpreter registry",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Operationalisation assessment",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_shared",
+      "status": {
+        "runtime/operationalisation.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Operationalisation assessment",
+      "expected": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "observed": [
+        "process-performance",
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Service health runtime",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "ingest_events.py": "unchanged",
+        "runtime/binding.py": "unchanged",
+        "runtime/service_instance.py": "unchanged",
+        "runtime/state.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Service health runtime",
+      "expected": [
+        "service-exposure"
+      ],
+      "observed": [
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Lifecycle contract and binding",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_purpose_specific",
+      "status": {
+        "runtime/lifecycle.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Lifecycle contract and binding",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Process execution runtime",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_purpose_specific",
+      "status": {
+        "runtime/process_execution.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Process execution runtime",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Service health interpreter",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "reused_unchanged",
+      "status": {
+        "interpreters/service_health.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.invocation.Service health interpreter",
+      "expected": [
+        "service-exposure"
+      ],
+      "observed": [
+        "service-exposure"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Process performance interpreter",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_purpose_specific",
+      "status": {
+        "interpreters/process_performance.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Process performance interpreter",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Performance policy",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "newly_implemented_purpose_specific",
+      "status": {
+        "interpreters/performance_policy.py": "added"
+      }
+    },
+    {
+      "id": "reuse.invocation.Performance policy",
+      "expected": [
+        "process-performance"
+      ],
+      "observed": [
+        "process-performance"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.component.Corrective architectural feedback",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "classification": "not_applicable",
+      "status": {
+        "interpreters/dependency_conformance.py": "unchanged",
+        "runtime/invocation.py": "unchanged",
+        "feedback/config.py": "unchanged",
+        "feedback/eligibility.py": "unchanged",
+        "feedback/proposals.py": "unchanged",
+        "feedback/proposal_validation.py": "unchanged",
+        "feedback/review.py": "unchanged",
+        "feedback/application.py": "unchanged",
+        "archimate/model_update.py": "unchanged"
+      }
+    },
+    {
+      "id": "reuse.extension.lifecycle_contract_added_in_code",
+      "expected": [
+        true,
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        true,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "id": "reuse.extension.no_new_feedback_operation_or_semantic_rule",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "regression.additional_anchor.only_extended_mechanism_fingerprints_differ",
+      "expected": [
+        "reused_unchanged.mechanisms.construction/constructor.py",
+        "reused_unchanged.mechanisms.construction/profile.py",
+        "reused_unchanged.mechanisms.experiments/conditions.py",
+        "reused_unchanged.mechanisms.runtime/evidence.py"
+      ],
+      "observed": [
+        "reused_unchanged.mechanisms.construction/constructor.py",
+        "reused_unchanged.mechanisms.construction/profile.py",
+        "reused_unchanged.mechanisms.experiments/conditions.py",
+        "reused_unchanged.mechanisms.runtime/evidence.py"
+      ],
+      "passed": true
+    },
+    {
+      "id": "regression.additional_anchor.recorded_fingerprints_match_sources",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    }
+  ],
+  "environment_dependent_checks": [
+    {
+      "id": "environment.archi_cli_verification",
+      "expected": "loaded, applied relationship present",
+      "observed": {
+        "loaded": true,
+        "applied_relationship_matches": true
+      },
+      "passed": true,
+      "environment_dependent": true
+    }
+  ],
+  "summary": {
+    "cp5_scenarios": 59,
+    "cp5_scenarios_passed": 59,
+    "cp5_scenarios_with_skipped_evidence": [],
+    "cp5_scenarios_failed": [],
+    "cross_purpose_checks": 255,
+    "cross_purpose_checks_failed": []
+  }
+}

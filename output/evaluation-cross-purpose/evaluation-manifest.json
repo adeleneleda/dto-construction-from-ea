@@ -1,0 +1,104 @@
+{
+  "evaluation": "cross-purpose-evaluation",
+  "version": "1.0",
+  "specification": {
+    "file": "evaluation/cross-purpose-evaluation.yml",
+    "sha256": "8aabe5cadc60e7ecc920b7a342d1d846d080e27f196034e88562e6e28254ade7"
+  },
+  "evaluated_implementation": {
+    "base_commit": "d87023353c919677637986c6d0e3b8c1be4a96f3",
+    "base_commit_subject": "feat: operationalise process performance DTO and derive traceable execution interpretations",
+    "working_tree_changes": [
+      {
+        "path": "README.md",
+        "sha256": "a18a7adbd8c27c7acc9bec68a9f6e136174d55dd0c27348d62bd90470393f15c"
+      },
+      {
+        "path": "evaluation/cross-purpose-evaluation.yml",
+        "sha256": "8aabe5cadc60e7ecc920b7a342d1d846d080e27f196034e88562e6e28254ade7"
+      },
+      {
+        "path": "evaluation/cross_purpose.py",
+        "sha256": "fac0289de4d5758c9be164e8cda0d50ad9d4d18dc943587dcc38a96c91b940ee"
+      },
+      {
+        "path": "evaluation/cross_purpose_report.py",
+        "sha256": "2cda4eab1bebde1597cd8bec2ca3871eba920b3c2edf6942c195b2f25967b508"
+      },
+      {
+        "path": "evaluation/invocation_probe.py",
+        "sha256": "3dcb37e46de3a125521288db3d83352816a2a89ed2f6f3b914b8794c69c50e37"
+      },
+      {
+        "path": "evaluation/reproducibility.py",
+        "sha256": "f029a782a41d21eb9bee91fe839b7ee09affef6525b1b8825dd5d9c7889c7ea4"
+      },
+      {
+        "path": "experiments/fixtures/process-lifecycle-invalid-binding.yml",
+        "sha256": "68163563e7ae048aad4708e26a417089ae143395f5fec75d9153089dc7317d9c"
+      },
+      {
+        "path": "interpreters/process_performance.py",
+        "sha256": "f81f7f9d7623edcb610c22312c7c72812df9fa7ae168b8a488933d5fa3938b76"
+      },
+      {
+        "path": "run_cross_purpose_evaluation.py",
+        "sha256": "711b7438de7dd7f0d872758de3f3f835c60b31b0a4836748d02305ae574d2b28"
+      },
+      {
+        "path": "runtime/lifecycle.py",
+        "sha256": "037c08add7909235fa4a5c1a1ee8c05656e0f5122979877d5eac5a913c05bf05"
+      },
+      {
+        "path": "tests/test_cross_purpose_evaluation.py",
+        "sha256": "87bfedc1a36f1a9eda48b7c35ba4ebea8e551b580a1f4f37195ef1cadd679c46"
+      },
+      {
+        "path": "tests/test_cross_purpose_safeguards.py",
+        "sha256": "f2c79e9cb37e317ea5fa2fe20ce9356b8a0dbaedaaf95c607ef854fa073c2277"
+      },
+      {
+        "path": "tests/test_process_performance_operationalisation.py",
+        "sha256": "4690c77b262b9763d491029bd0f7be38fec71e68a6adae2c606d1f2c5f90cf4f"
+      }
+    ],
+    "note": "The evaluated implementation is the base commit plus the working-tree changes listed (when the evaluation runs before they are committed). The commit containing this evaluation is reported separately, not here."
+  },
+  "command": "uv run python run_cross_purpose_evaluation.py",
+  "generated": [
+    "claims-evidence-matrix.json",
+    "claims-evidence-matrix.md",
+    "controlled-comparison.json",
+    "cross-purpose-comparison.json",
+    "cross-purpose-comparison.md",
+    "evaluation-environment.json",
+    "evaluation-manifest.json",
+    "operationalisation-assessment-results.json",
+    "policy-variation-results.json",
+    "process-performance-results.json",
+    "regression-results.json",
+    "reproducibility-evaluation.json",
+    "requirements-assessment.json",
+    "requirements-assessment.md",
+    "research-evaluation-summary.md",
+    "reuse-assessment.json",
+    "reuse-assessment.md",
+    "safeguard-results.json",
+    "scenario-catalogue.json",
+    "scenario-results.json",
+    "semantic-traceability-evaluation.json"
+  ],
+  "hand_written": {
+    "threats-to-validity.md": "93fd9a3ac207478ca55def978be11dad239793757a5feb5cc9bc288496eb9916"
+  },
+  "historical_records_referenced": {
+    "checkpoint_5_evaluation": "output/evaluation",
+    "exp-01": "output/experiments/exp-01-removed-serving-relationship",
+    "exp-02": "output/experiments/exp-02-dependency-conformance",
+    "exp-03": "output/experiments/exp-03-corrective-proposals",
+    "exp-04": "output/experiments/exp-04-architectural-feedback-loop",
+    "exp-05": "output/experiments/exp-05-process-performance-construction",
+    "exp-06": "output/experiments/exp-06-process-performance-operationalisation"
+  },
+  "note": "Historical records are referenced, not copied or modified: experiments are rerun into scratch directories and compared with them."
+}
