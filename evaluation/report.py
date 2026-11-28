@@ -201,8 +201,12 @@ def summary_md(env, reproduction, tests, scenarios, requirements, comparison, tr
         "synthetic inputs and fixtures.", "",
         "## Environment and reproduction", "",
         _table(["", ""], [
-            ["Evaluated implementation", f"{impl['base_commit']} + {len(impl['working_tree_changes'])} "
-                                         f"working-tree change(s) (see evaluation-environment.json)"],
+            ["Evaluated implementation",
+             f"{impl['base_commit']} + {len(impl['working_tree_changes'])} "
+             f"working-tree change(s) (see evaluation-environment.json)"
+             if impl["base_commit"] is not None else
+             f"git metadata unavailable ({impl['git_metadata']['reason']}); identified by "
+             "current_sources in evaluation-environment.json"],
             ["Python / uv", f"{env['python']['version']} / {env['uv']}"],
             ["Dependencies", ", ".join(f"{k} {v}" for k, v in env["dependencies"].items())],
             ["uv.lock sha256", env["lockfile"]["sha256"]],

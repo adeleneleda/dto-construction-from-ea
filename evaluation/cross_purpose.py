@@ -2,7 +2,9 @@
 
 Every result here comes from executing the current implementation: the six
 experiment runners (twice), the test suite, the construction, orchestration,
-interpreters and assessment, and source comparisons with git. Expected
+interpreters and assessment, and source comparisons with the historical
+baseline commits (verified git history or verified snapshots; see
+evaluation/baselines.py). Expected
 outcomes are read from evaluation/cross-purpose-evaluation.yml, written by
 hand before the first run; nothing is derived from an output and then
 compared with itself. Independent checks (e.g. durations) are recomputed
@@ -32,6 +34,7 @@ from pathlib import Path
 import yaml
 
 from evaluation.assessment import FAILED, PASSED, SKIPPED
+from evaluation.baselines import default_store
 from evaluation.reproducibility import ROOT, compare_directories, _files
 from fingerprint import content_fingerprint, sha256_of
 
@@ -106,9 +109,10 @@ def _run(command, **kwargs):
     return subprocess.run(command, capture_output=True, text=True, cwd=ROOT, **kwargs)
 
 
-def _git_show(commit, path):
-    p = subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, cwd=ROOT)
-    return p.stdout if p.returncode == 0 else None
+def _historical_source(commit, path):
+    """Bytes of path at a historical baseline commit, from verified git history or the
+    verified snapshot (evaluation/baselines.py). Raises if neither is available."""
+    return default_store().read(commit, path)
 
 
 def _flatten(value, prefix=""):
@@ -306,11 +310,11 @@ def regression(spec, reproduction, run_dirs):
           [e["correction_note_present_in_spec"], e["original_specified_execution_count"]],
           ["Corrected from 9 after the first run" in spec_text,
            int(re.search(r"Corrected from (\d+)", spec_text).group(1))])
-    history = _run(["git", "log", "--format=%H", "--", EXPERIMENTS["exp-06"]["spec"]])
+    history = default_store().history(EXPERIMENTS["exp-06"]["spec"])
     return {"checks": c.items,
             "exp06_count_correction": {
                 "raw_fixture_executions": sorted("/".join(k) for k in keys),
-                "spec_commits": history.stdout.split(),
+                "spec_commits": history,
                 "note": "The original expectation of 9 executions was corrected to 8 before the "
                         "6B commit; the correction and its reason are recorded in the "
                         "specification. The original value was never committed, so the first "
@@ -1087,7 +1091,7 @@ def replay(spec, built):
 # --- 6. Safeguards --------------------------------------------------------------------------
 
 def _load_historical_interpreter(commit):
-    source = _git_show(commit, "interpreters/process_performance.py")
+    source = _historical_source(commit, "interpreters/process_performance.py")
     module_spec = importlib.util.spec_from_loader(f"process_performance_{commit[:7]}", loader=None)
     module = importlib.util.module_from_spec(module_spec)
     exec(compile(source, f"{commit[:7]}:interpreters/process_performance.py", "exec"),
@@ -1279,10 +1283,9 @@ def evaluation_repeatability(first, second):
 # --- 15. Reuse and extensibility ------------------------------------------------------------
 
 def _file_status(path, commit):
-    old = _git_show(commit, path)
-    if old is None:
-        return "added"
-    return "unchanged" if old == (ROOT / path).read_bytes() else "modified"
+    """'unchanged', 'modified' or 'added' relative to a verified historical baseline. A path
+    the baseline does not declare raises instead of being reported as added."""
+    return default_store().status(commit, path, (ROOT / path).read_bytes())
 
 
 RULES = {
@@ -1315,7 +1318,7 @@ def reuse(spec, invocations):
             observed = sorted(p for p in (SE, PP) if used[p])
             c.add(f"reuse.invocation.{name}", sorted(operational), observed)
     # Extension effort: files added or modified between Checkpoint 5 and 6B (committed).
-    diff = _run(["git", "diff", "--name-status", cp5, b6]).stdout.splitlines()
+    diff = default_store().diff(cp5, b6)
     categories = {
         "purpose specifications": r"^purpose_profiles/",
         "traversal rules": r"^traversal-rules",
@@ -1338,7 +1341,7 @@ def reuse(spec, invocations):
         effort.setdefault(cat, []).append(f"{status} {path}")
     from runtime.evidence import EVIDENCE_KINDS
     from runtime.lifecycle import LIFECYCLE_CONTRACTS
-    old_evidence = (_git_show(cp5, "runtime/evidence.py") or b"").decode()
+    old_evidence = _historical_source(cp5, "runtime/evidence.py").decode()
     c.add("reuse.extension.lifecycle_contract_added_in_code",
           [True, True, False],
           ["process_lifecycle" in LIFECYCLE_CONTRACTS,

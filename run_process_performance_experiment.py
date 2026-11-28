@@ -84,11 +84,12 @@ def load_spec(path):
 
 
 def _baseline_status(path, commit):
-    process = subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True)
-    if process.returncode != 0:
-        return "added"
-    return ("unchanged" if hashlib.sha256(process.stdout).hexdigest() == sha256_of(path)
-            else "extended")
+    """Status relative to the baseline commit, from verified git history or the verified
+    snapshot in research-baselines/ (evaluation/baselines.py). An undeclared path or an
+    unavailable baseline raises instead of being reported as added."""
+    from evaluation.baselines import default_store
+    status = default_store().status(commit, path, Path(path).read_bytes())
+    return "extended" if status == "modified" else status
 
 
 def reuse_record(spec):

@@ -1,0 +1,43 @@
+purpose: service_exposure
+start_element: id-46909
+
+rules:
+  - id: TR1
+    from_type: ApplicationService
+    relationship: RealizationRelationship
+    direction: incoming
+    target_type: ApplicationComponent
+    action: include
+    expand: true
+
+  - id: TR2
+    from_type: ApplicationService
+    relationship: ServingRelationship
+    direction: outgoing
+    target_type: BusinessProcess
+    action: include
+    expand: true
+
+  - id: TR3
+    from_type: BusinessProcess
+    relationship: CompositionRelationship
+    direction: incoming
+    target_type: BusinessProcess
+    action: include_parent_only
+    expand: false
+
+  - id: TR4
+    from_type: ApplicationComponent
+    relationship: ServingRelationship
+    direction: outgoing
+    target_type: BusinessFunction
+    action: include
+    expand: false
+
+  - id: TR5
+    from_type: ApplicationComponent
+    relationship: RealizationRelationship
+    direction: incoming
+    target_type: Device
+    action: optional
+    expand: false

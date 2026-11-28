@@ -38,6 +38,7 @@ from evaluation.assessment import (
 from evaluation.report import claims_md, comparison_md, requirements_md, summary_md
 from evaluation.reproducibility import (
     EXPERIMENTS,
+    describe_implementation,
     record_environment,
     repeatability_by_artefact,
     reproduce_experiments,
@@ -90,9 +91,8 @@ def main():
 
     environment = record_environment(INPUTS)
     write_json(out / "evaluation-environment.json", environment)
-    print(f"evaluating {environment['evaluated_implementation']['base_commit'][:12]} "
-          f"(+{len(environment['evaluated_implementation']['working_tree_changes'])} working-tree "
-          f"change(s)), Python {environment['python']['version']}")
+    print(f"evaluating {describe_implementation(environment['evaluated_implementation'])}, "
+          f"Python {environment['python']['version']}")
 
     with scratch_directory() as scratch:
         reproduction, run_dirs = reproduce_experiments(scratch)

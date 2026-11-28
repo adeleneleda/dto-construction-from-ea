@@ -51,9 +51,13 @@ def _run(command, **kwargs):
 
 # --- Environment ------------------------------------------------------------------
 
-def _git(*args):
-    process = _run(["git", *args])
-    return process.stdout.strip() if process.returncode == 0 else None
+def describe_implementation(impl):
+    """One-line console description of evaluated_implementation()."""
+    if impl["base_commit"] is None:
+        return (f"implementation without git metadata ({impl['git_metadata']['reason']}; "
+                "working-tree status unknown)")
+    return (f"{impl['base_commit'][:12]} (+{len(impl['working_tree_changes'] or [])} "
+            "working-tree change(s))")
 
 
 def _archi_version():
@@ -64,26 +68,69 @@ def _archi_version():
         return plistlib.load(f).get("CFBundleShortVersionString")
 
 
-def record_environment(paths):
-    """paths: name -> file, fingerprinted as inputs of the evaluation."""
-    # Not _git(): stripping the whole output would drop the leading status column of the
+SOURCE_PATTERNS = ("*.py", "*.yml", "pyproject.toml", "uv.lock")
+SOURCE_EXCLUDED_DIRS = {".git", ".venv", "output", "research-baselines", "__pycache__",
+                        ".pytest_cache"}
+
+
+def current_sources(root=ROOT):
+    """sha256 of every current source and configuration file (outputs, the historical
+    baselines and environments excluded). Identifies the evaluated implementation also when
+    no git metadata is available."""
+    root = Path(root)
+    files = sorted({p for pattern in SOURCE_PATTERNS for p in root.rglob(pattern)
+                    if p.is_file() and not SOURCE_EXCLUDED_DIRS & set(p.relative_to(root).parts)})
+    digests = {str(p.relative_to(root)): sha256_of(p) for p in files}
+    from fingerprint import content_fingerprint
+    return {"files": len(digests), "fingerprint": content_fingerprint(digests),
+            "sha256": digests}
+
+
+def evaluated_implementation(root=ROOT):
+    """Current checkout provenance. Without usable git metadata (source archive, or an
+    enclosing repository that is not this artefact) every git field is null and marked
+    unavailable; it is never reported as a clean working tree."""
+    from evaluation.baselines import git_is_shallow, git_repository
+    root = Path(root)
+    available, reason = git_repository(root)
+    note = ("The evaluated implementation is the base commit plus the working-tree "
+            "changes listed (when the evaluation runs before they are committed). The "
+            "commit containing this evaluation is reported separately, not here.")
+    if not available:
+        return {"base_commit": None, "base_commit_subject": None, "working_tree_changes": None,
+                "git_metadata": {"available": False, "reason": reason, "shallow": None},
+                "note": "Git metadata unavailable: base commit and working-tree status are "
+                        "unknown (not clean). The implementation is identified by the sha256 "
+                        "of its current sources (current_sources)."}
+
+    def git(*args):
+        process = subprocess.run(["git", *args], capture_output=True, text=True, cwd=root)
+        return process.stdout.strip() if process.returncode == 0 else None
+    # Not git(): stripping the whole output would drop the leading status column of the
     # first line (" M path") and shift its path by one character (fixed in Checkpoint 6C).
-    status = _run(["git", "status", "--porcelain"])
+    status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"],
+                            capture_output=True, text=True, cwd=root)
     changed = [line[3:] for line in (status.stdout if status.returncode == 0 else "").splitlines()
                if line and not line.endswith(".DS_Store")
                and not line[3:].startswith("output/evaluation")]
+    return {
+        "base_commit": git("rev-parse", "HEAD"),
+        "base_commit_subject": git("log", "-1", "--format=%s"),
+        "working_tree_changes": None if status.returncode else [
+            {"path": p, "sha256": sha256_of(root / p) if (root / p).is_file() else None}
+            for p in sorted(changed)],
+        "git_metadata": {"available": True, "reason": None, "shallow": git_is_shallow(root)},
+        "note": note,
+    }
+
+
+def record_environment(paths, root=ROOT):
+    """paths: name -> file, fingerprinted as inputs of the evaluation."""
+    root = Path(root)
     uv = _run(["uv", "--version"]) if _which("uv") else None
     return {
-        "evaluated_implementation": {
-            "base_commit": _git("rev-parse", "HEAD"),
-            "base_commit_subject": _git("log", "-1", "--format=%s"),
-            "working_tree_changes": [
-                {"path": p, "sha256": sha256_of(ROOT / p) if (ROOT / p).is_file() else None}
-                for p in sorted(changed)],
-            "note": "The evaluated implementation is the base commit plus the working-tree "
-                    "changes listed (when the evaluation runs before they are committed). The "
-                    "commit containing this evaluation is reported separately, not here.",
-        },
+        "evaluated_implementation": evaluated_implementation(root),
+        "current_sources": current_sources(root),
         "python": {"version": platform.python_version(),
                    "implementation": platform.python_implementation(),
                    "executable": Path(sys.executable).name},
@@ -91,10 +138,10 @@ def record_environment(paths):
                      "machine": platform.machine(), "mac_ver": platform.mac_ver()[0] or None},
         "uv": uv.stdout.strip() if uv and uv.returncode == 0 else None,
         "dependencies": {name: _version(name) for name in ("pyyaml", "pytest")},
-        "lockfile": {"file": "uv.lock", "sha256": sha256_of(ROOT / "uv.lock")},
+        "lockfile": {"file": "uv.lock", "sha256": sha256_of(root / "uv.lock")},
         "archi": {"executable": str(ARCHI), "available": ARCHI.exists(),
                   "version": _archi_version()},
-        "inputs": {name: {"file": str(p), "sha256": sha256_of(ROOT / p)}
+        "inputs": {name: {"file": str(p), "sha256": sha256_of(root / p)}
                    for name, p in sorted(paths.items())},
         "timestamps": _timestamps(),
     }

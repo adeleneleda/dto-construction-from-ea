@@ -285,6 +285,16 @@ def claims_md(claims):
     return "\n".join(lines)
 
 
+def _baseline_sources(env):
+    hb = env.get("historical_baselines")
+    if not hb:
+        return "not recorded"
+    return ", ".join(f"{name} `{b['commit'][:7]}` from {b['source']}"
+                     for name, b in hb["baselines"].items()) + \
+        f" (requested mode: {hb['requested_mode']}; every source verified against " \
+        "`research-baselines/baseline-manifest.json`)"
+
+
 def summary_md(env, regression, reproduction, tests, cp5_scenarios, s, se_trace, requirements,
                claims, archi, reproducibility):
     impl = env["evaluated_implementation"]
@@ -306,10 +316,16 @@ def summary_md(env, regression, reproduction, tests, cp5_scenarios, s, se_trace,
     redelivery = sg["redelivery"]
     lines = [
         "# Cross-purpose research evaluation summary (Checkpoint 6C)", "",
-        f"Evaluated implementation: `{impl['base_commit']}` plus "
-        f"{len(impl['working_tree_changes'])} working-tree change(s) listed in "
-        "`evaluation-environment.json` (the 6C safeguards, evaluation code and fixture before they "
-        "were committed). The commit containing this evaluation is reported separately. "
+        (f"Evaluated implementation: `{impl['base_commit']}` plus "
+         f"{len(impl['working_tree_changes'])} working-tree change(s) listed in "
+         "`evaluation-environment.json` (the 6C safeguards, evaluation code and fixture before they "
+         "were committed). The commit containing this evaluation is reported separately. "
+         if impl["base_commit"] is not None else
+         "Evaluated implementation: git metadata unavailable "
+         f"({impl['git_metadata']['reason']}); base commit and working-tree status are unknown. "
+         "The implementation is identified by the sha256 of its current sources in "
+         "`evaluation-environment.json` (`current_sources`). ") +
+        f"Historical baselines: {_baseline_sources(env)}. "
         f"Python {env['python']['version']} on {env['platform']['system']} "
         f"{env['platform']['release']} ({env['platform']['machine']}).", "",
         "Reproduce: `uv run python run_cross_purpose_evaluation.py`.", "",

@@ -1,0 +1,811 @@
+{
+  "baselines": {
+    "checkpoint_5": {
+      "absent_paths": [
+        "interpreters/performance_policy.py",
+        "interpreters/process_performance.py",
+        "interpreters/registry.py",
+        "purpose_profiles/process_performance.yml",
+        "runtime/lifecycle.py",
+        "runtime/operationalisation.py",
+        "runtime/orchestration.py",
+        "runtime/process_execution.py",
+        "traversal-rules-process-performance.yml"
+      ],
+      "commit": "d19110538a1da7299b2ae5d58545ba3ec3ce9d0a",
+      "commit_subject": "test: consolidate research evaluation of EA-to-DTO construction and feedback",
+      "directory": "checkpoint-5_d191105",
+      "files": {
+        "archimate/archi_file.py": {
+          "git_blob": "50f7a0e0195d3095bebd4287254fbdcdf82f897f",
+          "sha256": "706f5461294d09fb8dc74e12b75e04e5f85f121efbfda3e34b61bc51699db010",
+          "size": 2389
+        },
+        "archimate/model.py": {
+          "git_blob": "5a0e26d05004d818383d4993c335b493abc4e375",
+          "sha256": "520bd97b63558cccb0b05726e06b23a009aae2fa484ab2b92c934c09e378719e",
+          "size": 3595
+        },
+        "archimate/model_update.py": {
+          "git_blob": "5ceea472e3ca1a65fdb2c7d0dae1d7d871beaf20",
+          "sha256": "738745aa203d1a00214e0036ca589e4198b426c70b904ced159f806b4e40c0ad",
+          "size": 8065
+        },
+        "construction/constructor.py": {
+          "git_blob": "b07ecc4a02783b962bd04e9f3d5bfdff57a26a65",
+          "sha256": "8563eb3a9faba945edb666d209fdce17dc1468cd2758c9181aabbe1b3032a33b",
+          "size": 6882
+        },
+        "construction/profile.py": {
+          "git_blob": "ab7d7cf70589aa194e6fd04e72c818fd9718f8b5",
+          "sha256": "8d6adbc208f0c96571c6a64ba4fe7b330a9f660c725a940ebcfbfb2e13f2c2b4",
+          "size": 5894
+        },
+        "experiments/conditions.py": {
+          "git_blob": "089a6f539ad363d574c802963abac445c1194092",
+          "sha256": "6f8243a8903a484c3b9505c54765aa4e178a02a1c96ebcc85014d9719de9d02b",
+          "size": 9815
+        },
+        "feedback/application.py": {
+          "git_blob": "dfdb7d4ca36c9883d4a6e39f63a1df0264648f65",
+          "sha256": "798109a0862034b4a8762313ca68311e22270e8629fd85fe21db811aef601b04",
+          "size": 18715
+        },
+        "feedback/config.py": {
+          "git_blob": "a48317e8a9b18188a0a6dcf0ae06d9a3d403e44a",
+          "sha256": "5356fa5396688b736a3388d44b99ecbdb595a92f6f834a0c2e3033152e15c733",
+          "size": 12122
+        },
+        "feedback/eligibility.py": {
+          "git_blob": "4cd7fd9f0e51260757f5a0eaddb2e8b96447ca2d",
+          "sha256": "e803964a75f370b2b6c54d1276ae3f2501e32d309911005a66d1f02f5ae5b2b9",
+          "size": 21850
+        },
+        "feedback/proposal_validation.py": {
+          "git_blob": "7bf9b75628312ccf14b83a139f7cd7c4975a3862",
+          "sha256": "1fbc01ecd55734dcfd38064d3336f577e3c131d1d8cc0267554c308c648f1d11",
+          "size": 26363
+        },
+        "feedback/proposals.py": {
+          "git_blob": "78f9d87ab84c99e624700a3f899a14d60588ec0e",
+          "sha256": "c576874675a65b88af4e87c38451d6ffd83f729c6efc043087787b927834d609",
+          "size": 8887
+        },
+        "feedback/review.py": {
+          "git_blob": "956e98e5a4c40c8799d1752dd853b760f505f802",
+          "sha256": "e43a6e75865cf844725393e501fc5e75b1f22a55e3fecba558dd917d71c3d09d",
+          "size": 12302
+        },
+        "fingerprint.py": {
+          "git_blob": "0ed77657b718d953501e58d9163b07bb62b0be13",
+          "sha256": "11dbbba030db5e39d18abd3a5fbeea6442ad8ab8531445bd6583b102ebaf50a9",
+          "size": 1262
+        },
+        "ingest_events.py": {
+          "git_blob": "c82de959633f246a8c9c96b38761c7c0d5915945",
+          "sha256": "e62ed32e7facf623d1d765e6d8dad88fd65164ef659bfdb2cd93691096d0e81c",
+          "size": 5663
+        },
+        "interpreters/dependency_conformance.py": {
+          "git_blob": "e752432e004ed709331b1eff9478800dcee17107",
+          "sha256": "21ae51b57cacbfa4cd3e00cac3ce7128696b02f2ea810c016e7d308f5bd57f3d",
+          "size": 27771
+        },
+        "interpreters/service_health.py": {
+          "git_blob": "2e62c2f6a3ec1e5a59c09b0d0091fa279b95f61d",
+          "sha256": "7ba5042ad75edd25a5572d1bbbf208cc8e502d0fb2fc9b3d5d4a887a5f009ab3",
+          "size": 8970
+        },
+        "purpose_profiles/service_exposure.yml": {
+          "git_blob": "4a54fb4a93b8b6760b03795f5e19554bd32572a9",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8",
+          "size": 1439
+        },
+        "runtime/binding.py": {
+          "git_blob": "3b97977c66b69e876e7085c109fcad64e318249b",
+          "sha256": "172011bb0dfc48bac7eba08ec00a6d66b61b8c94b0a65009f6e985653d96dc67",
+          "size": 3189
+        },
+        "runtime/evidence.py": {
+          "git_blob": "a36ca0bd0b06d0418a92139adce01a693d1c848f",
+          "sha256": "abcd38763b120aa50666fa9c61851414f9731083094f455add45c5637cdc5659",
+          "size": 5524
+        },
+        "runtime/evidence_assessment.py": {
+          "git_blob": "382a48c5c761d235c56e0b82eb19679263dc3c3b",
+          "sha256": "c9a7379b7384c84a61811378e9305b142bd44b6de1d3d92e41fd709735a4bebe",
+          "size": 6137
+        },
+        "runtime/identity.py": {
+          "git_blob": "5a573fb59a6807526b540601a6edb11782610fef",
+          "sha256": "b177b78ca06836d28a7f275017a4c4544ce7b05b1c7a7e2bd921b0ba0b1fbadc",
+          "size": 3164
+        },
+        "runtime/invocation.py": {
+          "git_blob": "5d1d6e9bb4432f9f7557a1df970dc5033528f6ef",
+          "sha256": "c0a20cbd9cbf3972a4ad3dd3bb8c1105fc77797905c94de32b8859adc251ff6d",
+          "size": 13381
+        },
+        "runtime/service_instance.py": {
+          "git_blob": "e714070d5556a3b4c3de978cd6f3c20bb2eee1f7",
+          "sha256": "b7956650d14be3f62970461ea4041715073081a8208f29b971b88ee823a92af1",
+          "size": 2317
+        },
+        "runtime/state.py": {
+          "git_blob": "159a39c5a836280edd705e5039e99be71c08c4f1",
+          "sha256": "fbed7690bda540fe1ad231bd1382bffb603e5f760a890788ec21e05dfb446a78",
+          "size": 7766
+        },
+        "runtime/validator.py": {
+          "git_blob": "17f387e87bf3d64657381d33d4c8ff4d1ab99969",
+          "sha256": "e3fd77f1c7da9ce22783174c04abe356823471114c98d7b62e56f57901ffb1dd",
+          "size": 8759
+        },
+        "selection/rules.py": {
+          "git_blob": "471f8fae910331fd09ca0cec530d2099134697bd",
+          "sha256": "7e65871a4b44b612c78c2c6491c0c10d6d9eb63891fb053fd7356a9d74668d74",
+          "size": 1938
+        },
+        "selection/scope_file.py": {
+          "git_blob": "4511623a5426edfe2d982fbbffa9455e2155bffb",
+          "sha256": "846f505aa8a67a806cf75f03748bd70331be1dd56d5c3f06d671fc9e614898c3",
+          "size": 5127
+        },
+        "selection/traversal.py": {
+          "git_blob": "2ca8be80211fb89dcc8ba2e7d5af03d1df299364",
+          "sha256": "3de21ec04f320d1d25593a02ea7ea59df28b139a0c7e5c57f44cfbb6168f86aa",
+          "size": 3862
+        },
+        "traversal-rules.yml": {
+          "git_blob": "e70b188c4727a17e715fae632b39ad10ab3476ff",
+          "sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102",
+          "size": 977
+        }
+      },
+      "label": "Checkpoint 5",
+      "purpose": "Checkpoint 5 research evaluation. Reference for the reuse classification of the current implementation (cross-purpose evaluation reuse.component.*), for the exp-05 reuse record (status relative to the Checkpoint 5 commit), for the extension-effort diff to Checkpoint 6B, and for the absence of the process lifecycle contract in the Checkpoint 5 evidence store (reuse.extension.*).",
+      "required_by": {
+        "archimate/archi_file.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "archimate/model.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "archimate/model_update.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "construction/constructor.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "construction/profile.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "experiments/conditions.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "feedback/application.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "feedback/config.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "feedback/eligibility.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "feedback/proposal_validation.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "feedback/proposals.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "feedback/review.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "fingerprint.py": [
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "ingest_events.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "interpreters/dependency_conformance.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "interpreters/performance_policy.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "interpreters/process_performance.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "interpreters/registry.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "interpreters/service_health.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "purpose_profiles/process_performance.yml": [
+          "run_process_construction_experiment.py reuse_record(): configurations"
+        ],
+        "purpose_profiles/service_exposure.yml": [
+          "run_process_construction_experiment.py reuse_record(): configurations"
+        ],
+        "runtime/binding.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/evidence.py": [
+          "evaluation/cross_purpose.py reuse(): content read (lifecycle contract absent)",
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/evidence_assessment.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/identity.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/invocation.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/lifecycle.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/operationalisation.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/orchestration.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/process_execution.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/service_instance.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/state.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "runtime/validator.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5"
+        ],
+        "selection/rules.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "selection/scope_file.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "selection/traversal.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_checkpoint_5",
+          "run_process_construction_experiment.py reuse_record(): mechanisms"
+        ],
+        "traversal-rules-process-performance.yml": [
+          "run_process_construction_experiment.py reuse_record(): configurations"
+        ],
+        "traversal-rules.yml": [
+          "run_process_construction_experiment.py reuse_record(): configurations"
+        ]
+      }
+    },
+    "checkpoint_6a": {
+      "absent_paths": [
+        "interpreters/performance_policy.py",
+        "interpreters/process_performance.py",
+        "runtime/lifecycle.py",
+        "runtime/operationalisation.py",
+        "runtime/orchestration.py",
+        "runtime/process_execution.py"
+      ],
+      "commit": "c57f4233e130d7fd53a795346df88cc83ffc690f",
+      "commit_subject": "Checkpoint 6a",
+      "directory": "checkpoint-6a_c57f423",
+      "files": {
+        "construction/constructor.py": {
+          "git_blob": "257892902652c67d756353639a0d9480fe0fdd7c",
+          "sha256": "99e25bab773489ce676ad56a6e8270149f611b74e49b5cf6784a2bcd3432ca12",
+          "size": 8218
+        },
+        "experiments/conditions.py": {
+          "git_blob": "01893aceafd050c5c30d9712ac3be5d652d192e9",
+          "sha256": "2bb47f68043cf7b94ef091f5f7084c5b8ce2baa914eaf4f3d2a86fecae1bb9ff",
+          "size": 10586
+        },
+        "fingerprint.py": {
+          "git_blob": "0ed77657b718d953501e58d9163b07bb62b0be13",
+          "sha256": "11dbbba030db5e39d18abd3a5fbeea6442ad8ab8531445bd6583b102ebaf50a9",
+          "size": 1262
+        },
+        "ingest_events.py": {
+          "git_blob": "c82de959633f246a8c9c96b38761c7c0d5915945",
+          "sha256": "e62ed32e7facf623d1d765e6d8dad88fd65164ef659bfdb2cd93691096d0e81c",
+          "size": 5663
+        },
+        "interpreters/registry.py": {
+          "git_blob": "e00cc4be2520efa0d6c07ff375daabc06eeffdc3",
+          "sha256": "d0abd10241be26512a73939591395a0b7f34930d10675fac2d919b134d362b82",
+          "size": 4536
+        },
+        "interpreters/service_health.py": {
+          "git_blob": "2e62c2f6a3ec1e5a59c09b0d0091fa279b95f61d",
+          "sha256": "7ba5042ad75edd25a5572d1bbbf208cc8e502d0fb2fc9b3d5d4a887a5f009ab3",
+          "size": 8970
+        },
+        "runtime/binding.py": {
+          "git_blob": "3b97977c66b69e876e7085c109fcad64e318249b",
+          "sha256": "172011bb0dfc48bac7eba08ec00a6d66b61b8c94b0a65009f6e985653d96dc67",
+          "size": 3189
+        },
+        "runtime/evidence.py": {
+          "git_blob": "a36ca0bd0b06d0418a92139adce01a693d1c848f",
+          "sha256": "abcd38763b120aa50666fa9c61851414f9731083094f455add45c5637cdc5659",
+          "size": 5524
+        },
+        "runtime/evidence_assessment.py": {
+          "git_blob": "382a48c5c761d235c56e0b82eb19679263dc3c3b",
+          "sha256": "c9a7379b7384c84a61811378e9305b142bd44b6de1d3d92e41fd709735a4bebe",
+          "size": 6137
+        },
+        "runtime/identity.py": {
+          "git_blob": "5a573fb59a6807526b540601a6edb11782610fef",
+          "sha256": "b177b78ca06836d28a7f275017a4c4544ce7b05b1c7a7e2bd921b0ba0b1fbadc",
+          "size": 3164
+        },
+        "runtime/invocation.py": {
+          "git_blob": "5d1d6e9bb4432f9f7557a1df970dc5033528f6ef",
+          "sha256": "c0a20cbd9cbf3972a4ad3dd3bb8c1105fc77797905c94de32b8859adc251ff6d",
+          "size": 13381
+        },
+        "runtime/service_instance.py": {
+          "git_blob": "e714070d5556a3b4c3de978cd6f3c20bb2eee1f7",
+          "sha256": "b7956650d14be3f62970461ea4041715073081a8208f29b971b88ee823a92af1",
+          "size": 2317
+        },
+        "runtime/state.py": {
+          "git_blob": "159a39c5a836280edd705e5039e99be71c08c4f1",
+          "sha256": "fbed7690bda540fe1ad231bd1382bffb603e5f760a890788ec21e05dfb446a78",
+          "size": 7766
+        },
+        "runtime/validator.py": {
+          "git_blob": "17f387e87bf3d64657381d33d4c8ff4d1ab99969",
+          "sha256": "e3fd77f1c7da9ce22783174c04abe356823471114c98d7b62e56f57901ffb1dd",
+          "size": 8759
+        }
+      },
+      "label": "Checkpoint 6A",
+      "purpose": "Checkpoint 6A process performance construction. Reference for the exp-06 reuse record (status of each operationalisation mechanism relative to Checkpoint 6A).",
+      "required_by": {
+        "construction/constructor.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "experiments/conditions.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "fingerprint.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "ingest_events.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "interpreters/performance_policy.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "interpreters/process_performance.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "interpreters/registry.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "interpreters/service_health.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/binding.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/evidence.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/evidence_assessment.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/identity.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/invocation.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/lifecycle.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/operationalisation.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/orchestration.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/process_execution.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/service_instance.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/state.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ],
+        "runtime/validator.py": [
+          "run_process_performance_experiment.py reuse_record(): groups"
+        ]
+      }
+    },
+    "checkpoint_6b": {
+      "absent_paths": [],
+      "commit": "d87023353c919677637986c6d0e3b8c1be4a96f3",
+      "commit_subject": "feat: operationalise process performance DTO and derive traceable execution interpretations",
+      "directory": "checkpoint-6b_d870233",
+      "files": {
+        "archimate/archi_file.py": {
+          "git_blob": "50f7a0e0195d3095bebd4287254fbdcdf82f897f",
+          "sha256": "706f5461294d09fb8dc74e12b75e04e5f85f121efbfda3e34b61bc51699db010",
+          "size": 2389
+        },
+        "archimate/model.py": {
+          "git_blob": "5a0e26d05004d818383d4993c335b493abc4e375",
+          "sha256": "520bd97b63558cccb0b05726e06b23a009aae2fa484ab2b92c934c09e378719e",
+          "size": 3595
+        },
+        "archimate/model_update.py": {
+          "git_blob": "5ceea472e3ca1a65fdb2c7d0dae1d7d871beaf20",
+          "sha256": "738745aa203d1a00214e0036ca589e4198b426c70b904ced159f806b4e40c0ad",
+          "size": 8065
+        },
+        "construction/constructor.py": {
+          "git_blob": "f51f11543a5fc7c9488b6000c554ce790ed9f2cb",
+          "sha256": "a76866256803aae880927f685fbd06778496ceb917402b7f634cdcf6dc480a7f",
+          "size": 11244
+        },
+        "construction/profile.py": {
+          "git_blob": "5bccd1f218aa311cfe0051625235d3543205e7ae",
+          "sha256": "df5f1f5e5776b9ccd9651c030140f6811c836c4f790028f2bbded04d1c1815c6",
+          "size": 8607
+        },
+        "experiments/conditions.py": {
+          "git_blob": "01893aceafd050c5c30d9712ac3be5d652d192e9",
+          "sha256": "2bb47f68043cf7b94ef091f5f7084c5b8ce2baa914eaf4f3d2a86fecae1bb9ff",
+          "size": 10586
+        },
+        "feedback/application.py": {
+          "git_blob": "dfdb7d4ca36c9883d4a6e39f63a1df0264648f65",
+          "sha256": "798109a0862034b4a8762313ca68311e22270e8629fd85fe21db811aef601b04",
+          "size": 18715
+        },
+        "feedback/config.py": {
+          "git_blob": "a48317e8a9b18188a0a6dcf0ae06d9a3d403e44a",
+          "sha256": "5356fa5396688b736a3388d44b99ecbdb595a92f6f834a0c2e3033152e15c733",
+          "size": 12122
+        },
+        "feedback/eligibility.py": {
+          "git_blob": "4cd7fd9f0e51260757f5a0eaddb2e8b96447ca2d",
+          "sha256": "e803964a75f370b2b6c54d1276ae3f2501e32d309911005a66d1f02f5ae5b2b9",
+          "size": 21850
+        },
+        "feedback/proposal_validation.py": {
+          "git_blob": "7bf9b75628312ccf14b83a139f7cd7c4975a3862",
+          "sha256": "1fbc01ecd55734dcfd38064d3336f577e3c131d1d8cc0267554c308c648f1d11",
+          "size": 26363
+        },
+        "feedback/proposals.py": {
+          "git_blob": "78f9d87ab84c99e624700a3f899a14d60588ec0e",
+          "sha256": "c576874675a65b88af4e87c38451d6ffd83f729c6efc043087787b927834d609",
+          "size": 8887
+        },
+        "feedback/review.py": {
+          "git_blob": "956e98e5a4c40c8799d1752dd853b760f505f802",
+          "sha256": "e43a6e75865cf844725393e501fc5e75b1f22a55e3fecba558dd917d71c3d09d",
+          "size": 12302
+        },
+        "ingest_events.py": {
+          "git_blob": "c82de959633f246a8c9c96b38761c7c0d5915945",
+          "sha256": "e62ed32e7facf623d1d765e6d8dad88fd65164ef659bfdb2cd93691096d0e81c",
+          "size": 5663
+        },
+        "interpreters/dependency_conformance.py": {
+          "git_blob": "e752432e004ed709331b1eff9478800dcee17107",
+          "sha256": "21ae51b57cacbfa4cd3e00cac3ce7128696b02f2ea810c016e7d308f5bd57f3d",
+          "size": 27771
+        },
+        "interpreters/performance_policy.py": {
+          "git_blob": "5679ce64670588be6ee2f4727f239e1d70f33648",
+          "sha256": "aa05ef7687127481fc637b09a235d8e271ef1ed1eb6c44e7e6239d3a4b0af796",
+          "size": 5998
+        },
+        "interpreters/process_performance.py": {
+          "git_blob": "5c4705c95ce1e81d577faca0efb334e0a6bc2c61",
+          "sha256": "d69353ecd232713d9681fea4be112870212823f1c9e2fcb5a17b899121c2cf69",
+          "size": 12062
+        },
+        "interpreters/registry.py": {
+          "git_blob": "c570b11806bd5c1bad06e1ea1c4189bf4b24f91e",
+          "sha256": "d40f9108f3e6e1c7717114d6d66588dc91cc8c6ba734b4e040157d5638baff35",
+          "size": 5817
+        },
+        "interpreters/service_health.py": {
+          "git_blob": "2e62c2f6a3ec1e5a59c09b0d0091fa279b95f61d",
+          "sha256": "7ba5042ad75edd25a5572d1bbbf208cc8e502d0fb2fc9b3d5d4a887a5f009ab3",
+          "size": 8970
+        },
+        "runtime/binding.py": {
+          "git_blob": "3b97977c66b69e876e7085c109fcad64e318249b",
+          "sha256": "172011bb0dfc48bac7eba08ec00a6d66b61b8c94b0a65009f6e985653d96dc67",
+          "size": 3189
+        },
+        "runtime/evidence.py": {
+          "git_blob": "b185bebd39ddfc8df2ca3752eb519ffab9ea3f18",
+          "sha256": "e52e6cd7a4f4c8528a2b1b19584a70c4e3270287a189439d8d2684c4ac2a69da",
+          "size": 5606
+        },
+        "runtime/evidence_assessment.py": {
+          "git_blob": "382a48c5c761d235c56e0b82eb19679263dc3c3b",
+          "sha256": "c9a7379b7384c84a61811378e9305b142bd44b6de1d3d92e41fd709735a4bebe",
+          "size": 6137
+        },
+        "runtime/identity.py": {
+          "git_blob": "5a573fb59a6807526b540601a6edb11782610fef",
+          "sha256": "b177b78ca06836d28a7f275017a4c4544ce7b05b1c7a7e2bd921b0ba0b1fbadc",
+          "size": 3164
+        },
+        "runtime/invocation.py": {
+          "git_blob": "5d1d6e9bb4432f9f7557a1df970dc5033528f6ef",
+          "sha256": "c0a20cbd9cbf3972a4ad3dd3bb8c1105fc77797905c94de32b8859adc251ff6d",
+          "size": 13381
+        },
+        "runtime/lifecycle.py": {
+          "git_blob": "4a8f71ffa4e6eb556d626bda3574129124f70000",
+          "sha256": "e0c62cb02194320ea508f2ccb4aa0402e90594d32b76a78abef52cb359caf327",
+          "size": 22448
+        },
+        "runtime/operationalisation.py": {
+          "git_blob": "d0a4b986462b8e14ee6dd61235051eeb4ff210af",
+          "sha256": "960c3e6f91d23d4e97dee99a3492ff54c98e1474f27725d4d47ded89e21c9385",
+          "size": 20474
+        },
+        "runtime/orchestration.py": {
+          "git_blob": "02f0d57146c328f0a0141aab58284307c1e33272",
+          "sha256": "0d3e25090c460a457e6c2fb2b00f7ad60a3c5c71fd05af8fc95ca2a91bf24e3a",
+          "size": 6345
+        },
+        "runtime/process_execution.py": {
+          "git_blob": "43600d66486a28ef0ba19b5568d2129c828e8088",
+          "sha256": "beeb113379f7ad61704c0837e19f470306c4cf0e7bcc1e7e9dd894d2a1f2ae64",
+          "size": 13391
+        },
+        "runtime/service_instance.py": {
+          "git_blob": "e714070d5556a3b4c3de978cd6f3c20bb2eee1f7",
+          "sha256": "b7956650d14be3f62970461ea4041715073081a8208f29b971b88ee823a92af1",
+          "size": 2317
+        },
+        "runtime/state.py": {
+          "git_blob": "159a39c5a836280edd705e5039e99be71c08c4f1",
+          "sha256": "fbed7690bda540fe1ad231bd1382bffb603e5f760a890788ec21e05dfb446a78",
+          "size": 7766
+        },
+        "runtime/validator.py": {
+          "git_blob": "17f387e87bf3d64657381d33d4c8ff4d1ab99969",
+          "sha256": "e3fd77f1c7da9ce22783174c04abe356823471114c98d7b62e56f57901ffb1dd",
+          "size": 8759
+        },
+        "selection/rules.py": {
+          "git_blob": "471f8fae910331fd09ca0cec530d2099134697bd",
+          "sha256": "7e65871a4b44b612c78c2c6491c0c10d6d9eb63891fb053fd7356a9d74668d74",
+          "size": 1938
+        },
+        "selection/scope_file.py": {
+          "git_blob": "4511623a5426edfe2d982fbbffa9455e2155bffb",
+          "sha256": "846f505aa8a67a806cf75f03748bd70331be1dd56d5c3f06d671fc9e614898c3",
+          "size": 5127
+        },
+        "selection/traversal.py": {
+          "git_blob": "2ca8be80211fb89dcc8ba2e7d5af03d1df299364",
+          "sha256": "3de21ec04f320d1d25593a02ea7ea59df28b139a0c7e5c57f44cfbb6168f86aa",
+          "size": 3862
+        }
+      },
+      "label": "Checkpoint 6B",
+      "purpose": "Checkpoint 6B process performance operationalisation, the base commit of the Checkpoint 6C evaluated implementation. Reference for status_since_6b in the reuse assessment and source of the historical 6B process performance interpreter, which safeguards.* executes to show what the 6C safeguards change.",
+      "required_by": {
+        "archimate/archi_file.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "archimate/model.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "archimate/model_update.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "construction/constructor.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "construction/profile.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "experiments/conditions.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "feedback/application.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "feedback/config.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "feedback/eligibility.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "feedback/proposal_validation.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "feedback/proposals.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "feedback/review.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "ingest_events.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "interpreters/dependency_conformance.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "interpreters/performance_policy.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "interpreters/process_performance.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b",
+          "evaluation/cross_purpose.py safeguards(): historical 6B interpreter executed"
+        ],
+        "interpreters/registry.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "interpreters/service_health.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/binding.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/evidence.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/evidence_assessment.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/identity.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/invocation.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/lifecycle.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/operationalisation.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/orchestration.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/process_execution.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/service_instance.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/state.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "runtime/validator.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "selection/rules.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "selection/scope_file.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ],
+        "selection/traversal.py": [
+          "evaluation/cross_purpose.py reuse(): status_since_6b"
+        ]
+      }
+    }
+  },
+  "description": "Historical research baselines used by the cross-purpose evaluation and by the exp-05/exp-06 reuse records. Each listed file is a byte-exact copy of the original file at the named commit.",
+  "diffs": {
+    "d19110538a1da7299b2ae5d58545ba3ec3ce9d0a..d87023353c919677637986c6d0e3b8c1be4a96f3": {
+      "command": "git diff --name-status d19110538a1da7299b2ae5d58545ba3ec3ce9d0a d87023353c919677637986c6d0e3b8c1be4a96f3",
+      "entries": [
+        "M\t.gitignore",
+        "M\tREADME.md",
+        "A\tbindings/process-lifecycle-negative-controls.yml",
+        "A\tbindings/process-lifecycle.yml",
+        "M\tconstruction/constructor.py",
+        "M\tconstruction/profile.py",
+        "M\texperiments/conditions.py",
+        "A\texperiments/exp-05-process-performance-construction.yml",
+        "A\texperiments/exp-06-process-performance-operationalisation.yml",
+        "M\tinterpret.py",
+        "A\tinterpreters/performance_policy.py",
+        "A\tinterpreters/process_performance.py",
+        "A\tinterpreters/registry.py",
+        "A\toutput/experiments/exp-05-process-performance-construction/construction-evaluation.json",
+        "A\toutput/experiments/exp-05-process-performance-construction/cross-purpose-construction-comparison.json",
+        "A\toutput/experiments/exp-05-process-performance-construction/cross-purpose-construction-comparison.md",
+        "A\toutput/experiments/exp-05-process-performance-construction/experiment-manifest.json",
+        "A\toutput/experiments/exp-05-process-performance-construction/process-performance-dto-skeleton.json",
+        "A\toutput/experiments/exp-05-process-performance-construction/process-performance-selected-scope.json",
+        "A\toutput/experiments/exp-05-process-performance-construction/service-exposure-dto-skeleton.json",
+        "A\toutput/experiments/exp-05-process-performance-construction/service-exposure-selected-scope.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/accepted-evidence.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/binding-validation.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/evidence-assessments.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/experiment-manifest.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/lifecycle-assessments.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/negative-control-results.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/operationalisation-assessment.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/performance-evaluation.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/performance-interpretations.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/performance-summary.md",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/performance-trace.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/process-executions.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/process-performance-dto-skeleton.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/process-performance-selected-scope.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/rejected-evidence.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/service-exposure-dto-skeleton.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/service-exposure-results.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/service-exposure-selected-scope.json",
+        "A\toutput/experiments/exp-06-process-performance-operationalisation/temporal-control-results.json",
+        "A\tperformance_policies/process-performance-thresholds.yml",
+        "A\tpurpose_profiles/process_performance.yml",
+        "A\trun_process_construction_experiment.py",
+        "A\trun_process_performance_experiment.py",
+        "M\truntime/evidence.py",
+        "A\truntime/lifecycle.py",
+        "A\truntime/operationalisation.py",
+        "A\truntime/orchestration.py",
+        "A\truntime/process_execution.py",
+        "A\tsynthetic-logs/process-lifecycle-main.jsonl",
+        "A\tsynthetic-logs/process-lifecycle-negative-controls.jsonl",
+        "A\tsynthetic-logs/process-lifecycle-temporal.jsonl",
+        "A\ttests/test_process_performance_construction.py",
+        "A\ttests/test_process_performance_operationalisation.py",
+        "M\ttests/test_research_evaluation.py",
+        "A\ttraversal-rules-process-performance.yml"
+      ],
+      "required_by": [
+        "evaluation/cross_purpose.py reuse(): extension effort and reuse.extension.no_new_feedback_operation_or_semantic_rule"
+      ]
+    }
+  },
+  "extraction": {
+    "as_of_commit": "cc740d2fd119426d95944aedb5e3af6054446cf6",
+    "command": "python -m evaluation.baselines extract --as-of cc740d2fd119426d95944aedb5e3af6054446cf6 --output research-baselines",
+    "note": "Re-running this command reproduces research-baselines/ byte for byte (verified by `python -m evaluation.baselines verify`)."
+  },
+  "facts_and_derived_metadata": {
+    "derived": "label, directory, purpose, required_by and the selection of paths: decided during baseline preparation from the evaluation and experiment specifications and the runners' MECHANISMS (research_requirements in evaluation/baselines.py).",
+    "facts": "Per baseline: commit, commit_subject, files (sha256, git_blob, size, and the snapshot contents), absent_paths; diffs; path_history. All read directly from git."
+  },
+  "path_history": {
+    "experiments/exp-06-process-performance-operationalisation.yml": {
+      "as_of_commit": "cc740d2fd119426d95944aedb5e3af6054446cf6",
+      "command": "git log --format=%H cc740d2fd119426d95944aedb5e3af6054446cf6 -- experiments/exp-06-process-performance-operationalisation.yml",
+      "commits": [
+        "d87023353c919677637986c6d0e3b8c1be4a96f3"
+      ],
+      "required_by": [
+        "evaluation/cross_purpose.py regression(): exp06_count_correction.spec_commits"
+      ]
+    }
+  },
+  "schema_version": "1.0"
+}

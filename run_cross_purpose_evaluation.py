@@ -24,6 +24,7 @@ Usage:
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import yaml
@@ -35,8 +36,9 @@ from evaluation.assessment import FAILED, PASSED, SKIPPED, controlled_comparison
 from evaluation.cross_purpose_report import (
     claims_md, comparison_md, requirements_md, reuse_md, summary_md,
 )
-from evaluation.reproducibility import record_environment, run_test_suite, scratch_directory, \
-    verify_with_archi
+from evaluation.baselines import MODES, SOURCE_ENV, default_store
+from evaluation.reproducibility import describe_implementation, record_environment, \
+    run_test_suite, scratch_directory, verify_with_archi
 from experiments.conditions import write_json
 from fingerprint import sha256_of
 
@@ -94,16 +96,28 @@ def sections(spec, built, run_dirs, invocations):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output-dir", default=OUT, help=f"where to write (default: {OUT})")
+    parser.add_argument("--baseline-source", choices=MODES, default=None,
+                        help="where historical baselines come from: auto (git if the commits are "
+                             "available, else research-baselines/), git or snapshot "
+                             f"(default: {SOURCE_ENV} or auto). Passed on to the experiment "
+                             "runners and the test suite.")
     args = parser.parse_args()
+    if args.baseline_source:
+        os.environ[SOURCE_ENV] = args.baseline_source
     out = Path(args.output_dir)
     spec = cp.load_yaml(cp.SPEC)
     spec5 = cp.load_yaml(cp.CP5_SPEC)
     spec04 = cp.load_yaml(cp.EXPERIMENTS["exp-04"]["spec"])
 
     environment = record_environment(INPUTS)
+    # Select and verify every historical baseline before anything is executed: an
+    # unavailable or inconsistent baseline stops the evaluation here.
+    store = default_store()
+    environment["historical_baselines"] = store.provenance(resolve_all=True)
     impl = environment["evaluated_implementation"]
-    print(f"evaluating {impl['base_commit'][:12]} (+{len(impl['working_tree_changes'])} "
-          f"working-tree change(s)), Python {environment['python']['version']}")
+    print(f"evaluating {describe_implementation(impl)}, Python {environment['python']['version']}; "
+          "historical baselines: " + ", ".join(
+              f"{n} {b['source']}" for n, b in environment["historical_baselines"]["baselines"].items()))
 
     with scratch_directory() as scratch:
         reproduction, run_dirs = cp.reproduce(scratch)
@@ -184,6 +198,7 @@ def main():
                     "checks": se_trace["checks"] + s["process_performance_traceability"]["checks"],
                     "levels_distinguished": ["reference presence", "reference resolution",
                                              "semantic consistency", "reconstructability"]}
+    environment["historical_baselines"] = store.provenance()   # now incl. diff and history
     write_json(out / "evaluation-environment.json", environment)
     write_json(out / "regression-results.json", regression | {
         "experiments": {n: {"executions": r["executions"], "runs_identical": r["runs_identical"],
