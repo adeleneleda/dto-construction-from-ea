@@ -1,0 +1,922 @@
+{
+  "experiment_id": "exp-06-process-performance-operationalisation",
+  "passed": true,
+  "checks": [
+    {
+      "check": "construction: process performance scope identical to exp-05",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "construction: process performance skeleton identical to exp-05",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "construction: service exposure skeleton identical to exp-05",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "construction: skeleton unchanged by operationalisation",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "binding: status",
+      "expected": "valid",
+      "observed": "valid",
+      "passed": true
+    },
+    {
+      "check": "binding: applicable processes",
+      "expected": [
+        "id-46294",
+        "id-46627",
+        "id-46641",
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46294",
+        "id-46627",
+        "id-46641",
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "check": "binding: applicable mappings",
+      "expected": 5,
+      "observed": 5,
+      "passed": true
+    },
+    {
+      "check": "main: registration",
+      "expected": {
+        "created": 16,
+        "duplicate": 1,
+        "conflict": 0
+      },
+      "observed": {
+        "created": 16,
+        "duplicate": 1,
+        "conflict": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "main: rejected",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "main: executions",
+      "expected": 8,
+      "observed": 8,
+      "passed": true
+    },
+    {
+      "check": "main: lifecycle",
+      "expected": {
+        "complete": 7,
+        "incomplete": 1
+      },
+      "observed": {
+        "complete": 7,
+        "incomplete": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "main: execution-001 under different definitions are separate executions",
+      "expected": 4,
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "check": "main: dispatch",
+      "expected": "completed",
+      "observed": "completed",
+      "passed": true
+    },
+    {
+      "check": "main: individual findings",
+      "expected": [
+        [
+          "id-46294",
+          "execution-001",
+          1200,
+          3600,
+          "default",
+          false
+        ],
+        [
+          "id-46627",
+          "execution-001",
+          2700,
+          3600,
+          "default",
+          false
+        ],
+        [
+          "id-46627",
+          "execution-002",
+          3600,
+          3600,
+          "default",
+          false
+        ],
+        [
+          "id-46627",
+          "execution-003",
+          5400,
+          3600,
+          "default",
+          true
+        ],
+        [
+          "id-46641",
+          "execution-001",
+          600,
+          3600,
+          "default",
+          false
+        ],
+        [
+          "id-46659",
+          "execution-001",
+          1200,
+          1800,
+          "process_specific",
+          false
+        ],
+        [
+          "id-46659",
+          "execution-002",
+          2400,
+          1800,
+          "process_specific",
+          true
+        ]
+      ],
+      "observed": [
+        [
+          "id-46294",
+          "execution-001",
+          1200.0,
+          3600.0,
+          "default",
+          false
+        ],
+        [
+          "id-46627",
+          "execution-001",
+          2700.0,
+          3600.0,
+          "default",
+          false
+        ],
+        [
+          "id-46627",
+          "execution-002",
+          3600.0,
+          3600.0,
+          "default",
+          false
+        ],
+        [
+          "id-46627",
+          "execution-003",
+          5400.0,
+          3600.0,
+          "default",
+          true
+        ],
+        [
+          "id-46641",
+          "execution-001",
+          600.0,
+          3600.0,
+          "default",
+          false
+        ],
+        [
+          "id-46659",
+          "execution-001",
+          1200.0,
+          1800.0,
+          "process_specific",
+          false
+        ],
+        [
+          "id-46659",
+          "execution-002",
+          2400.0,
+          1800.0,
+          "process_specific",
+          true
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "main: summary id-46627",
+      "expected": {
+        "known": 4,
+        "complete": 3,
+        "running_or_incomplete": 1,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": 3900,
+        "exceed_count": 1,
+        "denominator": 3,
+        "proportion": "1/3",
+        "coverage": "observed"
+      },
+      "observed": {
+        "known": 4,
+        "complete": 3,
+        "running_or_incomplete": 1,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": 3900.0,
+        "exceed_count": 1,
+        "denominator": 3,
+        "proportion": "1/3",
+        "coverage": "observed"
+      },
+      "passed": true
+    },
+    {
+      "check": "main: summary id-46659",
+      "expected": {
+        "known": 2,
+        "complete": 2,
+        "running_or_incomplete": 0,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": 1800,
+        "exceed_count": 1,
+        "denominator": 2,
+        "proportion": "1/2",
+        "coverage": "observed"
+      },
+      "observed": {
+        "known": 2,
+        "complete": 2,
+        "running_or_incomplete": 0,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": 1800.0,
+        "exceed_count": 1,
+        "denominator": 2,
+        "proportion": "1/2",
+        "coverage": "observed"
+      },
+      "passed": true
+    },
+    {
+      "check": "main: summary id-46641",
+      "expected": {
+        "known": 1,
+        "complete": 1,
+        "running_or_incomplete": 0,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": 600,
+        "exceed_count": 0,
+        "denominator": 1,
+        "proportion": "0/1",
+        "coverage": "observed"
+      },
+      "observed": {
+        "known": 1,
+        "complete": 1,
+        "running_or_incomplete": 0,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": 600.0,
+        "exceed_count": 0,
+        "denominator": 1,
+        "proportion": "0/1",
+        "coverage": "observed"
+      },
+      "passed": true
+    },
+    {
+      "check": "main: summary id-46294",
+      "expected": {
+        "known": 1,
+        "complete": 1,
+        "running_or_incomplete": 0,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": 1200,
+        "exceed_count": 0,
+        "denominator": 1,
+        "proportion": "0/1",
+        "coverage": "observed"
+      },
+      "observed": {
+        "known": 1,
+        "complete": 1,
+        "running_or_incomplete": 0,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": 1200.0,
+        "exceed_count": 0,
+        "denominator": 1,
+        "proportion": "0/1",
+        "coverage": "observed"
+      },
+      "passed": true
+    },
+    {
+      "check": "main: summary id-46643",
+      "expected": {
+        "known": 0,
+        "complete": 0,
+        "running_or_incomplete": 0,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": null,
+        "exceed_count": null,
+        "denominator": 0,
+        "proportion": null,
+        "coverage": "no_observed_executions"
+      },
+      "observed": {
+        "known": 0,
+        "complete": 0,
+        "running_or_incomplete": 0,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0,
+        "mean_seconds": null,
+        "exceed_count": null,
+        "denominator": 0,
+        "proportion": null,
+        "coverage": "no_observed_executions"
+      },
+      "passed": true
+    },
+    {
+      "check": "main: corroborated completion counted once",
+      "expected": [
+        [
+          "synthetic-process-monitor:pe-015",
+          "synthetic-process-monitor:pe-016"
+        ],
+        true
+      ],
+      "observed": [
+        [
+          "synthetic-process-monitor:pe-015",
+          "synthetic-process-monitor:pe-016"
+        ],
+        true
+      ],
+      "passed": true
+    },
+    {
+      "check": "temporal A-completion-known-start-not-yet: executions",
+      "expected": [
+        [
+          "ooo-001",
+          "unresolved",
+          null
+        ]
+      ],
+      "observed": [
+        [
+          "ooo-001",
+          "unresolved",
+          null
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "temporal A-completion-known-start-not-yet: investigate mean",
+      "expected": null,
+      "observed": null,
+      "passed": true
+    },
+    {
+      "check": "temporal B-late-start-known: executions",
+      "expected": [
+        [
+          "ooo-001",
+          "complete",
+          1800
+        ]
+      ],
+      "observed": [
+        [
+          "ooo-001",
+          "complete",
+          1800.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "temporal B-late-start-known: investigate mean",
+      "expected": 1800,
+      "observed": 1800.0,
+      "passed": true
+    },
+    {
+      "check": "temporal C-before-late-conflict: executions",
+      "expected": [
+        [
+          "late-conflict-001",
+          "complete",
+          3000
+        ],
+        [
+          "ooo-001",
+          "complete",
+          1800
+        ]
+      ],
+      "observed": [
+        [
+          "late-conflict-001",
+          "complete",
+          3000.0
+        ],
+        [
+          "ooo-001",
+          "complete",
+          1800.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "temporal C-before-late-conflict: investigate mean",
+      "expected": 2400,
+      "observed": 2400.0,
+      "passed": true
+    },
+    {
+      "check": "temporal D-after-late-conflict: executions",
+      "expected": [
+        [
+          "late-conflict-001",
+          "disputed",
+          null
+        ],
+        [
+          "ooo-001",
+          "complete",
+          1800
+        ]
+      ],
+      "observed": [
+        [
+          "late-conflict-001",
+          "disputed",
+          null
+        ],
+        [
+          "ooo-001",
+          "complete",
+          1800.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "temporal D-after-late-conflict: investigate mean",
+      "expected": 1800,
+      "observed": 1800.0,
+      "passed": true
+    },
+    {
+      "check": "temporal E-after-future-start-effective: executions",
+      "expected": [
+        [
+          "future-001",
+          "incomplete",
+          null
+        ],
+        [
+          "late-conflict-001",
+          "disputed",
+          null
+        ],
+        [
+          "ooo-001",
+          "complete",
+          1800
+        ]
+      ],
+      "observed": [
+        [
+          "future-001",
+          "incomplete",
+          null
+        ],
+        [
+          "late-conflict-001",
+          "disputed",
+          null
+        ],
+        [
+          "ooo-001",
+          "complete",
+          1800.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "temporal E-after-future-start-effective: investigate mean",
+      "expected": 1800,
+      "observed": 1800.0,
+      "passed": true
+    },
+    {
+      "check": "temporal: replay at C after all evidence equals C",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "temporal: arrival-order independent",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "negative: registration",
+      "expected": {
+        "created": 16,
+        "duplicate": 1,
+        "conflict": 1
+      },
+      "observed": {
+        "created": 16,
+        "duplicate": 1,
+        "conflict": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "negative: rejected",
+      "expected": {
+        "invalid": 4,
+        "unresolved_identity": 3,
+        "not_relevant": 1
+      },
+      "observed": {
+        "invalid": 4,
+        "not_relevant": 1,
+        "unresolved_identity": 3
+      },
+      "passed": true
+    },
+    {
+      "check": "negative: rejected events",
+      "expected": {
+        "nc-017": "invalid",
+        "nc-018": "unresolved_identity",
+        "nc-019": "unresolved_identity",
+        "nc-020": "unresolved_identity",
+        "nc-021": "not_relevant",
+        "nc-022": "invalid",
+        "nc-023": "invalid",
+        "nc-024": "invalid"
+      },
+      "observed": {
+        "nc-017": "invalid",
+        "nc-018": "unresolved_identity",
+        "nc-019": "unresolved_identity",
+        "nc-020": "unresolved_identity",
+        "nc-021": "not_relevant",
+        "nc-022": "invalid",
+        "nc-023": "invalid",
+        "nc-024": "invalid"
+      },
+      "passed": true
+    },
+    {
+      "check": "negative: identity resolution",
+      "expected": {
+        "nc-018": "unresolved",
+        "nc-019": "ambiguous",
+        "nc-020": "unresolved"
+      },
+      "observed": {
+        "nc-018": "unresolved",
+        "nc-019": "ambiguous",
+        "nc-020": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "check": "negative: lifecycle",
+      "expected": {
+        "nc-identity-conflict": "disputed",
+        "nc-start-conflict": "disputed",
+        "nc-completion-conflict": "disputed",
+        "nc-completion-only": "unresolved",
+        "nc-inverted": "inconsistent",
+        "nc-zero": "complete",
+        "nc-corroborated": "complete"
+      },
+      "observed": {
+        "nc-completion-conflict": "disputed",
+        "nc-completion-only": "unresolved",
+        "nc-corroborated": "complete",
+        "nc-identity-conflict": "disputed",
+        "nc-inverted": "inconsistent",
+        "nc-start-conflict": "disputed",
+        "nc-zero": "complete"
+      },
+      "passed": true
+    },
+    {
+      "check": "negative: disputed evidence ids",
+      "expected": [
+        "synthetic-process-monitor:nc-001"
+      ],
+      "observed": [
+        "synthetic-process-monitor:nc-001"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative: durations",
+      "expected": {
+        "nc-zero": 0,
+        "nc-corroborated": 1800
+      },
+      "observed": {
+        "nc-corroborated": 1800.0,
+        "nc-zero": 0.0
+      },
+      "passed": true
+    },
+    {
+      "check": "negative: investigate summary",
+      "expected": {
+        "known": 7,
+        "complete": 2,
+        "running_or_incomplete": 0,
+        "unresolved": 1,
+        "inconsistent": 1,
+        "disputed": 3,
+        "mean_seconds": 900,
+        "exceed_count": 0,
+        "denominator": 2,
+        "proportion": "0/2"
+      },
+      "observed": {
+        "known": 7,
+        "complete": 2,
+        "running_or_incomplete": 0,
+        "unresolved": 1,
+        "inconsistent": 1,
+        "disputed": 3,
+        "mean_seconds": 900.0,
+        "exceed_count": 0,
+        "denominator": 2,
+        "proportion": "0/2"
+      },
+      "passed": true
+    },
+    {
+      "check": "negative: validate summary",
+      "expected": {
+        "known": 0,
+        "mean_seconds": null,
+        "proportion": null,
+        "coverage": "no_observed_executions"
+      },
+      "observed": {
+        "known": 0,
+        "mean_seconds": null,
+        "proportion": null,
+        "coverage": "no_observed_executions"
+      },
+      "passed": true
+    },
+    {
+      "check": "negative: no disputed, unresolved or inconsistent execution in duration statistics",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "policy: none - findings",
+      "expected": [
+        "threshold_unavailable"
+      ],
+      "observed": [
+        "threshold_unavailable"
+      ],
+      "passed": true
+    },
+    {
+      "check": "policy: none - exceedance unavailable",
+      "expected": [
+        "unavailable"
+      ],
+      "observed": [
+        "unavailable"
+      ],
+      "passed": true
+    },
+    {
+      "check": "policy: none - mean still available",
+      "expected": 3900,
+      "observed": 3900.0,
+      "passed": true
+    },
+    {
+      "check": "policy: no default",
+      "expected": {
+        "id-46627": "unavailable",
+        "id-46659": "available",
+        "id-46641": "unavailable",
+        "id-46294": "unavailable"
+      },
+      "observed": {
+        "id-46294": "unavailable",
+        "id-46627": "unavailable",
+        "id-46641": "unavailable",
+        "id-46659": "available"
+      },
+      "passed": true
+    },
+    {
+      "check": "policy: invalid policies rejected",
+      "expected": [
+        "boolean-threshold",
+        "duplicate-process",
+        "greater-or-equal",
+        "negative-threshold",
+        "non-numeric-threshold",
+        "not-applicable-process",
+        "other-purpose",
+        "unit-minutes"
+      ],
+      "observed": [
+        "boolean-threshold",
+        "duplicate-process",
+        "greater-or-equal",
+        "negative-threshold",
+        "non-numeric-threshold",
+        "not-applicable-process",
+        "other-purpose",
+        "unit-minutes"
+      ],
+      "passed": true
+    },
+    {
+      "check": "operationalisation process-performance-main",
+      "expected": {
+        "GAP01": "supported_by_observed_evidence",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "supported_by_observed_evidence",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "supported_by_observed_evidence",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "supported_by_observed_evidence",
+        "GAP09": "supported_by_observed_evidence"
+      },
+      "observed": {
+        "GAP01": "supported_by_observed_evidence",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "supported_by_observed_evidence",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "supported_by_observed_evidence",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "supported_by_observed_evidence",
+        "GAP09": "supported_by_observed_evidence"
+      },
+      "passed": true
+    },
+    {
+      "check": "operationalisation process-performance-start-only",
+      "expected": {
+        "GAP01": "configured_validated_no_evidence_observed",
+        "GAP02": "configured_validated_no_evidence_observed",
+        "GAP03": "supported_by_observed_evidence",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "configured_validated_no_evidence_observed",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "configured_validated_no_evidence_observed",
+        "GAP09": "evidence_insufficient"
+      },
+      "observed": {
+        "GAP01": "configured_validated_no_evidence_observed",
+        "GAP02": "configured_validated_no_evidence_observed",
+        "GAP03": "supported_by_observed_evidence",
+        "GAP04": "configured_validated_no_evidence_observed",
+        "GAP05": "configured_validated_no_evidence_observed",
+        "GAP06": "supported_by_observed_evidence",
+        "GAP07": "supported_by_observed_evidence",
+        "GAP08": "configured_validated_no_evidence_observed",
+        "GAP09": "evidence_insufficient"
+      },
+      "passed": true
+    },
+    {
+      "check": "operationalisation service-exposure",
+      "expected": {
+        "GAP01": "supported_by_observed_evidence",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "supported_by_observed_evidence"
+      },
+      "observed": {
+        "GAP01": "supported_by_observed_evidence",
+        "GAP02": "supported_by_observed_evidence",
+        "GAP03": "supported_by_observed_evidence"
+      },
+      "passed": true
+    },
+    {
+      "check": "operationalisation process-performance-no-events",
+      "expected": [
+        "configured_validated_no_evidence_observed"
+      ],
+      "observed": [
+        "configured_validated_no_evidence_observed"
+      ],
+      "passed": true
+    },
+    {
+      "check": "operationalisation process-performance-no-binding",
+      "expected": [
+        "unresolved_not_configured"
+      ],
+      "observed": [
+        "unresolved_not_configured"
+      ],
+      "passed": true
+    },
+    {
+      "check": "operationalisation: skeleton gap statuses remain",
+      "expected": [
+        "unresolved"
+      ],
+      "observed": [
+        "unresolved"
+      ],
+      "passed": true
+    },
+    {
+      "check": "operationalisation: skeleton unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "service exposure: dispatch",
+      "expected": "completed",
+      "observed": "completed",
+      "passed": true
+    },
+    {
+      "check": "service exposure: interpretations identical to exp-01 reference",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "traceability: semantic reference checks",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "deterministic",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Performance policy for the process_performance DTO (Checkpoint 6B).
+#
+# A policy says how established execution durations are assessed. It is kept
+# apart from the purpose profile (what the DTO must represent) and from the
+# lifecycle binding (how observations are associated with that
+# representation).
+#
+# ILLUSTRATIVE ONLY. These thresholds were chosen for the synthetic
+# experiment. They are not validated service-level agreements and not
+# ArchiSurance performance standards.
+#
+# Precedence: a process-specific threshold applies to its BusinessProcess;
+# otherwise default_threshold_seconds applies; when neither is configured,
+# threshold assessment is unavailable for that process (no default is chosen
+# by the interpreter). Comparison: an execution exceeds its threshold only
+# when duration_seconds > threshold_seconds (equality is not an exceedance).
+
+id: process-performance-thresholds-synthetic
+version: "1.0"
+status: illustrative_synthetic
+
+purpose_profile:
+  id: process_performance
+  version: "1.0"
+
+unit: seconds
+comparison: strictly_greater_than
+
+default_threshold_seconds: 3600        # 60 minutes
+
+process_thresholds:
+  - ea_id: id-46659                    # Validate
+    threshold_seconds: 1800            # 30 minutes

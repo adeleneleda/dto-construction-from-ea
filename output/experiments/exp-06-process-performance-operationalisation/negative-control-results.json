@@ -1,0 +1,1661 @@
+{
+  "lifecycle_and_identity": {
+    "binding_id": "process-lifecycle-negative-controls-v1",
+    "as_of": "2026-11-01T18:00:00Z",
+    "registration": {
+      "created": 16,
+      "duplicate": 1,
+      "conflict": 1
+    },
+    "rejection_counts": {
+      "invalid": 4,
+      "not_relevant": 1,
+      "unresolved_identity": 3
+    },
+    "rejected": [
+      {
+        "event_id": "nc-017",
+        "source_id": "other-process-monitor",
+        "rejection": "invalid",
+        "error": "Unsupported source 'other-process-monitor' in event nc-017 (binding process-lifecycle-negative-controls-v1 supports 'synthetic-process-monitor'; cross-source correlation is not supported)",
+        "raw_event": {
+          "event_id": "nc-017",
+          "event_type": "process_started",
+          "source_id": "other-process-monitor",
+          "process_definition_key": "investigate",
+          "process_execution_id": "nc-zero",
+          "event_time": "2026-11-01T11:00:00Z",
+          "ingestion_time": "2026-11-01T11:00:05Z"
+        }
+      },
+      {
+        "event_id": "nc-018",
+        "source_id": "synthetic-process-monitor",
+        "rejection": "unresolved_identity",
+        "error": "Event nc-018: unresolved process definition: No identity mapping for process_definition identity 'archive-claim'",
+        "identity_resolution": {
+          "role": "process_definition",
+          "operational_identity": "archive-claim",
+          "status": "unresolved",
+          "resolution_context": "selected scope",
+          "ea_id": null,
+          "ea_type": null,
+          "ea_name": null,
+          "mapping_ids": [],
+          "candidates": [],
+          "reason": "No identity mapping for process_definition identity 'archive-claim'"
+        },
+        "raw_event": {
+          "event_id": "nc-018",
+          "event_type": "process_started",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "archive-claim",
+          "process_execution_id": "nc-unknown",
+          "event_time": "2026-11-01T13:00:00Z",
+          "ingestion_time": "2026-11-01T13:00:05Z"
+        }
+      },
+      {
+        "event_id": "nc-019",
+        "source_id": "synthetic-process-monitor",
+        "rejection": "unresolved_identity",
+        "error": "Event nc-019: ambiguous process definition: process_definition identity 'review' is mapped to 2 EA elements: id-46627, id-46659",
+        "identity_resolution": {
+          "role": "process_definition",
+          "operational_identity": "review",
+          "status": "ambiguous",
+          "resolution_context": "selected scope",
+          "ea_id": null,
+          "ea_type": null,
+          "ea_name": null,
+          "mapping_ids": [
+            "map-review-investigate",
+            "map-review-validate"
+          ],
+          "candidates": [
+            {
+              "mapping_id": "map-review-investigate",
+              "ea_id": "id-46627",
+              "ea_type": "BusinessProcess",
+              "ea_name": "Investigate",
+              "in_resolution_context": true
+            },
+            {
+              "mapping_id": "map-review-validate",
+              "ea_id": "id-46659",
+              "ea_type": "BusinessProcess",
+              "ea_name": "Validate",
+              "in_resolution_context": true
+            }
+          ],
+          "reason": "process_definition identity 'review' is mapped to 2 EA elements: id-46627, id-46659"
+        },
+        "raw_event": {
+          "event_id": "nc-019",
+          "event_type": "process_started",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "review",
+          "process_execution_id": "nc-ambiguous",
+          "event_time": "2026-11-01T13:00:00Z",
+          "ingestion_time": "2026-11-01T13:00:05Z"
+        }
+      },
+      {
+        "event_id": "nc-020",
+        "source_id": "synthetic-process-monitor",
+        "rejection": "unresolved_identity",
+        "error": "Event nc-020: unresolved process definition: process_definition identity 'issue-new-policy' is mapped to id-46607, which is not in the selected scope",
+        "identity_resolution": {
+          "role": "process_definition",
+          "operational_identity": "issue-new-policy",
+          "status": "unresolved",
+          "resolution_context": "selected scope",
+          "ea_id": null,
+          "ea_type": null,
+          "ea_name": null,
+          "mapping_ids": [
+            "map-issue-new-policy"
+          ],
+          "candidates": [
+            {
+              "mapping_id": "map-issue-new-policy",
+              "ea_id": "id-46607",
+              "ea_type": null,
+              "ea_name": null,
+              "in_resolution_context": false
+            }
+          ],
+          "reason": "process_definition identity 'issue-new-policy' is mapped to id-46607, which is not in the selected scope"
+        },
+        "raw_event": {
+          "event_id": "nc-020",
+          "event_type": "process_started",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "issue-new-policy",
+          "process_execution_id": "nc-out-of-scope",
+          "event_time": "2026-11-01T13:00:00Z",
+          "ingestion_time": "2026-11-01T13:00:05Z"
+        }
+      },
+      {
+        "event_id": "nc-021",
+        "source_id": "synthetic-process-monitor",
+        "rejection": "not_relevant",
+        "error": "Event nc-021: process definition 'handle-claim' resolves to id-46608 (Handle Claim), for which the DTO skeleton declares no ProcessExecution requirement",
+        "raw_event": {
+          "event_id": "nc-021",
+          "event_type": "process_started",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "handle-claim",
+          "process_execution_id": "nc-composite",
+          "event_time": "2026-11-01T13:00:00Z",
+          "ingestion_time": "2026-11-01T13:00:05Z"
+        }
+      },
+      {
+        "event_id": "nc-022",
+        "source_id": "synthetic-process-monitor",
+        "rejection": "invalid",
+        "error": "Event does not follow the process_lifecycle contract; missing ['process_execution_id']",
+        "raw_event": {
+          "event_id": "nc-022",
+          "event_type": "process_started",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "investigate",
+          "event_time": "2026-11-01T13:00:00Z",
+          "ingestion_time": "2026-11-01T13:00:05Z"
+        }
+      },
+      {
+        "event_id": "nc-023",
+        "source_id": "synthetic-process-monitor",
+        "rejection": "invalid",
+        "error": "Event nc-023 is a 'process_paused' observation; binding process-lifecycle-negative-controls-v1 supports ['process_completed', 'process_started']",
+        "raw_event": {
+          "event_id": "nc-023",
+          "event_type": "process_paused",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "investigate",
+          "process_execution_id": "nc-paused",
+          "event_time": "2026-11-01T13:00:00Z",
+          "ingestion_time": "2026-11-01T13:00:05Z"
+        }
+      },
+      {
+        "event_id": "nc-024",
+        "source_id": "synthetic-process-monitor",
+        "rejection": "invalid",
+        "error": "Timezone is required: '2026-11-01T13:00:00'",
+        "raw_event": {
+          "event_id": "nc-024",
+          "event_type": "process_started",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "investigate",
+          "process_execution_id": "nc-naive-time",
+          "event_time": "2026-11-01T13:00:00",
+          "ingestion_time": "2026-11-01T13:00:05"
+        }
+      }
+    ],
+    "disputed_evidence_ids": [
+      "synthetic-process-monitor:nc-001"
+    ],
+    "lifecycle": [
+      {
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-completion-conflict",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "nc-completion-conflict",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "lifecycle_status": "disputed",
+        "reason": "Disputed lifecycle (completed_at: known observations assert different event times); no conflict resolution is performed.",
+        "started_at": "2026-11-01T09:00:00Z",
+        "completed_at": null,
+        "execution_status": null,
+        "duration_seconds": null,
+        "evidence_ids": [
+          "synthetic-process-monitor:nc-006",
+          "synthetic-process-monitor:nc-007",
+          "synthetic-process-monitor:nc-008"
+        ],
+        "evidence_identity_conflicts": [],
+        "lifecycle_conflicts": [
+          "completed_at"
+        ],
+        "evidence_known_after_as_of": []
+      },
+      {
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-completion-only",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "nc-completion-only",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "lifecycle_status": "unresolved",
+        "reason": "A completion is established but no start is known at as_of; the duration cannot be derived and is not imputed.",
+        "started_at": null,
+        "completed_at": "2026-11-01T10:00:00Z",
+        "execution_status": null,
+        "duration_seconds": null,
+        "evidence_ids": [
+          "synthetic-process-monitor:nc-009"
+        ],
+        "evidence_identity_conflicts": [],
+        "lifecycle_conflicts": [],
+        "evidence_known_after_as_of": []
+      },
+      {
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-corroborated",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "nc-corroborated",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "lifecycle_status": "complete",
+        "reason": "started_at and completed_at are established.",
+        "started_at": "2026-11-01T12:00:00Z",
+        "completed_at": "2026-11-01T12:30:00Z",
+        "execution_status": "completed",
+        "duration_seconds": 1800.0,
+        "evidence_ids": [
+          "synthetic-process-monitor:nc-014",
+          "synthetic-process-monitor:nc-015",
+          "synthetic-process-monitor:nc-016"
+        ],
+        "evidence_identity_conflicts": [],
+        "lifecycle_conflicts": [],
+        "evidence_known_after_as_of": []
+      },
+      {
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-identity-conflict",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "nc-identity-conflict",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "lifecycle_status": "disputed",
+        "reason": "Disputed lifecycle (started_at: known observations assert different event times); no conflict resolution is performed.",
+        "started_at": null,
+        "completed_at": "2026-11-01T10:00:00Z",
+        "execution_status": null,
+        "duration_seconds": null,
+        "evidence_ids": [
+          "synthetic-process-monitor:nc-001",
+          "synthetic-process-monitor:nc-002"
+        ],
+        "evidence_identity_conflicts": [
+          "synthetic-process-monitor:nc-001"
+        ],
+        "lifecycle_conflicts": [
+          "started_at"
+        ],
+        "evidence_known_after_as_of": []
+      },
+      {
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-inverted",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "nc-inverted",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "lifecycle_status": "inconsistent",
+        "reason": "completed_at precedes started_at in event time.",
+        "started_at": "2026-11-01T10:00:00Z",
+        "completed_at": "2026-11-01T09:30:00Z",
+        "execution_status": null,
+        "duration_seconds": null,
+        "evidence_ids": [
+          "synthetic-process-monitor:nc-010",
+          "synthetic-process-monitor:nc-011"
+        ],
+        "evidence_identity_conflicts": [],
+        "lifecycle_conflicts": [],
+        "evidence_known_after_as_of": []
+      },
+      {
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-start-conflict",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "nc-start-conflict",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "lifecycle_status": "disputed",
+        "reason": "Disputed lifecycle (started_at: known observations assert different event times); no conflict resolution is performed.",
+        "started_at": null,
+        "completed_at": "2026-11-01T10:00:00Z",
+        "execution_status": null,
+        "duration_seconds": null,
+        "evidence_ids": [
+          "synthetic-process-monitor:nc-003",
+          "synthetic-process-monitor:nc-004",
+          "synthetic-process-monitor:nc-005"
+        ],
+        "evidence_identity_conflicts": [],
+        "lifecycle_conflicts": [
+          "started_at"
+        ],
+        "evidence_known_after_as_of": []
+      },
+      {
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-zero",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "nc-zero",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "lifecycle_status": "complete",
+        "reason": "started_at and completed_at are established.",
+        "started_at": "2026-11-01T11:00:00Z",
+        "completed_at": "2026-11-01T11:00:00Z",
+        "execution_status": "completed",
+        "duration_seconds": 0.0,
+        "evidence_ids": [
+          "synthetic-process-monitor:nc-012",
+          "synthetic-process-monitor:nc-013"
+        ],
+        "evidence_identity_conflicts": [],
+        "lifecycle_conflicts": [],
+        "evidence_known_after_as_of": []
+      }
+    ],
+    "execution_findings": [
+      {
+        "id": "finding:a5d74482cea6f595",
+        "record_type": "execution_finding",
+        "interpreter": "process_performance",
+        "interpreter_version": "1.0",
+        "type": "within_threshold",
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-corroborated",
+        "execution_key": {
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "investigate",
+          "process_execution_id": "nc-corroborated"
+        },
+        "execution_fingerprint": "4c4cd3aa2df19dcea75d02db5d5bef7ddc35ddeebabf8379c0997e7ca1edfa30",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "operational_requirement": {
+          "type": "ProcessExecution",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46626"
+          }
+        },
+        "duration_seconds": 1800.0,
+        "unit": "seconds",
+        "threshold": {
+          "status": "available",
+          "threshold_seconds": 3600.0,
+          "source": "default",
+          "policy_id": "process-performance-thresholds-synthetic",
+          "policy_version": "1.0",
+          "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+          "policy_file": "process-performance-thresholds.yml",
+          "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+        },
+        "comparison": "strictly_greater_than",
+        "exceeds_threshold": false,
+        "supporting_evidence": {
+          "started_at": [
+            "synthetic-process-monitor:nc-014",
+            "synthetic-process-monitor:nc-015"
+          ],
+          "completed_at": [
+            "synthetic-process-monitor:nc-016"
+          ]
+        },
+        "derivation": {
+          "rule": "duration-from-event-times-v1",
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ],
+          "unit": "seconds"
+        },
+        "construction": {
+          "construction_id": "process-performance",
+          "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+        },
+        "as_of": "2026-11-01T18:00:00Z",
+        "limitations": [
+          "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+          "do_not_infer_causes_of_prolonged_execution",
+          "do_not_forecast_or_simulate"
+        ]
+      },
+      {
+        "id": "finding:6b5509ac1f98babf",
+        "record_type": "execution_finding",
+        "interpreter": "process_performance",
+        "interpreter_version": "1.0",
+        "type": "within_threshold",
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-zero",
+        "execution_key": {
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "investigate",
+          "process_execution_id": "nc-zero"
+        },
+        "execution_fingerprint": "f2ea47182f3def5df5a95cd880d4226172174458b265232a1243aa648dd49e9b",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "operational_requirement": {
+          "type": "ProcessExecution",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46626"
+          }
+        },
+        "duration_seconds": 0.0,
+        "unit": "seconds",
+        "threshold": {
+          "status": "available",
+          "threshold_seconds": 3600.0,
+          "source": "default",
+          "policy_id": "process-performance-thresholds-synthetic",
+          "policy_version": "1.0",
+          "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+          "policy_file": "process-performance-thresholds.yml",
+          "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+        },
+        "comparison": "strictly_greater_than",
+        "exceeds_threshold": false,
+        "supporting_evidence": {
+          "started_at": [
+            "synthetic-process-monitor:nc-012"
+          ],
+          "completed_at": [
+            "synthetic-process-monitor:nc-013"
+          ]
+        },
+        "derivation": {
+          "rule": "duration-from-event-times-v1",
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ],
+          "unit": "seconds"
+        },
+        "construction": {
+          "construction_id": "process-performance",
+          "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+        },
+        "as_of": "2026-11-01T18:00:00Z",
+        "limitations": [
+          "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+          "do_not_infer_causes_of_prolonged_execution",
+          "do_not_forecast_or_simulate"
+        ]
+      }
+    ],
+    "summaries": {
+      "id-46294": {
+        "id": "summary:c016766b50651675",
+        "record_type": "process_summary",
+        "interpreter": "process_performance",
+        "interpreter_version": "1.0",
+        "process_ea_id": "id-46294",
+        "process_name": "Pay",
+        "operational_requirement": {
+          "type": "ProcessExecution",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46633"
+          }
+        },
+        "executions": {
+          "known": 0,
+          "complete": 0,
+          "running_or_incomplete": 0,
+          "unresolved": 0,
+          "inconsistent": 0,
+          "disputed": 0
+        },
+        "known_execution_ids": [],
+        "duration": {
+          "status": "insufficient_data",
+          "eligible_executions": 0,
+          "mean_seconds": null,
+          "min_seconds": null,
+          "max_seconds": null,
+          "contributing_execution_ids": [],
+          "reason": "No execution with a complete lifecycle is known at as_of."
+        },
+        "threshold": {
+          "status": "available",
+          "threshold_seconds": 3600.0,
+          "source": "default",
+          "policy_id": "process-performance-thresholds-synthetic",
+          "policy_version": "1.0",
+          "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+          "policy_file": "process-performance-thresholds.yml",
+          "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+        },
+        "exceedance": {
+          "status": "insufficient_data",
+          "count": null,
+          "denominator": 0,
+          "proportion": null,
+          "exceeding_execution_ids": [],
+          "reason": "No completed-duration observation to assess."
+        },
+        "contributing_finding_ids": [],
+        "excluded_executions": [],
+        "evidence_coverage": {
+          "status": "no_observed_executions",
+          "accepted_observations_known": 0,
+          "note": "No execution of this process was observed at as_of. This is an absence of evidence, not evidence that no execution occurred."
+        },
+        "construction": {
+          "construction_id": "process-performance",
+          "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+        },
+        "as_of": "2026-11-01T18:00:00Z",
+        "limitations": [
+          "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+          "do_not_infer_causes_of_prolonged_execution",
+          "do_not_forecast_or_simulate"
+        ]
+      },
+      "id-46627": {
+        "id": "summary:c3256526e86cfef5",
+        "record_type": "process_summary",
+        "interpreter": "process_performance",
+        "interpreter_version": "1.0",
+        "process_ea_id": "id-46627",
+        "process_name": "Investigate",
+        "operational_requirement": {
+          "type": "ProcessExecution",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46626"
+          }
+        },
+        "executions": {
+          "known": 7,
+          "complete": 2,
+          "running_or_incomplete": 0,
+          "unresolved": 1,
+          "inconsistent": 1,
+          "disputed": 3
+        },
+        "known_execution_ids": [
+          "process-execution/synthetic-process-monitor/investigate/nc-completion-conflict",
+          "process-execution/synthetic-process-monitor/investigate/nc-completion-only",
+          "process-execution/synthetic-process-monitor/investigate/nc-corroborated",
+          "process-execution/synthetic-process-monitor/investigate/nc-identity-conflict",
+          "process-execution/synthetic-process-monitor/investigate/nc-inverted",
+          "process-execution/synthetic-process-monitor/investigate/nc-start-conflict",
+          "process-execution/synthetic-process-monitor/investigate/nc-zero"
+        ],
+        "duration": {
+          "status": "available",
+          "eligible_executions": 2,
+          "mean_seconds": 900.0,
+          "min_seconds": 0.0,
+          "max_seconds": 1800.0,
+          "contributing_execution_ids": [
+            "process-execution/synthetic-process-monitor/investigate/nc-corroborated",
+            "process-execution/synthetic-process-monitor/investigate/nc-zero"
+          ]
+        },
+        "threshold": {
+          "status": "available",
+          "threshold_seconds": 3600.0,
+          "source": "default",
+          "policy_id": "process-performance-thresholds-synthetic",
+          "policy_version": "1.0",
+          "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+          "policy_file": "process-performance-thresholds.yml",
+          "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+        },
+        "exceedance": {
+          "status": "available",
+          "count": 0,
+          "denominator": 2,
+          "proportion": 0.0,
+          "proportion_fraction": "0/2",
+          "exceeding_execution_ids": []
+        },
+        "contributing_finding_ids": [
+          "finding:a5d74482cea6f595",
+          "finding:6b5509ac1f98babf"
+        ],
+        "excluded_executions": [
+          {
+            "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-completion-conflict",
+            "lifecycle_status": "disputed",
+            "reason": "Disputed lifecycle (completed_at: known observations assert different event times); no conflict resolution is performed."
+          },
+          {
+            "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-completion-only",
+            "lifecycle_status": "unresolved",
+            "reason": "A completion is established but no start is known at as_of; the duration cannot be derived and is not imputed."
+          },
+          {
+            "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-identity-conflict",
+            "lifecycle_status": "disputed",
+            "reason": "Disputed lifecycle (started_at: known observations assert different event times); no conflict resolution is performed."
+          },
+          {
+            "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-inverted",
+            "lifecycle_status": "inconsistent",
+            "reason": "completed_at precedes started_at in event time."
+          },
+          {
+            "execution_id": "process-execution/synthetic-process-monitor/investigate/nc-start-conflict",
+            "lifecycle_status": "disputed",
+            "reason": "Disputed lifecycle (started_at: known observations assert different event times); no conflict resolution is performed."
+          }
+        ],
+        "evidence_coverage": {
+          "status": "observed",
+          "accepted_observations_known": 16,
+          "note": "Executions were observed at as_of."
+        },
+        "construction": {
+          "construction_id": "process-performance",
+          "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+        },
+        "as_of": "2026-11-01T18:00:00Z",
+        "limitations": [
+          "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+          "do_not_infer_causes_of_prolonged_execution",
+          "do_not_forecast_or_simulate"
+        ]
+      },
+      "id-46641": {
+        "id": "summary:7224d185d81a1424",
+        "record_type": "process_summary",
+        "interpreter": "process_performance",
+        "interpreter_version": "1.0",
+        "process_ea_id": "id-46641",
+        "process_name": "Capture Information",
+        "operational_requirement": {
+          "type": "ProcessExecution",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46640"
+          }
+        },
+        "executions": {
+          "known": 0,
+          "complete": 0,
+          "running_or_incomplete": 0,
+          "unresolved": 0,
+          "inconsistent": 0,
+          "disputed": 0
+        },
+        "known_execution_ids": [],
+        "duration": {
+          "status": "insufficient_data",
+          "eligible_executions": 0,
+          "mean_seconds": null,
+          "min_seconds": null,
+          "max_seconds": null,
+          "contributing_execution_ids": [],
+          "reason": "No execution with a complete lifecycle is known at as_of."
+        },
+        "threshold": {
+          "status": "available",
+          "threshold_seconds": 3600.0,
+          "source": "default",
+          "policy_id": "process-performance-thresholds-synthetic",
+          "policy_version": "1.0",
+          "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+          "policy_file": "process-performance-thresholds.yml",
+          "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+        },
+        "exceedance": {
+          "status": "insufficient_data",
+          "count": null,
+          "denominator": 0,
+          "proportion": null,
+          "exceeding_execution_ids": [],
+          "reason": "No completed-duration observation to assess."
+        },
+        "contributing_finding_ids": [],
+        "excluded_executions": [],
+        "evidence_coverage": {
+          "status": "no_observed_executions",
+          "accepted_observations_known": 0,
+          "note": "No execution of this process was observed at as_of. This is an absence of evidence, not evidence that no execution occurred."
+        },
+        "construction": {
+          "construction_id": "process-performance",
+          "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+        },
+        "as_of": "2026-11-01T18:00:00Z",
+        "limitations": [
+          "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+          "do_not_infer_causes_of_prolonged_execution",
+          "do_not_forecast_or_simulate"
+        ]
+      },
+      "id-46643": {
+        "id": "summary:7f898db7a1cd9fda",
+        "record_type": "process_summary",
+        "interpreter": "process_performance",
+        "interpreter_version": "1.0",
+        "process_ea_id": "id-46643",
+        "process_name": "Notify Additional Stakeholders",
+        "operational_requirement": {
+          "type": "ProcessExecution",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46642"
+          }
+        },
+        "executions": {
+          "known": 0,
+          "complete": 0,
+          "running_or_incomplete": 0,
+          "unresolved": 0,
+          "inconsistent": 0,
+          "disputed": 0
+        },
+        "known_execution_ids": [],
+        "duration": {
+          "status": "insufficient_data",
+          "eligible_executions": 0,
+          "mean_seconds": null,
+          "min_seconds": null,
+          "max_seconds": null,
+          "contributing_execution_ids": [],
+          "reason": "No execution with a complete lifecycle is known at as_of."
+        },
+        "threshold": {
+          "status": "available",
+          "threshold_seconds": 3600.0,
+          "source": "default",
+          "policy_id": "process-performance-thresholds-synthetic",
+          "policy_version": "1.0",
+          "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+          "policy_file": "process-performance-thresholds.yml",
+          "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+        },
+        "exceedance": {
+          "status": "insufficient_data",
+          "count": null,
+          "denominator": 0,
+          "proportion": null,
+          "exceeding_execution_ids": [],
+          "reason": "No completed-duration observation to assess."
+        },
+        "contributing_finding_ids": [],
+        "excluded_executions": [],
+        "evidence_coverage": {
+          "status": "no_observed_executions",
+          "accepted_observations_known": 0,
+          "note": "No execution of this process was observed at as_of. This is an absence of evidence, not evidence that no execution occurred."
+        },
+        "construction": {
+          "construction_id": "process-performance",
+          "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+        },
+        "as_of": "2026-11-01T18:00:00Z",
+        "limitations": [
+          "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+          "do_not_infer_causes_of_prolonged_execution",
+          "do_not_forecast_or_simulate"
+        ]
+      },
+      "id-46659": {
+        "id": "summary:99acb0d4a5c27e09",
+        "record_type": "process_summary",
+        "interpreter": "process_performance",
+        "interpreter_version": "1.0",
+        "process_ea_id": "id-46659",
+        "process_name": "Validate",
+        "operational_requirement": {
+          "type": "ProcessExecution",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46658"
+          }
+        },
+        "executions": {
+          "known": 0,
+          "complete": 0,
+          "running_or_incomplete": 0,
+          "unresolved": 0,
+          "inconsistent": 0,
+          "disputed": 0
+        },
+        "known_execution_ids": [],
+        "duration": {
+          "status": "insufficient_data",
+          "eligible_executions": 0,
+          "mean_seconds": null,
+          "min_seconds": null,
+          "max_seconds": null,
+          "contributing_execution_ids": [],
+          "reason": "No execution with a complete lifecycle is known at as_of."
+        },
+        "threshold": {
+          "status": "available",
+          "threshold_seconds": 1800.0,
+          "source": "process_specific",
+          "policy_id": "process-performance-thresholds-synthetic",
+          "policy_version": "1.0",
+          "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+          "policy_file": "process-performance-thresholds.yml",
+          "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+        },
+        "exceedance": {
+          "status": "insufficient_data",
+          "count": null,
+          "denominator": 0,
+          "proportion": null,
+          "exceeding_execution_ids": [],
+          "reason": "No completed-duration observation to assess."
+        },
+        "contributing_finding_ids": [],
+        "excluded_executions": [],
+        "evidence_coverage": {
+          "status": "no_observed_executions",
+          "accepted_observations_known": 0,
+          "note": "No execution of this process was observed at as_of. This is an absence of evidence, not evidence that no execution occurred."
+        },
+        "construction": {
+          "construction_id": "process-performance",
+          "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+        },
+        "as_of": "2026-11-01T18:00:00Z",
+        "limitations": [
+          "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+          "do_not_infer_causes_of_prolonged_execution",
+          "do_not_forecast_or_simulate"
+        ]
+      }
+    },
+    "non_complete_contributions": []
+  },
+  "performance_policy": {
+    "no_policy": {
+      "status": "completed",
+      "summaries": [
+        {
+          "id": "summary:1024287bf514e4df",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46294",
+          "process_name": "Pay",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46633"
+            }
+          },
+          "executions": {
+            "known": 1,
+            "complete": 1,
+            "running_or_incomplete": 0,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [
+            "process-execution/synthetic-process-monitor/pay/execution-001"
+          ],
+          "duration": {
+            "status": "available",
+            "eligible_executions": 1,
+            "mean_seconds": 1200.0,
+            "min_seconds": 1200.0,
+            "max_seconds": 1200.0,
+            "contributing_execution_ids": [
+              "process-execution/synthetic-process-monitor/pay/execution-001"
+            ]
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "exceedance": {
+            "status": "unavailable",
+            "count": null,
+            "denominator": 1,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "contributing_finding_ids": [
+            "finding:a1878e44a1b8ac82"
+          ],
+          "excluded_executions": [],
+          "evidence_coverage": {
+            "status": "observed",
+            "accepted_observations_known": 3,
+            "note": "Executions were observed at as_of."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        },
+        {
+          "id": "summary:5a3aec911b430906",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46627",
+          "process_name": "Investigate",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46626"
+            }
+          },
+          "executions": {
+            "known": 4,
+            "complete": 3,
+            "running_or_incomplete": 1,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [
+            "process-execution/synthetic-process-monitor/investigate/execution-001",
+            "process-execution/synthetic-process-monitor/investigate/execution-002",
+            "process-execution/synthetic-process-monitor/investigate/execution-003",
+            "process-execution/synthetic-process-monitor/investigate/execution-004"
+          ],
+          "duration": {
+            "status": "available",
+            "eligible_executions": 3,
+            "mean_seconds": 3900.0,
+            "min_seconds": 2700.0,
+            "max_seconds": 5400.0,
+            "contributing_execution_ids": [
+              "process-execution/synthetic-process-monitor/investigate/execution-001",
+              "process-execution/synthetic-process-monitor/investigate/execution-002",
+              "process-execution/synthetic-process-monitor/investigate/execution-003"
+            ]
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "exceedance": {
+            "status": "unavailable",
+            "count": null,
+            "denominator": 3,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "contributing_finding_ids": [
+            "finding:297f96f7b8707e73",
+            "finding:f7057db0c55859e0",
+            "finding:cd2a9e1948bcfe5f"
+          ],
+          "excluded_executions": [
+            {
+              "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-004",
+              "lifecycle_status": "incomplete",
+              "reason": "started_at is established; no completion is known at as_of."
+            }
+          ],
+          "evidence_coverage": {
+            "status": "observed",
+            "accepted_observations_known": 7,
+            "note": "Executions were observed at as_of."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        },
+        {
+          "id": "summary:6f621b80e5a131b0",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46641",
+          "process_name": "Capture Information",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46640"
+            }
+          },
+          "executions": {
+            "known": 1,
+            "complete": 1,
+            "running_or_incomplete": 0,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [
+            "process-execution/synthetic-process-monitor/capture-information/execution-001"
+          ],
+          "duration": {
+            "status": "available",
+            "eligible_executions": 1,
+            "mean_seconds": 600.0,
+            "min_seconds": 600.0,
+            "max_seconds": 600.0,
+            "contributing_execution_ids": [
+              "process-execution/synthetic-process-monitor/capture-information/execution-001"
+            ]
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "exceedance": {
+            "status": "unavailable",
+            "count": null,
+            "denominator": 1,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "contributing_finding_ids": [
+            "finding:2ebd7d651cf1e43d"
+          ],
+          "excluded_executions": [],
+          "evidence_coverage": {
+            "status": "observed",
+            "accepted_observations_known": 2,
+            "note": "Executions were observed at as_of."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        },
+        {
+          "id": "summary:43e409a1d4d85348",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46643",
+          "process_name": "Notify Additional Stakeholders",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46642"
+            }
+          },
+          "executions": {
+            "known": 0,
+            "complete": 0,
+            "running_or_incomplete": 0,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [],
+          "duration": {
+            "status": "insufficient_data",
+            "eligible_executions": 0,
+            "mean_seconds": null,
+            "min_seconds": null,
+            "max_seconds": null,
+            "contributing_execution_ids": [],
+            "reason": "No execution with a complete lifecycle is known at as_of."
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "exceedance": {
+            "status": "insufficient_data",
+            "count": null,
+            "denominator": 0,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "No completed-duration observation to assess."
+          },
+          "contributing_finding_ids": [],
+          "excluded_executions": [],
+          "evidence_coverage": {
+            "status": "no_observed_executions",
+            "accepted_observations_known": 0,
+            "note": "No execution of this process was observed at as_of. This is an absence of evidence, not evidence that no execution occurred."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        },
+        {
+          "id": "summary:1d313d1b281c97b0",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46659",
+          "process_name": "Validate",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46658"
+            }
+          },
+          "executions": {
+            "known": 2,
+            "complete": 2,
+            "running_or_incomplete": 0,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [
+            "process-execution/synthetic-process-monitor/validate/execution-001",
+            "process-execution/synthetic-process-monitor/validate/execution-002"
+          ],
+          "duration": {
+            "status": "available",
+            "eligible_executions": 2,
+            "mean_seconds": 1800.0,
+            "min_seconds": 1200.0,
+            "max_seconds": 2400.0,
+            "contributing_execution_ids": [
+              "process-execution/synthetic-process-monitor/validate/execution-001",
+              "process-execution/synthetic-process-monitor/validate/execution-002"
+            ]
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "exceedance": {
+            "status": "unavailable",
+            "count": null,
+            "denominator": 2,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "No performance policy was supplied; no default is assumed."
+          },
+          "contributing_finding_ids": [
+            "finding:6a41894e46f0263c",
+            "finding:5f61ade059b6f776"
+          ],
+          "excluded_executions": [],
+          "evidence_coverage": {
+            "status": "observed",
+            "accepted_observations_known": 4,
+            "note": "Executions were observed at as_of."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        }
+      ],
+      "finding_types": [
+        "threshold_unavailable"
+      ]
+    },
+    "no-default-validate-only": {
+      "policy_fingerprint": "732014867ae92030f77d2bc76484d9b644fae49122b47472e0d4841754715bec",
+      "summaries": [
+        {
+          "id": "summary:4b58464c53e139aa",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46294",
+          "process_name": "Pay",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46633"
+            }
+          },
+          "executions": {
+            "known": 1,
+            "complete": 1,
+            "running_or_incomplete": 0,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [
+            "process-execution/synthetic-process-monitor/pay/execution-001"
+          ],
+          "duration": {
+            "status": "available",
+            "eligible_executions": 1,
+            "mean_seconds": 1200.0,
+            "min_seconds": 1200.0,
+            "max_seconds": 1200.0,
+            "contributing_execution_ids": [
+              "process-execution/synthetic-process-monitor/pay/execution-001"
+            ]
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "Policy no-default-control configures no threshold for this process and no default; no default is assumed.",
+            "policy_id": "no-default-control",
+            "policy_version": "1.0",
+            "policy_fingerprint": "732014867ae92030f77d2bc76484d9b644fae49122b47472e0d4841754715bec",
+            "policy_file": null,
+            "policy_sha256": null
+          },
+          "exceedance": {
+            "status": "unavailable",
+            "count": null,
+            "denominator": 1,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "Policy no-default-control configures no threshold for this process and no default; no default is assumed."
+          },
+          "contributing_finding_ids": [
+            "finding:a80492f05bb50138"
+          ],
+          "excluded_executions": [],
+          "evidence_coverage": {
+            "status": "observed",
+            "accepted_observations_known": 3,
+            "note": "Executions were observed at as_of."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        },
+        {
+          "id": "summary:55745c7847131ff5",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46627",
+          "process_name": "Investigate",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46626"
+            }
+          },
+          "executions": {
+            "known": 4,
+            "complete": 3,
+            "running_or_incomplete": 1,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [
+            "process-execution/synthetic-process-monitor/investigate/execution-001",
+            "process-execution/synthetic-process-monitor/investigate/execution-002",
+            "process-execution/synthetic-process-monitor/investigate/execution-003",
+            "process-execution/synthetic-process-monitor/investigate/execution-004"
+          ],
+          "duration": {
+            "status": "available",
+            "eligible_executions": 3,
+            "mean_seconds": 3900.0,
+            "min_seconds": 2700.0,
+            "max_seconds": 5400.0,
+            "contributing_execution_ids": [
+              "process-execution/synthetic-process-monitor/investigate/execution-001",
+              "process-execution/synthetic-process-monitor/investigate/execution-002",
+              "process-execution/synthetic-process-monitor/investigate/execution-003"
+            ]
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "Policy no-default-control configures no threshold for this process and no default; no default is assumed.",
+            "policy_id": "no-default-control",
+            "policy_version": "1.0",
+            "policy_fingerprint": "732014867ae92030f77d2bc76484d9b644fae49122b47472e0d4841754715bec",
+            "policy_file": null,
+            "policy_sha256": null
+          },
+          "exceedance": {
+            "status": "unavailable",
+            "count": null,
+            "denominator": 3,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "Policy no-default-control configures no threshold for this process and no default; no default is assumed."
+          },
+          "contributing_finding_ids": [
+            "finding:36a577d4cb2748a8",
+            "finding:835af53aecdd334a",
+            "finding:4042a6214a854adc"
+          ],
+          "excluded_executions": [
+            {
+              "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-004",
+              "lifecycle_status": "incomplete",
+              "reason": "started_at is established; no completion is known at as_of."
+            }
+          ],
+          "evidence_coverage": {
+            "status": "observed",
+            "accepted_observations_known": 7,
+            "note": "Executions were observed at as_of."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        },
+        {
+          "id": "summary:ea67972c93f3d778",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46641",
+          "process_name": "Capture Information",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46640"
+            }
+          },
+          "executions": {
+            "known": 1,
+            "complete": 1,
+            "running_or_incomplete": 0,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [
+            "process-execution/synthetic-process-monitor/capture-information/execution-001"
+          ],
+          "duration": {
+            "status": "available",
+            "eligible_executions": 1,
+            "mean_seconds": 600.0,
+            "min_seconds": 600.0,
+            "max_seconds": 600.0,
+            "contributing_execution_ids": [
+              "process-execution/synthetic-process-monitor/capture-information/execution-001"
+            ]
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "Policy no-default-control configures no threshold for this process and no default; no default is assumed.",
+            "policy_id": "no-default-control",
+            "policy_version": "1.0",
+            "policy_fingerprint": "732014867ae92030f77d2bc76484d9b644fae49122b47472e0d4841754715bec",
+            "policy_file": null,
+            "policy_sha256": null
+          },
+          "exceedance": {
+            "status": "unavailable",
+            "count": null,
+            "denominator": 1,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "Policy no-default-control configures no threshold for this process and no default; no default is assumed."
+          },
+          "contributing_finding_ids": [
+            "finding:ec5d1cc059a7a4e2"
+          ],
+          "excluded_executions": [],
+          "evidence_coverage": {
+            "status": "observed",
+            "accepted_observations_known": 2,
+            "note": "Executions were observed at as_of."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        },
+        {
+          "id": "summary:f4063d40a277ae83",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46643",
+          "process_name": "Notify Additional Stakeholders",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46642"
+            }
+          },
+          "executions": {
+            "known": 0,
+            "complete": 0,
+            "running_or_incomplete": 0,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [],
+          "duration": {
+            "status": "insufficient_data",
+            "eligible_executions": 0,
+            "mean_seconds": null,
+            "min_seconds": null,
+            "max_seconds": null,
+            "contributing_execution_ids": [],
+            "reason": "No execution with a complete lifecycle is known at as_of."
+          },
+          "threshold": {
+            "status": "unavailable",
+            "threshold_seconds": null,
+            "source": null,
+            "reason": "Policy no-default-control configures no threshold for this process and no default; no default is assumed.",
+            "policy_id": "no-default-control",
+            "policy_version": "1.0",
+            "policy_fingerprint": "732014867ae92030f77d2bc76484d9b644fae49122b47472e0d4841754715bec",
+            "policy_file": null,
+            "policy_sha256": null
+          },
+          "exceedance": {
+            "status": "insufficient_data",
+            "count": null,
+            "denominator": 0,
+            "proportion": null,
+            "exceeding_execution_ids": [],
+            "reason": "No completed-duration observation to assess."
+          },
+          "contributing_finding_ids": [],
+          "excluded_executions": [],
+          "evidence_coverage": {
+            "status": "no_observed_executions",
+            "accepted_observations_known": 0,
+            "note": "No execution of this process was observed at as_of. This is an absence of evidence, not evidence that no execution occurred."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        },
+        {
+          "id": "summary:1d7c3b27ff573ec7",
+          "record_type": "process_summary",
+          "interpreter": "process_performance",
+          "interpreter_version": "1.0",
+          "process_ea_id": "id-46659",
+          "process_name": "Validate",
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46658"
+            }
+          },
+          "executions": {
+            "known": 2,
+            "complete": 2,
+            "running_or_incomplete": 0,
+            "unresolved": 0,
+            "inconsistent": 0,
+            "disputed": 0
+          },
+          "known_execution_ids": [
+            "process-execution/synthetic-process-monitor/validate/execution-001",
+            "process-execution/synthetic-process-monitor/validate/execution-002"
+          ],
+          "duration": {
+            "status": "available",
+            "eligible_executions": 2,
+            "mean_seconds": 1800.0,
+            "min_seconds": 1200.0,
+            "max_seconds": 2400.0,
+            "contributing_execution_ids": [
+              "process-execution/synthetic-process-monitor/validate/execution-001",
+              "process-execution/synthetic-process-monitor/validate/execution-002"
+            ]
+          },
+          "threshold": {
+            "status": "available",
+            "threshold_seconds": 1800.0,
+            "source": "process_specific",
+            "policy_id": "no-default-control",
+            "policy_version": "1.0",
+            "policy_fingerprint": "732014867ae92030f77d2bc76484d9b644fae49122b47472e0d4841754715bec",
+            "policy_file": null,
+            "policy_sha256": null
+          },
+          "exceedance": {
+            "status": "available",
+            "count": 1,
+            "denominator": 2,
+            "proportion": 0.5,
+            "proportion_fraction": "1/2",
+            "exceeding_execution_ids": [
+              "process-execution/synthetic-process-monitor/validate/execution-002"
+            ]
+          },
+          "contributing_finding_ids": [
+            "finding:4e095fdcf9fa9c7a",
+            "finding:3d0f1767466879c1"
+          ],
+          "excluded_executions": [],
+          "evidence_coverage": {
+            "status": "observed",
+            "accepted_observations_known": 4,
+            "note": "Executions were observed at as_of."
+          },
+          "construction": {
+            "construction_id": "process-performance",
+            "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+          },
+          "as_of": "2026-10-30T18:00:00Z",
+          "limitations": [
+            "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+            "do_not_infer_causes_of_prolonged_execution",
+            "do_not_forecast_or_simulate"
+          ]
+        }
+      ]
+    },
+    "invalid": {
+      "negative-threshold": {
+        "rejected": true,
+        "error": "negative-threshold: default_threshold_seconds: threshold must be a finite, non-negative duration, not -60"
+      },
+      "non-numeric-threshold": {
+        "rejected": true,
+        "error": "non-numeric-threshold: default_threshold_seconds: threshold must be a number of seconds, not '1h'"
+      },
+      "boolean-threshold": {
+        "rejected": true,
+        "error": "boolean-threshold: default_threshold_seconds: threshold must be a number of seconds, not True"
+      },
+      "unit-minutes": {
+        "rejected": true,
+        "error": "unit-minutes: unit must be 'seconds', not 'minutes'"
+      },
+      "greater-or-equal": {
+        "rejected": true,
+        "error": "greater-or-equal: comparison must be 'strictly_greater_than', not 'greater_than_or_equal'"
+      },
+      "duplicate-process": {
+        "rejected": true,
+        "error": "duplicate-process: duplicate threshold for id-46659"
+      },
+      "not-applicable-process": {
+        "rejected": true,
+        "error": "Policy c sets thresholds for ['id-46608'], which have no ProcessExecution requirement in the DTO skeleton"
+      },
+      "other-purpose": {
+        "rejected": true,
+        "error": "Policy c applies to service_exposure v1.1, not process_performance v1.0"
+      }
+    }
+  }
+}

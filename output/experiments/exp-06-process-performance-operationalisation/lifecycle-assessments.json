@@ -1,0 +1,173 @@
+{
+  "as_of": "2026-10-30T18:00:00Z",
+  "lifecycle": [
+    {
+      "execution_id": "process-execution/synthetic-process-monitor/pay/execution-001",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "pay",
+      "process_execution_id": "execution-001",
+      "process_ea_id": "id-46294",
+      "process_name": "Pay",
+      "lifecycle_status": "complete",
+      "reason": "started_at and completed_at are established.",
+      "started_at": "2026-10-30T14:00:00Z",
+      "completed_at": "2026-10-30T14:20:00Z",
+      "execution_status": "completed",
+      "duration_seconds": 1200.0,
+      "evidence_ids": [
+        "synthetic-process-monitor:pe-014",
+        "synthetic-process-monitor:pe-015",
+        "synthetic-process-monitor:pe-016"
+      ],
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "evidence_known_after_as_of": []
+    },
+    {
+      "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-001",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "investigate",
+      "process_execution_id": "execution-001",
+      "process_ea_id": "id-46627",
+      "process_name": "Investigate",
+      "lifecycle_status": "complete",
+      "reason": "started_at and completed_at are established.",
+      "started_at": "2026-10-30T09:00:00Z",
+      "completed_at": "2026-10-30T09:45:00Z",
+      "execution_status": "completed",
+      "duration_seconds": 2700.0,
+      "evidence_ids": [
+        "synthetic-process-monitor:pe-001",
+        "synthetic-process-monitor:pe-002"
+      ],
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "evidence_known_after_as_of": []
+    },
+    {
+      "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-002",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "investigate",
+      "process_execution_id": "execution-002",
+      "process_ea_id": "id-46627",
+      "process_name": "Investigate",
+      "lifecycle_status": "complete",
+      "reason": "started_at and completed_at are established.",
+      "started_at": "2026-10-30T10:00:00Z",
+      "completed_at": "2026-10-30T11:00:00Z",
+      "execution_status": "completed",
+      "duration_seconds": 3600.0,
+      "evidence_ids": [
+        "synthetic-process-monitor:pe-003",
+        "synthetic-process-monitor:pe-004"
+      ],
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "evidence_known_after_as_of": []
+    },
+    {
+      "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-003",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "investigate",
+      "process_execution_id": "execution-003",
+      "process_ea_id": "id-46627",
+      "process_name": "Investigate",
+      "lifecycle_status": "complete",
+      "reason": "started_at and completed_at are established.",
+      "started_at": "2026-10-30T11:00:00Z",
+      "completed_at": "2026-10-30T12:30:00Z",
+      "execution_status": "completed",
+      "duration_seconds": 5400.0,
+      "evidence_ids": [
+        "synthetic-process-monitor:pe-005",
+        "synthetic-process-monitor:pe-006"
+      ],
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "evidence_known_after_as_of": []
+    },
+    {
+      "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-004",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "investigate",
+      "process_execution_id": "execution-004",
+      "process_ea_id": "id-46627",
+      "process_name": "Investigate",
+      "lifecycle_status": "incomplete",
+      "reason": "started_at is established; no completion is known at as_of.",
+      "started_at": "2026-10-30T16:00:00Z",
+      "completed_at": null,
+      "execution_status": "running",
+      "duration_seconds": null,
+      "evidence_ids": [
+        "synthetic-process-monitor:pe-007"
+      ],
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "evidence_known_after_as_of": []
+    },
+    {
+      "execution_id": "process-execution/synthetic-process-monitor/capture-information/execution-001",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "capture-information",
+      "process_execution_id": "execution-001",
+      "process_ea_id": "id-46641",
+      "process_name": "Capture Information",
+      "lifecycle_status": "complete",
+      "reason": "started_at and completed_at are established.",
+      "started_at": "2026-10-30T08:30:00Z",
+      "completed_at": "2026-10-30T08:40:00Z",
+      "execution_status": "completed",
+      "duration_seconds": 600.0,
+      "evidence_ids": [
+        "synthetic-process-monitor:pe-012",
+        "synthetic-process-monitor:pe-013"
+      ],
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "evidence_known_after_as_of": []
+    },
+    {
+      "execution_id": "process-execution/synthetic-process-monitor/validate/execution-001",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "validate",
+      "process_execution_id": "execution-001",
+      "process_ea_id": "id-46659",
+      "process_name": "Validate",
+      "lifecycle_status": "complete",
+      "reason": "started_at and completed_at are established.",
+      "started_at": "2026-10-30T09:10:00Z",
+      "completed_at": "2026-10-30T09:30:00Z",
+      "execution_status": "completed",
+      "duration_seconds": 1200.0,
+      "evidence_ids": [
+        "synthetic-process-monitor:pe-008",
+        "synthetic-process-monitor:pe-009"
+      ],
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "evidence_known_after_as_of": []
+    },
+    {
+      "execution_id": "process-execution/synthetic-process-monitor/validate/execution-002",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "validate",
+      "process_execution_id": "execution-002",
+      "process_ea_id": "id-46659",
+      "process_name": "Validate",
+      "lifecycle_status": "complete",
+      "reason": "started_at and completed_at are established.",
+      "started_at": "2026-10-30T13:00:00Z",
+      "completed_at": "2026-10-30T13:40:00Z",
+      "execution_status": "completed",
+      "duration_seconds": 2400.0,
+      "evidence_ids": [
+        "synthetic-process-monitor:pe-010",
+        "synthetic-process-monitor:pe-011"
+      ],
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "evidence_known_after_as_of": []
+    }
+  ]
+}

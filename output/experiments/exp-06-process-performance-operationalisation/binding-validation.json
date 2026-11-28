@@ -1,0 +1,180 @@
+{
+  "binding_id": "process-lifecycle-v1",
+  "binding_file": "process-lifecycle.yml",
+  "binding_sha256": "6d2665ab80fedea4cbff8227c708f6e4bb86110e29441ca98084a7f40852a2a2",
+  "binding_fingerprint": "ed93fbe4f782edd398bf2fd9f5b79ba01dd0fd2e301e3d9ed0adcc95da78b287",
+  "status": "valid",
+  "construction_id": "process-performance",
+  "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1",
+  "checks": [
+    {
+      "check": "purpose profile",
+      "passed": true,
+      "detail": "written for process_performance v1.0; the skeleton was built with process_performance v1.0"
+    },
+    {
+      "check": "same model",
+      "passed": true,
+      "detail": "scope and skeleton describe model id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e"
+    },
+    {
+      "check": "operational type",
+      "passed": true,
+      "detail": "the skeleton declares 5 ProcessExecution requirement(s)"
+    },
+    {
+      "check": "event contract",
+      "passed": true,
+      "detail": "event contract 'process_lifecycle'"
+    },
+    {
+      "check": "event types",
+      "passed": true,
+      "detail": "event types ['process_completed', 'process_started']"
+    },
+    {
+      "check": "process_completed semantics",
+      "passed": true,
+      "detail": "process_completed supplies ProcessExecution.completed_at, which must be the skeleton's observed timestamp completed_at"
+    },
+    {
+      "check": "process_started semantics",
+      "passed": true,
+      "detail": "process_started supplies ProcessExecution.started_at, which must be the skeleton's observed timestamp started_at"
+    },
+    {
+      "check": "execution identity",
+      "passed": true,
+      "detail": "process_execution_id supplies ProcessExecution.process_execution_id (identity attribute)"
+    },
+    {
+      "check": "correlation key",
+      "passed": true,
+      "detail": "executions are keyed by ['source_id', 'process_definition_key', 'process_execution_id']; cross-source correlation: unsupported"
+    },
+    {
+      "check": "identity mappings reviewed",
+      "passed": true,
+      "detail": "5 mapping(s), all reviewed"
+    },
+    {
+      "check": "event semantics reviewed",
+      "passed": true,
+      "detail": "semantics status 'reviewed_for_synthetic_test'"
+    }
+  ],
+  "source": {
+    "id": "synthetic-process-monitor",
+    "type": "process_monitoring"
+  },
+  "event_types": {
+    "process_completed": {
+      "name": "process_completed",
+      "target_attribute": "completed_at",
+      "semantics": "The execution of the process definition finished at event_time."
+    },
+    "process_started": {
+      "name": "process_started",
+      "target_attribute": "started_at",
+      "semantics": "The execution of the process definition began at event_time."
+    }
+  },
+  "execution_correlation": {
+    "key": [
+      "source_id",
+      "process_definition_key",
+      "process_execution_id"
+    ],
+    "cross_source_correlation": "unsupported"
+  },
+  "evidence_kind": "synthetic_process_lifecycle_observation",
+  "identity_mappings": [
+    {
+      "mapping_id": "map-capture-information",
+      "source_value": "capture-information",
+      "target_ea_id": "id-46641",
+      "target_ea_name": "Capture Information",
+      "in_selected_scope": true,
+      "key_resolution": "resolved",
+      "applicable": true,
+      "operational_requirement": {
+        "type": "ProcessExecution",
+        "applies_via": {
+          "context": "constituent_processes",
+          "relationship_id": "id-46640"
+        }
+      }
+    },
+    {
+      "mapping_id": "map-investigate",
+      "source_value": "investigate",
+      "target_ea_id": "id-46627",
+      "target_ea_name": "Investigate",
+      "in_selected_scope": true,
+      "key_resolution": "resolved",
+      "applicable": true,
+      "operational_requirement": {
+        "type": "ProcessExecution",
+        "applies_via": {
+          "context": "constituent_processes",
+          "relationship_id": "id-46626"
+        }
+      }
+    },
+    {
+      "mapping_id": "map-notify-additional-stakeholders",
+      "source_value": "notify-additional-stakeholders",
+      "target_ea_id": "id-46643",
+      "target_ea_name": "Notify Additional Stakeholders",
+      "in_selected_scope": true,
+      "key_resolution": "resolved",
+      "applicable": true,
+      "operational_requirement": {
+        "type": "ProcessExecution",
+        "applies_via": {
+          "context": "constituent_processes",
+          "relationship_id": "id-46642"
+        }
+      }
+    },
+    {
+      "mapping_id": "map-pay",
+      "source_value": "pay",
+      "target_ea_id": "id-46294",
+      "target_ea_name": "Pay",
+      "in_selected_scope": true,
+      "key_resolution": "resolved",
+      "applicable": true,
+      "operational_requirement": {
+        "type": "ProcessExecution",
+        "applies_via": {
+          "context": "constituent_processes",
+          "relationship_id": "id-46633"
+        }
+      }
+    },
+    {
+      "mapping_id": "map-validate",
+      "source_value": "validate",
+      "target_ea_id": "id-46659",
+      "target_ea_name": "Validate",
+      "in_selected_scope": true,
+      "key_resolution": "resolved",
+      "applicable": true,
+      "operational_requirement": {
+        "type": "ProcessExecution",
+        "applies_via": {
+          "context": "constituent_processes",
+          "relationship_id": "id-46658"
+        }
+      }
+    }
+  ],
+  "applicable_processes": [
+    "id-46294",
+    "id-46627",
+    "id-46641",
+    "id-46643",
+    "id-46659"
+  ]
+}

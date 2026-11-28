@@ -1133,9 +1133,9 @@ No committed experiment output changed.
 ## 11. Second purpose: process performance construction (WP2, Checkpoint 6A)
 
 A second, substantially different purpose is constructed from the same
-ArchiSurance model with the same construction step. Only construction is
-implemented in this checkpoint. Process event ingestion and performance
-interpretation belong to Checkpoint 6B.
+ArchiSurance model with the same construction step. This section describes
+construction (6A); operationalisation and interpretation are in
+[section 12](#12-process-performance-operationalisation-wp2-checkpoint-6b).
 
 Practitioner question: *Which constituent processes within claims handling
 exhibit prolonged execution durations?* The purpose supports retrospective or
@@ -1184,7 +1184,7 @@ uv run python run_process_construction_experiment.py   # writes output/experimen
   constituent, a lifecycle observation source, started and completed event
   semantics, and execution correlation. That is 9 gaps; no execution is
   created during construction.
-- **Interpreter:** `process_performance`, declared but not implemented.
+- **Interpreter:** `process_performance`, declared (implemented in 6B).
 
 ### Minimal construction generalisation
 
@@ -1249,7 +1249,7 @@ Open questions for 6B:
 - whether duplicate completions with different times are conflicts, as in
   the existing evidence assessment.
 
-### Operationalisation assessment (proposed, not implemented)
+### Operationalisation assessment (implemented in 6B, see section 12)
 
 The skeleton stays a construction-time artefact. A separate assessment
 would reference its gap and requirement ids and record, per requirement:
@@ -1260,6 +1260,227 @@ observed, or unresolved.
 `started_at`, not `completed_at`, and neither establishes the identity
 mapping of another constituent. Receiving some evidence therefore never
 marks every requirement satisfied.
+
+## 12. Process performance operationalisation (WP2, Checkpoint 6B)
+
+The process performance DTO from section 11 is operationalised with
+synthetic process lifecycle observations and interpreted through its
+declared capability. Practitioner question: *which constituent processes
+exhibit prolonged execution durations under a configured threshold?*
+
+```sh
+uv run python run_process_performance_experiment.py   # writes output/experiments/exp-06-process-performance-operationalisation/
+```
+
+### How the parts relate
+
+| Artefact | Says | File |
+|---|---|---|
+| DTO skeleton | what the DTO must represent: a `ProcessExecution` per constituent, its observed and derived attributes, 9 information gaps | exp-05 `process-performance-dto-skeleton.json` (unchanged) |
+| Lifecycle binding | how observations are associated with that representation: source, event types, definition-key mappings, correlation | [bindings/process-lifecycle.yml](bindings/process-lifecycle.yml) |
+| Lifecycle observations | what a source reported | `synthetic-logs/process-lifecycle-*.jsonl` |
+| ProcessExecution | one execution at an `as_of`: lifecycle assessment, observed and derived attributes | [runtime/process_execution.py](runtime/process_execution.py) |
+| Performance policy | how established durations are assessed (thresholds) | [performance_policies/process-performance-thresholds.yml](performance_policies/process-performance-thresholds.yml) |
+| Interpretation | per-execution findings and per-process summaries | [interpreters/process_performance.py](interpreters/process_performance.py) |
+| Operationalisation assessment | what supports each construction requirement at an `as_of` | [runtime/operationalisation.py](runtime/operationalisation.py) |
+
+### Lifecycle observation contract
+
+```json
+{"event_id": "pe-005", "event_type": "process_started", "source_id": "synthetic-process-monitor",
+ "process_definition_key": "investigate", "process_execution_id": "execution-003",
+ "event_time": "2026-10-30T11:00:00Z", "ingestion_time": "2026-10-30T11:00:05Z"}
+```
+
+- Event types: `process_started` supplies `started_at`, and `process_completed`
+  supplies `completed_at`.
+- Every field is required.
+- Times are timezone-aware ISO 8601 (`parse_timestamp`).
+- `event_time` is the effective time: when the transition happened.
+  Durations use only this time.
+- `ingestion_time` is the knowledge time: when the observation became known.
+  It is source-reported, not recorded by the runtime.
+- This is not a general process event language.
+
+### Binding, identity resolution and relevance
+
+- The binding ([runtime/lifecycle.py](runtime/lifecycle.py)) maps each
+  definition key to a stable BusinessProcess id, for all five constituents.
+- Validation checks the following against the skeleton:
+  - the purpose profile;
+  - that the scope and skeleton describe the same model;
+  - the `ProcessExecution` requirements;
+  - that each event type supplies the skeleton's observed timestamp
+    attribute;
+  - the identity attribute;
+  - the correlation key;
+  - reviewed mappings and semantics.
+- Rejections fall into three categories:
+  - **`invalid`**: the contract, source, event type or time is wrong.
+  - **`unresolved_identity`**: the key has no mapping, is mapped outside
+    the selected scope, or is ambiguous. This is not called irrelevant.
+  - **`not_relevant`**: the key resolves to an element with no
+    `ProcessExecution` requirement, such as the composite Handle Claim.
+- Reused unchanged: `IdentityMapping` and `resolve_identity`,
+  `check_same_model`, `REVIEWED_STATUSES`, and `IrrelevantObservationError`.
+
+### Identities
+
+- Evidence: `source_id:event_id`, as in the existing store.
+- Execution: `process-execution/<source>/<definition key>/<execution id>`.
+  Each part is percent-encoded, so the id is unambiguous.
+  - The same execution id under another definition is a different execution
+    (`execution-001` exists for four processes in exp-06).
+  - The same id from another source is also a different execution, and the
+    binding rejects other sources.
+  - Execution ids are assumed local to a source and a definition. No
+    cross-source correlation is performed.
+- Architectural: the resolved BusinessProcess. It stays a separate entity
+  from its many executions.
+
+### Duplicates, conflicts and lifecycle assessment
+
+Observations are stored in the existing `EvidenceStore`, which keeps every
+distinct payload. Executions are established at an explicit `as_of` from
+`assess_evidence`, reused unchanged: a payload counts once both its times
+are not later than `as_of`, and an identity with two distinct payloads is
+disputed.
+
+Each transition is assessed separately:
+- **established**: undisputed evidence supports it, and every known
+  payload agrees on its time. Several agreeing observations corroborate it
+  and count once.
+- **conflicting**: known payloads give different times.
+- **disputed_only**: only disputed identities assert it. A disputed identity
+  never supports a transition alone.
+
+| Evidence | Lifecycle assessment | `execution_status` | `duration_seconds` |
+|---|---|---|---|
+| start only | `incomplete` | `running` (no completion known at `as_of`) | – |
+| start and completion | `complete` | `completed` | completion − start (≥ 0) |
+| completion only | `unresolved` | – | – |
+| completion before start | `inconsistent` | – | – |
+| conflicting or disputed-only transition | `disputed` | – | – |
+
+Contradictory evidence does not create an extra execution state. Nothing is
+imputed. Evidence-identity conflicts and lifecycle conflicts between
+distinct identities are reported separately. Conflicts are not resolved
+automatically.
+
+### Performance policy and interpreter
+
+- **Policy:** a default threshold (3600 s) and a process-specific one
+  (Validate, 1800 s).
+  - A process-specific threshold takes precedence over the default. If
+    neither applies, threshold assessment is `unavailable`.
+  - Thresholds are non-negative, finite seconds. The comparison is strictly
+    greater-than, so a duration equal to the threshold is not an exceedance.
+  - The thresholds are **illustrative, not validated SLAs**.
+- **Interpreter:** registered in the explicit registry and selected from the
+  skeleton's `behavior.interpreter`.
+  - Each entry declares its runtime inputs. A call without them gives
+    `missing_runtime_input`, never an empty "completed" result.
+  - It produces a finding per complete execution and a summary per
+    applicable BusinessProcess.
+  - Only complete executions enter the mean and the exceedance denominator.
+  - With no eligible execution, the result is `insufficient_data`, never
+    zero.
+  - A process with no observed executions reports `no_observed_executions`:
+    an absence of evidence, not evidence of absence.
+
+### Shared orchestration
+
+[runtime/orchestration.py](runtime/orchestration.py) runs the same steps for
+both purposes:
+1. load the construction;
+2. choose the runtime by operational entity type, which validates the
+   binding;
+3. register observations;
+4. resolve identities;
+5. establish the representation at `as_of`;
+6. dispatch the declared interpreter.
+
+The two runtimes:
+- `ServiceInstanceRuntime` wraps the unchanged Checkpoint 1 path. exp-06
+  shows that its interpretations are identical to exp-01's reference
+  interpretations.
+- `ProcessExecutionRuntime` holds the lifecycle logic.
+
+The corrective feedback pipeline is not routed through it.
+
+### Operationalisation assessment
+
+- A separate record per information gap and per operational requirement.
+  The skeleton is never modified: its gaps stay `unresolved`.
+- Dimensions are kept apart:
+  - binding configured;
+  - binding validated;
+  - relevant evidence: `observed`, `not_observed`, `conflicting` or
+    `insufficient`.
+- Rules are requirement-specific:
+  - a start observation never supports the completion semantics;
+  - a declared correlation policy differs from correlated executions;
+  - a mapping can be valid with no observed execution;
+  - a derivation rule differs from values actually established.
+- Service exposure uses the same representation with its own rules.
+
+### Results (exp-06)
+
+58/58 expected outcomes, written before the first run, are met. The main
+scenario at 2026-10-30T18:00Z:
+
+| Process | Complete | Mean (s) | Threshold (s) | Exceeding |
+|---|---|---|---|---|
+| Investigate | 3 (+1 running) | 3900 | 3600 default | 1/3 (5400 s; 3600 s is at threshold) |
+| Validate | 2 | 1800 | 1800 process-specific | 1/2 |
+| Capture Information | 1 | 600 | 3600 | 0/1 |
+| Pay | 1 (corroborated completion) | 1200 | 3600 | 0/1 |
+| Notify Additional Stakeholders | 0 | insufficient data | 3600 | insufficient data; no observed executions |
+
+The controls cover:
+- temporal: completion before start, late conflict, replay, effective time
+  later than `as_of`, arrival order;
+- negative: duplicates, identity and lifecycle conflicts, unresolved,
+  ambiguous and not-relevant keys, invalid events, and zero duration;
+- policy: none, missing default, and eight invalid policies.
+
+All 103 semantic trace checks pass. Outputs are in
+`output/experiments/exp-06-process-performance-operationalisation/`, with a
+short summary in `performance-summary.md`.
+
+### Construction safeguards and provenance
+
+- **One requirement per element:** if a context reaches the same element
+  through several relationships, the constructor now emits one requirement
+  or gap for it.
+  - `relationship_id` keeps the first relationship, and `relationship_ids`
+    lists all of them, only when there are several.
+  - Existing skeletons are unchanged.
+- **Implementation provenance:** `constructor_version` stays `1.0`, so that
+  historical outputs are unchanged.
+  - `construction_implementation()` records the source file hashes, a
+    combined fingerprint and the git state in new manifests (exp-06).
+- **exp-05:** its outputs stay committed as the 6A record. Rerun now, its
+  scopes, skeletons and manifest are byte-identical. Two things
+  legitimately differ:
+  - its dispatch check: `process_performance` is now implemented, so a
+    construction-only call reports `missing_runtime_input`, and 27/28 checks
+    pass;
+  - the fingerprints of the two extended files.
+
+  `tests/test_process_performance_construction.py` asserts exactly these
+  differences.
+
+### Limitations
+
+- The observations and thresholds are synthetic.
+- Ingestion time is reported by the source.
+- One source per binding. No cross-source or case-level correlation.
+- No conflict resolution, no conformance checking against execution order,
+  no causal analysis, forecasting or anomaly detection.
+- The assessment is replayed at explicit times. This is not stream
+  processing.
+- REQ5 is not re-assessed here; that belongs to 6C.
 
 ## Purpose profiles
 
@@ -1303,6 +1524,15 @@ helpers are in `tests/application_support.py`.
 validation, context applicability, attribute semantics, traversal depth and
 repeated visits, the Handle Claim construction, interpreter dispatch and exp-05
 reproducibility.
+
+`tests/test_process_performance_operationalisation.py` covers Checkpoint 6B:
+the duplicate-applicability safeguard and implementation provenance, the
+lifecycle binding and rejection categories, execution identity, correlation
+(duplicates, corroboration, identity and lifecycle conflicts, unresolved,
+inconsistent and zero durations, out-of-order and late evidence, arrival
+order), the interpreter (strict threshold, aggregates, insufficient data,
+missing and invalid policies, evidence references), the orchestration, the
+operationalisation assessment for both purposes and exp-06 reproducibility.
 
 `tests/test_research_evaluation.py` covers the Checkpoint 5 evaluation:
 traceability checks and negative controls, the additional anchor, the

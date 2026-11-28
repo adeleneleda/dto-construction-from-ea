@@ -1,0 +1,91 @@
+# Process lifecycle observation binding (Checkpoint 6B).
+#
+# Ties one lifecycle observation source to the process_performance DTO: which
+# lifecycle event types it reports and which ProcessExecution attribute each
+# one supplies, which operational process-definition key corresponds to which
+# architectural BusinessProcess (by stable ArchiMate ID, never by name), and
+# how observations of one execution are correlated.
+#
+# Unlike service-monitor.yml it binds no single identity: one source reports
+# executions of several process definitions. Unlike process-tracing.yml it
+# supplies observed attributes of an operational entity (started_at,
+# completed_at), not interactions for corrective feedback.
+#
+# The mappings were written for the synthetic experiment and reviewed only
+# for that purpose (reviewed_for_synthetic_test).
+
+id: process-lifecycle-v1
+
+# The construction this binding is written for: observations are associated
+# only with ProcessExecution requirements of a skeleton built with this profile.
+purpose_profile:
+  id: process_performance
+  version: "1.0"
+operational_type: ProcessExecution
+
+source:
+  id: synthetic-process-monitor
+  type: process_monitoring
+
+observation:
+  event_contract: process_lifecycle
+  type_field: event_type
+  # Each supported event type and the observed attribute its event time supplies.
+  event_types:
+    process_started:
+      target_attribute: started_at
+      semantics: The execution of the process definition began at event_time.
+    process_completed:
+      target_attribute: completed_at
+      semantics: The execution of the process definition finished at event_time.
+  semantics_verification_status: reviewed_for_synthetic_test
+
+# Event field carrying the operational process-definition identity.
+identities:
+  process_definition:
+    source_field: process_definition_key
+
+# Observations of one execution share source, process-definition key and
+# execution id. Execution ids are assumed source-local and definition-local:
+# the same id reported for another definition, or by another source, is a
+# different execution. No cross-source correlation is performed.
+execution_correlation:
+  execution_id_field: process_execution_id
+  target_attribute: process_execution_id
+  key: [source_id, process_definition_key, process_execution_id]
+  cross_source_correlation: unsupported
+
+identity_mappings:
+  - id: map-capture-information
+    role: process_definition
+    source_value: capture-information
+    target_ea_id: id-46641          # Capture Information
+    verification_status: reviewed_for_synthetic_test
+  - id: map-notify-additional-stakeholders
+    role: process_definition
+    source_value: notify-additional-stakeholders
+    target_ea_id: id-46643          # Notify Additional Stakeholders
+    verification_status: reviewed_for_synthetic_test
+  - id: map-validate
+    role: process_definition
+    source_value: validate
+    target_ea_id: id-46659          # Validate
+    verification_status: reviewed_for_synthetic_test
+  - id: map-investigate
+    role: process_definition
+    source_value: investigate
+    target_ea_id: id-46627          # Investigate
+    verification_status: reviewed_for_synthetic_test
+  - id: map-pay
+    role: process_definition
+    source_value: pay
+    target_ea_id: id-46294          # Pay
+    verification_status: reviewed_for_synthetic_test
+
+# event_time: when the lifecycle transition happened (effective time); all
+# durations are computed from it. ingestion_time: when the source reports the
+# observation became known (knowledge time), used only for temporal
+# availability. Both are source-reported, timezone-aware ISO 8601.
+temporal_binding:
+  event_time_field: event_time
+  ingestion_time_field: ingestion_time

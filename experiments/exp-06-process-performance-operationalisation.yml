@@ -1,0 +1,208 @@
+# Process performance operationalisation (WP2, Checkpoint 6B).
+#
+# The process_performance DTO constructed in exp-05 (Handle Claim, five
+# constituent processes) is reconstructed with the same construction step,
+# then operationalised with synthetic process lifecycle observations and
+# interpreted through its declared analytical capability (process_performance).
+# The service exposure DTO is operationalised through the same shared path to
+# show that its behaviour is unchanged.
+#
+# Everything under expected_outcomes was written by hand from the fixtures
+# and the policy, before the experiment was first run. Durations are chosen
+# to be checked by hand (minutes x 60). The thresholds are illustrative and
+# are not validated service-level agreements.
+
+id: exp-06-process-performance-operationalisation
+description: >
+  Operationalise the process performance DTO constructed from ArchiSurance:
+  validate and register process lifecycle observations, correlate them into
+  ProcessExecution representations with derived durations, and interpret them
+  against an explicitly configured performance policy, with traceability to
+  evidence, executions, architectural processes and specifications.
+
+baseline_commit: c57f4233e130d7fd53a795346df88cc83ffc690f   # Checkpoint 6A
+
+model:
+  file: ArchiSurance.archimate
+  sha256: 91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c
+
+constructions:
+  process-performance:
+    purpose_profile: purpose_profiles/process_performance.yml
+    traversal_rules: traversal-rules-process-performance.yml
+    anchor: {id: id-46608, name: Handle Claim, type: BusinessProcess}
+    # Same files as exp-05: the reconstruction must be byte-identical to them.
+    exp05_scope: output/experiments/exp-05-process-performance-construction/process-performance-selected-scope.json
+    exp05_skeleton: output/experiments/exp-05-process-performance-construction/process-performance-dto-skeleton.json
+  service-exposure:
+    purpose_profile: purpose_profiles/service_exposure.yml
+    traversal_rules: traversal-rules.yml
+    anchor: {id: id-46909, name: Claims Administration, type: ApplicationService}
+    exp05_scope: output/experiments/exp-05-process-performance-construction/service-exposure-selected-scope.json
+    exp05_skeleton: output/experiments/exp-05-process-performance-construction/service-exposure-dto-skeleton.json
+
+performance_policy: performance_policies/process-performance-thresholds.yml
+
+scenarios:
+  main:
+    binding: bindings/process-lifecycle.yml
+    events: synthetic-logs/process-lifecycle-main.jsonl
+    as_of: "2026-10-30T18:00:00Z"
+  start-only:
+    # The main fixture at a time when only the first start is known.
+    binding: bindings/process-lifecycle.yml
+    events: synthetic-logs/process-lifecycle-main.jsonl
+    as_of: "2026-10-30T08:35:00Z"
+  temporal:
+    binding: bindings/process-lifecycle.yml
+    events: synthetic-logs/process-lifecycle-temporal.jsonl
+    as_of_times:
+      A-completion-known-start-not-yet: "2026-10-31T10:45:00Z"
+      B-late-start-known: "2026-10-31T11:30:00Z"
+      C-before-late-conflict: "2026-10-31T13:30:00Z"
+      D-after-late-conflict: "2026-10-31T14:30:00Z"
+      E-after-future-start-effective: "2026-10-31T21:00:00Z"
+  negative-controls:
+    binding: bindings/process-lifecycle-negative-controls.yml
+    events: synthetic-logs/process-lifecycle-negative-controls.jsonl
+    as_of: "2026-11-01T18:00:00Z"
+  service-exposure:
+    # The exp-01 reference condition, through the shared orchestration.
+    binding: bindings/service-monitor.yml
+    events: synthetic-logs/test-01-single-degradation.jsonl
+    as_of: "2026-10-30T11:01:00Z"
+    exp01_interpretations: output/experiments/exp-01-removed-serving-relationship/reference-interpretations.json
+
+# Policies for the threshold controls (written as data; the invalid ones must be refused).
+policy_controls:
+  no-default-validate-only:
+    id: no-default-control
+    version: "1.0"
+    purpose_profile: {id: process_performance, version: "1.0"}
+    unit: seconds
+    comparison: strictly_greater_than
+    process_thresholds: [{ea_id: id-46659, threshold_seconds: 1800}]
+  invalid:
+    negative-threshold: {id: c, version: "1", purpose_profile: {id: process_performance, version: "1.0"}, unit: seconds, comparison: strictly_greater_than, default_threshold_seconds: -60}
+    non-numeric-threshold: {id: c, version: "1", purpose_profile: {id: process_performance, version: "1.0"}, unit: seconds, comparison: strictly_greater_than, default_threshold_seconds: "1h"}
+    boolean-threshold: {id: c, version: "1", purpose_profile: {id: process_performance, version: "1.0"}, unit: seconds, comparison: strictly_greater_than, default_threshold_seconds: true}
+    unit-minutes: {id: c, version: "1", purpose_profile: {id: process_performance, version: "1.0"}, unit: minutes, comparison: strictly_greater_than, default_threshold_seconds: 60}
+    greater-or-equal: {id: c, version: "1", purpose_profile: {id: process_performance, version: "1.0"}, unit: seconds, comparison: greater_than_or_equal, default_threshold_seconds: 60}
+    duplicate-process: {id: c, version: "1", purpose_profile: {id: process_performance, version: "1.0"}, unit: seconds, comparison: strictly_greater_than, process_thresholds: [{ea_id: id-46659, threshold_seconds: 60}, {ea_id: id-46659, threshold_seconds: 90}]}
+    # Valid on its own, but names the composite anchor, which has no ProcessExecution.
+    not-applicable-process: {id: c, version: "1", purpose_profile: {id: process_performance, version: "1.0"}, unit: seconds, comparison: strictly_greater_than, process_thresholds: [{ea_id: id-46608, threshold_seconds: 60}]}
+    other-purpose: {id: c, version: "1", purpose_profile: {id: service_exposure, version: "1.1"}, unit: seconds, comparison: strictly_greater_than, default_threshold_seconds: 60}
+
+expected_outcomes:
+  construction:
+    process_performance_scope_identical_to_exp05: true
+    process_performance_skeleton_identical_to_exp05: true
+    service_exposure_skeleton_identical_to_exp05: true
+    skeleton_unchanged_by_operationalisation: true
+  binding:
+    status: valid
+    applicable_processes: [id-46294, id-46627, id-46641, id-46643, id-46659]
+    mappings_applicable: 5
+
+  main:
+    registration: {created: 16, duplicate: 1, conflict: 0}
+    rejected: 0
+    # Corrected from 9 after the first run: an arithmetic slip (4 + 2 + 1 + 1 = 8; the
+    # lifecycle line below, 7 complete + 1 incomplete, was already 8). Fixture unchanged.
+    executions: 8
+    lifecycle: {complete: 7, incomplete: 1}
+    # Same execution id 'execution-001' under four definition keys: four executions.
+    executions_with_process_execution_id_execution-001: 4
+    findings:
+      # [process, execution id, duration s, threshold s, threshold source, exceeds]
+      - [id-46627, execution-001, 2700, 3600, default, false]
+      - [id-46627, execution-002, 3600, 3600, default, false]     # exactly at threshold
+      - [id-46627, execution-003, 5400, 3600, default, true]
+      - [id-46659, execution-001, 1200, 1800, process_specific, false]
+      - [id-46659, execution-002, 2400, 1800, process_specific, true]
+      - [id-46641, execution-001, 600, 3600, default, false]
+      - [id-46294, execution-001, 1200, 3600, default, false]
+    summaries:
+      id-46627: {known: 4, complete: 3, running_or_incomplete: 1, unresolved: 0, inconsistent: 0, disputed: 0, mean_seconds: 3900, exceed_count: 1, denominator: 3, proportion: "1/3", coverage: observed}
+      id-46659: {known: 2, complete: 2, running_or_incomplete: 0, unresolved: 0, inconsistent: 0, disputed: 0, mean_seconds: 1800, exceed_count: 1, denominator: 2, proportion: "1/2", coverage: observed}
+      id-46641: {known: 1, complete: 1, running_or_incomplete: 0, unresolved: 0, inconsistent: 0, disputed: 0, mean_seconds: 600, exceed_count: 0, denominator: 1, proportion: "0/1", coverage: observed}
+      id-46294: {known: 1, complete: 1, running_or_incomplete: 0, unresolved: 0, inconsistent: 0, disputed: 0, mean_seconds: 1200, exceed_count: 0, denominator: 1, proportion: "0/1", coverage: observed}
+      id-46643: {known: 0, complete: 0, running_or_incomplete: 0, unresolved: 0, inconsistent: 0, disputed: 0, mean_seconds: null, exceed_count: null, denominator: 0, proportion: null, coverage: no_observed_executions}
+    # Pay execution-001: two distinct completion observations at the same time.
+    corroborated_completion: {execution: [pay, execution-001], evidence_ids: ["synthetic-process-monitor:pe-015", "synthetic-process-monitor:pe-016"]}
+
+  temporal:
+    # [execution id, lifecycle status, duration s or null] for the 'investigate' executions known at each time
+    A-completion-known-start-not-yet: [[ooo-001, unresolved, null]]
+    B-late-start-known: [[ooo-001, complete, 1800]]
+    C-before-late-conflict: [[late-conflict-001, complete, 3000], [ooo-001, complete, 1800]]
+    D-after-late-conflict: [[late-conflict-001, disputed, null], [ooo-001, complete, 1800]]
+    E-after-future-start-effective: [[future-001, incomplete, null], [late-conflict-001, disputed, null], [ooo-001, complete, 1800]]
+    # Investigate summary mean and exceedance at each time
+    means: {A-completion-known-start-not-yet: null, B-late-start-known: 1800, C-before-late-conflict: 2400, D-after-late-conflict: 1800, E-after-future-start-effective: 1800}
+    replay_C_after_all_evidence_equals_C: true
+    arrival_order_independent: true
+
+  negative-controls:
+    registration: {created: 16, duplicate: 1, conflict: 1}
+    rejected: {invalid: 4, unresolved_identity: 3, not_relevant: 1}
+    rejected_events:
+      nc-017: invalid              # same execution id from another source
+      nc-018: unresolved_identity  # unknown definition key
+      nc-019: unresolved_identity  # ambiguous key
+      nc-020: unresolved_identity  # mapped outside the selected scope
+      nc-021: not_relevant         # composite anchor
+      nc-022: invalid              # missing process_execution_id
+      nc-023: invalid              # unsupported event type
+      nc-024: invalid              # timestamp without timezone
+    identity_resolution: {nc-018: unresolved, nc-019: ambiguous, nc-020: unresolved}
+    lifecycle:
+      nc-identity-conflict: disputed
+      nc-start-conflict: disputed
+      nc-completion-conflict: disputed
+      nc-completion-only: unresolved
+      nc-inverted: inconsistent
+      nc-zero: complete
+      nc-corroborated: complete
+    disputed_evidence_ids: ["synthetic-process-monitor:nc-001"]
+    durations: {nc-zero: 0, nc-corroborated: 1800}
+    investigate_summary: {known: 7, complete: 2, running_or_incomplete: 0, unresolved: 1, inconsistent: 1, disputed: 3, mean_seconds: 900, exceed_count: 0, denominator: 2, proportion: "0/2"}
+    validate_summary: {known: 0, mean_seconds: null, proportion: null, coverage: no_observed_executions}
+
+  policy:
+    no_policy: {findings_type: threshold_unavailable, exceedance_status: unavailable, investigate_mean_seconds: 3900}
+    no-default-validate-only: {id-46627: unavailable, id-46659: available, id-46641: unavailable, id-46294: unavailable}
+    invalid_rejected: [negative-threshold, non-numeric-threshold, boolean-threshold, unit-minutes, greater-or-equal, duplicate-process, not-applicable-process, other-purpose]
+
+  operationalisation:
+    process-performance-main:
+      GAP01: supported_by_observed_evidence          # Pay identity
+      GAP02: supported_by_observed_evidence          # Investigate identity
+      GAP03: supported_by_observed_evidence          # Capture Information identity
+      GAP04: configured_validated_no_evidence_observed   # Notify: mapped, never observed
+      GAP05: supported_by_observed_evidence          # Validate identity
+      GAP06: supported_by_observed_evidence          # lifecycle source
+      GAP07: supported_by_observed_evidence          # start semantics
+      GAP08: supported_by_observed_evidence          # completion semantics
+      GAP09: supported_by_observed_evidence          # correlation: 7 correlated
+    process-performance-start-only:
+      GAP01: configured_validated_no_evidence_observed
+      GAP02: configured_validated_no_evidence_observed
+      GAP03: supported_by_observed_evidence
+      GAP04: configured_validated_no_evidence_observed
+      GAP05: configured_validated_no_evidence_observed
+      GAP06: supported_by_observed_evidence
+      GAP07: supported_by_observed_evidence
+      GAP08: configured_validated_no_evidence_observed   # a start never satisfies completion
+      GAP09: evidence_insufficient                       # declared policy, nothing correlated yet
+    process-performance-no-events: all_configured_validated_no_evidence_observed
+    process-performance-no-binding: all_unresolved_not_configured
+    service-exposure:
+      GAP01: supported_by_observed_evidence
+      GAP02: supported_by_observed_evidence
+      GAP03: supported_by_observed_evidence
+    skeleton_gap_statuses_remain: unresolved
+
+  service_exposure:
+    interpretations_identical_to_exp01_reference: true
+    dispatch_status: completed

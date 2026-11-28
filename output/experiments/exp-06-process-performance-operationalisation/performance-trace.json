@@ -1,0 +1,365 @@
+{
+  "semantic_checks": {
+    "checked": 103,
+    "failed": [],
+    "findings": 7,
+    "summaries": 5
+  },
+  "representative_chain": {
+    "architectural_business_process": {
+      "id": "id-46627",
+      "type": "BusinessProcess",
+      "name": "Investigate"
+    },
+    "selected_architectural_context": {
+      "context": "constituent_processes",
+      "anchor": "id-46608",
+      "relationship": {
+        "id": "id-46626",
+        "type": "CompositionRelationship",
+        "source_id": "id-46608",
+        "target_id": "id-46627"
+      }
+    },
+    "process_execution_specification": {
+      "type": "ProcessExecution",
+      "ea_reference": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "concept_id": "id-46627"
+      },
+      "identity_binding": "unresolved",
+      "applies_via": {
+        "context": "constituent_processes",
+        "relationship_id": "id-46626"
+      }
+    },
+    "operational_binding": {
+      "binding_id": "process-lifecycle-v1",
+      "binding_fingerprint": "ed93fbe4f782edd398bf2fd9f5b79ba01dd0fd2e301e3d9ed0adcc95da78b287",
+      "mapping_ids": [
+        "map-investigate"
+      ]
+    },
+    "accepted_lifecycle_observations": [
+      {
+        "id": "synthetic-process-monitor:pe-005",
+        "source_id": "synthetic-process-monitor",
+        "source_event_id": "pe-005",
+        "event_type": "process_started",
+        "target_attribute": "started_at",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-003",
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-003",
+        "ea_id": "id-46627",
+        "ea_name": "Investigate",
+        "mapping_ids": [
+          "map-investigate"
+        ],
+        "event_time": "2026-10-30T11:00:00Z",
+        "ingestion_time": "2026-10-30T11:00:05Z",
+        "binding_id": "process-lifecycle-v1",
+        "evidence_kind": "synthetic_process_lifecycle_observation",
+        "raw_event": {
+          "event_id": "pe-005",
+          "event_type": "process_started",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "investigate",
+          "process_execution_id": "execution-003",
+          "event_time": "2026-10-30T11:00:00Z",
+          "ingestion_time": "2026-10-30T11:00:05Z"
+        }
+      },
+      {
+        "id": "synthetic-process-monitor:pe-006",
+        "source_id": "synthetic-process-monitor",
+        "source_event_id": "pe-006",
+        "event_type": "process_completed",
+        "target_attribute": "completed_at",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-003",
+        "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-003",
+        "ea_id": "id-46627",
+        "ea_name": "Investigate",
+        "mapping_ids": [
+          "map-investigate"
+        ],
+        "event_time": "2026-10-30T12:30:00Z",
+        "ingestion_time": "2026-10-30T12:30:05Z",
+        "binding_id": "process-lifecycle-v1",
+        "evidence_kind": "synthetic_process_lifecycle_observation",
+        "raw_event": {
+          "event_id": "pe-006",
+          "event_type": "process_completed",
+          "source_id": "synthetic-process-monitor",
+          "process_definition_key": "investigate",
+          "process_execution_id": "execution-003",
+          "event_time": "2026-10-30T12:30:00Z",
+          "ingestion_time": "2026-10-30T12:30:05Z"
+        }
+      }
+    ],
+    "resolved_execution_identity": {
+      "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-003",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "investigate",
+      "process_execution_id": "execution-003"
+    },
+    "lifecycle_assessment": {
+      "status": "complete",
+      "reason": "started_at and completed_at are established.",
+      "transitions": {
+        "started_at": {
+          "status": "established",
+          "value": "2026-10-30T11:00:00Z",
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-005"
+          ],
+          "corroborated": false,
+          "asserted_values": [
+            {
+              "value": "2026-10-30T11:00:00Z",
+              "evidence_ids": [
+                "synthetic-process-monitor:pe-005"
+              ],
+              "disputed_evidence_ids": []
+            }
+          ]
+        },
+        "completed_at": {
+          "status": "established",
+          "value": "2026-10-30T12:30:00Z",
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-006"
+          ],
+          "corroborated": false,
+          "asserted_values": [
+            {
+              "value": "2026-10-30T12:30:00Z",
+              "evidence_ids": [
+                "synthetic-process-monitor:pe-006"
+              ],
+              "disputed_evidence_ids": []
+            }
+          ]
+        }
+      },
+      "evidence_identity_conflicts": [],
+      "lifecycle_conflicts": [],
+      "disputed_evidence_excluded_from_support": []
+    },
+    "observed_operational_attributes": {
+      "process_execution_id": {
+        "value": "execution-003",
+        "evidence_ids": [
+          "synthetic-process-monitor:pe-005",
+          "synthetic-process-monitor:pe-006"
+        ]
+      },
+      "started_at": {
+        "value": "2026-10-30T11:00:00Z",
+        "status": "established",
+        "evidence_ids": [
+          "synthetic-process-monitor:pe-005"
+        ],
+        "corroborated": false
+      },
+      "completed_at": {
+        "value": "2026-10-30T12:30:00Z",
+        "status": "established",
+        "evidence_ids": [
+          "synthetic-process-monitor:pe-006"
+        ],
+        "corroborated": false
+      }
+    },
+    "derived_status_and_duration": {
+      "execution_status": {
+        "value": "completed",
+        "established": true,
+        "rule": "execution-status-v1",
+        "derived_from": [
+          "started_at",
+          "completed_at"
+        ],
+        "definition": "completed when the lifecycle is complete; running when started_at is established and no completion is known at as_of; not established for an unresolved, inconsistent or disputed lifecycle",
+        "evidence_ids": [
+          "synthetic-process-monitor:pe-005",
+          "synthetic-process-monitor:pe-006"
+        ]
+      },
+      "duration_seconds": {
+        "value": 5400.0,
+        "established": true,
+        "rule": "duration-from-event-times-v1",
+        "derived_from": [
+          "started_at",
+          "completed_at"
+        ],
+        "unit": "seconds",
+        "definition": "completed_at minus started_at (event times, not ingestion times), for a complete lifecycle only; zero is valid, negative is inconsistent",
+        "evidence_ids": [
+          "synthetic-process-monitor:pe-005",
+          "synthetic-process-monitor:pe-006"
+        ]
+      }
+    },
+    "performance_policy": {
+      "policy_id": "process-performance-thresholds-synthetic",
+      "policy_version": "1.0",
+      "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+      "policy_file": "process-performance-thresholds.yml",
+      "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+    },
+    "individual_performance_finding": {
+      "id": "finding:01e8d4951288a037",
+      "record_type": "execution_finding",
+      "interpreter": "process_performance",
+      "interpreter_version": "1.0",
+      "type": "prolonged_execution",
+      "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-003",
+      "execution_key": {
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-003"
+      },
+      "execution_fingerprint": "ab24e5e66c8b7fb524097efcf27e276d7817efaba4e59160546a3edb4ab40fd3",
+      "process_ea_id": "id-46627",
+      "process_name": "Investigate",
+      "operational_requirement": {
+        "type": "ProcessExecution",
+        "applies_via": {
+          "context": "constituent_processes",
+          "relationship_id": "id-46626"
+        }
+      },
+      "duration_seconds": 5400.0,
+      "unit": "seconds",
+      "threshold": {
+        "status": "available",
+        "threshold_seconds": 3600.0,
+        "source": "default",
+        "policy_id": "process-performance-thresholds-synthetic",
+        "policy_version": "1.0",
+        "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+        "policy_file": "process-performance-thresholds.yml",
+        "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+      },
+      "comparison": "strictly_greater_than",
+      "exceeds_threshold": true,
+      "supporting_evidence": {
+        "started_at": [
+          "synthetic-process-monitor:pe-005"
+        ],
+        "completed_at": [
+          "synthetic-process-monitor:pe-006"
+        ]
+      },
+      "derivation": {
+        "rule": "duration-from-event-times-v1",
+        "derived_from": [
+          "started_at",
+          "completed_at"
+        ],
+        "unit": "seconds"
+      },
+      "construction": {
+        "construction_id": "process-performance",
+        "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+      },
+      "as_of": "2026-10-30T18:00:00Z",
+      "limitations": [
+        "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+        "do_not_infer_causes_of_prolonged_execution",
+        "do_not_forecast_or_simulate"
+      ]
+    },
+    "aggregate_process_interpretation": {
+      "id": "summary:8b3ba31465594f5a",
+      "record_type": "process_summary",
+      "interpreter": "process_performance",
+      "interpreter_version": "1.0",
+      "process_ea_id": "id-46627",
+      "process_name": "Investigate",
+      "operational_requirement": {
+        "type": "ProcessExecution",
+        "applies_via": {
+          "context": "constituent_processes",
+          "relationship_id": "id-46626"
+        }
+      },
+      "executions": {
+        "known": 4,
+        "complete": 3,
+        "running_or_incomplete": 1,
+        "unresolved": 0,
+        "inconsistent": 0,
+        "disputed": 0
+      },
+      "known_execution_ids": [
+        "process-execution/synthetic-process-monitor/investigate/execution-001",
+        "process-execution/synthetic-process-monitor/investigate/execution-002",
+        "process-execution/synthetic-process-monitor/investigate/execution-003",
+        "process-execution/synthetic-process-monitor/investigate/execution-004"
+      ],
+      "duration": {
+        "status": "available",
+        "eligible_executions": 3,
+        "mean_seconds": 3900.0,
+        "min_seconds": 2700.0,
+        "max_seconds": 5400.0,
+        "contributing_execution_ids": [
+          "process-execution/synthetic-process-monitor/investigate/execution-001",
+          "process-execution/synthetic-process-monitor/investigate/execution-002",
+          "process-execution/synthetic-process-monitor/investigate/execution-003"
+        ]
+      },
+      "threshold": {
+        "status": "available",
+        "threshold_seconds": 3600.0,
+        "source": "default",
+        "policy_id": "process-performance-thresholds-synthetic",
+        "policy_version": "1.0",
+        "policy_fingerprint": "dbd3592de937767a6f70402ce15e03f7df0b864fd5d0ccb014dcd0e7b87e85b0",
+        "policy_file": "process-performance-thresholds.yml",
+        "policy_sha256": "4ebe842a96302a1ed5481e49faac93c26f1fa0d096e13a3d161c80928f0898e6"
+      },
+      "exceedance": {
+        "status": "available",
+        "count": 1,
+        "denominator": 3,
+        "proportion": 0.3333333333333333,
+        "proportion_fraction": "1/3",
+        "exceeding_execution_ids": [
+          "process-execution/synthetic-process-monitor/investigate/execution-003"
+        ]
+      },
+      "contributing_finding_ids": [
+        "finding:77c55f584e74806c",
+        "finding:efd2e92ac10d6f03",
+        "finding:01e8d4951288a037"
+      ],
+      "excluded_executions": [
+        {
+          "execution_id": "process-execution/synthetic-process-monitor/investigate/execution-004",
+          "lifecycle_status": "incomplete",
+          "reason": "started_at is established; no completion is known at as_of."
+        }
+      ],
+      "evidence_coverage": {
+        "status": "observed",
+        "accepted_observations_known": 7,
+        "note": "Executions were observed at as_of."
+      },
+      "construction": {
+        "construction_id": "process-performance",
+        "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+      },
+      "as_of": "2026-10-30T18:00:00Z",
+      "limitations": [
+        "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+        "do_not_infer_causes_of_prolonged_execution",
+        "do_not_forecast_or_simulate"
+      ]
+    }
+  }
+}

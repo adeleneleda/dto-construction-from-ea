@@ -1,0 +1,2481 @@
+{
+  "process-performance-main": {
+    "construction_id": "process-performance",
+    "purpose_profile": {
+      "id": "process_performance",
+      "version": "1.0",
+      "sha256": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411"
+    },
+    "operational_type": "ProcessExecution",
+    "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1",
+    "skeleton_unchanged": true,
+    "skeleton_gap_statuses": {
+      "GAP01": "unresolved",
+      "GAP02": "unresolved",
+      "GAP03": "unresolved",
+      "GAP04": "unresolved",
+      "GAP05": "unresolved",
+      "GAP06": "unresolved",
+      "GAP07": "unresolved",
+      "GAP08": "unresolved",
+      "GAP09": "unresolved"
+    },
+    "binding": {
+      "binding_id": "process-lifecycle-v1",
+      "binding_fingerprint": "ed93fbe4f782edd398bf2fd9f5b79ba01dd0fd2e301e3d9ed0adcc95da78b287",
+      "file": "process-lifecycle.yml",
+      "sha256": "6d2665ab80fedea4cbff8227c708f6e4bb86110e29441ca98084a7f40852a2a2",
+      "validation": "valid"
+    },
+    "binding_validation": {
+      "status": "valid",
+      "error": null
+    },
+    "as_of": "2026-10-30T18:00:00Z",
+    "note": "Complements the construction-time skeleton, which is not modified: its gaps remain 'unresolved' as recorded at construction. No gap is closed automatically, and no single readiness flag is derived.",
+    "assessment_counts": {
+      "configured_validated_no_evidence_observed": 2,
+      "supported_by_observed_evidence": 12
+    },
+    "information_gap_assessments": [
+      {
+        "requirement": {
+          "id": "GAP01",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46294",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-pay"
+          ],
+          "detail": "key 'pay': resolved"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 3,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-014",
+            "synthetic-process-monitor:pe-015",
+            "synthetic-process-monitor:pe-016"
+          ],
+          "detail": "1 execution(s) of this process known at as_of",
+          "executions": 1
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP02",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46627",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-investigate"
+          ],
+          "detail": "key 'investigate': resolved"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 7,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-001",
+            "synthetic-process-monitor:pe-002",
+            "synthetic-process-monitor:pe-003",
+            "synthetic-process-monitor:pe-004",
+            "synthetic-process-monitor:pe-005",
+            "synthetic-process-monitor:pe-006",
+            "synthetic-process-monitor:pe-007"
+          ],
+          "detail": "4 execution(s) of this process known at as_of",
+          "executions": 4
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP03",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46641",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-capture-information"
+          ],
+          "detail": "key 'capture-information': resolved"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 2,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-012",
+            "synthetic-process-monitor:pe-013"
+          ],
+          "detail": "1 execution(s) of this process known at as_of",
+          "executions": 1
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP04",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46643",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-notify-additional-stakeholders"
+          ],
+          "detail": "key 'notify-additional-stakeholders': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP05",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46659",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-validate"
+          ],
+          "detail": "key 'validate': resolved"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 4,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-008",
+            "synthetic-process-monitor:pe-009",
+            "synthetic-process-monitor:pe-010",
+            "synthetic-process-monitor:pe-011"
+          ],
+          "detail": "2 execution(s) of this process known at as_of",
+          "executions": 2
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP06",
+          "kind": "missing_observation_source",
+          "requirement": "process_lifecycle_source",
+          "attribute": "started_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "source:synthetic-process-monitor"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 16,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-001",
+            "synthetic-process-monitor:pe-002",
+            "synthetic-process-monitor:pe-003",
+            "synthetic-process-monitor:pe-004",
+            "synthetic-process-monitor:pe-005",
+            "synthetic-process-monitor:pe-006",
+            "synthetic-process-monitor:pe-007",
+            "synthetic-process-monitor:pe-008",
+            "synthetic-process-monitor:pe-009",
+            "synthetic-process-monitor:pe-010",
+            "synthetic-process-monitor:pe-011",
+            "synthetic-process-monitor:pe-012",
+            "synthetic-process-monitor:pe-013",
+            "synthetic-process-monitor:pe-014",
+            "synthetic-process-monitor:pe-015",
+            "synthetic-process-monitor:pe-016"
+          ],
+          "detail": null
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "A configured and validated source does not show that it delivers observations; only accepted observations from it known at as_of do."
+      },
+      {
+        "requirement": {
+          "id": "GAP07",
+          "kind": "unverified_event_semantics",
+          "requirement": "process_started_semantics",
+          "attribute": "started_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "event_type:process_started"
+          ],
+          "detail": "semantics status 'reviewed_for_synthetic_test'"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 8,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-001",
+            "synthetic-process-monitor:pe-003",
+            "synthetic-process-monitor:pe-005",
+            "synthetic-process-monitor:pe-007",
+            "synthetic-process-monitor:pe-008",
+            "synthetic-process-monitor:pe-010",
+            "synthetic-process-monitor:pe-012",
+            "synthetic-process-monitor:pe-014"
+          ],
+          "detail": "8 execution(s) with started_at established, 0 with started_at in conflict",
+          "executions_established": 8,
+          "executions_in_conflict": 0
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Only observations of the event type that supplies started_at are relevant; configured semantics are distinguished from observations conforming to them."
+      },
+      {
+        "requirement": {
+          "id": "GAP08",
+          "kind": "unverified_event_semantics",
+          "requirement": "process_completed_semantics",
+          "attribute": "completed_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "event_type:process_completed"
+          ],
+          "detail": "semantics status 'reviewed_for_synthetic_test'"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 8,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-002",
+            "synthetic-process-monitor:pe-004",
+            "synthetic-process-monitor:pe-006",
+            "synthetic-process-monitor:pe-009",
+            "synthetic-process-monitor:pe-011",
+            "synthetic-process-monitor:pe-013",
+            "synthetic-process-monitor:pe-015",
+            "synthetic-process-monitor:pe-016"
+          ],
+          "detail": "7 execution(s) with completed_at established, 0 with completed_at in conflict",
+          "executions_established": 7,
+          "executions_in_conflict": 0
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Only observations of the event type that supplies completed_at are relevant; configured semantics are distinguished from observations conforming to them."
+      },
+      {
+        "requirement": {
+          "id": "GAP09",
+          "kind": "missing_correlation_binding",
+          "requirement": "execution_correlation",
+          "attribute": "process_execution_id",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "execution_correlation"
+          ],
+          "detail": "key ['source_id', 'process_definition_key', 'process_execution_id']"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 15,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-001",
+            "synthetic-process-monitor:pe-002",
+            "synthetic-process-monitor:pe-003",
+            "synthetic-process-monitor:pe-004",
+            "synthetic-process-monitor:pe-005",
+            "synthetic-process-monitor:pe-006",
+            "synthetic-process-monitor:pe-008",
+            "synthetic-process-monitor:pe-009",
+            "synthetic-process-monitor:pe-010",
+            "synthetic-process-monitor:pe-011",
+            "synthetic-process-monitor:pe-012",
+            "synthetic-process-monitor:pe-013",
+            "synthetic-process-monitor:pe-014",
+            "synthetic-process-monitor:pe-015",
+            "synthetic-process-monitor:pe-016"
+          ],
+          "detail": "7 execution(s) correlated into a complete lifecycle; 0 disputed or inconsistent; 8 known",
+          "executions_correlated": 7,
+          "executions_disputed_or_inconsistent": 0
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "The declared correlation policy is distinguished from successful correlation: evidence counts only executions whose start and completion were correlated."
+      }
+    ],
+    "operational_requirement_coverage": [
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46294"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46633"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 3,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-014",
+            "synthetic-process-monitor:pe-015",
+            "synthetic-process-monitor:pe-016"
+          ],
+          "detail": "1 execution(s) known",
+          "executions": 1,
+          "lifecycle_assessments": {
+            "complete": 1
+          },
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 1,
+              "status": "established_for_some_executions"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 1,
+              "status": "established_for_some_executions"
+            }
+          }
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46627"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46626"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 7,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-001",
+            "synthetic-process-monitor:pe-002",
+            "synthetic-process-monitor:pe-003",
+            "synthetic-process-monitor:pe-004",
+            "synthetic-process-monitor:pe-005",
+            "synthetic-process-monitor:pe-006",
+            "synthetic-process-monitor:pe-007"
+          ],
+          "detail": "4 execution(s) known",
+          "executions": 4,
+          "lifecycle_assessments": {
+            "complete": 3,
+            "incomplete": 1
+          },
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 4,
+              "status": "established_for_some_executions"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 3,
+              "status": "established_for_some_executions"
+            }
+          }
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46641"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46640"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 2,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-012",
+            "synthetic-process-monitor:pe-013"
+          ],
+          "detail": "1 execution(s) known",
+          "executions": 1,
+          "lifecycle_assessments": {
+            "complete": 1
+          },
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 1,
+              "status": "established_for_some_executions"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 1,
+              "status": "established_for_some_executions"
+            }
+          }
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46643"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46642"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46659"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46658"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 4,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-008",
+            "synthetic-process-monitor:pe-009",
+            "synthetic-process-monitor:pe-010",
+            "synthetic-process-monitor:pe-011"
+          ],
+          "detail": "2 execution(s) known",
+          "executions": 2,
+          "lifecycle_assessments": {
+            "complete": 2
+          },
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 2,
+              "status": "established_for_some_executions"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 2,
+              "status": "established_for_some_executions"
+            }
+          }
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      }
+    ]
+  },
+  "process-performance-start-only": {
+    "construction_id": "process-performance",
+    "purpose_profile": {
+      "id": "process_performance",
+      "version": "1.0",
+      "sha256": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411"
+    },
+    "operational_type": "ProcessExecution",
+    "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1",
+    "skeleton_unchanged": true,
+    "skeleton_gap_statuses": {
+      "GAP01": "unresolved",
+      "GAP02": "unresolved",
+      "GAP03": "unresolved",
+      "GAP04": "unresolved",
+      "GAP05": "unresolved",
+      "GAP06": "unresolved",
+      "GAP07": "unresolved",
+      "GAP08": "unresolved",
+      "GAP09": "unresolved"
+    },
+    "binding": {
+      "binding_id": "process-lifecycle-v1",
+      "binding_fingerprint": "ed93fbe4f782edd398bf2fd9f5b79ba01dd0fd2e301e3d9ed0adcc95da78b287",
+      "file": "process-lifecycle.yml",
+      "sha256": "6d2665ab80fedea4cbff8227c708f6e4bb86110e29441ca98084a7f40852a2a2",
+      "validation": "valid"
+    },
+    "binding_validation": {
+      "status": "valid",
+      "error": null
+    },
+    "as_of": "2026-10-30T08:35:00Z",
+    "note": "Complements the construction-time skeleton, which is not modified: its gaps remain 'unresolved' as recorded at construction. No gap is closed automatically, and no single readiness flag is derived.",
+    "assessment_counts": {
+      "configured_validated_no_evidence_observed": 9,
+      "evidence_insufficient": 1,
+      "supported_by_observed_evidence": 4
+    },
+    "information_gap_assessments": [
+      {
+        "requirement": {
+          "id": "GAP01",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46294",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-pay"
+          ],
+          "detail": "key 'pay': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP02",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46627",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-investigate"
+          ],
+          "detail": "key 'investigate': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP03",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46641",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-capture-information"
+          ],
+          "detail": "key 'capture-information': resolved"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 1,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-012"
+          ],
+          "detail": "1 execution(s) of this process known at as_of",
+          "executions": 1
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP04",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46643",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-notify-additional-stakeholders"
+          ],
+          "detail": "key 'notify-additional-stakeholders': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP05",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46659",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-validate"
+          ],
+          "detail": "key 'validate': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP06",
+          "kind": "missing_observation_source",
+          "requirement": "process_lifecycle_source",
+          "attribute": "started_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "source:synthetic-process-monitor"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 1,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-012"
+          ],
+          "detail": null
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "A configured and validated source does not show that it delivers observations; only accepted observations from it known at as_of do."
+      },
+      {
+        "requirement": {
+          "id": "GAP07",
+          "kind": "unverified_event_semantics",
+          "requirement": "process_started_semantics",
+          "attribute": "started_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "event_type:process_started"
+          ],
+          "detail": "semantics status 'reviewed_for_synthetic_test'"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 1,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-012"
+          ],
+          "detail": "1 execution(s) with started_at established, 0 with started_at in conflict",
+          "executions_established": 1,
+          "executions_in_conflict": 0
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Only observations of the event type that supplies started_at are relevant; configured semantics are distinguished from observations conforming to them."
+      },
+      {
+        "requirement": {
+          "id": "GAP08",
+          "kind": "unverified_event_semantics",
+          "requirement": "process_completed_semantics",
+          "attribute": "completed_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "event_type:process_completed"
+          ],
+          "detail": "semantics status 'reviewed_for_synthetic_test'"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "0 execution(s) with completed_at established, 0 with completed_at in conflict",
+          "executions_established": 0,
+          "executions_in_conflict": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Only observations of the event type that supplies completed_at are relevant; configured semantics are distinguished from observations conforming to them."
+      },
+      {
+        "requirement": {
+          "id": "GAP09",
+          "kind": "missing_correlation_binding",
+          "requirement": "execution_correlation",
+          "attribute": "process_execution_id",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "execution_correlation"
+          ],
+          "detail": "key ['source_id', 'process_definition_key', 'process_execution_id']"
+        },
+        "evidence": {
+          "status": "insufficient",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "0 execution(s) correlated into a complete lifecycle; 0 disputed or inconsistent; 1 known",
+          "executions_correlated": 0,
+          "executions_disputed_or_inconsistent": 0
+        },
+        "assessment": "evidence_insufficient",
+        "requirement_unresolved": false,
+        "rationale": "The declared correlation policy is distinguished from successful correlation: evidence counts only executions whose start and completion were correlated."
+      }
+    ],
+    "operational_requirement_coverage": [
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46294"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46633"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46627"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46626"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46641"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46640"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 1,
+          "evidence_ids": [
+            "synthetic-process-monitor:pe-012"
+          ],
+          "detail": "1 execution(s) known",
+          "executions": 1,
+          "lifecycle_assessments": {
+            "incomplete": 1
+          },
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 1,
+              "status": "established_for_some_executions"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46643"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46642"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46659"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46658"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      }
+    ]
+  },
+  "process-performance-no-events": {
+    "construction_id": "process-performance",
+    "purpose_profile": {
+      "id": "process_performance",
+      "version": "1.0",
+      "sha256": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411"
+    },
+    "operational_type": "ProcessExecution",
+    "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1",
+    "skeleton_unchanged": true,
+    "skeleton_gap_statuses": {
+      "GAP01": "unresolved",
+      "GAP02": "unresolved",
+      "GAP03": "unresolved",
+      "GAP04": "unresolved",
+      "GAP05": "unresolved",
+      "GAP06": "unresolved",
+      "GAP07": "unresolved",
+      "GAP08": "unresolved",
+      "GAP09": "unresolved"
+    },
+    "binding": {
+      "binding_id": "process-lifecycle-v1",
+      "file": "process-lifecycle.yml",
+      "sha256": "6d2665ab80fedea4cbff8227c708f6e4bb86110e29441ca98084a7f40852a2a2",
+      "validation": "valid"
+    },
+    "binding_validation": {
+      "status": "valid",
+      "error": null
+    },
+    "as_of": "2026-10-30T18:00:00Z",
+    "note": "Complements the construction-time skeleton, which is not modified: its gaps remain 'unresolved' as recorded at construction. No gap is closed automatically, and no single readiness flag is derived.",
+    "assessment_counts": {
+      "configured_validated_no_evidence_observed": 14
+    },
+    "information_gap_assessments": [
+      {
+        "requirement": {
+          "id": "GAP01",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46294",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-pay"
+          ],
+          "detail": "key 'pay': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP02",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46627",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-investigate"
+          ],
+          "detail": "key 'investigate': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP03",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46641",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-capture-information"
+          ],
+          "detail": "key 'capture-information': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP04",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46643",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-notify-additional-stakeholders"
+          ],
+          "detail": "key 'notify-additional-stakeholders': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP05",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46659",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "map-validate"
+          ],
+          "detail": "key 'validate': resolved"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No accepted observation of this process is known at as_of; the mapping is configured but unexercised.",
+          "executions": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A mapping of this process's definition key resolves it uniquely within the selected scope; evidence counts only observations resolved to this process."
+      },
+      {
+        "requirement": {
+          "id": "GAP06",
+          "kind": "missing_observation_source",
+          "requirement": "process_lifecycle_source",
+          "attribute": "started_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "source:synthetic-process-monitor"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "The source is configured but no accepted observation from it is known at as_of."
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "A configured and validated source does not show that it delivers observations; only accepted observations from it known at as_of do."
+      },
+      {
+        "requirement": {
+          "id": "GAP07",
+          "kind": "unverified_event_semantics",
+          "requirement": "process_started_semantics",
+          "attribute": "started_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "event_type:process_started"
+          ],
+          "detail": "semantics status 'reviewed_for_synthetic_test'"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "0 execution(s) with started_at established, 0 with started_at in conflict",
+          "executions_established": 0,
+          "executions_in_conflict": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Only observations of the event type that supplies started_at are relevant; configured semantics are distinguished from observations conforming to them."
+      },
+      {
+        "requirement": {
+          "id": "GAP08",
+          "kind": "unverified_event_semantics",
+          "requirement": "process_completed_semantics",
+          "attribute": "completed_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "event_type:process_completed"
+          ],
+          "detail": "semantics status 'reviewed_for_synthetic_test'"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "0 execution(s) with completed_at established, 0 with completed_at in conflict",
+          "executions_established": 0,
+          "executions_in_conflict": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Only observations of the event type that supplies completed_at are relevant; configured semantics are distinguished from observations conforming to them."
+      },
+      {
+        "requirement": {
+          "id": "GAP09",
+          "kind": "missing_correlation_binding",
+          "requirement": "execution_correlation",
+          "attribute": "process_execution_id",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "execution_correlation"
+          ],
+          "detail": "key ['source_id', 'process_definition_key', 'process_execution_id']"
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "0 execution(s) correlated into a complete lifecycle; 0 disputed or inconsistent; 0 known",
+          "executions_correlated": 0,
+          "executions_disputed_or_inconsistent": 0
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "The declared correlation policy is distinguished from successful correlation: evidence counts only executions whose start and completion were correlated."
+      }
+    ],
+    "operational_requirement_coverage": [
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46294"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46633"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46627"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46626"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46641"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46640"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46643"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46642"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46659"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46658"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "process-lifecycle-v1",
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "configured_validated_no_evidence_observed",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      }
+    ]
+  },
+  "process-performance-no-binding": {
+    "construction_id": "process-performance",
+    "purpose_profile": {
+      "id": "process_performance",
+      "version": "1.0",
+      "sha256": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411"
+    },
+    "operational_type": "ProcessExecution",
+    "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1",
+    "skeleton_unchanged": true,
+    "skeleton_gap_statuses": {
+      "GAP01": "unresolved",
+      "GAP02": "unresolved",
+      "GAP03": "unresolved",
+      "GAP04": "unresolved",
+      "GAP05": "unresolved",
+      "GAP06": "unresolved",
+      "GAP07": "unresolved",
+      "GAP08": "unresolved",
+      "GAP09": "unresolved"
+    },
+    "binding": null,
+    "binding_validation": {
+      "status": "invalid",
+      "error": null
+    },
+    "as_of": "2026-10-30T18:00:00Z",
+    "note": "Complements the construction-time skeleton, which is not modified: its gaps remain 'unresolved' as recorded at construction. No gap is closed automatically, and no single readiness flag is derived.",
+    "assessment_counts": {
+      "unresolved_not_configured": 14
+    },
+    "information_gap_assessments": [
+      {
+        "requirement": {
+          "id": "GAP01",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46294",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      },
+      {
+        "requirement": {
+          "id": "GAP02",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46627",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      },
+      {
+        "requirement": {
+          "id": "GAP03",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46641",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      },
+      {
+        "requirement": {
+          "id": "GAP04",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46643",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      },
+      {
+        "requirement": {
+          "id": "GAP05",
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46659",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      },
+      {
+        "requirement": {
+          "id": "GAP06",
+          "kind": "missing_observation_source",
+          "requirement": "process_lifecycle_source",
+          "attribute": "started_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      },
+      {
+        "requirement": {
+          "id": "GAP07",
+          "kind": "unverified_event_semantics",
+          "requirement": "process_started_semantics",
+          "attribute": "started_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      },
+      {
+        "requirement": {
+          "id": "GAP08",
+          "kind": "unverified_event_semantics",
+          "requirement": "process_completed_semantics",
+          "attribute": "completed_at",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      },
+      {
+        "requirement": {
+          "id": "GAP09",
+          "kind": "missing_correlation_binding",
+          "requirement": "execution_correlation",
+          "attribute": "process_execution_id",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_applicable",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": null
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "No binding is configured."
+      }
+    ],
+    "operational_requirement_coverage": [
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46294"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46633"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46627"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46626"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46641"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46640"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46643"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46642"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      },
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ProcessExecution",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46659"
+            },
+            "identity_binding": "unresolved",
+            "applies_via": {
+              "context": "constituent_processes",
+              "relationship_id": "id-46658"
+            }
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": false,
+          "validated": false,
+          "binding_id": null,
+          "binding_elements": [
+            "identity_mappings"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "not_observed",
+          "count": 0,
+          "evidence_ids": [],
+          "detail": "No execution observed at as_of (absence of evidence, not evidence of absence).",
+          "executions": 0,
+          "lifecycle_assessments": {},
+          "derived_attributes": {
+            "execution_status": {
+              "derivation_rule": "execution-status-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            },
+            "duration_seconds": {
+              "derivation_rule": "duration-from-event-times-v1",
+              "rule_available": true,
+              "values_established": 0,
+              "status": "rule_available_no_value_established"
+            }
+          }
+        },
+        "assessment": "unresolved_not_configured",
+        "requirement_unresolved": true,
+        "rationale": "Coverage of the architectural process definition by observed executions; a derivation rule is distinguished from values established from observations."
+      }
+    ]
+  },
+  "service-exposure": {
+    "construction_id": "service-exposure",
+    "purpose_profile": {
+      "id": "service_exposure",
+      "version": "1.1",
+      "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+    },
+    "operational_type": "ServiceInstance",
+    "skeleton_fingerprint": "a6e0aad0f336600233e4351cea7154fe845345a996408848458f96f279c0d443",
+    "skeleton_unchanged": true,
+    "skeleton_gap_statuses": {
+      "GAP01": "unresolved",
+      "GAP02": "unresolved",
+      "GAP03": "unresolved"
+    },
+    "binding": {
+      "binding_id": "service-monitor-v1",
+      "file": "service-monitor.yml",
+      "sha256": "a21dc4809357d17854296cd60bd8d6360a11a33eeb4047ec625f2d97512734bd",
+      "validation": "valid"
+    },
+    "binding_validation": {
+      "status": "valid",
+      "error": null
+    },
+    "as_of": "2026-10-30T11:01:00Z",
+    "note": "Complements the construction-time skeleton, which is not modified: its gaps remain 'unresolved' as recorded at construction. No gap is closed automatically, and no single readiness flag is derived.",
+    "assessment_counts": {
+      "supported_by_observed_evidence": 4
+    },
+    "information_gap_assessments": [
+      {
+        "requirement": {
+          "id": "GAP01",
+          "kind": "missing_identity_binding",
+          "requirement": "runtime_service_identity",
+          "target": "id-46909",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "service-monitor-v1",
+          "binding_elements": [
+            "identity"
+          ],
+          "detail": "source identity 'claims-admin-prod'"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 1,
+          "evidence_ids": [
+            "service-monitor:evt-001"
+          ],
+          "detail": null
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "The bound service identity is mapped to the anchor; evidence counts accepted observations of that identity."
+      },
+      {
+        "requirement": {
+          "id": "GAP02",
+          "kind": "missing_observation_source",
+          "requirement": "health_observation_source",
+          "attribute": "health_status",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "service-monitor-v1",
+          "binding_elements": [
+            "source:service-monitor"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 1,
+          "evidence_ids": [
+            "service-monitor:evt-001"
+          ],
+          "detail": null
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "A configured and validated source does not show that it delivers observations."
+      },
+      {
+        "requirement": {
+          "id": "GAP03",
+          "kind": "unverified_event_semantics",
+          "requirement": "health_event_semantics",
+          "attribute": "health_status",
+          "status": "unresolved"
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "service-monitor-v1",
+          "binding_elements": [
+            "semantic_binding"
+          ],
+          "detail": "event contract 'status_transition'"
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 1,
+          "evidence_ids": [
+            "service-monitor:evt-001"
+          ],
+          "detail": null,
+          "conflicting_evidence_ids": [],
+          "state_contradictions": 0
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Observations conforming to the status-transition semantics; conflicts are reported alongside, as the service health interpreter already handles them."
+      }
+    ],
+    "operational_requirement_coverage": [
+      {
+        "requirement": {
+          "operational_requirement": {
+            "type": "ServiceInstance",
+            "ea_reference": {
+              "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+              "concept_id": "id-46909"
+            },
+            "identity_binding": "unresolved"
+          }
+        },
+        "identified_during_construction": true,
+        "binding": {
+          "configured": true,
+          "validated": true,
+          "binding_id": "service-monitor-v1",
+          "binding_elements": [
+            "identity"
+          ],
+          "detail": null
+        },
+        "evidence": {
+          "status": "observed",
+          "count": 1,
+          "evidence_ids": [
+            "service-monitor:evt-001"
+          ],
+          "detail": "1 service instance(s), 1 state assertion(s) known",
+          "service_instances": 1,
+          "state_assertions": 1
+        },
+        "assessment": "supported_by_observed_evidence",
+        "requirement_unresolved": false,
+        "rationale": "Coverage of the anchor's ServiceInstance by accepted health observations."
+      }
+    ]
+  }
+}

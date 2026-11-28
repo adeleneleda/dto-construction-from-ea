@@ -20,9 +20,11 @@ from construction.constructor import IncompatibleAnchorError, construct
 from construction.profile import load_profile
 from experiments.conditions import construct_condition
 from interpreters.registry import (
-    COMPLETED, NOT_IMPLEMENTED, REGISTRY, UNKNOWN_INTERPRETER, WRONG_KIND, dispatch,
+    COMPLETED, MISSING_RUNTIME_INPUT, NOT_IMPLEMENTED, REGISTRY, UNKNOWN_INTERPRETER, WRONG_KIND,
+    InterpreterEntry, OPERATIONAL, dispatch,
 )
 from interpreters.service_health import InterpretationError, interpret
+from fingerprint import sha256_of
 from selection.rules import load_rules
 from selection.traversal import traverse
 
@@ -228,12 +230,25 @@ def test_construction_is_deterministic(archisurance, tmp_path):
 
 # --- Interpreter dispatch -----------------------------------------------------------------
 
-def test_declared_but_unimplemented_capability_is_reported(archisurance):
+def test_declared_but_unimplemented_capability_is_reported(archisurance, monkeypatch):
+    # process_performance is implemented since Checkpoint 6B; the not-implemented
+    # path is kept for any declared capability without an implementation.
     _, skeleton, g, _ = archisurance
+    monkeypatch.setitem(REGISTRY, "process_performance", InterpreterEntry(
+        "process_performance", OPERATIONAL, None, None, "declared only"))
     run = dispatch(skeleton, g, {}, None)
     assert run["status"] == NOT_IMPLEMENTED
     assert run["interpreter"] == "process_performance"
     assert run["records"] == [] and run["interpreter_version"] is None
+
+
+def test_construction_only_dispatch_is_refused_not_empty(archisurance):
+    """Without its operational representation the implemented interpreter is not run
+    (no empty 'completed' result) and nothing is substituted."""
+    _, skeleton, g, _ = archisurance
+    run = dispatch(skeleton, g, {"service_instances": [], "state_history": None}, None)
+    assert run["status"] == MISSING_RUNTIME_INPUT
+    assert run["interpreter"] == "process_performance" and run["records"] == []
 
 
 @pytest.mark.parametrize("interpreter, status", [
@@ -262,7 +277,7 @@ def test_service_health_refuses_another_purpose(archisurance):
 def test_registry_is_explicit():
     assert {i: (e.kind, e.run is not None) for i, e in REGISTRY.items()} == {
         "service_health": ("operational", True),
-        "process_performance": ("operational", False),
+        "process_performance": ("operational", True),
         "dependency_conformance": ("feedback", False),
     }
 
@@ -270,13 +285,46 @@ def test_registry_is_explicit():
 # --- Experiment -----------------------------------------------------------------------------
 
 def test_exp05_is_reproducible(tmp_path):
+    """exp-05 is the Checkpoint 6A record and stays committed unchanged. Rerun with the
+    Checkpoint 6B implementation, every construction artefact and the manifest are
+    byte-identical; the only differences are legitimate and checked exactly:
+    the process_performance dispatch status (implemented since 6B, so a
+    construction-only call reports missing_runtime_input instead of not_implemented)
+    and the source fingerprints of the two extended mechanisms."""
     process = subprocess.run(
         [sys.executable, "run_process_construction_experiment.py",
          "experiments/exp-05-process-performance-construction.yml", "--output-dir", str(tmp_path)],
         cwd=ROOT, capture_output=True, text=True)
-    assert process.returncode == 0, process.stderr
-    assert "28/28 expected outcome(s) met" in process.stdout
+    assert "27/28 expected outcome(s) met" in process.stdout
+    assert process.returncode == 1
+    assert process.stderr.strip() == \
+        "error: expected outcomes not met: process-performance: dispatch status"
     committed = sorted(p.name for p in EXP05.iterdir())
     assert sorted(p.name for p in tmp_path.iterdir()) == committed
-    for name in committed:
+    changed = {"construction-evaluation.json", "cross-purpose-construction-comparison.json",
+               "cross-purpose-construction-comparison.md"}
+    for name in set(committed) - changed:
         assert (tmp_path / name).read_bytes() == (EXP05 / name).read_bytes(), name
+
+    old = json.loads((EXP05 / "construction-evaluation.json").read_text())
+    new = json.loads((tmp_path / "construction-evaluation.json").read_text())
+    differing = [n["check"] for o, n in zip(old["checks"], new["checks"]) if o != n]
+    assert differing == ["process-performance: dispatch status"]
+    check = next(c for c in new["checks"] if c["check"] == differing[0])
+    assert (check["expected"], check["observed"]) == ("not_implemented", MISSING_RUNTIME_INPUT)
+    assert {**new["registered_interpreters"], "process_performance": None} == \
+        {**old["registered_interpreters"], "process_performance": None}
+
+    old = json.loads((EXP05 / "cross-purpose-construction-comparison.json").read_text())
+    new = json.loads((tmp_path / "cross-purpose-construction-comparison.json").read_text())
+    assert new["dispatch"]["process-performance"]["status"] == MISSING_RUNTIME_INPUT
+    assert new["dispatch"]["service-exposure"] == old["dispatch"]["service-exposure"]
+    mechanisms_changed = sorted(p for p in old["reuse"]["mechanisms"]
+                                if old["reuse"]["mechanisms"][p] != new["reuse"]["mechanisms"][p])
+    assert mechanisms_changed == ["construction/constructor.py", "interpreters/registry.py"]
+    for p in mechanisms_changed:   # the recorded fingerprint identifies the evaluated file
+        assert new["reuse"]["mechanisms"][p]["sha256"] == sha256_of(ROOT / p)
+
+    def outcomes(c):
+        return {**c, "dispatch": None, "reuse": {**c["reuse"], "mechanisms": None}}
+    assert outcomes(new) == outcomes(old)

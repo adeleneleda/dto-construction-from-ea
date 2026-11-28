@@ -13,6 +13,7 @@ from datetime import datetime
 EVIDENCE_KINDS = {
     ("telemetry", "status_transition"): "telemetry_transition",
     ("process_tracing", "interaction_observation"): "process_trace_interaction",
+    ("process_monitoring", "process_lifecycle"): "process_lifecycle_observation",
 }
 SYNTHETIC_STATUS = "reviewed_for_synthetic_test"
 

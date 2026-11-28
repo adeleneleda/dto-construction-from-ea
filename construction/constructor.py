@@ -11,7 +11,7 @@ from pathlib import Path
 
 from archimate.model import EAReference
 from construction.profile import CONTEXT_PREFIX
-from fingerprint import sha256_of
+from fingerprint import content_fingerprint, sha256_of
 
 # Bump when the way skeletons are constructed changes, so older ones can be told apart.
 CONSTRUCTOR_VERSION = "1.0"
@@ -50,6 +50,68 @@ def resolve_relationship(graph, from_id, requirement):
          if type(graph.get_element(element_id)).__name__ == requirement.target_type),
         key=lambda entry: (entry["element_id"], entry["relationship_id"]),
     )
+
+
+def applicability_by_element(entries):
+    """[(element ID, provenance)] with one entry per element, in context order.
+
+    A context may reach the same element through several relationships (e.g.
+    two composition relationships between the same processes). Requirements
+    and gaps apply per element, so the element is listed once; every
+    relationship that establishes it is kept as provenance. relationship_id
+    is the first (sorted) one, as before; relationship_ids is added only when
+    there are several, so skeletons without repeats are unchanged."""
+    by_element = {}
+    for entry in entries:
+        by_element.setdefault(entry["element_id"], []).append(entry["relationship_id"])
+    result = []
+    for element_id, rel_ids in by_element.items():
+        rel_ids = sorted(set(rel_ids))
+        via = {"relationship_id": rel_ids[0]}
+        if len(rel_ids) > 1:
+            via["relationship_ids"] = rel_ids
+        result.append((element_id, via))
+    return result
+
+
+# Source files that determine how a skeleton is constructed (Activities 1 and 2).
+CONSTRUCTION_SOURCES = ("construction/constructor.py", "construction/profile.py",
+                        "selection/traversal.py", "selection/rules.py",
+                        "selection/scope_file.py", "archimate/archi_file.py",
+                        "archimate/model.py", "experiments/conditions.py")
+
+
+def construction_implementation(root=None):
+    """Which construction implementation produced a skeleton, for experiment manifests.
+
+    CONSTRUCTOR_VERSION is deliberately left unchanged when the constructor is
+    extended compatibly (it is written into every skeleton, and changing it
+    would alter historical outputs). The version alone therefore does not
+    identify the implementation; this record adds the sha256 of each
+    construction source file, a combined fingerprint over them, and the git
+    commit and working-tree state when available. It is recorded in new
+    manifests only, never written into skeletons."""
+    import subprocess
+    root = Path(root or Path(__file__).resolve().parent.parent)
+    sources = {p: sha256_of(root / p) for p in CONSTRUCTION_SOURCES}
+
+    def git(*args):
+        try:
+            done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+        except OSError:
+            return None
+        return done.stdout.strip() if done.returncode == 0 else None
+
+    dirty = git("status", "--porcelain", "--", *CONSTRUCTION_SOURCES)
+    return {
+        "constructor_version": CONSTRUCTOR_VERSION,
+        "source_sha256": sources,
+        "sources_fingerprint": content_fingerprint(sources),
+        "git_commit": git("rev-parse", "HEAD"),
+        "construction_sources_modified_since_commit": None if dirty is None else bool(dirty),
+        "note": "constructor_version is not bumped by compatible extensions; the source "
+                "fingerprints identify the implementation actually evaluated.",
+    }
 
 
 def describe_inputs(scope_path, scope_data, profile_path):
@@ -107,13 +169,13 @@ def construct(graph, source, anchor_id, profile, construction_id, inputs=None):
     #    a context ('context:<name>') applies to every element that context
     #    resolved to, each keeping its own EA reference.
     def applicable(reference):
-        """[(EA reference, how it was selected)] for a profile reference."""
+        """[(EA reference, how it was selected)] for a profile reference: one
+        entry per applicable element (see applicability_by_element)."""
         if not reference.startswith(CONTEXT_PREFIX):
             return [(references[reference], None)]
         name = reference[len(CONTEXT_PREFIX):]
-        return [(make_ea_reference(graph, source, entry["element_id"]),
-                 {"context": name, "relationship_id": entry["relationship_id"]})
-                for entry in architectural_context[name]]
+        return [(make_ea_reference(graph, source, element_id), {"context": name, **via})
+                for element_id, via in applicability_by_element(architectural_context[name])]
 
     operational_requirements = [
         {

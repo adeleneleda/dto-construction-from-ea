@@ -1,0 +1,412 @@
+{
+  "as_of": "2026-10-30T18:00:00Z",
+  "policy": "An evidence identity with more than one distinct payload known at as_of is disputed; no payload is preferred, and disputed evidence cannot support corrective feedback. Identical repeats count once.",
+  "undisputed_evidence_ids": [
+    "synthetic-process-monitor:pe-001",
+    "synthetic-process-monitor:pe-002",
+    "synthetic-process-monitor:pe-003",
+    "synthetic-process-monitor:pe-004",
+    "synthetic-process-monitor:pe-005",
+    "synthetic-process-monitor:pe-006",
+    "synthetic-process-monitor:pe-007",
+    "synthetic-process-monitor:pe-008",
+    "synthetic-process-monitor:pe-009",
+    "synthetic-process-monitor:pe-010",
+    "synthetic-process-monitor:pe-011",
+    "synthetic-process-monitor:pe-012",
+    "synthetic-process-monitor:pe-013",
+    "synthetic-process-monitor:pe-014",
+    "synthetic-process-monitor:pe-015",
+    "synthetic-process-monitor:pe-016"
+  ],
+  "disputed_evidence_ids": [],
+  "identities": [
+    {
+      "evidence_id": "synthetic-process-monitor:pe-001",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "719bace7938def041280c270a9b1e9f0812823d9699fea8af47bb2d1338ff802"
+      ],
+      "known_since": "2026-10-30T09:00:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-002",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "be401c1dfc19701f2f2f21975f5336da89038aac66bcebe634ff1018e66160ff"
+      ],
+      "known_since": "2026-10-30T09:45:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-003",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "b1e19582140371be9361eb6916694487766f0e737cf8831240429320a1e0e14f"
+      ],
+      "known_since": "2026-10-30T10:00:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-004",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "44ab95f9910494e35d01b9397847617d1e69d77625fa9d8e21a19c93ac8b7c65"
+      ],
+      "known_since": "2026-10-30T11:00:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-005",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "215b3fc860902c17a03ac43b0fafe53c951e7fbc3bdc015f89bae0cf08846ecd"
+      ],
+      "known_since": "2026-10-30T11:00:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-006",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "32a96f53fa6d479c7007ed538a4ea9092d6317d969c56d5736e44736d5cb3a90"
+      ],
+      "known_since": "2026-10-30T12:30:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-007",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "fa8ccc3a9c161bc7c8f63636b111bc8f4bcf1dada822394585b4ac7ac89ce2f7"
+      ],
+      "known_since": "2026-10-30T16:00:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-008",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "911debe1c7f5aea8fb6ae09460036167715518ad875e1732ba8448d872134b28"
+      ],
+      "known_since": "2026-10-30T09:10:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-009",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "0642a710552dc330059f66fa1ab653ab4d7cd9a79b26172bc6512547de8af09d"
+      ],
+      "known_since": "2026-10-30T09:30:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-010",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "15b046291be8cdfa2dbbfb9da91c4de17611f2d846f7011fbf5ce472c49cec59"
+      ],
+      "known_since": "2026-10-30T13:00:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-011",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "4403da1d625483b497d1292c84b9568df1db19b1cd1f999d60f977473499f899"
+      ],
+      "known_since": "2026-10-30T13:40:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-012",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "56a8b94233d26ddbe1692933cc522890f33a8cfd8322889c895933e7a94fa7b6"
+      ],
+      "known_since": "2026-10-30T08:30:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-013",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "ac4a7af343fcc3e042e8a003c865789b47f276cd7123827da59f5b68aa578b43"
+      ],
+      "known_since": "2026-10-30T08:40:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-014",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "1a6e293e779eb5225562ec44c5a3f14c0d0409aa0b172cf041e32573cdcb052c"
+      ],
+      "known_since": "2026-10-30T14:00:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-015",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "db5916699e0467e0eb15557b8b0d321a133ce2fba238837fef519604b268cefa"
+      ],
+      "known_since": "2026-10-30T14:20:05Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-016",
+      "status": "undisputed",
+      "payload_fingerprints": [
+        "4488b3725b79d2cc649f8f51856de36fbc2e84be148153598d373993518b124c"
+      ],
+      "known_since": "2026-10-30T14:21:00Z",
+      "disputed_since": null,
+      "payloads_known_after_as_of": []
+    }
+  ],
+  "payloads": [
+    {
+      "evidence_id": "synthetic-process-monitor:pe-012",
+      "payload_fingerprint": "56a8b94233d26ddbe1692933cc522890f33a8cfd8322889c895933e7a94fa7b6",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-012",
+        "event_type": "process_started",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "capture-information",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T08:30:00Z",
+        "ingestion_time": "2026-10-30T08:30:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-013",
+      "payload_fingerprint": "ac4a7af343fcc3e042e8a003c865789b47f276cd7123827da59f5b68aa578b43",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-013",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "capture-information",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T08:40:00Z",
+        "ingestion_time": "2026-10-30T08:40:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-001",
+      "payload_fingerprint": "719bace7938def041280c270a9b1e9f0812823d9699fea8af47bb2d1338ff802",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-001",
+        "event_type": "process_started",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T09:00:00Z",
+        "ingestion_time": "2026-10-30T09:00:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-008",
+      "payload_fingerprint": "911debe1c7f5aea8fb6ae09460036167715518ad875e1732ba8448d872134b28",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-008",
+        "event_type": "process_started",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "validate",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T09:10:00Z",
+        "ingestion_time": "2026-10-30T09:10:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-009",
+      "payload_fingerprint": "0642a710552dc330059f66fa1ab653ab4d7cd9a79b26172bc6512547de8af09d",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-009",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "validate",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T09:30:00Z",
+        "ingestion_time": "2026-10-30T09:30:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-002",
+      "payload_fingerprint": "be401c1dfc19701f2f2f21975f5336da89038aac66bcebe634ff1018e66160ff",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-002",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T09:45:00Z",
+        "ingestion_time": "2026-10-30T09:45:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-003",
+      "payload_fingerprint": "b1e19582140371be9361eb6916694487766f0e737cf8831240429320a1e0e14f",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-003",
+        "event_type": "process_started",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-002",
+        "event_time": "2026-10-30T10:00:00Z",
+        "ingestion_time": "2026-10-30T10:00:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-004",
+      "payload_fingerprint": "44ab95f9910494e35d01b9397847617d1e69d77625fa9d8e21a19c93ac8b7c65",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-004",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-002",
+        "event_time": "2026-10-30T11:00:00Z",
+        "ingestion_time": "2026-10-30T11:00:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-005",
+      "payload_fingerprint": "215b3fc860902c17a03ac43b0fafe53c951e7fbc3bdc015f89bae0cf08846ecd",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-005",
+        "event_type": "process_started",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-003",
+        "event_time": "2026-10-30T11:00:00Z",
+        "ingestion_time": "2026-10-30T11:00:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-006",
+      "payload_fingerprint": "32a96f53fa6d479c7007ed538a4ea9092d6317d969c56d5736e44736d5cb3a90",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-006",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-003",
+        "event_time": "2026-10-30T12:30:00Z",
+        "ingestion_time": "2026-10-30T12:30:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-010",
+      "payload_fingerprint": "15b046291be8cdfa2dbbfb9da91c4de17611f2d846f7011fbf5ce472c49cec59",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-010",
+        "event_type": "process_started",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "validate",
+        "process_execution_id": "execution-002",
+        "event_time": "2026-10-30T13:00:00Z",
+        "ingestion_time": "2026-10-30T13:00:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-011",
+      "payload_fingerprint": "4403da1d625483b497d1292c84b9568df1db19b1cd1f999d60f977473499f899",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-011",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "validate",
+        "process_execution_id": "execution-002",
+        "event_time": "2026-10-30T13:40:00Z",
+        "ingestion_time": "2026-10-30T13:40:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-014",
+      "payload_fingerprint": "1a6e293e779eb5225562ec44c5a3f14c0d0409aa0b172cf041e32573cdcb052c",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-014",
+        "event_type": "process_started",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "pay",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T14:00:00Z",
+        "ingestion_time": "2026-10-30T14:00:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-015",
+      "payload_fingerprint": "db5916699e0467e0eb15557b8b0d321a133ce2fba238837fef519604b268cefa",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-015",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "pay",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T14:20:00Z",
+        "ingestion_time": "2026-10-30T14:20:05Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-016",
+      "payload_fingerprint": "4488b3725b79d2cc649f8f51856de36fbc2e84be148153598d373993518b124c",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-016",
+        "event_type": "process_completed",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "pay",
+        "process_execution_id": "execution-001",
+        "event_time": "2026-10-30T14:20:00Z",
+        "ingestion_time": "2026-10-30T14:21:00Z"
+      }
+    },
+    {
+      "evidence_id": "synthetic-process-monitor:pe-007",
+      "payload_fingerprint": "fa8ccc3a9c161bc7c8f63636b111bc8f4bcf1dada822394585b4ac7ac89ce2f7",
+      "status": "undisputed",
+      "raw_event": {
+        "event_id": "pe-007",
+        "event_type": "process_started",
+        "source_id": "synthetic-process-monitor",
+        "process_definition_key": "investigate",
+        "process_execution_id": "execution-004",
+        "event_time": "2026-10-30T16:00:00Z",
+        "ingestion_time": "2026-10-30T16:00:05Z"
+      }
+    }
+  ],
+  "note": "Evidence-identity assessment reused unchanged from runtime.evidence_assessment; for process performance, a disputed identity never supports a lifecycle transition on its own."
+}
