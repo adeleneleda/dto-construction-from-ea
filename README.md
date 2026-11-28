@@ -130,6 +130,88 @@ but with different values, are a contradiction. `ingest_events.py` lists them
 under `state_contradictions` in its output, and a query whose value has a
 known contradiction lists the competing assertions in `contradicted_by`.
 
+## 5. Interpret service health
+
+The service health interpreter ([interpreters/service_health.py](interpreters/service_health.py))
+reads each `health_status` assertion against the selected scope. When the
+value is one the skeleton's `behavior.on_state` triggers on (`degraded`,
+`unavailable`), every BusinessProcess the anchor ApplicationService serves
+directly (outgoing ServingRelationship) gets a `potentially_exposed` finding
+citing the assertion, its evidence and the relationship. Actual disruption is
+always `unknown`. A contradicted assertion yields one `unresolved` record
+instead, since neither value is authoritative.
+
+Using `output/evidence.json`, `output/selected-scope.json` and
+`output/dto-skeleton.json`, write `output/interpretations.json`:
+
+```sh
+uv run python interpret.py
+```
+
+All inputs and the output can be set explicitly:
+
+```sh
+uv run python interpret.py \
+    --input output/evidence.json \
+    --scope output/selected-scope.json \
+    --skeleton output/dto-skeleton.json \
+    --output output/interpretations.json
+```
+
+`--as-of` (default: the latest `known_since` in the input) limits the
+interpretation to assertions known and effective by then. Findings are never
+dropped after a recovery: each is marked `current` if its assertion is
+effective at the latest effective time, or `historical` otherwise, with the
+next assertion in `superseded_by` when there is exactly one. `current` only
+says when a record applies: a contradiction at the latest time gives a
+`current` but `unresolved` record. The status holds at `as_of` only, so each
+record carries it, along with the interpreter and its version; the output file
+also names the purpose profile and its version. For
+example, with the recovery test log, the findings are current at 11:10 and
+historical at 11:20:
+
+```sh
+uv run python ingest_events.py synthetic-logs/test-03-degradation-recovery.jsonl \
+    --output output/test-03-degradation-recovery-evidence.json
+uv run python interpret.py --input output/test-03-degradation-recovery-evidence.json \
+    --as-of 2026-10-30T11:10:00Z --output output/test-03-degradation-recovery-interpretations.json
+uv run python interpret.py --input output/test-03-degradation-recovery-evidence.json \
+    --as-of 2026-10-30T11:20:00Z --output output/test-03-degradation-recovery-interpretations.json
+```
+
+### Interpreting all synthetic test logs
+
+Each test log in [synthetic-logs/](synthetic-logs/) is first ingested into its
+own evidence file, then interpreted into `output/interpreter/`:
+
+```sh
+# Ingest each test log into its evidence file
+uv run python ingest_events.py synthetic-logs/test-01-single-degradation.jsonl --output output/test-01-single-degradation-evidence.json
+uv run python ingest_events.py synthetic-logs/test-02-repeated-degradation.jsonl --output output/test-02-repeated-degradation-evidence.json
+uv run python ingest_events.py synthetic-logs/test-03-degradation-recovery.jsonl --output output/test-03-degradation-recovery-evidence.json
+uv run python ingest_events.py synthetic-logs/test-04-conflicting-status.jsonl --output output/test-04-conflicting-status-evidence.json
+uv run python ingest_events.py synthetic-logs/test-05-duplicate-event-ids.jsonl --output output/test-05.json
+
+# Interpret each evidence file
+mkdir -p output/interpreter
+uv run python interpret.py --input output/test-01-single-degradation-evidence.json --output output/interpreter/test-01-single-degradation.json
+uv run python interpret.py --input output/test-02-repeated-degradation-evidence.json --output output/interpreter/test-02-repeated-degradation.json
+uv run python interpret.py --input output/test-03-degradation-recovery-evidence.json --output output/interpreter/test-03-degradation-recovery.json
+uv run python interpret.py --input output/test-04-conflicting-status-evidence.json --output output/interpreter/test-04-conflicting-status.json
+uv run python interpret.py --input output/test-05.json --output output/interpreter/test-05-duplicate-event-ids.json
+```
+
+Without `--as-of`, each is interpreted as of the last time one of its events
+became known, so the expected results are:
+
+| Test | Interpretation |
+|---|---|
+| test-01 single degradation | 3 `current` findings: Investigate, Validate, Notify Additional Stakeholders |
+| test-02 repeated degradation | 6 `current` findings, 3 per degraded report |
+| test-03 degradation and recovery | 3 `historical` findings, superseded by the recovery (`current` with `--as-of 2026-10-30T11:10:00Z`) |
+| test-04 conflicting status | 1 `current`, `unresolved` record citing both events |
+| test-05 duplicate event IDs | 3 `current` findings; the duplicate event was ignored at ingestion |
+
 ## Purpose profiles
 
 A purpose profile states what the skeleton needs: the anchor's ArchiMate type,
@@ -145,3 +227,6 @@ uv run python -c "from construction.profile import load_profile; print(load_prof
 ```sh
 uv run pytest
 ```
+
+
+uv run python ingest_events.py synthetic-logs/test-05-duplicate-event-ids.jsonl --output output/test-05.json
