@@ -1,0 +1,533 @@
+{
+  "experiment_id": "exp-04-architectural-feedback-loop",
+  "description": "Close the corrective architectural feedback loop under controlled conditions: an operationally motivated, explicitly accepted and successfully revalidated architectural change produces a new EA model version, from which the existing construction method derives a DTO whose analytical coverage for the service exposure purpose is restored under unchanged operational evidence.",
+  "specification": {
+    "file": "experiments/exp-04-architectural-feedback-loop.yml",
+    "sha256": "0a54885903476ee50ebc55a784fca62a701c4571e8d517ac43cb0fc7aab7c5ae"
+  },
+  "conditions": {
+    "reference": {
+      "model": "ArchiSurance.archimate",
+      "model_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+    },
+    "experimental": {
+      "model": "output/experiments/exp-01-removed-serving-relationship/experimental-ea-model.archimate",
+      "model_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+    },
+    "corrected": {
+      "model": "corrected/corrected-ea-model.archimate",
+      "derived_from": "experimental",
+      "generated_by": "run_feedback_loop_experiment.py (feedback.application.apply_proposal)"
+    }
+  },
+  "purpose_profile": {
+    "id": "service_exposure",
+    "version": "1.1"
+  },
+  "architectural_anchor": {
+    "id": "id-46909",
+    "name": "Claims Administration",
+    "type": "ApplicationService"
+  },
+  "timeline": {
+    "analytical_replay_time": "2026-10-30T11:01:00Z",
+    "interpretation_and_proposal_time": "2026-10-30T11:01:00Z",
+    "initial_validation_time": "2026-10-30T11:01:00Z",
+    "review_time": "2026-10-30T12:00:00Z",
+    "application_time": "2026-10-30T12:05:00Z",
+    "note": "Review and application happen after the analytical time. Every condition, including the corrected one, interprets the same historical evidence at the analytical replay time (controlled counterfactual replay)."
+  },
+  "simulated_review": {
+    "reviewer_id": "simulated-architecture-reviewer",
+    "review_type": "simulated",
+    "decision": "accepted",
+    "reviewed_at": "2026-10-30T12:00:00Z",
+    "semantic_assessment": "accepted_for_controlled_experiment",
+    "rationale": "Simulated acceptance declared by the controlled experiment: the proposal is accepted only to demonstrate the feedback loop. No practitioner assessed its semantic appropriateness.",
+    "note": "Declared by the experiment; not a practitioner decision."
+  },
+  "feedback_configuration": {
+    "id": "service_exposure-dependency-conformance",
+    "version": "1.1",
+    "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+  },
+  "semantic_rule": {
+    "id": "service-invocation-to-serving",
+    "version": "1.0",
+    "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+  },
+  "proposal_policy": {
+    "id": "corrective-relationship-addition",
+    "version": "1.0",
+    "fingerprint": "bc0c3e317caf1c93b5f16e76ec8bab541950c2cc5cb1161e2ae820b0470ec979"
+  },
+  "negative_controls": {
+    "pending-proposal": {
+      "description": "No review decision.",
+      "review": "none"
+    },
+    "embedded-status-only": {
+      "description": "The proposal's embedded review status is set to accepted, without a review decision.",
+      "review": "none",
+      "embedded_review_status": "accepted"
+    },
+    "rejected-proposal": {
+      "description": "An explicit simulated rejection.",
+      "review": "rejected"
+    },
+    "review-of-another-proposal": {
+      "description": "The review accepts a different proposal (the same modification supported by invocation-001 only).",
+      "review_for_other_proposal": "synthetic-logs/service-invocation-duplicates-only.jsonl"
+    },
+    "altered-after-review": {
+      "description": "The proposal's rationale is altered after review and its proposal_id recomputed.",
+      "alter_proposal": {
+        "rationale": "Altered after review."
+      },
+      "recompute_proposal_id": true
+    },
+    "altered-without-recomputed-id": {
+      "description": "The proposal's rationale is altered after review; its proposal_id is left as reviewed.",
+      "alter_proposal": {
+        "rationale": "Altered after review."
+      },
+      "recompute_proposal_id": false
+    },
+    "altered-review-decision": {
+      "description": "The review decision's decision field is edited without recomputing its id.",
+      "alter_review": {
+        "rationale": "Edited after the decision was recorded."
+      },
+      "recompute_review_id": false
+    },
+    "review-after-application": {
+      "description": "The review is dated after the application time (id recomputed).",
+      "alter_review": {
+        "reviewed_at": "2026-10-30T12:10:00Z"
+      },
+      "recompute_review_id": true
+    },
+    "review-without-timezone": {
+      "description": "The review time has no timezone (id recomputed).",
+      "alter_review": {
+        "reviewed_at": "2026-10-30T12:00:00"
+      },
+      "recompute_review_id": true
+    },
+    "unsupported-operation-delete": {
+      "description": "Relationship deletion requested (proposal_id recomputed).",
+      "alter_proposal": {
+        "operation": "delete_relationship"
+      },
+      "recompute_proposal_id": true
+    },
+    "unsupported-operation-element": {
+      "description": "Element creation requested (proposal_id recomputed).",
+      "alter_proposal": {
+        "operation": "add_element"
+      },
+      "recompute_proposal_id": true
+    },
+    "unsupported-feedback-type": {
+      "description": "Prescriptive feedback requested (proposal_id recomputed).",
+      "alter_proposal": {
+        "feedback_type": "prescriptive"
+      },
+      "recompute_proposal_id": true
+    },
+    "unsupported-relationship-type": {
+      "description": "A FlowRelationship requested (proposal_id recomputed).",
+      "alter_relationship": {
+        "type": "FlowRelationship"
+      },
+      "recompute_proposal_id": true
+    },
+    "unsupported-schema-version": {
+      "description": "Proposal schema version 2.0 (proposal_id recomputed).",
+      "alter_proposal": {
+        "schema_version": "2.0"
+      },
+      "recompute_proposal_id": true
+    },
+    "inconsistent-candidate-key": {
+      "description": "The candidate_key names another target (proposal_id recomputed).",
+      "alter_proposal": {
+        "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46659@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "recompute_proposal_id": true
+    },
+    "missing-endpoint": {
+      "description": "The target is an element that does not exist (proposal_id recomputed).",
+      "alter_relationship": {
+        "target_ea_id": "id-99999"
+      },
+      "recompute_proposal_id": true
+    },
+    "reversed-direction": {
+      "description": "Source and target swapped, with their types (proposal_id recomputed).",
+      "alter_relationship": {
+        "source_ea_id": "id-46627",
+        "source_type": "BusinessProcess",
+        "source_name": "Investigate",
+        "target_ea_id": "id-46909",
+        "target_type": "ApplicationService",
+        "target_name": "Claims Administration"
+      },
+      "recompute_proposal_id": true
+    },
+    "stale-ea-version": {
+      "description": "The experimental model with an unrelated relationship (outside the selected scope) removed.",
+      "model_variant": {
+        "remove_relationship": "id-46535"
+      }
+    },
+    "inconsistent-application-context": {
+      "description": "The model to modify is the reference model, but the scope and skeleton are the experimental ones.",
+      "context_model": "reference"
+    },
+    "relationship-already-documented": {
+      "description": "Applied to the reference model, which documents the relationship (no change record).",
+      "condition": "reference"
+    },
+    "new-alternative-representation": {
+      "description": "The experimental model with a Serving relationship from Claims Administration to Handle Claim added, so the composite-parent alternative pattern is found.",
+      "model_variant": {
+        "add_relationship": {
+          "type": "ServingRelationship",
+          "source": "id-46909",
+          "target": "id-46608"
+        }
+      }
+    },
+    "repeated-application": {
+      "description": "The applied change applied again to the corrected model, with its change record.",
+      "condition": "corrected",
+      "change_records": "main"
+    },
+    "repeated-application-without-record": {
+      "description": "The applied change applied again to the corrected model, without the change record.",
+      "condition": "corrected"
+    },
+    "modified-semantic-rule": {
+      "semantic_rule": "experiments/fixtures/service-invocation-to-serving-modified.yml"
+    },
+    "modified-observation-binding": {
+      "invocation_binding": "experiments/fixtures/process-tracing-modified.yml"
+    },
+    "modified-proposal-policy": {
+      "description": "The proposal policy is revised (version and a limitation) after the proposal was generated.",
+      "proposal_policy_change": {
+        "version": "1.1",
+        "limitations": [
+          "Revised after the proposal was generated."
+        ]
+      }
+    },
+    "missing-supporting-evidence": {
+      "remove_evidence": [
+        "synthetic-process-tracing:invocation-002"
+      ]
+    },
+    "late-conflict": {
+      "description": "Supporting evidence becomes disputed after acceptance; a revised proposal is generated but not reviewed.",
+      "additional_events": "synthetic-logs/service-invocation-post-review-conflict.jsonl",
+      "historical_validation_at": "2026-10-30T12:00:00Z",
+      "revised_proposal": true
+    },
+    "serialisation-failure": {
+      "description": "The written model is truncated (simulated serialisation fault).",
+      "serialise_fault": "truncate"
+    }
+  },
+  "inputs": {
+    "binding": {
+      "file": "bindings/service-monitor.yml",
+      "sha256": "a21dc4809357d17854296cd60bd8d6360a11a33eeb4047ec625f2d97512734bd"
+    },
+    "events": {
+      "file": "synthetic-logs/test-01-single-degradation.jsonl",
+      "sha256": "4b04ffe2153e4ece36fae83e5d1c3889ff7368bf43a798b6f4326e7363d25461"
+    },
+    "feedback": {
+      "file": "purpose_profiles/service_exposure.feedback.yml",
+      "sha256": "ce3a8eb0163b69f65bc4f046d1321801ea56368f8568e30397b4002af5418c6a"
+    },
+    "invocation_binding": {
+      "file": "bindings/process-tracing.yml",
+      "sha256": "ef9bc0785a7b04ccc2bd583b5fca0a2f4e73b6ed3aa5236b4451d470831b2915"
+    },
+    "invocation_events": {
+      "file": "synthetic-logs/service-invocation.jsonl",
+      "sha256": "b079693e0a81f32b0c525495779a9c6d6cf8119bb4c60e899a3aa10ac7c01457"
+    },
+    "negative_controls.late-conflict.additional_events": {
+      "file": "synthetic-logs/service-invocation-post-review-conflict.jsonl",
+      "sha256": "ce85b904417406829a30cbec6595ad1525865a5ded98b3551084094a574dffa0"
+    },
+    "negative_controls.modified-observation-binding.invocation_binding": {
+      "file": "experiments/fixtures/process-tracing-modified.yml",
+      "sha256": "56daae3d6fbf506195ce1b7d4713a8ec29a6785bb57078218bf5478f3de2cae9"
+    },
+    "negative_controls.modified-semantic-rule.semantic_rule": {
+      "file": "experiments/fixtures/service-invocation-to-serving-modified.yml",
+      "sha256": "5cab94cbc96d8d29f902778653e12da74f5fa6df7a502dcb6b7315f2d0fdf926"
+    },
+    "negative_controls.review-of-another-proposal.review_for_other_proposal": {
+      "file": "synthetic-logs/service-invocation-duplicates-only.jsonl",
+      "sha256": "180128e45dff2c60e19f839e399e0416009d5322153ef209549149b297bf5d02"
+    },
+    "purpose_profile": {
+      "file": "purpose_profiles/service_exposure.yml",
+      "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+    },
+    "traversal_rules": {
+      "file": "traversal-rules.yml",
+      "sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+    }
+  },
+  "ground_truth": {
+    "evaluation_only": true,
+    "removed_relationship": {
+      "id": "id-46934",
+      "type": "ServingRelationship",
+      "source": "id-46909",
+      "target": "id-46627"
+    },
+    "removed_view_connection": "id-37938"
+  },
+  "expected_outcomes": {
+    "conditions": {
+      "reference": {
+        "focal_relationship_present": true,
+        "focal_target_in_scope": true,
+        "selected_elements": 8,
+        "selected_relationships": 9,
+        "potentially_exposed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": true,
+        "health_state": "degraded",
+        "focal_dependency": "documented_dependency",
+        "corrective_proposals": 0
+      },
+      "experimental": {
+        "focal_relationship_present": false,
+        "focal_target_in_scope": false,
+        "selected_elements": 7,
+        "selected_relationships": 7,
+        "potentially_exposed": [
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": false,
+        "health_state": "degraded",
+        "focal_dependency": "potential_missing_relationship",
+        "corrective_proposals": 1
+      },
+      "corrected": {
+        "focal_relationship_present": true,
+        "focal_target_in_scope": true,
+        "selected_elements": 8,
+        "selected_relationships": 9,
+        "potentially_exposed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": true,
+        "health_state": "degraded",
+        "focal_dependency": "documented_dependency",
+        "corrective_proposals": 0
+      }
+    },
+    "selected_scope": {
+      "corrected": {
+        "elements": [
+          "id-46608",
+          "id-46627",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "relationships_besides_applied": [
+          "id-46626",
+          "id-46642",
+          "id-46658",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ]
+      }
+    },
+    "proposal": {
+      "feedback_type": "corrective",
+      "operation": "add_relationship",
+      "relationship": {
+        "type": "ServingRelationship",
+        "source_ea_id": "id-46909",
+        "target_ea_id": "id-46627"
+      },
+      "supporting_evidence_ids": [
+        "synthetic-process-tracing:invocation-001",
+        "synthetic-process-tracing:invocation-002"
+      ],
+      "initial_validation": "valid_within_supported_constraints"
+    },
+    "review": {
+      "decision": "accepted",
+      "review_type": "simulated"
+    },
+    "application": {
+      "outcome": "applied",
+      "application_validation": "valid_within_supported_constraints",
+      "originating_model_unchanged": true
+    },
+    "corrected_model": {
+      "model_id_preserved": true,
+      "concepts_added": 1,
+      "concepts_removed": 0,
+      "concepts_changed": 0,
+      "equivalent_direct_relationships": 1,
+      "views_unchanged": true,
+      "loads_with_existing_loader": true
+    },
+    "exposure": {
+      "focal_supported_by_applied_relationship": true,
+      "unchanged_from_experimental": [
+        "id-46643",
+        "id-46659"
+      ]
+    },
+    "dependency": {
+      "corrected_relationship_is_applied": true,
+      "historical_experimental_classification": "potential_missing_relationship"
+    },
+    "replay": {
+      "same_accepted_invocation_evidence": true,
+      "same_health_evidence": true,
+      "same_as_of": true
+    },
+    "bindings": {
+      "treatment": "reused_unchanged_revalidated",
+      "all_valid": true
+    },
+    "reconstruction": {
+      "skeleton_equivalent_to_reference": true,
+      "previous_artefacts_unchanged": true
+    },
+    "ground_truth_comparison": {
+      "applied_matches_removed_relationship": true,
+      "applied_id_differs_from_removed_id": true,
+      "removed_view_connection_restored": false
+    },
+    "reference_vs_corrected": {
+      "elements_equal": true,
+      "relationship_triples_equal": true
+    },
+    "originating_models_unchanged": true,
+    "trace_resolved": true,
+    "negative_controls": {
+      "pending-proposal": "review_required",
+      "embedded-status-only": "review_required",
+      "rejected-proposal": "review_rejected",
+      "review-of-another-proposal": "review_mismatch",
+      "altered-after-review": "review_mismatch",
+      "altered-without-recomputed-id": "invalid_proposal",
+      "altered-review-decision": "review_invalid",
+      "review-after-application": "review_invalid",
+      "review-without-timezone": "review_invalid",
+      "unsupported-operation-delete": "unsupported_operation",
+      "unsupported-operation-element": "unsupported_operation",
+      "unsupported-feedback-type": "unsupported_operation",
+      "unsupported-relationship-type": "unsupported_operation",
+      "unsupported-schema-version": "invalid_proposal",
+      "inconsistent-candidate-key": "invalid_proposal",
+      "missing-endpoint": "invalid_proposal",
+      "reversed-direction": "invalid_proposal",
+      "stale-ea-version": "stale_proposal",
+      "inconsistent-application-context": "model_integrity_failure",
+      "relationship-already-documented": "stale_proposal",
+      "new-alternative-representation": "stale_proposal",
+      "repeated-application": "already_applied",
+      "repeated-application-without-record": "already_applied",
+      "modified-semantic-rule": "stale_proposal",
+      "modified-observation-binding": "stale_proposal",
+      "modified-proposal-policy": "stale_proposal",
+      "missing-supporting-evidence": "stale_proposal",
+      "late-conflict": "stale_proposal",
+      "serialisation-failure": "model_integrity_failure"
+    },
+    "negative_control_failed_checks": {
+      "altered-without-recomputed-id": [
+        "proposal_record_intact"
+      ],
+      "unsupported-operation-delete": [
+        "operation_supported"
+      ],
+      "unsupported-operation-element": [
+        "operation_supported"
+      ],
+      "unsupported-feedback-type": [
+        "feedback_type_supported"
+      ],
+      "unsupported-relationship-type": [
+        "relationship_type_supported"
+      ],
+      "unsupported-schema-version": [
+        "schema_version_supported"
+      ],
+      "inconsistent-candidate-key": [
+        "candidate_key_consistent"
+      ],
+      "missing-endpoint": [
+        "target_endpoint_exists"
+      ],
+      "reversed-direction": [
+        "relationship_direction"
+      ],
+      "stale-ea-version": [
+        "model_fingerprint"
+      ],
+      "relationship-already-documented": [
+        "model_fingerprint",
+        "no_equivalent_direct_relationship"
+      ],
+      "new-alternative-representation": [
+        "model_fingerprint",
+        "alternative_patterns_not_ignored"
+      ],
+      "modified-semantic-rule": [
+        "semantic_rule_fingerprint"
+      ],
+      "modified-observation-binding": [
+        "observation_binding_fingerprint"
+      ],
+      "modified-proposal-policy": [
+        "proposal_policy_fingerprint"
+      ],
+      "missing-supporting-evidence": [
+        "evidence_resolvable"
+      ],
+      "late-conflict": [
+        "evidence_undisputed"
+      ]
+    },
+    "late_conflict": {
+      "historical_validation": "valid_within_supported_constraints",
+      "application_validation": "stale",
+      "revised_proposal_supporting_evidence_ids": [
+        "synthetic-process-tracing:invocation-002"
+      ],
+      "revised_proposal_validation": "valid_within_supported_constraints",
+      "revised_proposal_with_original_review": "review_mismatch",
+      "revised_proposal_without_review": "review_required"
+    }
+  }
+}

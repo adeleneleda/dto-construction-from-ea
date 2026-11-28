@@ -1,0 +1,345 @@
+{
+  "as_of": "2026-10-30T11:01:00Z",
+  "assessments": [
+    {
+      "assessment_id": "eligibility:f2e7fa1946ee9c175aa65338c1b1579d06ffda81b286b50ce05391492b999a4c",
+      "subject_id": "dependency_conformance:id-46909:id-46627",
+      "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+      "interpretation_classification": "potential_missing_relationship",
+      "outcome": "eligible",
+      "proposal_authorised": true,
+      "reasons": [],
+      "criteria": [
+        {
+          "criterion": "provenance_consistent",
+          "satisfied": true,
+          "detail": "The interpretation's content matches its interpretation_id.",
+          "outcome_if_not_satisfied": "inconsistent_provenance"
+        },
+        {
+          "criterion": "analytical_context_current",
+          "satisfied": true,
+          "detail": "The interpretation was produced against the current originating EA model and configuration.",
+          "outcome_if_not_satisfied": "stale_context"
+        },
+        {
+          "criterion": "eligible_classification",
+          "satisfied": true,
+          "detail": "'potential_missing_relationship' may lead to a corrective proposal under policy corrective-relationship-addition.",
+          "outcome_if_not_satisfied": "not_applicable"
+        },
+        {
+          "criterion": "identities_resolved",
+          "satisfied": true,
+          "detail": "Both architectural identities are resolved in the originating EA model.",
+          "outcome_if_not_satisfied": "unsupported_relationship_pattern"
+        },
+        {
+          "criterion": "evidence_resolvable",
+          "satisfied": true,
+          "detail": "Every supporting evidence payload is available.",
+          "outcome_if_not_satisfied": "inconsistent_provenance"
+        },
+        {
+          "criterion": "relevant_to_purpose",
+          "satisfied": true,
+          "detail": "The service is the DTO anchor id-46909, and the evidence was accepted under binding process-tracing-v1.",
+          "outcome_if_not_satisfied": "not_applicable"
+        },
+        {
+          "criterion": "sufficient_undisputed_evidence",
+          "satisfied": true,
+          "detail": "2 distinct process execution(s) in undisputed evidence; rule service-invocation-to-serving needs at least 1.",
+          "outcome_if_not_satisfied": "insufficient_undisputed_evidence"
+        },
+        {
+          "criterion": "supported_candidate_relationship",
+          "satisfied": true,
+          "detail": "Adding a ServingRelationship from ApplicationService to BusinessProcess is supported by policy corrective-relationship-addition.",
+          "outcome_if_not_satisfied": "unsupported_relationship_pattern"
+        },
+        {
+          "criterion": "no_equivalent_direct_relationship",
+          "satisfied": true,
+          "detail": "No direct ServingRelationship from id-46909 to id-46627 exists in the originating EA model.",
+          "outcome_if_not_satisfied": "not_applicable"
+        },
+        {
+          "criterion": "no_supported_alternative_detected",
+          "satisfied": true,
+          "detail": "None of the rule's alternative patterns was found.",
+          "outcome_if_not_satisfied": "semantic_investigation_required"
+        }
+      ],
+      "candidate_relationship": {
+        "type": "ServingRelationship",
+        "source_ea_id": "id-46909",
+        "source_type": "ApplicationService",
+        "source_name": "Claims Administration",
+        "target_ea_id": "id-46627",
+        "target_type": "BusinessProcess",
+        "target_name": "Investigate"
+      },
+      "evidence": {
+        "assessed_as_of": "2026-10-30T11:01:00Z",
+        "eligible_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ],
+        "eligible_payload_fingerprints": [
+          "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5"
+        ],
+        "distinct_process_executions": [
+          "investigate-execution-001",
+          "investigate-execution-002"
+        ],
+        "min_distinct_process_executions": 1,
+        "excluded": []
+      },
+      "alternative_pattern_assessment": {
+        "status": "no_supported_alternative_detected",
+        "searched_in": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "patterns": [
+          {
+            "pattern_id": "realizing-component-serves-process",
+            "description": "An application component realizing the service serves the process.",
+            "detected": false,
+            "originating_ea_paths": [],
+            "relationships": [],
+            "elements": []
+          },
+          {
+            "pattern_id": "serves-composite-parent-process",
+            "description": "The service serves a business process composed of the observed process.",
+            "detected": false,
+            "originating_ea_paths": [],
+            "relationships": [],
+            "elements": []
+          }
+        ],
+        "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+      },
+      "proposal_policy": {
+        "id": "corrective-relationship-addition",
+        "version": "1.0",
+        "fingerprint": "bc0c3e317caf1c93b5f16e76ec8bab541950c2cc5cb1161e2ae820b0470ec979"
+      },
+      "originating_ea_model": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    },
+    {
+      "assessment_id": "eligibility:5c360c13239f4537d290aeb6d1acafdb051a0b0dd5be7d42de3d849c235a32ab",
+      "subject_id": "dependency_conformance:id-46909:id-46659",
+      "interpretation_id": "interpretation:1295286c0efff98e77cab7942e038d1366d89f6ebed090fb85ce7a64ce442452",
+      "interpretation_classification": "documented_dependency",
+      "outcome": "not_applicable",
+      "proposal_authorised": false,
+      "reasons": [
+        "The candidate relationship is already represented in the selected scope (id-46975); no corrective relationship addition applies.",
+        "The originating EA model already has id-46975."
+      ],
+      "criteria": [
+        {
+          "criterion": "provenance_consistent",
+          "satisfied": true,
+          "detail": "The interpretation's content matches its interpretation_id.",
+          "outcome_if_not_satisfied": "inconsistent_provenance"
+        },
+        {
+          "criterion": "analytical_context_current",
+          "satisfied": true,
+          "detail": "The interpretation was produced against the current originating EA model and configuration.",
+          "outcome_if_not_satisfied": "stale_context"
+        },
+        {
+          "criterion": "eligible_classification",
+          "satisfied": false,
+          "detail": "The candidate relationship is already represented in the selected scope (id-46975); no corrective relationship addition applies.",
+          "outcome_if_not_satisfied": "not_applicable"
+        },
+        {
+          "criterion": "identities_resolved",
+          "satisfied": true,
+          "detail": "Both architectural identities are resolved in the originating EA model.",
+          "outcome_if_not_satisfied": "unsupported_relationship_pattern"
+        },
+        {
+          "criterion": "evidence_resolvable",
+          "satisfied": true,
+          "detail": "Every supporting evidence payload is available.",
+          "outcome_if_not_satisfied": "inconsistent_provenance"
+        },
+        {
+          "criterion": "relevant_to_purpose",
+          "satisfied": true,
+          "detail": "The service is the DTO anchor id-46909, and the evidence was accepted under binding process-tracing-v1.",
+          "outcome_if_not_satisfied": "not_applicable"
+        },
+        {
+          "criterion": "sufficient_undisputed_evidence",
+          "satisfied": true,
+          "detail": "1 distinct process execution(s) in undisputed evidence; rule service-invocation-to-serving needs at least 1.",
+          "outcome_if_not_satisfied": "insufficient_undisputed_evidence"
+        },
+        {
+          "criterion": "supported_candidate_relationship",
+          "satisfied": true,
+          "detail": "Adding a ServingRelationship from ApplicationService to BusinessProcess is supported by policy corrective-relationship-addition.",
+          "outcome_if_not_satisfied": "unsupported_relationship_pattern"
+        },
+        {
+          "criterion": "no_equivalent_direct_relationship",
+          "satisfied": false,
+          "detail": "The originating EA model already has id-46975.",
+          "outcome_if_not_satisfied": "not_applicable"
+        },
+        {
+          "criterion": "no_supported_alternative_detected",
+          "satisfied": true,
+          "detail": "None of the rule's alternative patterns was found.",
+          "outcome_if_not_satisfied": "semantic_investigation_required"
+        }
+      ],
+      "candidate_relationship": {
+        "type": "ServingRelationship",
+        "source_ea_id": "id-46909",
+        "source_type": "ApplicationService",
+        "source_name": "Claims Administration",
+        "target_ea_id": "id-46659",
+        "target_type": "BusinessProcess",
+        "target_name": "Validate"
+      },
+      "evidence": {
+        "assessed_as_of": "2026-10-30T11:01:00Z",
+        "eligible_evidence_ids": [
+          "synthetic-process-tracing:invocation-003"
+        ],
+        "eligible_payload_fingerprints": [
+          "870fcd8d6da08788f3a38904fe1995a49783986aa9d571eb367a6bbb9beaf0c0"
+        ],
+        "distinct_process_executions": [
+          "validate-execution-001"
+        ],
+        "min_distinct_process_executions": 1,
+        "excluded": []
+      },
+      "alternative_pattern_assessment": {
+        "status": "no_supported_alternative_detected",
+        "searched_in": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "patterns": [
+          {
+            "pattern_id": "realizing-component-serves-process",
+            "description": "An application component realizing the service serves the process.",
+            "detected": false,
+            "originating_ea_paths": [],
+            "relationships": [],
+            "elements": []
+          },
+          {
+            "pattern_id": "serves-composite-parent-process",
+            "description": "The service serves a business process composed of the observed process.",
+            "detected": false,
+            "originating_ea_paths": [],
+            "relationships": [],
+            "elements": []
+          }
+        ],
+        "note": "Only the semantic rule's predefined patterns were searched. A detected pattern is not claimed to be equivalent to the candidate relationship, and an undetected one does not show that no other representation exists."
+      },
+      "proposal_policy": {
+        "id": "corrective-relationship-addition",
+        "version": "1.0",
+        "fingerprint": "bc0c3e317caf1c93b5f16e76ec8bab541950c2cc5cb1161e2ae820b0470ec979"
+      },
+      "originating_ea_model": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "analytical_context": {
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        },
+        "originating_ea_model": {
+          "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+          "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "semantic_rule": {
+          "id": "service-invocation-to-serving",
+          "version": "1.0",
+          "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "as_of": "2026-10-30T11:01:00Z"
+      }
+    }
+  ]
+}

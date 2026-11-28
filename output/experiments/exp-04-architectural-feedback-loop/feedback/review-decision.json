@@ -1,0 +1,18 @@
+{
+  "review_decision_id": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a",
+  "schema_version": "1.0",
+  "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+  "proposal_content_fingerprint": "fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+  "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+  "reviewer_id": "simulated-architecture-reviewer",
+  "review_type": "simulated",
+  "decision": "accepted",
+  "reviewed_at": "2026-10-30T12:00:00Z",
+  "semantic_assessment": "accepted_for_controlled_experiment",
+  "supporting_validation_id": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf",
+  "rationale": "Simulated acceptance declared by the controlled experiment: the proposal is accepted only to demonstrate the feedback loop. No practitioner assessed its semantic appropriateness.",
+  "limitations": [
+    "Content identity establishes which proposal content was reviewed; it does not establish reviewer authenticity or production access authorisation.",
+    "Simulated review within a controlled experiment: no practitioner was involved, and no real practitioner acceptance is claimed."
+  ]
+}

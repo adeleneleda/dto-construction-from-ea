@@ -1,0 +1,24 @@
+{
+  "performed": true,
+  "tool": "Archi command line (com.archimatetool.commandline.app)",
+  "model": "corrected-ea-model.archimate",
+  "model_sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd",
+  "exit_code": 0,
+  "loaded": true,
+  "relations_exported": 610,
+  "applied_relationship_found": [
+    {
+      "ID": "id-910d45a6d2c54333311ee0af24798742",
+      "Type": "ServingRelationship",
+      "Source": "id-46909",
+      "Target": "id-46627"
+    }
+  ],
+  "applied_relationship_matches": true,
+  "console": [
+    "[Core] Loaded model: 'ArchiSurance 3.1 Case Study (revised)'",
+    "[CSV] Exporting csv from 'ArchiSurance 3.1 Case Study (revised)' to <temporary directory>",
+    "[CSV] CSV Exported!"
+  ],
+  "note": "Archi loaded the model and exported its relations. This was not an interactive check of the model in the Archi user interface."
+}

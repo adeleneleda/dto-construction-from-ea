@@ -1,0 +1,1 @@
+{"event_id": "invocation-001", "event_type": "service_invocation", "source_id": "synthetic-process-tracing", "service_instance_id": "claims-admin-prod", "process_execution_id": "investigate-execution-001", "process_definition_key": "validate", "event_time": "2026-10-30T10:00:00Z", "ingestion_time": "2026-10-30T12:02:00Z"}

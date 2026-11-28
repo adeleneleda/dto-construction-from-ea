@@ -1,0 +1,134 @@
+{
+  "application_id": "application:c2eaeb5b40c0ca4306ced3582ac18b01916c6cbcf59023d21ebc68f226ca7bfb",
+  "schema_version": "1.0",
+  "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+  "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+  "review_decision_id": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a",
+  "application_validation_id": "validation:e0dcd3c84e443cc67792f2835e188d30376c99c56c167cf6baaddb20dd35ca4c",
+  "applied_at": "2026-10-30T12:05:00Z",
+  "outcome": "applied",
+  "applied": true,
+  "rationale": "The accepted proposal was revalidated at 2026-10-30T12:05:00Z and its ServingRelationship id-910d45a6d2c54333311ee0af24798742 from Claims Administration to Investigate was added to a new model version.",
+  "application_validation": {
+    "validation_id": "validation:e0dcd3c84e443cc67792f2835e188d30376c99c56c167cf6baaddb20dd35ca4c",
+    "status": "valid_within_supported_constraints",
+    "validated_as_of": "2026-10-30T12:05:00Z",
+    "failed_checks": []
+  },
+  "review_assessment": {
+    "outcome": "review_accepted",
+    "review_decision_id": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a",
+    "checks": [
+      {
+        "check": "review_decision_present",
+        "passed": true,
+        "detail": "A review decision was given.",
+        "outcome_if_failed": "review_required"
+      },
+      {
+        "check": "review_record_intact",
+        "passed": true,
+        "detail": "The decision's content matches its review_decision_id.",
+        "outcome_if_failed": "review_invalid"
+      },
+      {
+        "check": "review_schema_supported",
+        "passed": true,
+        "detail": "Review schema version '1.0'; supported: '1.0'.",
+        "outcome_if_failed": "review_invalid"
+      },
+      {
+        "check": "review_fields_supported",
+        "passed": true,
+        "detail": "Decision 'accepted' by 'simulated-architecture-reviewer' ('simulated' review).",
+        "outcome_if_failed": "review_invalid"
+      },
+      {
+        "check": "review_refers_to_this_proposal",
+        "passed": true,
+        "detail": "The decision reviews proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3; the proposal to apply is proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3.",
+        "outcome_if_failed": "review_mismatch"
+      },
+      {
+        "check": "reviewed_content_matches_proposal",
+        "passed": true,
+        "detail": "The reviewed content fingerprint is that of the proposal's current content.",
+        "outcome_if_failed": "review_mismatch"
+      },
+      {
+        "check": "review_candidate_key_matches",
+        "passed": true,
+        "detail": "Candidate key 'add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1'.",
+        "outcome_if_failed": "review_mismatch"
+      },
+      {
+        "check": "supporting_validation_resolves",
+        "passed": true,
+        "detail": "Validation validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf is retained, intact and about this proposal.",
+        "outcome_if_failed": "review_mismatch"
+      },
+      {
+        "check": "review_timestamp_valid",
+        "passed": true,
+        "detail": "reviewed_at '2026-10-30T12:00:00Z' is an ISO 8601 time with a timezone.",
+        "outcome_if_failed": "review_invalid"
+      },
+      {
+        "check": "supporting_validation_valid",
+        "passed": true,
+        "detail": "The supporting validation is valid_within_supported_constraints; acceptance needs valid_within_supported_constraints.",
+        "outcome_if_failed": "review_invalid"
+      },
+      {
+        "check": "review_temporally_consistent",
+        "passed": true,
+        "detail": "Proposal as_of 2026-10-30T11:01:00Z, validation 2026-10-30T11:01:00Z, review 2026-10-30T12:00:00Z, application 2026-10-30T12:05:00Z: in order.",
+        "outcome_if_failed": "review_invalid"
+      },
+      {
+        "check": "review_accepts",
+        "passed": true,
+        "detail": "The decision accepts the proposal.",
+        "outcome_if_failed": "review_rejected"
+      }
+    ]
+  },
+  "already_applied_by": null,
+  "originating_model": {
+    "file": "experimental-ea-model.archimate",
+    "sha256_before": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+    "sha256_after": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+    "unchanged": true
+  },
+  "updated_model": {
+    "file": "corrected-ea-model.archimate",
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd",
+    "predecessor_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+  },
+  "change_id": "architecture-change:d907cc1ae39e8f3adb3dd770b140b025ef828d36a36c4dd4856bb7e2eef5ddcb",
+  "integrity_verification": {
+    "well_formed": true,
+    "matches_structural_addition": true,
+    "unique_ids": true,
+    "no_new_unresolved_references": true,
+    "model_identity_preserved": true,
+    "object_count": {
+      "before": 2685,
+      "after": 2686
+    },
+    "loader": {
+      "model_id_preserved": true,
+      "relationship_present": true,
+      "equivalent_direct_relationships": [
+        "id-910d45a6d2c54333311ee0af24798742"
+      ],
+      "exactly_one_equivalent_relationship": true,
+      "existing_concepts_unchanged": true,
+      "concept_count": {
+        "before": 970,
+        "after": 971
+      }
+    }
+  }
+}

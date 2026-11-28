@@ -1,0 +1,69 @@
+{
+  "change_id": "architecture-change:d907cc1ae39e8f3adb3dd770b140b025ef828d36a36c4dd4856bb7e2eef5ddcb",
+  "schema_version": "1.0",
+  "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+  "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+  "review_decision_id": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a",
+  "application_validation_id": "validation:e0dcd3c84e443cc67792f2835e188d30376c99c56c167cf6baaddb20dd35ca4c",
+  "applied_at": "2026-10-30T12:05:00Z",
+  "feedback_type": "corrective",
+  "operation": "add_relationship",
+  "originating_model": {
+    "file": "experimental-ea-model.archimate",
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+  },
+  "updated_model": {
+    "file": "corrected-ea-model.archimate",
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd",
+    "predecessor_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+  },
+  "applied_relationship": {
+    "relationship_id": "id-910d45a6d2c54333311ee0af24798742",
+    "type": "ServingRelationship",
+    "source_ea_id": "id-46909",
+    "source_name": "Claims Administration",
+    "target_ea_id": "id-46627",
+    "target_name": "Investigate",
+    "folder": "Relations",
+    "documentation": "Added by corrective architectural feedback: proposal proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3, accepted by review review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a (simulated), applied at 2026-10-30T12:05:00Z.",
+    "properties": {
+      "dto-feedback:proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+      "dto-feedback:review_decision_id": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a",
+      "dto-feedback:review_type": "simulated",
+      "dto-feedback:applied_at": "2026-10-30T12:05:00Z"
+    }
+  },
+  "views_changed": [],
+  "integrity_verification": {
+    "well_formed": true,
+    "matches_structural_addition": true,
+    "unique_ids": true,
+    "no_new_unresolved_references": true,
+    "model_identity_preserved": true,
+    "object_count": {
+      "before": 2685,
+      "after": 2686
+    },
+    "loader": {
+      "model_id_preserved": true,
+      "relationship_present": true,
+      "equivalent_direct_relationships": [
+        "id-910d45a6d2c54333311ee0af24798742"
+      ],
+      "exactly_one_equivalent_relationship": true,
+      "existing_concepts_unchanged": true,
+      "concept_count": {
+        "before": 970,
+        "after": 971
+      }
+    }
+  },
+  "application_status": "applied",
+  "limitations": [
+    "The change modifies the architectural model only; it does not establish that the organisation has changed or that the relationship holds outside the controlled scenario.",
+    "Structural, evidential and provenance validation do not establish semantic appropriateness; that rests on the recorded review decision.",
+    "The relationship is added to the model, not drawn in any existing view."
+  ]
+}

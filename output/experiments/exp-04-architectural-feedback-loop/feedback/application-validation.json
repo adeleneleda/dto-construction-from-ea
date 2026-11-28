@@ -1,0 +1,302 @@
+{
+  "validation_id": "validation:e0dcd3c84e443cc67792f2835e188d30376c99c56c167cf6baaddb20dd35ca4c",
+  "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+  "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+  "validated_as_of": "2026-10-30T12:05:00Z",
+  "validated_against": {
+    "originating_ea_model": {
+      "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+      "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+    },
+    "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+    "dto_skeleton_fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a",
+    "feedback_configuration_fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5",
+    "observation_binding_fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+  },
+  "status": "valid_within_supported_constraints",
+  "dimensions": {
+    "structural_admissibility": true,
+    "evidential_sufficiency": true,
+    "provenance_consistency": true,
+    "semantic_appropriateness": "not_assessed: requires practitioner review",
+    "practitioner_approval": "pending"
+  },
+  "failed_checks": [],
+  "checks": [
+    {
+      "check": "proposal_record_intact",
+      "category": "integrity",
+      "passed": true,
+      "detail": "The proposal's content matches its proposal_id.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "schema_version_supported",
+      "category": "schema",
+      "passed": true,
+      "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "feedback_type_supported",
+      "category": "schema",
+      "passed": true,
+      "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "operation_supported",
+      "category": "schema",
+      "passed": true,
+      "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "proposal_record_complete",
+      "category": "schema",
+      "passed": true,
+      "detail": "The proposal states a complete relationship, originating model and support.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "candidate_key_consistent",
+      "category": "schema",
+      "passed": true,
+      "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "model_identity",
+      "category": "architectural",
+      "passed": true,
+      "detail": "Proposal model id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e, model under assessment id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "model_fingerprint",
+      "category": "architectural",
+      "passed": true,
+      "detail": "The originating EA model fingerprint matches the model under assessment.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "source_endpoint_exists",
+      "category": "architectural",
+      "passed": true,
+      "detail": "id-46909 is an element of the originating EA model.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "target_endpoint_exists",
+      "category": "architectural",
+      "passed": true,
+      "detail": "id-46627 is an element of the originating EA model.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "relationship_type_supported",
+      "category": "architectural",
+      "passed": true,
+      "detail": "ServingRelationship is a relationship type policy corrective-relationship-addition supports.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "source_type",
+      "category": "architectural",
+      "passed": true,
+      "detail": "The source is a ApplicationService (proposal states ApplicationService); a supported ServingRelationship needs a ApplicationService source.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "target_type",
+      "category": "architectural",
+      "passed": true,
+      "detail": "The target is a BusinessProcess (proposal states BusinessProcess); a supported ServingRelationship needs a BusinessProcess target.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "relationship_direction",
+      "category": "architectural",
+      "passed": true,
+      "detail": "The ServingRelationship runs from the ApplicationService to the BusinessProcess.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "no_equivalent_direct_relationship",
+      "category": "architectural",
+      "passed": true,
+      "detail": "No equivalent direct relationship exists in the model under assessment.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "evidence_references_present",
+      "category": "evidential",
+      "passed": true,
+      "detail": "2 supporting evidence reference(s).",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "evidence_resolvable",
+      "category": "evidential",
+      "passed": true,
+      "detail": "Every cited evidence payload is available at 2026-10-30T12:05:00Z.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "evidence_undisputed",
+      "category": "evidential",
+      "passed": true,
+      "detail": "No cited evidence is disputed at 2026-10-30T12:05:00Z.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "evidence_accepted_under_binding",
+      "category": "evidential",
+      "passed": true,
+      "detail": "Every cited payload is accepted under binding process-tracing-v1.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "evidence_relevant_to_subjects",
+      "category": "evidential",
+      "passed": true,
+      "detail": "Every cited observation names the proposed source and target.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "evidence_meets_rule",
+      "category": "evidential",
+      "passed": true,
+      "detail": "2 distinct process execution(s) in undisputed, relevant evidence (each payload counted once); rule service-invocation-to-serving needs at least 1.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "interpretation_exists",
+      "category": "interpretation",
+      "passed": true,
+      "detail": "Interpretation interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825 is available.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "interpretation_intact",
+      "category": "interpretation",
+      "passed": true,
+      "detail": "The interpretation's content matches the cited interpretation_id.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "interpretation_concerns_subjects",
+      "category": "interpretation",
+      "passed": true,
+      "detail": "The interpretation concerns ['id-46627', 'id-46909']; the proposal concerns ['id-46627', 'id-46909'].",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "interpretation_supports_candidate",
+      "category": "interpretation",
+      "passed": true,
+      "detail": "The interpretation (potential_missing_relationship) assessed a ServingRelationship from id-46909 to id-46627; the proposal adds a ServingRelationship from id-46909 to id-46627.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "interpretation_context_current",
+      "category": "interpretation",
+      "passed": true,
+      "detail": "The interpretation was produced against the proposal's model and the current analytical context.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "eligibility_exists",
+      "category": "eligibility",
+      "passed": true,
+      "detail": "Eligibility assessment eligibility:f2e7fa1946ee9c175aa65338c1b1579d06ffda81b286b50ce05391492b999a4c is available.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "eligibility_intact",
+      "category": "eligibility",
+      "passed": true,
+      "detail": "The assessment matches its id and refers to the cited interpretation.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "eligibility_authorises",
+      "category": "eligibility",
+      "passed": true,
+      "detail": "Eligibility outcome: eligible.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "proposal_consistent_with_eligibility",
+      "category": "eligibility",
+      "passed": true,
+      "detail": "The proposed relationship, evidence and policy are those of the eligibility assessment.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "alternative_patterns_not_ignored",
+      "category": "eligibility",
+      "passed": true,
+      "detail": "None of the rule's alternative patterns is found in the model under assessment.",
+      "status_if_failed": "invalid"
+    },
+    {
+      "check": "eligibility_reproducible",
+      "category": "eligibility",
+      "passed": true,
+      "detail": "Reassessing the interpretation in the current context authorises the proposal.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "purpose_profile_fingerprint",
+      "category": "configuration",
+      "passed": true,
+      "detail": "The purpose profile is the one the proposal was generated with.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "feedback_configuration_fingerprint",
+      "category": "configuration",
+      "passed": true,
+      "detail": "The feedback configuration is the one the proposal was generated with.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "semantic_rule_fingerprint",
+      "category": "configuration",
+      "passed": true,
+      "detail": "The semantic rule is the one the proposal was generated with.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "observation_binding_fingerprint",
+      "category": "configuration",
+      "passed": true,
+      "detail": "The observation binding is the one the proposal was generated with.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "selected_scope_fingerprint",
+      "category": "configuration",
+      "passed": true,
+      "detail": "The selected scope is the one the proposal was generated with.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "dto_skeleton_fingerprint",
+      "category": "configuration",
+      "passed": true,
+      "detail": "The dto skeleton is the one the proposal was generated with.",
+      "status_if_failed": "stale"
+    },
+    {
+      "check": "proposal_policy_fingerprint",
+      "category": "configuration",
+      "passed": true,
+      "detail": "The proposal policy is the one the proposal was generated with.",
+      "status_if_failed": "stale"
+    }
+  ],
+  "reproduced_eligibility_outcome": "eligible",
+  "note": "Valid only within the supported structural, evidential and provenance constraints; this is not an ArchiMate compliance check and says nothing about semantic appropriateness."
+}

@@ -1,0 +1,310 @@
+{
+  "note": "Every reference is looked up in the artefact named; resolved is false if it is not found there.",
+  "applied_relationship_id": "id-910d45a6d2c54333311ee0af24798742",
+  "backward_from_applied_relationship": [
+    {
+      "step": "updated EA model",
+      "relationship_id": "id-910d45a6d2c54333311ee0af24798742",
+      "model_sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd"
+    },
+    {
+      "step": "applied change record",
+      "change_id": "architecture-change:d907cc1ae39e8f3adb3dd770b140b025ef828d36a36c4dd4856bb7e2eef5ddcb",
+      "predecessor_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+      "successor_sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd"
+    },
+    {
+      "step": "application result",
+      "application_id": "application:c2eaeb5b40c0ca4306ced3582ac18b01916c6cbcf59023d21ebc68f226ca7bfb",
+      "outcome": "applied"
+    },
+    {
+      "step": "application-time validation",
+      "validation_id": "validation:e0dcd3c84e443cc67792f2835e188d30376c99c56c167cf6baaddb20dd35ca4c"
+    },
+    {
+      "step": "explicit review",
+      "review_decision_id": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a",
+      "decision": "accepted",
+      "review_type": "simulated"
+    },
+    {
+      "step": "initial validation",
+      "validation_id": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf"
+    },
+    {
+      "step": "architectural change proposal",
+      "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3"
+    },
+    {
+      "step": "eligibility and alternative-pattern assessment",
+      "assessment_id": "eligibility:f2e7fa1946ee9c175aa65338c1b1579d06ffda81b286b50ce05391492b999a4c"
+    },
+    {
+      "step": "discrepancy interpretation (semantic rule, identity resolution)",
+      "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+      "classification": "potential_missing_relationship",
+      "semantic_rule": {
+        "id": "service-invocation-to-serving",
+        "version": "1.0",
+        "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+      }
+    },
+    {
+      "step": "conflict-aware evidence assessment",
+      "evidence_id": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+      "evidence_id_": "synthetic-process-tracing:invocation-001"
+    },
+    {
+      "step": "accepted invocation observation",
+      "evidence_id": "synthetic-process-tracing:invocation-001"
+    },
+    {
+      "step": "conflict-aware evidence assessment",
+      "evidence_id": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+      "evidence_id_": "synthetic-process-tracing:invocation-002"
+    },
+    {
+      "step": "accepted invocation observation",
+      "evidence_id": "synthetic-process-tracing:invocation-002"
+    }
+  ],
+  "forward_to_updated_interpretations": [
+    {
+      "step": "selected architectural subset",
+      "relationship_id": "id-910d45a6d2c54333311ee0af24798742",
+      "source_model_sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd",
+      "matches_updated_model": true
+    },
+    {
+      "step": "reconstructed skeleton",
+      "relationship_id": "id-910d45a6d2c54333311ee0af24798742",
+      "source_model_sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd",
+      "matches_updated_model": true
+    },
+    {
+      "step": "revalidated bindings",
+      "bindings": [
+        "service-monitor-v1",
+        "process-tracing-v1"
+      ]
+    },
+    {
+      "step": "replayed health evidence and state",
+      "state_assertion_id": "state:service-monitor:evt-001",
+      "evidence_ids": [
+        "service-monitor:evt-001"
+      ]
+    },
+    {
+      "step": "restored exposure finding",
+      "interpretation": "interpretation:state:service-monitor:evt-001:id-46627",
+      "target_ea_id": "id-46627",
+      "supporting_relationship_id": "id-910d45a6d2c54333311ee0af24798742",
+      "supported_by_applied_relationship": true
+    },
+    {
+      "step": "updated dependency interpretation",
+      "interpretation_id": "interpretation:fe616dbd3ec8aac5a827668f53bc248abd72a66d10b532c3230fea6c022a6743",
+      "classification": "documented_dependency",
+      "selected_scope_relationship_ids": [
+        "id-910d45a6d2c54333311ee0af24798742"
+      ],
+      "historical_interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825"
+    },
+    {
+      "step": "updated proposal eligibility",
+      "assessment_id": "eligibility:ee300a9b26d724369913fa0f364d58dda76c3da08ab5faf380a50ba12e7aae4e",
+      "outcome": "not_applicable",
+      "new_proposals": 0,
+      "historical_proposal_change_id": "architecture-change:d907cc1ae39e8f3adb3dd770b140b025ef828d36a36c4dd4856bb7e2eef5ddcb"
+    }
+  ],
+  "references": [
+    {
+      "step": "updated EA model",
+      "artefact": "corrected/corrected-ea-model.archimate",
+      "field": "id",
+      "value": "id-910d45a6d2c54333311ee0af24798742",
+      "referenced_from": "feedback/architectural-change-record.json",
+      "resolved": true
+    },
+    {
+      "step": "applied change record",
+      "artefact": "feedback/architectural-change-record.json",
+      "field": "change_id",
+      "value": "architecture-change:d907cc1ae39e8f3adb3dd770b140b025ef828d36a36c4dd4856bb7e2eef5ddcb",
+      "referenced_from": "feedback/application-result.json",
+      "resolved": true
+    },
+    {
+      "step": "application result",
+      "artefact": "feedback/application-result.json",
+      "field": "application_id",
+      "value": "application:c2eaeb5b40c0ca4306ced3582ac18b01916c6cbcf59023d21ebc68f226ca7bfb",
+      "referenced_from": null,
+      "resolved": true
+    },
+    {
+      "step": "application-time validation",
+      "artefact": "feedback/application-validation.json",
+      "field": "validation_id",
+      "value": "validation:e0dcd3c84e443cc67792f2835e188d30376c99c56c167cf6baaddb20dd35ca4c",
+      "referenced_from": "feedback/architectural-change-record.json",
+      "resolved": true
+    },
+    {
+      "step": "explicit review",
+      "artefact": "feedback/review-decision.json",
+      "field": "review_decision_id",
+      "value": "review:dc724a173eaab6ec58b0bd44e032af617792def378737fa2015f1789945ddc8a",
+      "referenced_from": "feedback/architectural-change-record.json",
+      "resolved": true
+    },
+    {
+      "step": "initial validation",
+      "artefact": "feedback/initial-validation.json",
+      "field": "validation_id",
+      "value": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf",
+      "referenced_from": "feedback/review-decision.json",
+      "resolved": true
+    },
+    {
+      "step": "architectural change proposal",
+      "artefact": "feedback/architectural-change-proposals.json",
+      "field": "proposal_id",
+      "value": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+      "referenced_from": "feedback/architectural-change-record.json",
+      "resolved": true
+    },
+    {
+      "step": "eligibility assessment",
+      "artefact": "experimental/experimental-proposal-eligibility.json",
+      "field": "assessment_id",
+      "value": "eligibility:f2e7fa1946ee9c175aa65338c1b1579d06ffda81b286b50ce05391492b999a4c",
+      "referenced_from": "feedback/architectural-change-proposals.json",
+      "resolved": true
+    },
+    {
+      "step": "discrepancy interpretation",
+      "artefact": "experimental/experimental-dependency-interpretations.json",
+      "field": "interpretation_id",
+      "value": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+      "referenced_from": "feedback/architectural-change-proposals.json",
+      "resolved": true
+    },
+    {
+      "step": "evidence assessment",
+      "artefact": "experimental/experimental-evidence-assessment.json",
+      "field": "payload_fingerprint",
+      "value": "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+      "referenced_from": "feedback/architectural-change-proposals.json",
+      "resolved": true
+    },
+    {
+      "step": "invocation observation",
+      "artefact": "experimental/experimental-invocation-evidence.json",
+      "field": "id",
+      "value": "synthetic-process-tracing:invocation-001",
+      "referenced_from": "feedback/architectural-change-proposals.json",
+      "resolved": true
+    },
+    {
+      "step": "evidence assessment",
+      "artefact": "experimental/experimental-evidence-assessment.json",
+      "field": "payload_fingerprint",
+      "value": "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5",
+      "referenced_from": "feedback/architectural-change-proposals.json",
+      "resolved": true
+    },
+    {
+      "step": "invocation observation",
+      "artefact": "experimental/experimental-invocation-evidence.json",
+      "field": "id",
+      "value": "synthetic-process-tracing:invocation-002",
+      "referenced_from": "feedback/architectural-change-proposals.json",
+      "resolved": true
+    },
+    {
+      "step": "selected scope",
+      "artefact": "corrected/corrected-selected-scope.json",
+      "field": "id",
+      "value": "id-910d45a6d2c54333311ee0af24798742",
+      "referenced_from": null,
+      "resolved": true
+    },
+    {
+      "step": "reconstructed skeleton",
+      "artefact": "corrected/corrected-dto-skeleton.json",
+      "field": "relationship_id",
+      "value": "id-910d45a6d2c54333311ee0af24798742",
+      "referenced_from": null,
+      "resolved": true
+    },
+    {
+      "step": "binding validation",
+      "artefact": "corrected/corrected-binding-validation.json",
+      "field": "binding_id",
+      "value": "service-monitor-v1",
+      "referenced_from": null,
+      "resolved": true
+    },
+    {
+      "step": "binding validation",
+      "artefact": "corrected/corrected-binding-validation.json",
+      "field": "binding_id",
+      "value": "process-tracing-v1",
+      "referenced_from": null,
+      "resolved": true
+    },
+    {
+      "step": "health state",
+      "artefact": "corrected/corrected-evidence.json",
+      "field": "id",
+      "value": "state:service-monitor:evt-001",
+      "referenced_from": "corrected/corrected-interpretations.json",
+      "resolved": true
+    },
+    {
+      "step": "health evidence",
+      "artefact": "corrected/corrected-evidence.json",
+      "field": "id",
+      "value": "service-monitor:evt-001",
+      "referenced_from": "corrected/corrected-interpretations.json",
+      "resolved": true
+    },
+    {
+      "step": "exposure finding",
+      "artefact": "corrected/corrected-interpretations.json",
+      "field": "id",
+      "value": "interpretation:state:service-monitor:evt-001:id-46627",
+      "referenced_from": null,
+      "resolved": true
+    },
+    {
+      "step": "dependency interpretation",
+      "artefact": "corrected/corrected-dependency-interpretations.json",
+      "field": "interpretation_id",
+      "value": "interpretation:fe616dbd3ec8aac5a827668f53bc248abd72a66d10b532c3230fea6c022a6743",
+      "referenced_from": null,
+      "resolved": true
+    },
+    {
+      "step": "historical interpretation",
+      "artefact": "experimental/experimental-dependency-interpretations.json",
+      "field": "interpretation_id",
+      "value": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+      "referenced_from": null,
+      "resolved": true
+    },
+    {
+      "step": "updated eligibility",
+      "artefact": "corrected/corrected-proposal-eligibility.json",
+      "field": "assessment_id",
+      "value": "eligibility:ee300a9b26d724369913fa0f364d58dda76c3da08ab5faf380a50ba12e7aae4e",
+      "referenced_from": null,
+      "resolved": true
+    }
+  ],
+  "all_resolved": true
+}

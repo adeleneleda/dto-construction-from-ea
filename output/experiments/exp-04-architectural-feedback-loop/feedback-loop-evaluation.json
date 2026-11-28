@@ -1,0 +1,788 @@
+{
+  "experiment_id": "exp-04-architectural-feedback-loop",
+  "passed": true,
+  "integrity": {
+    "previous_artefacts": {
+      "experimental-architectural-change-proposals.json": {
+        "sha256_before": "928c287d0bbeedddbd59b9fe2c94878e1f0d51eb7f1d012c7a8931a9496f0758",
+        "sha256_after": "928c287d0bbeedddbd59b9fe2c94878e1f0d51eb7f1d012c7a8931a9496f0758",
+        "unchanged": true
+      },
+      "experimental-dependency-interpretations.json": {
+        "sha256_before": "99e8e827428877f96eb16b5b826359a09aeb463f48156ad35cf7b60f0a131ab2",
+        "sha256_after": "99e8e827428877f96eb16b5b826359a09aeb463f48156ad35cf7b60f0a131ab2",
+        "unchanged": true
+      },
+      "experimental-dto-skeleton.json": {
+        "sha256_before": "2ff73e92c8dfba752c5e41fa6b1fdd9541306b7ea09b9b01289acca0d25cbee7",
+        "sha256_after": "2ff73e92c8dfba752c5e41fa6b1fdd9541306b7ea09b9b01289acca0d25cbee7",
+        "unchanged": true
+      },
+      "experimental-evidence-assessment.json": {
+        "sha256_before": "a3f0ab2773dcedc9e23ed1b7d4bece160a6f8f658981d3aa6041d1c453896e9d",
+        "sha256_after": "a3f0ab2773dcedc9e23ed1b7d4bece160a6f8f658981d3aa6041d1c453896e9d",
+        "unchanged": true
+      },
+      "experimental-evidence.json": {
+        "sha256_before": "141c86e2886fb7b4c4d2f04eeda4e89b1c3d39db144d2b68050b847a2619c7ba",
+        "sha256_after": "141c86e2886fb7b4c4d2f04eeda4e89b1c3d39db144d2b68050b847a2619c7ba",
+        "unchanged": true
+      },
+      "experimental-interpretations.json": {
+        "sha256_before": "3a3f5ae2ea7c39abe62b9278711401557da751ad4cdfc29cc2ac125aa202f76b",
+        "sha256_after": "3a3f5ae2ea7c39abe62b9278711401557da751ad4cdfc29cc2ac125aa202f76b",
+        "unchanged": true
+      },
+      "experimental-invocation-evidence.json": {
+        "sha256_before": "a684a28aef3e64e3eb7e2d5299ea5d3b954a6a78fe6c5ed4f4ca2f30adad201d",
+        "sha256_after": "a684a28aef3e64e3eb7e2d5299ea5d3b954a6a78fe6c5ed4f4ca2f30adad201d",
+        "unchanged": true
+      },
+      "experimental-proposal-eligibility.json": {
+        "sha256_before": "68ec535fe785badc24825cc1899176befbf166df70395091fab78b0c9479fe83",
+        "sha256_after": "68ec535fe785badc24825cc1899176befbf166df70395091fab78b0c9479fe83",
+        "unchanged": true
+      },
+      "experimental-selected-scope.json": {
+        "sha256_before": "483baa493ad473dee2ca5ef351619e36fa66d4c0b24a2de17e65e6ea8e9709eb",
+        "sha256_after": "483baa493ad473dee2ca5ef351619e36fa66d4c0b24a2de17e65e6ea8e9709eb",
+        "unchanged": true
+      }
+    },
+    "originating_models": {
+      "reference": {
+        "sha256_before": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+        "sha256_after": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+        "pinned": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+        "unchanged": true
+      },
+      "experimental": {
+        "sha256_before": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "sha256_after": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "pinned": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "unchanged": true
+      }
+    }
+  },
+  "replay": {
+    "same_accepted_invocation_evidence": true,
+    "same_health_evidence": true,
+    "same_as_of": true
+  },
+  "reconstruction": {
+    "skeleton_equivalent_to_reference": true,
+    "previous_artefacts_unchanged": true
+  },
+  "checks": [
+    {
+      "check": "reference: condition outcomes",
+      "expected": {
+        "focal_relationship_present": true,
+        "focal_target_in_scope": true,
+        "selected_elements": 8,
+        "selected_relationships": 9,
+        "potentially_exposed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": true,
+        "health_state": "degraded",
+        "focal_dependency": "documented_dependency",
+        "corrective_proposals": 0
+      },
+      "observed": {
+        "focal_relationship_present": true,
+        "focal_target_in_scope": true,
+        "selected_elements": 8,
+        "selected_relationships": 9,
+        "potentially_exposed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": true,
+        "health_state": "degraded",
+        "focal_dependency": "documented_dependency",
+        "corrective_proposals": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "experimental: condition outcomes",
+      "expected": {
+        "focal_relationship_present": false,
+        "focal_target_in_scope": false,
+        "selected_elements": 7,
+        "selected_relationships": 7,
+        "potentially_exposed": [
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": false,
+        "health_state": "degraded",
+        "focal_dependency": "potential_missing_relationship",
+        "corrective_proposals": 1
+      },
+      "observed": {
+        "focal_relationship_present": false,
+        "focal_target_in_scope": false,
+        "selected_elements": 7,
+        "selected_relationships": 7,
+        "potentially_exposed": [
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": false,
+        "health_state": "degraded",
+        "focal_dependency": "potential_missing_relationship",
+        "corrective_proposals": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "corrected: condition outcomes",
+      "expected": {
+        "focal_relationship_present": true,
+        "focal_target_in_scope": true,
+        "selected_elements": 8,
+        "selected_relationships": 9,
+        "potentially_exposed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": true,
+        "health_state": "degraded",
+        "focal_dependency": "documented_dependency",
+        "corrective_proposals": 0
+      },
+      "observed": {
+        "focal_relationship_present": true,
+        "focal_target_in_scope": true,
+        "selected_elements": 8,
+        "selected_relationships": 9,
+        "potentially_exposed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "focal_exposure_established": true,
+        "health_state": "degraded",
+        "focal_dependency": "documented_dependency",
+        "corrective_proposals": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "corrected: selected elements",
+      "expected": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "observed": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "passed": true
+    },
+    {
+      "check": "corrected: selected relationships besides the applied one",
+      "expected": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "observed": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "passed": true
+    },
+    {
+      "check": "corrected: applied relationship selected",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "proposal",
+      "expected": {
+        "feedback_type": "corrective",
+        "operation": "add_relationship",
+        "relationship": {
+          "type": "ServingRelationship",
+          "source_ea_id": "id-46909",
+          "target_ea_id": "id-46627"
+        },
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ],
+        "initial_validation": "valid_within_supported_constraints"
+      },
+      "observed": {
+        "feedback_type": "corrective",
+        "operation": "add_relationship",
+        "relationship": {
+          "type": "ServingRelationship",
+          "source_ea_id": "id-46909",
+          "target_ea_id": "id-46627"
+        },
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ],
+        "initial_validation": "valid_within_supported_constraints"
+      },
+      "passed": true
+    },
+    {
+      "check": "review",
+      "expected": {
+        "decision": "accepted",
+        "review_type": "simulated"
+      },
+      "observed": {
+        "decision": "accepted",
+        "review_type": "simulated"
+      },
+      "passed": true
+    },
+    {
+      "check": "review refers to the exact proposal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "application",
+      "expected": {
+        "outcome": "applied",
+        "application_validation": "valid_within_supported_constraints",
+        "originating_model_unchanged": true
+      },
+      "observed": {
+        "outcome": "applied",
+        "application_validation": "valid_within_supported_constraints",
+        "originating_model_unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "check": "change record refers to proposal, review and validation",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "corrected model",
+      "expected": {
+        "model_id_preserved": true,
+        "concepts_added": 1,
+        "concepts_removed": 0,
+        "concepts_changed": 0,
+        "equivalent_direct_relationships": 1,
+        "views_unchanged": true,
+        "loads_with_existing_loader": true
+      },
+      "observed": {
+        "model_id_preserved": true,
+        "concepts_added": 1,
+        "concepts_removed": 0,
+        "concepts_changed": 0,
+        "equivalent_direct_relationships": 1,
+        "views_unchanged": true,
+        "loads_with_existing_loader": true
+      },
+      "passed": true
+    },
+    {
+      "check": "corrected model: applied relationship is the added concept",
+      "expected": [
+        "id-910d45a6d2c54333311ee0af24798742"
+      ],
+      "observed": [
+        "id-910d45a6d2c54333311ee0af24798742"
+      ],
+      "passed": true
+    },
+    {
+      "check": "exposure: focal finding supported by the applied relationship",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "exposure: other findings unchanged",
+      "expected": [
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "check": "dependency: corrected relationship is the applied one",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "dependency: historical experimental interpretation retained",
+      "expected": "potential_missing_relationship",
+      "observed": "potential_missing_relationship",
+      "passed": true
+    },
+    {
+      "check": "replay",
+      "expected": {
+        "same_accepted_invocation_evidence": true,
+        "same_health_evidence": true,
+        "same_as_of": true
+      },
+      "observed": {
+        "same_accepted_invocation_evidence": true,
+        "same_health_evidence": true,
+        "same_as_of": true
+      },
+      "passed": true
+    },
+    {
+      "check": "bindings",
+      "expected": {
+        "treatment": "reused_unchanged_revalidated",
+        "all_valid": true
+      },
+      "observed": {
+        "treatment": "reused_unchanged_revalidated",
+        "all_valid": true
+      },
+      "passed": true
+    },
+    {
+      "check": "reconstruction",
+      "expected": {
+        "skeleton_equivalent_to_reference": true,
+        "previous_artefacts_unchanged": true
+      },
+      "observed": {
+        "skeleton_equivalent_to_reference": true,
+        "previous_artefacts_unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "check": "ground truth comparison",
+      "expected": {
+        "applied_matches_removed_relationship": true,
+        "applied_id_differs_from_removed_id": true,
+        "removed_view_connection_restored": false
+      },
+      "observed": {
+        "applied_matches_removed_relationship": true,
+        "applied_id_differs_from_removed_id": true,
+        "removed_view_connection_restored": false
+      },
+      "passed": true
+    },
+    {
+      "check": "reference vs corrected (semantic)",
+      "expected": {
+        "elements_equal": true,
+        "relationship_triples_equal": true
+      },
+      "observed": {
+        "elements_equal": true,
+        "relationship_triples_equal": true
+      },
+      "passed": true
+    },
+    {
+      "check": "originating models unchanged",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "trace resolves",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "negative controls: outcomes",
+      "expected": {
+        "pending-proposal": "review_required",
+        "embedded-status-only": "review_required",
+        "rejected-proposal": "review_rejected",
+        "review-of-another-proposal": "review_mismatch",
+        "altered-after-review": "review_mismatch",
+        "altered-without-recomputed-id": "invalid_proposal",
+        "altered-review-decision": "review_invalid",
+        "review-after-application": "review_invalid",
+        "review-without-timezone": "review_invalid",
+        "unsupported-operation-delete": "unsupported_operation",
+        "unsupported-operation-element": "unsupported_operation",
+        "unsupported-feedback-type": "unsupported_operation",
+        "unsupported-relationship-type": "unsupported_operation",
+        "unsupported-schema-version": "invalid_proposal",
+        "inconsistent-candidate-key": "invalid_proposal",
+        "missing-endpoint": "invalid_proposal",
+        "reversed-direction": "invalid_proposal",
+        "stale-ea-version": "stale_proposal",
+        "inconsistent-application-context": "model_integrity_failure",
+        "relationship-already-documented": "stale_proposal",
+        "new-alternative-representation": "stale_proposal",
+        "repeated-application": "already_applied",
+        "repeated-application-without-record": "already_applied",
+        "modified-semantic-rule": "stale_proposal",
+        "modified-observation-binding": "stale_proposal",
+        "modified-proposal-policy": "stale_proposal",
+        "missing-supporting-evidence": "stale_proposal",
+        "late-conflict": "stale_proposal",
+        "serialisation-failure": "model_integrity_failure"
+      },
+      "observed": {
+        "pending-proposal": "review_required",
+        "embedded-status-only": "review_required",
+        "rejected-proposal": "review_rejected",
+        "review-of-another-proposal": "review_mismatch",
+        "altered-after-review": "review_mismatch",
+        "altered-without-recomputed-id": "invalid_proposal",
+        "altered-review-decision": "review_invalid",
+        "review-after-application": "review_invalid",
+        "review-without-timezone": "review_invalid",
+        "unsupported-operation-delete": "unsupported_operation",
+        "unsupported-operation-element": "unsupported_operation",
+        "unsupported-feedback-type": "unsupported_operation",
+        "unsupported-relationship-type": "unsupported_operation",
+        "unsupported-schema-version": "invalid_proposal",
+        "inconsistent-candidate-key": "invalid_proposal",
+        "missing-endpoint": "invalid_proposal",
+        "reversed-direction": "invalid_proposal",
+        "stale-ea-version": "stale_proposal",
+        "inconsistent-application-context": "model_integrity_failure",
+        "relationship-already-documented": "stale_proposal",
+        "new-alternative-representation": "stale_proposal",
+        "repeated-application": "already_applied",
+        "repeated-application-without-record": "already_applied",
+        "modified-semantic-rule": "stale_proposal",
+        "modified-observation-binding": "stale_proposal",
+        "modified-proposal-policy": "stale_proposal",
+        "missing-supporting-evidence": "stale_proposal",
+        "late-conflict": "stale_proposal",
+        "serialisation-failure": "model_integrity_failure"
+      },
+      "passed": true
+    },
+    {
+      "check": "negative control altered-without-recomputed-id: failed checks include",
+      "expected": [
+        "proposal_record_intact"
+      ],
+      "observed": [
+        "proposal_record_intact"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control unsupported-operation-delete: failed checks include",
+      "expected": [
+        "operation_supported"
+      ],
+      "observed": [
+        "operation_supported"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control unsupported-operation-element: failed checks include",
+      "expected": [
+        "operation_supported"
+      ],
+      "observed": [
+        "operation_supported"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control unsupported-feedback-type: failed checks include",
+      "expected": [
+        "feedback_type_supported"
+      ],
+      "observed": [
+        "feedback_type_supported"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control unsupported-relationship-type: failed checks include",
+      "expected": [
+        "relationship_type_supported"
+      ],
+      "observed": [
+        "relationship_type_supported"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control unsupported-schema-version: failed checks include",
+      "expected": [
+        "schema_version_supported"
+      ],
+      "observed": [
+        "schema_version_supported"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control inconsistent-candidate-key: failed checks include",
+      "expected": [
+        "candidate_key_consistent"
+      ],
+      "observed": [
+        "candidate_key_consistent"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control missing-endpoint: failed checks include",
+      "expected": [
+        "target_endpoint_exists"
+      ],
+      "observed": [
+        "target_endpoint_exists"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control reversed-direction: failed checks include",
+      "expected": [
+        "relationship_direction"
+      ],
+      "observed": [
+        "relationship_direction"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control stale-ea-version: failed checks include",
+      "expected": [
+        "model_fingerprint"
+      ],
+      "observed": [
+        "model_fingerprint"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control relationship-already-documented: failed checks include",
+      "expected": [
+        "model_fingerprint",
+        "no_equivalent_direct_relationship"
+      ],
+      "observed": [
+        "model_fingerprint",
+        "no_equivalent_direct_relationship"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control new-alternative-representation: failed checks include",
+      "expected": [
+        "model_fingerprint",
+        "alternative_patterns_not_ignored"
+      ],
+      "observed": [
+        "model_fingerprint",
+        "alternative_patterns_not_ignored"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control modified-semantic-rule: failed checks include",
+      "expected": [
+        "semantic_rule_fingerprint"
+      ],
+      "observed": [
+        "semantic_rule_fingerprint"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control modified-observation-binding: failed checks include",
+      "expected": [
+        "observation_binding_fingerprint"
+      ],
+      "observed": [
+        "observation_binding_fingerprint"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control modified-proposal-policy: failed checks include",
+      "expected": [
+        "proposal_policy_fingerprint"
+      ],
+      "observed": [
+        "proposal_policy_fingerprint"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control missing-supporting-evidence: failed checks include",
+      "expected": [
+        "evidence_resolvable"
+      ],
+      "observed": [
+        "evidence_resolvable"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative control late-conflict: failed checks include",
+      "expected": [
+        "evidence_undisputed"
+      ],
+      "observed": [
+        "evidence_undisputed"
+      ],
+      "passed": true
+    },
+    {
+      "check": "negative controls: no model published, originating models unchanged, no change record, no added relationship",
+      "expected": {
+        "pending-proposal": true,
+        "embedded-status-only": true,
+        "rejected-proposal": true,
+        "review-of-another-proposal": true,
+        "altered-after-review": true,
+        "altered-without-recomputed-id": true,
+        "altered-review-decision": true,
+        "review-after-application": true,
+        "review-without-timezone": true,
+        "unsupported-operation-delete": true,
+        "unsupported-operation-element": true,
+        "unsupported-feedback-type": true,
+        "unsupported-relationship-type": true,
+        "unsupported-schema-version": true,
+        "inconsistent-candidate-key": true,
+        "missing-endpoint": true,
+        "reversed-direction": true,
+        "stale-ea-version": true,
+        "inconsistent-application-context": true,
+        "relationship-already-documented": true,
+        "new-alternative-representation": true,
+        "repeated-application": true,
+        "repeated-application-without-record": true,
+        "modified-semantic-rule": true,
+        "modified-observation-binding": true,
+        "modified-proposal-policy": true,
+        "missing-supporting-evidence": true,
+        "late-conflict": true,
+        "serialisation-failure": true
+      },
+      "observed": {
+        "pending-proposal": true,
+        "embedded-status-only": true,
+        "rejected-proposal": true,
+        "review-of-another-proposal": true,
+        "altered-after-review": true,
+        "altered-without-recomputed-id": true,
+        "altered-review-decision": true,
+        "review-after-application": true,
+        "review-without-timezone": true,
+        "unsupported-operation-delete": true,
+        "unsupported-operation-element": true,
+        "unsupported-feedback-type": true,
+        "unsupported-relationship-type": true,
+        "unsupported-schema-version": true,
+        "inconsistent-candidate-key": true,
+        "missing-endpoint": true,
+        "reversed-direction": true,
+        "stale-ea-version": true,
+        "inconsistent-application-context": true,
+        "relationship-already-documented": true,
+        "new-alternative-representation": true,
+        "repeated-application": true,
+        "repeated-application-without-record": true,
+        "modified-semantic-rule": true,
+        "modified-observation-binding": true,
+        "modified-proposal-policy": true,
+        "missing-supporting-evidence": true,
+        "late-conflict": true,
+        "serialisation-failure": true
+      },
+      "passed": true
+    },
+    {
+      "check": "negative controls: rejection retained",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true
+    },
+    {
+      "check": "late conflict",
+      "expected": {
+        "historical_validation": "valid_within_supported_constraints",
+        "application_validation": "stale",
+        "revised_proposal_supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-002"
+        ],
+        "revised_proposal_validation": "valid_within_supported_constraints",
+        "revised_proposal_with_original_review": "review_mismatch",
+        "revised_proposal_without_review": "review_required"
+      },
+      "observed": {
+        "historical_validation": "valid_within_supported_constraints",
+        "application_validation": "stale",
+        "revised_proposal_supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-002"
+        ],
+        "revised_proposal_validation": "valid_within_supported_constraints",
+        "revised_proposal_with_original_review": "review_mismatch",
+        "revised_proposal_without_review": "review_required"
+      },
+      "passed": true
+    },
+    {
+      "check": "late conflict: revised proposal is distinct, same modification",
+      "expected": {
+        "same_candidate_key": true,
+        "same_proposal_id": false
+      },
+      "observed": {
+        "same_candidate_key": true,
+        "same_proposal_id": false
+      },
+      "passed": true
+    }
+  ]
+}

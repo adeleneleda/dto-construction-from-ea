@@ -74,8 +74,8 @@ def test_valid_proposal(run):
         "semantic_appropriateness": "not_assessed: requires practitioner review",
         "practitioner_approval": "pending"}
     assert {c["category"] for c in result["checks"]} == {
-        "architectural", "evidential", "interpretation", "eligibility", "configuration",
-        "integrity"}
+        "schema", "architectural", "evidential", "interpretation", "eligibility",
+        "configuration", "integrity"}
     assert all(c["detail"] for c in result["checks"])
     assert result["reproduced_eligibility_outcome"] == "eligible"
 
@@ -257,3 +257,66 @@ def test_validator_has_no_scenario_specific_logic():
     for term in ("id-46", "Claims Administration", "Investigate", "claims-admin", "ground_truth",
                  "expected_outcomes", "exp-0"):
         assert term not in source
+
+
+# --- Supported schema, feedback type, operation and candidate key (Checkpoint 4) ---
+# A recomputed proposal_id makes an altered proposal intact again: identity is
+# not permissibility, so the altered content must be refused on its own terms.
+
+def altered_top_level(run, recompute_id=True, **fields):
+    proposal = copy.deepcopy(run.proposals[0])
+    proposal.update(fields)
+    if recompute_id:
+        proposal["proposal_id"] = proposal_record_id(proposal)
+    return proposal
+
+
+@pytest.mark.parametrize("fields, check", [
+    ({"operation": "delete_relationship"}, "operation_supported"),
+    ({"operation": "modify_relationship"}, "operation_supported"),
+    ({"operation": "add_element"}, "operation_supported"),
+    ({"operation": "delete_element"}, "operation_supported"),
+    ({"feedback_type": "prescriptive"}, "feedback_type_supported"),
+    ({"schema_version": "2.0"}, "schema_version_supported"),
+    ({"candidate_key": "add_relationship:ServingRelationship:id-46909->id-46659@x"},
+     "candidate_key_consistent"),
+])
+def test_unsupported_proposal_content_is_invalid_even_with_recomputed_id(run, fields, check):
+    proposal = altered_top_level(run, **fields)
+    result = validate(run, proposal)
+    assert "proposal_record_intact" not in failed(result)
+    assert result["status"] == INVALID
+    assert check in failed(result)
+
+
+@pytest.mark.parametrize("rel_type", ["FlowRelationship", "AssignmentRelationship",
+                                      "CompositionRelationship"])
+def test_unsupported_relationship_type_is_invalid_even_with_recomputed_id(run, rel_type):
+    result = validate(run, altered(run, type=rel_type))
+    assert result["status"] == INVALID
+    assert "relationship_type_supported" in failed(result)
+    # The candidate_key names the original type, so it no longer matches either.
+    assert "candidate_key_consistent" in failed(result)
+
+
+def test_changed_operation_also_breaks_the_candidate_key(run):
+    result = validate(run, altered_top_level(run, operation="delete_relationship"))
+    assert {"operation_supported", "candidate_key_consistent"} <= failed(result)
+
+
+def test_incomplete_proposal_record_is_invalid_without_further_checks(run):
+    proposal = copy.deepcopy(run.proposals[0])
+    del proposal["relationship"]["target_ea_id"]
+    proposal["proposal_id"] = proposal_record_id(proposal)
+    result = validate(run, proposal)
+    assert result["status"] == INVALID
+    assert failed(result) == {"proposal_record_complete"}
+    assert {c["category"] for c in result["checks"]} == {"integrity", "schema"}
+
+
+def test_schema_checks_pass_for_the_generated_proposal(run):
+    result = validate(run)
+    schema = {c["check"]: c["passed"] for c in result["checks"] if c["category"] == "schema"}
+    assert schema == {"schema_version_supported": True, "feedback_type_supported": True,
+                      "operation_supported": True, "proposal_record_complete": True,
+                      "candidate_key_consistent": True}

@@ -1,0 +1,87 @@
+{
+  "construction": {
+    "model_sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd",
+    "construction_id": "service-exposure",
+    "selected_scope_fingerprint": "894d86ea5f655b495285778ac705342d3b69e7caee0583c20aba2f5698f72432",
+    "dto_skeleton_fingerprint": "452b2e3d8ea3e295b8166267631a1f7a51c3a5ac90eff000c8c4cc16d556e9f3"
+  },
+  "predecessor_construction": {
+    "model_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+    "construction_id": "service-exposure",
+    "selected_scope_fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+    "dto_skeleton_fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+  },
+  "bindings": [
+    {
+      "kind": "health_observation",
+      "binding_id": "service-monitor-v1",
+      "file": "service-monitor.yml",
+      "file_sha256": "a21dc4809357d17854296cd60bd8d6360a11a33eeb4047ec625f2d97512734bd",
+      "fingerprint": "39168795ed15a9571b0d763a4cb3e08992c2fc74303928a308031640a61ef8f9",
+      "model_version_references": [],
+      "status": "valid",
+      "error": null,
+      "validated_target": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "model_sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd",
+        "concept_id": "id-46909"
+      },
+      "treatment": "reused_unchanged_revalidated",
+      "identity_mappings": [
+        {
+          "source_field": "service_id",
+          "source_value": "claims-admin-prod",
+          "target_ea_id": "id-46909",
+          "operational_type": "ServiceInstance",
+          "verification_status": "reviewed_for_synthetic_test"
+        }
+      ]
+    },
+    {
+      "kind": "invocation_observation",
+      "binding_id": "process-tracing-v1",
+      "file": "process-tracing.yml",
+      "file_sha256": "ef9bc0785a7b04ccc2bd583b5fca0a2f4e73b6ed3aa5236b4451d470831b2915",
+      "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31",
+      "model_version_references": [],
+      "status": "valid",
+      "error": null,
+      "validated_target": {
+        "anchor": "id-46909"
+      },
+      "treatment": "reused_unchanged_revalidated",
+      "identity_mappings": [
+        {
+          "id": "map-claims-admin-prod",
+          "role": "service",
+          "source_value": "claims-admin-prod",
+          "target_ea_id": "id-46909",
+          "verification_status": "reviewed_for_synthetic_test"
+        },
+        {
+          "id": "map-investigate",
+          "role": "process",
+          "source_value": "investigate",
+          "target_ea_id": "id-46627",
+          "verification_status": "reviewed_for_synthetic_test"
+        },
+        {
+          "id": "map-validate",
+          "role": "process",
+          "source_value": "validate",
+          "target_ea_id": "id-46659",
+          "verification_status": "reviewed_for_synthetic_test"
+        },
+        {
+          "id": "map-notify-additional-stakeholders",
+          "role": "process",
+          "source_value": "notify-additional-stakeholders",
+          "target_ea_id": "id-46643",
+          "verification_status": "reviewed_for_synthetic_test"
+        }
+      ]
+    }
+  ],
+  "all_valid": true,
+  "note": "The bindings refer to operational identities and EA element ids only, not to a model version or construction, so they are reused unchanged and revalidated against the reconstructed scope and skeleton by the existing validators (runtime.validator.BindingValidator, runtime.invocation.InvocationValidator). No binding was migrated or re-instantiated."
+}

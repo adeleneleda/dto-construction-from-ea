@@ -1,0 +1,75 @@
+{
+  "binding_id": "service-monitor-v1",
+  "events": "test-01-single-degradation.jsonl",
+  "service_instances": [
+    {
+      "id": "service-monitor:claims-admin-prod",
+      "source_id": "service-monitor",
+      "source_identity": "claims-admin-prod",
+      "ea_reference": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "model_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+        "concept_id": "id-46909"
+      },
+      "identity_binding_id": "service-monitor-v1"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "service-monitor:evt-001",
+      "source_id": "service-monitor",
+      "source_event_id": "evt-001",
+      "subject_id": "service-monitor:claims-admin-prod",
+      "attribute": "health_status",
+      "value": "degraded",
+      "event_time": "2026-10-30T11:00:00Z",
+      "ingestion_time": "2026-10-30T11:01:00Z",
+      "binding_id": "service-monitor-v1",
+      "evidence_kind": "synthetic_telemetry_transition",
+      "raw_event": {
+        "event_id": "evt-001",
+        "source_id": "service-monitor",
+        "service_id": "claims-admin-prod",
+        "status": "degraded",
+        "event_time": "2026-10-30T11:00:00Z",
+        "ingestion_time": "2026-10-30T11:01:00Z"
+      }
+    }
+  ],
+  "state_assertions": [
+    {
+      "id": "state:service-monitor:evt-001",
+      "subject_id": "service-monitor:claims-admin-prod",
+      "attribute": "health_status",
+      "value": "degraded",
+      "basis": "source_reported_transition",
+      "effective_at": "2026-10-30T11:00:00Z",
+      "known_since": "2026-10-30T11:01:00Z",
+      "evidence_ids": [
+        "service-monitor:evt-001"
+      ]
+    }
+  ],
+  "state_contradictions": [],
+  "rejected": [],
+  "state_at_as_of": [
+    {
+      "subject_id": "service-monitor:claims-admin-prod",
+      "attribute": "health_status",
+      "valid_at": "2026-10-30T11:01:00Z",
+      "known_at": "2026-10-30T11:01:00Z",
+      "value": "degraded",
+      "coverage": "covered",
+      "assertion_id": "state:service-monitor:evt-001",
+      "basis": "source_reported_transition",
+      "effective_at": "2026-10-30T11:00:00Z",
+      "evidence_ids": [
+        "service-monitor:evt-001"
+      ],
+      "last_evidence_known_since": "2026-10-30T11:01:00Z",
+      "seconds_since_last_evidence": 0.0,
+      "stale": null,
+      "contradicted_by": []
+    }
+  ]
+}

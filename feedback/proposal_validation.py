@@ -2,13 +2,16 @@
 evidentially supported within the implemented constraints, in a given context?
 
 validate_proposal() is a reusable operation. It is run when a proposal is
-generated, and Checkpoint 4 will run it again immediately before an
-accepted proposal is applied. It reassesses the proposal against the context
+generated, and again immediately before an accepted proposal is applied
+(feedback.application, Checkpoint 4), against the model being modified. It reassesses the proposal against the context
 it is given (the EA model, scope, skeleton, configuration and evidence
 available now) and never trusts what was true when the proposal was made.
 Nothing is modified.
 
 Checks, by category:
+  schema          supported proposal schema version, feedback type and
+                  operation, a complete relationship record, and a
+                  candidate_key derived from the proposed content (Checkpoint 4)
   architectural   model identity and fingerprint, both endpoints exist with
                   the supported types, supported relationship type, direction,
                   no equivalent direct relationship
@@ -27,6 +30,11 @@ Checks, by category:
                   proposal policy fingerprints match the current ones
   integrity       the proposal's content matches its proposal_id
 
+A proposal_id establishes content identity, not permissibility: a proposal
+whose content was altered and whose proposal_id was then recomputed passes
+the integrity check, and is refused by the schema and architectural checks
+instead (e.g. an unsupported operation or relationship type).
+
 Status model. A failed check makes the proposal either:
   invalid  the proposal is wrong in itself: inconsistent with its support,
            structurally inadmissible, or its records have been altered
@@ -42,7 +50,7 @@ Semantic appropriateness is never assessed here and practitioner approval
 stays pending. This is not an ArchiMate compliance validator.
 """
 
-from feedback.config import config_fingerprint
+from feedback.config import FEEDBACK_TYPES, OPERATIONS, config_fingerprint
 from feedback.eligibility import (
     ELIGIBLE,
     EXCLUDED_NOT_RELEVANT,
@@ -53,7 +61,7 @@ from feedback.eligibility import (
     policy_reference,
     undisputed_support,
 )
-from feedback.proposals import proposal_record_id
+from feedback.proposals import SCHEMA_VERSION, candidate_key, proposal_record_id
 from fingerprint import content_fingerprint
 from interpreters.dependency_conformance import (
     POTENTIAL_MISSING_RELATIONSHIP,
@@ -69,20 +77,68 @@ VALID = "valid_within_supported_constraints"
 STALE = "stale"
 INVALID = "invalid"
 
-ARCHITECTURAL, EVIDENTIAL, INTERPRETATION, ELIGIBILITY, CONFIGURATION, INTEGRITY = (
-    "architectural", "evidential", "interpretation", "eligibility", "configuration", "integrity")
+SCHEMA, ARCHITECTURAL, EVIDENTIAL, INTERPRETATION, ELIGIBILITY, CONFIGURATION, INTEGRITY = (
+    "schema", "architectural", "evidential", "interpretation", "eligibility", "configuration",
+    "integrity")
 # Which categories each validation dimension is made of.
 DIMENSIONS = {
-    "structural_admissibility": (ARCHITECTURAL,),
+    "structural_admissibility": (SCHEMA, ARCHITECTURAL),
     "evidential_sufficiency": (EVIDENTIAL,),
     "provenance_consistency": (INTERPRETATION, ELIGIBILITY, CONFIGURATION, INTEGRITY),
 }
+
+
+SUPPORTED_SCHEMA_VERSIONS = (SCHEMA_VERSION,)
+RELATIONSHIP_FIELDS = ("type", "source_ea_id", "source_type", "source_name", "target_ea_id",
+                       "target_type", "target_name")
+# Checks whose failure means the requested modification is not one this
+# prototype supports at all (feedback.application reports unsupported_operation).
+OPERATION_CHECKS = ("feedback_type_supported", "operation_supported",
+                    "relationship_type_supported")
 
 
 def _check(checks, name, category, passed, detail, if_failed):
     checks.append({"check": name, "category": category, "passed": bool(passed), "detail": detail,
                    "status_if_failed": if_failed})
     return bool(passed)
+
+
+def _schema(checks, proposal, policy):
+    """Supported schema, feedback type and operation, and a well-formed record.
+    Returns whether the record is complete enough for the other checks."""
+    version = proposal.get("schema_version")
+    _check(checks, "schema_version_supported", SCHEMA, version in SUPPORTED_SCHEMA_VERSIONS,
+           f"Proposal schema version {version!r}; supported: {list(SUPPORTED_SCHEMA_VERSIONS)}.",
+           INVALID)
+    feedback_type = proposal.get("feedback_type")
+    _check(checks, "feedback_type_supported", SCHEMA,
+           feedback_type in FEEDBACK_TYPES and feedback_type == policy.feedback_type,
+           f"Feedback type {feedback_type!r}; policy {policy.id} supports "
+           f"{policy.feedback_type!r} (implemented: {list(FEEDBACK_TYPES)}).", INVALID)
+    operation = proposal.get("operation")
+    _check(checks, "operation_supported", SCHEMA,
+           operation in OPERATIONS and operation == policy.operation,
+           f"Operation {operation!r}; policy {policy.id} supports {policy.operation!r} "
+           f"(implemented: {list(OPERATIONS)}). Relationship deletion or modification and element "
+           f"creation or deletion are not supported.", INVALID)
+
+    rel, model = proposal.get("relationship"), proposal.get("originating_ea_model")
+    missing = ([f for f in RELATIONSHIP_FIELDS if not isinstance(rel, dict) or not rel.get(f)]
+               + [f"originating_ea_model.{f}" for f in ("model_id", "sha256")
+                  if not isinstance(model, dict) or not model.get(f)]
+               + [f for f in ("support",) if not isinstance(proposal.get(f), dict)])
+    complete = _check(checks, "proposal_record_complete", SCHEMA, not missing,
+                      "The proposal states a complete relationship, originating model and support."
+                      if not missing else f"The proposal record is incomplete: {missing}.", INVALID)
+    if complete:
+        expected = candidate_key(operation, rel, model["sha256"])
+        _check(checks, "candidate_key_consistent", SCHEMA,
+               proposal.get("candidate_key") == expected,
+               "The candidate_key is derived from the proposed operation, relationship and model."
+               if proposal.get("candidate_key") == expected else
+               f"The candidate_key {proposal.get('candidate_key')!r} is not the one derived from "
+               f"the proposed content ({expected!r}).", INVALID)
+    return complete
 
 
 def _architectural(checks, proposal, policy, context):
@@ -331,18 +387,20 @@ def validate_proposal(proposal, interpretations, assessments, records, binding, 
                                          proposal.get("as_of"))
     checks = []
 
-    _check(checks, "proposal_record_intact", INTEGRITY,
-           proposal_record_id(proposal) == proposal.get("proposal_id"),
-           "The proposal's content matches its proposal_id."
-           if proposal_record_id(proposal) == proposal.get("proposal_id") else
+    intact = proposal_record_id(proposal) == proposal.get("proposal_id")
+    _check(checks, "proposal_record_intact", INTEGRITY, intact,
+           "The proposal's content matches its proposal_id." if intact else
            "The proposal's content does not match its proposal_id: it has been altered.", INVALID)
-    same_model = _architectural(checks, proposal, policy, context)
-    _evidential(checks, proposal, records, binding, feedback, scope_data, skeleton, context, as_of)
-    _interpretation(checks, proposal, interpretation, current_context)
-    reproduced = (assess_eligibility(interpretation, records, binding, feedback, scope_data,
-                                     skeleton, context, as_of) if interpretation else None)
-    _eligibility(checks, proposal, assessment, reproduced, same_model, rule, context)
-    _configuration(checks, proposal, current_context, policy)
+    reproduced = None
+    if _schema(checks, proposal, policy):
+        same_model = _architectural(checks, proposal, policy, context)
+        _evidential(checks, proposal, records, binding, feedback, scope_data, skeleton, context,
+                    as_of)
+        _interpretation(checks, proposal, interpretation, current_context)
+        reproduced = (assess_eligibility(interpretation, records, binding, feedback, scope_data,
+                                         skeleton, context, as_of) if interpretation else None)
+        _eligibility(checks, proposal, assessment, reproduced, same_model, rule, context)
+        _configuration(checks, proposal, current_context, policy)
 
     failed = [c for c in checks if not c["passed"]]
     status = (INVALID if any(c["status_if_failed"] == INVALID for c in failed)
@@ -373,9 +431,14 @@ def validate_proposal(proposal, interpretations, assessments, records, binding, 
                 "constraints; this is not an ArchiMate compliance check and says nothing about "
                 "semantic appropriateness.",
     }
-    result["validation_id"] = "validation:" + content_fingerprint(
-        {k: v for k, v in result.items() if k != "validation_id"})
+    result["validation_id"] = validation_record_id(result)
     return result
+
+
+def validation_record_id(result):
+    """The exact-record reference of a validation result (a dict)."""
+    return "validation:" + content_fingerprint(
+        {k: v for k, v in result.items() if k != "validation_id"})
 
 
 def with_validation(proposal, result):

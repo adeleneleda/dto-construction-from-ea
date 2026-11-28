@@ -1,0 +1,353 @@
+{
+  "as_of": "2026-10-30T11:01:00Z",
+  "focal_relationship": {
+    "type": "ServingRelationship",
+    "source_ea_id": "id-46909",
+    "target_ea_id": "id-46627"
+  },
+  "focal_relationship_source": "the relationship of the generated corrective proposal",
+  "table": [
+    {
+      "property": "focal_relationship_present",
+      "label": "Direct focal relationship in the EA model",
+      "reference": true,
+      "experimental": false,
+      "corrected": true
+    },
+    {
+      "property": "focal_target_in_scope",
+      "label": "Focal target in selected scope",
+      "reference": true,
+      "experimental": false,
+      "corrected": true
+    },
+    {
+      "property": "selected_elements",
+      "label": "Selected elements",
+      "reference": 8,
+      "experimental": 7,
+      "corrected": 8
+    },
+    {
+      "property": "selected_relationships",
+      "label": "Selected relationships",
+      "reference": 9,
+      "experimental": 7,
+      "corrected": 9
+    },
+    {
+      "property": "potentially_exposed",
+      "label": "Potential exposure targets",
+      "reference": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "experimental": [
+        "id-46643",
+        "id-46659"
+      ],
+      "corrected": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ]
+    },
+    {
+      "property": "focal_exposure_established",
+      "label": "Focal exposure established",
+      "reference": true,
+      "experimental": false,
+      "corrected": true
+    },
+    {
+      "property": "health_state",
+      "label": "Health state at as_of",
+      "reference": "degraded",
+      "experimental": "degraded",
+      "corrected": "degraded"
+    },
+    {
+      "property": "focal_dependency",
+      "label": "Focal dependency interpretation",
+      "reference": "documented_dependency",
+      "experimental": "potential_missing_relationship",
+      "corrected": "documented_dependency"
+    },
+    {
+      "property": "corrective_proposals",
+      "label": "New corrective proposals",
+      "reference": 0,
+      "experimental": 1,
+      "corrected": 0
+    }
+  ],
+  "conditions": {
+    "reference": {
+      "model": {
+        "file": "ArchiSurance.archimate",
+        "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      },
+      "focal_relationship_ids": [
+        "id-46934"
+      ],
+      "focal_relationship_present": true,
+      "focal_target_in_scope": true,
+      "selected_elements": 8,
+      "selected_relationships": 9,
+      "selected_element_ids": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "selected_relationship_ids": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46934",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "potentially_exposed": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "exposure_support": {
+        "id-46627": "id-46934",
+        "id-46643": "id-46986",
+        "id-46659": "id-46975"
+      },
+      "focal_exposure_established": true,
+      "health_state": "degraded",
+      "focal_subject": "dependency_conformance:id-46909:id-46627",
+      "focal_dependency": "documented_dependency",
+      "dependency_interpretations": {
+        "dependency_conformance:id-46909:id-46627": {
+          "classification": "documented_dependency",
+          "selected_scope_relationship_ids": [
+            "id-46934"
+          ],
+          "originating_ea_relationship_ids": [
+            "id-46934"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ],
+          "interpretation_id": "interpretation:87f9e9132679b858895061910a5e66d7c3c6f828ad78b47ae3e476f1125b09c7"
+        },
+        "dependency_conformance:id-46909:id-46659": {
+          "classification": "documented_dependency",
+          "selected_scope_relationship_ids": [
+            "id-46975"
+          ],
+          "originating_ea_relationship_ids": [
+            "id-46975"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-003"
+          ],
+          "interpretation_id": "interpretation:f10615d8f9fe39f87b8d3b7b804bed11fc3eec0fed379d0347a32e63bb947d89"
+        }
+      },
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "not_applicable",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "corrective_proposals": 0,
+      "proposals": [],
+      "skeleton": {
+        "construction_id": "service-exposure",
+        "fingerprint": "2ba26bc92053627483360e6bceff5345502c15321d6ee48090228011b7e414dc",
+        "source_model_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+      }
+    },
+    "experimental": {
+      "model": {
+        "file": "experimental-ea-model.archimate",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "focal_relationship_ids": [],
+      "focal_relationship_present": false,
+      "focal_target_in_scope": false,
+      "selected_elements": 7,
+      "selected_relationships": 7,
+      "selected_element_ids": [
+        "id-46608",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "selected_relationship_ids": [
+        "id-46642",
+        "id-46658",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "potentially_exposed": [
+        "id-46643",
+        "id-46659"
+      ],
+      "exposure_support": {
+        "id-46643": "id-46986",
+        "id-46659": "id-46975"
+      },
+      "focal_exposure_established": false,
+      "health_state": "degraded",
+      "focal_subject": "dependency_conformance:id-46909:id-46627",
+      "focal_dependency": "potential_missing_relationship",
+      "dependency_interpretations": {
+        "dependency_conformance:id-46909:id-46627": {
+          "classification": "potential_missing_relationship",
+          "selected_scope_relationship_ids": [],
+          "originating_ea_relationship_ids": [],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ],
+          "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825"
+        },
+        "dependency_conformance:id-46909:id-46659": {
+          "classification": "documented_dependency",
+          "selected_scope_relationship_ids": [
+            "id-46975"
+          ],
+          "originating_ea_relationship_ids": [
+            "id-46975"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-003"
+          ],
+          "interpretation_id": "interpretation:1295286c0efff98e77cab7942e038d1366d89f6ebed090fb85ce7a64ce442452"
+        }
+      },
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "eligible",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "corrective_proposals": 1,
+      "proposals": [
+        {
+          "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+          "relationship": {
+            "type": "ServingRelationship",
+            "source_ea_id": "id-46909",
+            "target_ea_id": "id-46627"
+          },
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ]
+        }
+      ],
+      "skeleton": {
+        "construction_id": "service-exposure",
+        "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a",
+        "source_model_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      }
+    },
+    "corrected": {
+      "model": {
+        "file": "corrected-ea-model.archimate",
+        "sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd"
+      },
+      "focal_relationship_ids": [
+        "id-910d45a6d2c54333311ee0af24798742"
+      ],
+      "focal_relationship_present": true,
+      "focal_target_in_scope": true,
+      "selected_elements": 8,
+      "selected_relationships": 9,
+      "selected_element_ids": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "selected_relationship_ids": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995",
+        "id-910d45a6d2c54333311ee0af24798742"
+      ],
+      "potentially_exposed": [
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "exposure_support": {
+        "id-46627": "id-910d45a6d2c54333311ee0af24798742",
+        "id-46643": "id-46986",
+        "id-46659": "id-46975"
+      },
+      "focal_exposure_established": true,
+      "health_state": "degraded",
+      "focal_subject": "dependency_conformance:id-46909:id-46627",
+      "focal_dependency": "documented_dependency",
+      "dependency_interpretations": {
+        "dependency_conformance:id-46909:id-46627": {
+          "classification": "documented_dependency",
+          "selected_scope_relationship_ids": [
+            "id-910d45a6d2c54333311ee0af24798742"
+          ],
+          "originating_ea_relationship_ids": [
+            "id-910d45a6d2c54333311ee0af24798742"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-001",
+            "synthetic-process-tracing:invocation-002"
+          ],
+          "interpretation_id": "interpretation:fe616dbd3ec8aac5a827668f53bc248abd72a66d10b532c3230fea6c022a6743"
+        },
+        "dependency_conformance:id-46909:id-46659": {
+          "classification": "documented_dependency",
+          "selected_scope_relationship_ids": [
+            "id-46975"
+          ],
+          "originating_ea_relationship_ids": [
+            "id-46975"
+          ],
+          "supporting_evidence_ids": [
+            "synthetic-process-tracing:invocation-003"
+          ],
+          "interpretation_id": "interpretation:ca490f78373227d73e69c90052c99cf15a5b217cf31516c22ddf158e18108398"
+        }
+      },
+      "eligibility": {
+        "dependency_conformance:id-46909:id-46627": "not_applicable",
+        "dependency_conformance:id-46909:id-46659": "not_applicable"
+      },
+      "corrective_proposals": 0,
+      "proposals": [],
+      "skeleton": {
+        "construction_id": "service-exposure",
+        "fingerprint": "452b2e3d8ea3e295b8166267631a1f7a51c3a5ac90eff000c8c4cc16d556e9f3",
+        "source_model_sha256": "6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd"
+      }
+    }
+  }
+}

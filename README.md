@@ -826,8 +826,258 @@ evidence IDs and payload fingerprints lead to `evidence-assessments.json`.
 - Conflicts are detected but never resolved. "Known at" relies on the
   ingestion times the payloads report.
 - Proposal history is limited to one active proposal per candidate key in
-  memory. There is no review, no application and no DTO reconstruction
-  (Checkpoint 4).
+  memory. Review, application and DTO reconstruction are added in
+  Checkpoint 4 (section 9).
+
+## 9. Corrective architectural feedback loop (Checkpoint 4)
+
+Checkpoint 4 closes the loop for one supported modification, adding a
+ServingRelationship from an ApplicationService to a BusinessProcess:
+
+```
+operational evidence → discrepancy interpretation → eligibility → proposal → initial validation
+  → explicit (simulated) review decision            feedback/review.py
+  → application-time revalidation                   feedback/application.py (reuses validate_proposal)
+  → applied change record + new EA model version    archimate/model_update.py
+  → DTO reconstruction with the unchanged method    experiments/feedback_conditions.py
+  → binding revalidation, evidence replay, interpretation, eligibility
+```
+
+What it demonstrates: operational knowledge can inform a controlled change to
+the architectural model, and the existing method then derives a DTO from the
+changed model whose analytical coverage for the service exposure purpose is
+restored. It does not show that the organisation changed, that a
+practitioner accepted anything, or that real performance improved.
+
+### Validation is not semantic review
+
+`validate_proposal` checks structural, evidential and provenance conditions.
+Checkpoint 4 adds checks for the supported proposal schema version, feedback
+type (`corrective`), operation (`add_relationship`), a complete relationship
+record and a `candidate_key` derived from the proposed content. A
+`proposal_id` establishes content identity, not permissibility. A proposal
+altered to request deletion, element creation, prescriptive feedback or a
+FlowRelationship is refused even when its `proposal_id` has been recomputed.
+Semantic appropriateness is never assessed by the validator. It rests on the
+review decision.
+
+### Review decisions
+
+A review decision is a separate artefact (`review:<fingerprint>`). It records
+the exact `proposal_id` and content fingerprint, the `candidate_key`, the
+supporting `validation_id`, reviewer, review type, decision
+(`accepted`/`rejected`), time, semantic assessment and rationale. A proposal
+without a decision is pending. Setting the proposal's embedded
+`review.status` to `accepted` authorises nothing: it is mutable status and
+not even part of the `proposal_id`.
+
+`assess_review` accepts a decision only if it is intact, about this exact
+proposal content, relies on a retained, valid validation of that proposal,
+and satisfies proposal `as_of` ≤ validation ≤ review ≤ application. A revised
+proposal has a different `proposal_id`, for example the same relationship
+supported by different evidence. It needs its own review, even when the
+modification (`candidate_key`) is identical.
+
+**The review in exp-04 is simulated.** The experiment declares it
+(`reviewer_id: simulated-architecture-reviewer`, `review_type: simulated`,
+`semantic_assessment: accepted_for_controlled_experiment`). The application
+mechanism never accepts anything itself. Content identity does not establish
+reviewer authenticity: there is no authentication, signature or access
+control.
+
+### Application-time revalidation
+
+`apply_proposal(proposal, review, context, applied_at, output_path)` takes
+the model to modify, plus the scope and skeleton constructed from exactly
+that model. It also takes the configuration, the evidence known at
+application time, and the retained interpretation, eligibility, validation
+and change records. Immediately before modifying anything it re-runs
+`validate_proposal` at `applied_at`, not at the proposal's historical
+`as_of`. It also assesses the review and checks whether the change has
+already been applied. Outcomes, first applicable:
+
+| Outcome | When |
+|---|---|
+| `unsupported_operation` | feedback type, operation or relationship type not supported |
+| `invalid_proposal` | application-time validation: invalid (altered, wrong endpoints/direction, schema, candidate key) |
+| `review_required` / `review_invalid` / `review_mismatch` / `review_rejected` | no decision / unusable decision / decision about other content / explicit rejection |
+| `already_applied` | a change record, or the relationship's `dto-feedback:proposal_id` property, shows the change is in this model |
+| `stale_proposal` | application-time validation: stale (other model version, relationship documented, alternative pattern, changed rule/binding/policy, missing or newly disputed evidence) |
+| `model_integrity_failure` | the context does not describe the model, or the written model fails verification |
+| `application_failed` | anything else (including an attempt to overwrite the originating model) |
+| `applied` | |
+
+Every attempt yields an application result. Nothing is published unless
+`applied`.
+
+**Late conflict.** A second payload for `invocation-001` becomes known at
+12:02, after the 12:00 review and before the 12:05 application. Validation
+as of 12:00 is still valid, but application-time validation is `stale`
+(`evidence_undisputed`), so the model is not modified. The remaining
+evidence would justify the same relationship. The existing mechanism
+generates that revised proposal at 12:05, supported by `invocation-002`
+only, with the same `candidate_key` and a different `proposal_id`. The
+original acceptance does not authorise it (`review_mismatch`), and it is
+left pending (`review_required`). Temporal availability still rests on the
+ingestion times the source reports, not on independently recorded
+reception times.
+
+### Non-destructive modification of the native model
+
+The relationship is inserted as new lines at the end of the top-level
+Relations folder of a copy. The result is checked against the same
+insertion applied to the parsed XML tree, which ensures nothing else
+changed. It is also checked for unique ids and no new unresolved
+references. The existing loader then has to confirm the same model id,
+unchanged existing concepts and exactly one equivalent relationship. The
+file is written to a temporary file, verified, and only then moved to
+`corrected-ea-model.archimate`. Neither originating model is written. The
+application code never reads the reference model, the removed relationship
+id or any experiment metadata (see `tests/test_feedback_application.py`).
+
+- Relationship id: `id-` + the first 32 hex digits of
+  sha256(`architecture-change-relationship:` + proposal_id). It is
+  deterministic, in Archi's id style, and checked against every id in the
+  model. In exp-04 it is `id-910d45a6d2c54333311ee0af24798742`; `id-46934`
+  is not reused.
+- The relationship carries documentation and `dto-feedback:proposal_id`,
+  `dto-feedback:review_decision_id`, `dto-feedback:review_type` and
+  `dto-feedback:applied_at` properties.
+- Model identity: the corrected model keeps the model id, name and version
+  attribute. It is distinguished by its sha256, and the change record links
+  predecessor and successor sha256.
+- Views: no view is changed. The relationship is in the model, not in the
+  Application Usage Diagram. The diagram connection removed in exp-01 is not
+  restored. The restoration is semantic, not byte-level.
+
+The architectural change record (`architecture-change:<fingerprint>`) holds
+the exact proposal, review and application-validation references, both
+model versions, the relationship and its endpoints, the time, and the
+integrity verification results.
+
+### Opening the corrected model in Archi
+
+1. In Archi, **File → Open…** and choose
+   `output/experiments/exp-04-architectural-feedback-loop/corrected/corrected-ea-model.archimate`.
+2. In the Models tree, open **Relations**. The relationship is the last
+   direct child of the folder: *Claims Administration – Investigate*
+   (Serving). Its Properties tab shows the `dto-feedback:*` properties and
+   its documentation. The model tree's search filter can also filter on
+   property keys such as `dto-feedback:proposal_id`.
+3. To show it in a view, open the *Application Usage Diagram* (id-37780),
+   which already contains both elements, and drag the relationship from the
+   model tree onto the diagram. Archi then draws the connection between the
+   two existing diagram objects. This changes the view, so save the result
+   as a new file if the generated model is to stay as produced.
+
+Archi verification performed: Archi 5.9.0's command line
+(`com.archimatetool.commandline.app --loadModel … --csv.export …`) loaded
+the corrected model and exported 610 relationships. The export includes
+`id-910d45a6d2c54333311ee0af24798742`, a ServingRelationship from id-46909
+to id-46627. The result is in `corrected/corrected-archi-verification.json`.
+The model has not been checked interactively in the Archi user interface.
+
+### Reconstruction, bindings and replay
+
+The corrected model goes through the unchanged Checkpoint 1 pipeline
+(`run_feedback_condition`): same purpose profile, anchor, traversal rules
+and bindings, same health and invocation logs, and the same analytical time
+(`2026-10-30T11:01:00Z`). Nothing is patched into the previous skeleton.
+Investigate re-enters the scope through TR2 and the new relationship, and
+TR3 then selects Handle Claim → Investigate. The bindings name operational
+identities and EA element ids only, not model versions. They are reused
+unchanged and revalidated against the new scope and skeleton by
+`BindingValidator` and `InvocationValidator` (`corrected-binding-validation.json`).
+
+This is controlled counterfactual replay: the same historical evidence is
+interpreted against different architectural representations. It isolates
+the consequence of changed architectural knowledge. It does not claim the
+corrected model represented the organisation at the observation time.
+Review (12:00) and application (12:05) times are separate from the
+analytical time.
+
+### Run the experiment
+
+```sh
+uv run python run_experiment.py                 # Checkpoint 1 (creates the experimental model)
+uv run python run_feedback_loop_experiment.py   # Checkpoint 4
+# optionally also load the corrected model with Archi's command line:
+uv run python run_feedback_loop_experiment.py --archi /Applications/Archi.app/Contents/MacOS/Archi
+```
+
+The specification is
+[experiments/exp-04-architectural-feedback-loop.yml](experiments/exp-04-architectural-feedback-loop.yml).
+It meets all 46 expected outcomes, and the outputs are deterministic.
+
+| Property | Reference | Experimental (incomplete) | Corrected |
+|---|---|---|---|
+| Direct Serving Claims Administration → Investigate | id-46934 | absent | id-910d45a6… |
+| Investigate in scope | yes | no | yes |
+| Selected elements / relationships | 8 / 9 | 7 / 7 | 8 / 9 |
+| Potential exposure findings | 3 | 2 | 3 |
+| Health state at as_of | degraded | degraded | degraded |
+| Investigate dependency | `documented_dependency` | `potential_missing_relationship` | `documented_dependency` |
+| New corrective proposals | 0 | 1 | 0 |
+
+Model versions:
+
+| Model | sha256 |
+|---|---|
+| `ArchiSurance.archimate` (reference, unchanged) | `91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c` |
+| `experimental-ea-model.archimate` (exp-01, unchanged) | `85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1` |
+| `corrected-ea-model.archimate` (exp-04) | `6f62f84d3519d3fe4571fca9d0be00496585882a3711bb6fbeb56cc8f8de9efd` |
+
+29 negative controls (pending, embedded status only, rejection, review of
+another proposal, altered proposal with and without recomputed id, altered
+or misdated review, unsupported operation/feedback type/relationship
+type/schema, inconsistent candidate key, missing endpoint, reversed
+direction, stale model version, inconsistent context, documented
+relationship, new alternative representation, repeated application with
+and without change record, changed rule/binding/policy, missing evidence,
+late conflict, serialisation fault) are all refused. In every one the
+originating model is unchanged and no model is published. Models derived
+for controls are built in a temporary directory, and their fingerprints are
+recorded.
+
+Outputs in `output/experiments/exp-04-architectural-feedback-loop/`:
+
+| Path | Content |
+|---|---|
+| `reference/`, `experimental/` | each condition's scope, skeleton, evidence, interpretations, eligibility and proposals (scope, skeleton, evidence and health interpretations are byte-identical to exp-01) |
+| `feedback/` | accepted proposal, initial validation, review decision, application-time evidence assessment and validation, application result, architectural change record |
+| `corrected/` | corrected model, reconstructed scope and skeleton, binding validation, replayed evidence, interpretations, eligibility, proposals (none), Archi verification |
+| `feedback-loop-trace.json` | the trace backwards from the new relationship to the invocation observations, and forwards to the restored finding; every reference is resolved |
+| `model-comparison.json` | formatting vs semantic differences between the three model versions; the evaluation-only comparison with the removed relationship |
+| `condition-comparison.json` | the table above, computed from outputs only |
+| `negative-control-results.json`, `feedback-loop-evaluation.json` | control results; checks against expected outcomes |
+
+The accepted proposal is the Checkpoint 3 scenario B proposal
+(`proposal:fd3f7288…`). Its historical interpretation
+(`potential_missing_relationship`), eligibility, validation and review stay
+inspectable in `experimental/` and `feedback/`. The corrected condition's
+interpretation of the same subject has the same `subject_id` and a
+different `interpretation_id`.
+
+### Effect on Checkpoints 1–3
+
+- exp-01 and exp-02 outputs are byte-identical, at 17/17 and 23/23.
+- exp-03 still meets 121/121. Its validation results gain the new schema
+  checks, so the `validation_id` values change. Proposal ids, eligibility
+  and every status are unchanged.
+
+### Assumptions and limitations
+
+- The review is simulated, and all evidence is synthetic. The results show
+  technical feasibility under controlled conditions, not empirical
+  effectiveness or practitioner acceptance.
+- Only one operation is supported. There is no relationship deletion or
+  modification, no element creation, no view editing and no general change
+  management or version control.
+- Archi compatibility was checked by loading the model with Archi's command
+  line, not interactively. Prototype loading alone would not establish it.
+- No concurrency control or distributed transactions. Repeated application
+  is detected from change records or the relationship's properties.
+- Bindings were valid unchanged. Binding migration is not implemented.
 
 ## Purpose profiles
 
@@ -857,6 +1107,15 @@ alternative patterns, interpretation provenance, generation and
 deduplication), `tests/test_proposal_validation.py` (validation checks and
 status model) and `tests/test_proposal_experiment.py`, which reruns exp-03
 into a temporary directory. Shared helpers are in `tests/proposal_support.py`.
+
+The tests for Checkpoint 4 are in `tests/test_review_decisions.py`,
+`tests/test_model_update.py`, `tests/test_feedback_application.py`
+(application-time revalidation, outcomes, model preservation, repeated
+application, integrity failures, independence from ground truth) and
+`tests/test_feedback_loop_experiment.py`, which reruns exp-04 into a
+temporary directory and compares it with the committed outputs. The new
+validator checks are tested in `tests/test_proposal_validation.py`. Shared
+helpers are in `tests/application_support.py`.
 
 
 uv run python ingest_events.py synthetic-logs/test-05-duplicate-event-ids.jsonl --output output/test-05.json

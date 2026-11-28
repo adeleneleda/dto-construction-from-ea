@@ -1,0 +1,112 @@
+{
+  "note": "The proposal the simulated review accepted, with its validation at generation.",
+  "proposals": [
+    {
+      "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
+      "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+      "schema_version": "1.0",
+      "feedback_type": "corrective",
+      "operation": "add_relationship",
+      "originating_ea_model": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1"
+      },
+      "relationship": {
+        "type": "ServingRelationship",
+        "source_ea_id": "id-46909",
+        "source_type": "ApplicationService",
+        "source_name": "Claims Administration",
+        "target_ea_id": "id-46627",
+        "target_type": "BusinessProcess",
+        "target_name": "Investigate"
+      },
+      "support": {
+        "subject_id": "dependency_conformance:id-46909:id-46627",
+        "interpretation_id": "interpretation:28809ce085fe47dd80a81d016148287fe969468b8ce7bb9431f023aa5f3d9825",
+        "interpretation_classification": "potential_missing_relationship",
+        "eligibility_assessment_id": "eligibility:f2e7fa1946ee9c175aa65338c1b1579d06ffda81b286b50ce05391492b999a4c",
+        "supporting_evidence_ids": [
+          "synthetic-process-tracing:invocation-001",
+          "synthetic-process-tracing:invocation-002"
+        ],
+        "supporting_payload_fingerprints": [
+          "0fd06ec73ae8b82c4e0b58be4b7a72b6aa3e04b0fac524ac9c5c77662e1b2492",
+          "79794967262ba7709bb3ee58ad63d9797081dc49f1b6b5666ea3cbcef8eb21c5"
+        ],
+        "distinct_process_executions": [
+          "investigate-execution-001",
+          "investigate-execution-002"
+        ],
+        "evidence_assessed_as_of": "2026-10-30T11:01:00Z",
+        "excluded_evidence": []
+      },
+      "semantic_rule": {
+        "id": "service-invocation-to-serving",
+        "version": "1.0",
+        "fingerprint": "bc28783575422b97ec9a44cfedf5295aaf752aa3c4dcbb84609738573dceb54e"
+      },
+      "proposal_policy": {
+        "id": "corrective-relationship-addition",
+        "version": "1.0",
+        "fingerprint": "bc0c3e317caf1c93b5f16e76ec8bab541950c2cc5cb1161e2ae820b0470ec979"
+      },
+      "configuration_provenance": {
+        "purpose_profile": {
+          "id": "service_exposure",
+          "version": "1.1",
+          "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+        },
+        "feedback_configuration": {
+          "id": "service_exposure-dependency-conformance",
+          "version": "1.1",
+          "fingerprint": "0b4861533007bcda3cb2f15939795ff8c520e7298a2472fe31271f9f41dbc6b5"
+        },
+        "observation_binding": {
+          "id": "process-tracing-v1",
+          "fingerprint": "07b5717817c58a78a46858fd66915cb76a4bc6aff009dc65c07b3b5ba056ad31"
+        },
+        "selected_scope": {
+          "fingerprint": "60ecb709d3cd867ac8985ae84635a18eb148f0a15c201d10a514f43bb5d90796",
+          "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+        },
+        "dto_skeleton": {
+          "construction_id": "service-exposure",
+          "fingerprint": "ef7d3ee78e8c03707e59305deae947fe6babb56f5180ca16de67be6195f7089a"
+        },
+        "interpreter": {
+          "id": "dependency_conformance",
+          "version": "1.1"
+        }
+      },
+      "alternative_pattern_assessment": {
+        "status": "no_supported_alternative_detected",
+        "patterns_checked": [
+          "realizing-component-serves-process",
+          "serves-composite-parent-process"
+        ]
+      },
+      "as_of": "2026-10-30T11:01:00Z",
+      "rationale": "Undisputed operational evidence (2 distinct process execution(s): investigate-execution-001, investigate-execution-002) shows executions of Investigate (id-46627) invoking Claims Administration (id-46909). The originating EA model (sha256 85d6d8e8e72f…) has no direct ServingRelationship from the ApplicationService to the BusinessProcess, and none of rule service-invocation-to-serving's alternative patterns (realizing-component-serves-process, serves-composite-parent-process) was found. Adding the relationship is proposed for practitioner review as a potentially undocumented dependency; it is not an established architectural fact.",
+      "limitations": [
+        "An observed invocation does not establish architectural necessity.",
+        "Only the semantic rule's predefined alternative architectural patterns were assessed.",
+        "The evidence threshold establishes eligibility for proposing a candidate, not that the relationship is permanently or universally valid.",
+        "Practitioner review is required before any architectural modification.",
+        "The observation may represent an exceptional interaction.",
+        "Alternative architectural representations may exist beyond the patterns checked.",
+        "Semantic review is required before architectural modification."
+      ],
+      "validation": {
+        "status": "valid_within_supported_constraints",
+        "validation_id": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf",
+        "validated_as_of": "2026-10-30T11:01:00Z",
+        "failed_checks": []
+      },
+      "review": {
+        "status": "pending",
+        "semantic_review_required": true,
+        "practitioner_approval": "pending"
+      }
+    }
+  ]
+}

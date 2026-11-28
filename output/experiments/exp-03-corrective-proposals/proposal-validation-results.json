@@ -2,7 +2,7 @@
   "at_generation": {
     "B-architectural-omission": [
       {
-        "validation_id": "validation:d83594f0a2f1b193a92a5197a2794a98b8b4ca63226f6133e8c3269024eeb1b0",
+        "validation_id": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -31,6 +31,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -271,7 +306,7 @@
     ],
     "E-conflict-and-undisputed": [
       {
-        "validation_id": "validation:f4bf0c78c4db2f1bf992b7c45289c4784ac0505a134e48e2ad1f013b8c44d42e",
+        "validation_id": "validation:e880d036a49418ed39b6d2cf22e87a525aef7d2ca09cbae0adf4b0b874a8af50",
         "proposal_id": "proposal:ee19d566451242b63cdb0725732d5e9ed88c45d6a2ce66d563d962382c940126",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -300,6 +335,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -540,7 +610,7 @@
     ],
     "H-duplicates-only": [
       {
-        "validation_id": "validation:23eab87c47342e3c12a009fa01532e2a36676796342170c4788afde91189abfc",
+        "validation_id": "validation:10a1ce80ef7b8a4e65f36633f0437d022bf77b4553691dd55bf1eb04e8af53c8",
         "proposal_id": "proposal:d8385b2eadc72fc26f52df708fe9d751767e442a729c8ad06815218c0b15a0d0",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -569,6 +639,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -809,7 +914,7 @@
     ],
     "H-duplicates-and-distinct": [
       {
-        "validation_id": "validation:d83594f0a2f1b193a92a5197a2794a98b8b4ca63226f6133e8c3269024eeb1b0",
+        "validation_id": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -838,6 +943,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -1084,7 +1224,7 @@
       "original_proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
       "changes": {},
       "result": {
-        "validation_id": "validation:d83594f0a2f1b193a92a5197a2794a98b8b4ca63226f6133e8c3269024eeb1b0",
+        "validation_id": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -1113,6 +1253,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -1364,7 +1539,7 @@
         "condition": "reference"
       },
       "result": {
-        "validation_id": "validation:4f85bb43d3e0bc260a5f10800976ba05db5839f0626431c6a8758183e512b4fa",
+        "validation_id": "validation:a0df141bcf2dbc0f0f466c91b2e17b4ef23f7980830a69065f094e7c1850cb1b",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -1400,6 +1575,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -1651,7 +1861,7 @@
         "semantic_rule": "experiments/fixtures/service-invocation-to-serving-modified.yml"
       },
       "result": {
-        "validation_id": "validation:8b2ab16ac89c53cdf1ca7946d2ce5edcf2b411eb21b0e18f222c0b56cf3dfa7a",
+        "validation_id": "validation:45f178fe0012e2a2042448d401cec2420223774fd2eeebed80a8289f018e1544",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -1685,6 +1895,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -1936,7 +2181,7 @@
         "invocation_binding": "experiments/fixtures/process-tracing-modified.yml"
       },
       "result": {
-        "validation_id": "validation:2ee1567e85c9f24c485c30265c90a18e885e75a01abe227983111459e943fcea",
+        "validation_id": "validation:2c07863a3fec7f5b068a51648d2132f7260830923d417cbb9fc4834055ed8ee5",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -1969,6 +2214,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -2222,7 +2502,7 @@
         }
       },
       "result": {
-        "validation_id": "validation:9cd05f64f6dc1736fe0da0dcb4785b0d1fed247f0dccf99f2af3ea51288dce89",
+        "validation_id": "validation:90a3406e89f25594de04f3189f17428fb6e0a50cfc2a771eecbab99b2f5558f9",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -2254,6 +2534,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -2507,7 +2822,7 @@
         ]
       },
       "result": {
-        "validation_id": "validation:3456432f6a0f6f956cd0366910808fbd3aa0259e164a6eb859cfcaad8264c61a",
+        "validation_id": "validation:990bf680ed85b7dfa603f9fe77fc81394dd1173e8de8ed02c30a2883032fa4cd",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -2539,6 +2854,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -2791,7 +3141,7 @@
         "as_of": "2026-10-30T11:31:00Z"
       },
       "result": {
-        "validation_id": "validation:7ec84c1e2e819d661d49dc3be9d3cafa663e811f439872f0f30ef8f697d7bad7",
+        "validation_id": "validation:ba38612d85a6a7071b6730a9b9c6a9e8f0a0afde389dbda80a86e96c8520c4ad",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:31:00Z",
@@ -2822,6 +3172,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -3074,7 +3459,7 @@
         "as_of": "2026-10-30T11:01:00Z"
       },
       "result": {
-        "validation_id": "validation:d83594f0a2f1b193a92a5197a2794a98b8b4ca63226f6133e8c3269024eeb1b0",
+        "validation_id": "validation:61ff835657d076f94f481adadbeccb6d81d00c909a5b4605c0fff76b3b2027bf",
         "proposal_id": "proposal:fd3f728811522c7c07aa6f35dbbb6f21aae0fe3904595f4f2b728baacb6925d3",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -3103,6 +3488,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -3355,7 +3775,7 @@
         "as_of": "2026-10-30T11:31:00Z"
       },
       "result": {
-        "validation_id": "validation:4acc40d345630a28892cabe24a5f78f8c8c15c5d74e9e5e6ddfb53835a36e883",
+        "validation_id": "validation:0e636ac0e4adb80cd5da251a7e2e64449809cd3030aeeed9b29f5c56ae08286f",
         "proposal_id": "proposal:d8385b2eadc72fc26f52df708fe9d751767e442a729c8ad06815218c0b15a0d0",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:31:00Z",
@@ -3388,6 +3808,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": true,
+            "detail": "The candidate_key is derived from the proposed operation, relationship and model.",
             "status_if_failed": "invalid"
           },
           {
@@ -3642,7 +4097,7 @@
         }
       },
       "result": {
-        "validation_id": "validation:8fdd874e84b94fd64e2d3d6b7132ec7525dab833c221aea8f43a6660def3358f",
+        "validation_id": "validation:4a727cd290065a5d709aaf1ff9d5607c75ddb0efb1a164266c5b752b47bd9b48",
         "proposal_id": "proposal:5a0f62dde59e48129d00d918aaace9858c90c258dcfcd9dd08a5e3702b06caed",
         "candidate_key": "add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
         "validated_as_of": "2026-10-30T11:01:00Z",
@@ -3665,6 +4120,7 @@
           "practitioner_approval": "pending"
         },
         "failed_checks": [
+          "candidate_key_consistent",
           "no_equivalent_direct_relationship",
           "evidence_relevant_to_subjects",
           "evidence_meets_rule",
@@ -3678,6 +4134,41 @@
             "category": "integrity",
             "passed": true,
             "detail": "The proposal's content matches its proposal_id.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "schema_version_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Proposal schema version '1.0'; supported: ['1.0'].",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "feedback_type_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Feedback type 'corrective'; policy corrective-relationship-addition supports 'corrective' (implemented: ['corrective']).",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "operation_supported",
+            "category": "schema",
+            "passed": true,
+            "detail": "Operation 'add_relationship'; policy corrective-relationship-addition supports 'add_relationship' (implemented: ['add_relationship']). Relationship deletion or modification and element creation or deletion are not supported.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "proposal_record_complete",
+            "category": "schema",
+            "passed": true,
+            "detail": "The proposal states a complete relationship, originating model and support.",
+            "status_if_failed": "invalid"
+          },
+          {
+            "check": "candidate_key_consistent",
+            "category": "schema",
+            "passed": false,
+            "detail": "The candidate_key 'add_relationship:ServingRelationship:id-46909->id-46627@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1' is not the one derived from the proposed content ('add_relationship:ServingRelationship:id-46909->id-46659@85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1').",
             "status_if_failed": "invalid"
           },
           {
