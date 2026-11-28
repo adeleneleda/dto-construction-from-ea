@@ -1,0 +1,179 @@
+{
+  "experiment_id": "exp-01-removed-serving-relationship",
+  "description": "Remove the ServingRelationship from the Claims Administration application service to the Investigate business process, and observe how the missing architectural knowledge changes the service exposure DTO.",
+  "specification": {
+    "file": "experiments/exp-01-removed-serving-relationship.yml",
+    "sha256": "d73c83a910f279d3fa98e017e12b2307b5a0268eac5ef7ef5196a401e0f354cb"
+  },
+  "original_model": {
+    "file": "ArchiSurance.archimate",
+    "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+  },
+  "experimental_model": {
+    "file": "experimental-ea-model.archimate",
+    "sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+    "derived_from_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+    "generated_by": "run_experiment.py (experiments.model_variant.remove_relationship)"
+  },
+  "purpose_profile": {
+    "id": "service_exposure",
+    "version": "1.1",
+    "file": "purpose_profiles/service_exposure.yml",
+    "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+  },
+  "architectural_anchor": {
+    "id": "id-46909",
+    "name": "Claims Administration",
+    "type": "ApplicationService"
+  },
+  "construction": {
+    "traversal_rules": "traversal-rules.yml",
+    "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102",
+    "binding": "bindings/service-monitor.yml",
+    "events": "synthetic-logs/test-01-single-degradation.jsonl",
+    "events_sha256": "4b04ffe2153e4ece36fae83e5d1c3889ff7368bf43a798b6f4326e7363d25461",
+    "as_of": "2026-10-30T11:01:00Z"
+  },
+  "ground_truth": {
+    "evaluation_only": true,
+    "removed_relationship": {
+      "id": "id-46934",
+      "type": "ServingRelationship",
+      "source": {
+        "id": "id-46909",
+        "name": "Claims Administration",
+        "type": "ApplicationService"
+      },
+      "target": {
+        "id": "id-46627",
+        "name": "Investigate",
+        "type": "BusinessProcess"
+      }
+    },
+    "removed_view_references": [
+      {
+        "view_id": "id-37780",
+        "view_name": "Application Usage Diagram",
+        "connection_id": "id-37938"
+      }
+    ],
+    "rationale": "Claims Administration directly serves three business processes of Handle Claim: Investigate, Validate and Notify Additional Stakeholders. The relationship to Investigate is selected by traversal rule TR2, supports the potentially_exposed finding for Investigate, and is the only ServingRelationship into Investigate in the model, so no other relationship can produce the same exposure finding. (Validate is also served by the Printing service, which would make the example less clear.) Removing it deletes neither endpoint, no other relationship refers to it, and it appears in exactly one view connection.",
+    "applied_removal": {
+      "relationship": {
+        "id": "id-46934",
+        "type": "ServingRelationship",
+        "source": {
+          "id": "id-46909",
+          "name": "Claims Administration"
+        },
+        "target": {
+          "id": "id-46627",
+          "name": "Investigate"
+        }
+      },
+      "view_references": [
+        {
+          "view_id": "id-37780",
+          "view_name": "Application Usage Diagram",
+          "connection_id": "id-37938"
+        }
+      ]
+    }
+  },
+  "expected_outcomes": {
+    "anchor_health_status": {
+      "reference": "degraded",
+      "experimental": "degraded"
+    },
+    "experimental_model": {
+      "removed_relationship_present": false,
+      "endpoints_present": [
+        "id-46909",
+        "id-46627"
+      ],
+      "other_concepts_unchanged": true
+    },
+    "selected_scope": {
+      "reference": {
+        "elements": [
+          "id-46608",
+          "id-46627",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "relationships": [
+          "id-46626",
+          "id-46642",
+          "id-46658",
+          "id-46934",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ]
+      },
+      "experimental": {
+        "elements": [
+          "id-46608",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "relationships": [
+          "id-46642",
+          "id-46658",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ]
+      }
+    },
+    "dto_skeleton": {
+      "directly_served_processes": {
+        "reference": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "experimental": [
+          "id-46643",
+          "id-46659"
+        ]
+      },
+      "information_gaps_unchanged": true
+    },
+    "exposure_findings": {
+      "reference": {
+        "potentially_exposed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ]
+      },
+      "experimental": {
+        "potentially_exposed": [
+          "id-46643",
+          "id-46659"
+        ]
+      },
+      "no_longer_established": [
+        "id-46627"
+      ],
+      "unchanged": [
+        "id-46643",
+        "id-46659"
+      ],
+      "newly_established": []
+    }
+  }
+}

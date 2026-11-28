@@ -212,6 +212,62 @@ became known, so the expected results are:
 | test-04 conflicting status | 1 `current`, `unresolved` record citing both events |
 | test-05 duplicate event IDs | 3 `current` findings; the duplicate event was ignored at ingestion |
 
+## 6. Controlled architectural discrepancy experiment
+
+To study how incomplete EA knowledge affects the DTO (Activity 4b), an
+experiment removes one existing relationship from a generated copy of the
+ArchiSurance model. It then runs the unchanged pipeline (steps 1–5) on the
+original model (the reference condition) and on the copy (the experimental
+condition), with the same purpose profile, anchor, binding, events and
+interpretation time:
+
+```sh
+uv run python run_experiment.py
+uv run python run_experiment.py experiments/exp-01-removed-serving-relationship.yml \
+    --output-dir output/experiments/exp-01-removed-serving-relationship
+```
+
+The experiment is specified in
+[experiments/exp-01-removed-serving-relationship.yml](experiments/exp-01-removed-serving-relationship.yml).
+It removes the ServingRelationship `id-46934` from Claims Administration
+(`id-46909`) to Investigate (`id-46627`), the only relationship that serves
+Investigate. The specification pins the original model's sha256, and its
+`expected_outcomes` were written in advance from the traversal rules and the
+interpreter. Its `ground_truth` section (the removed relationship) is
+evaluation metadata only. It must never be an input to discrepancy detection.
+
+[experiments/model_variant.py](experiments/model_variant.py) makes the
+experimental model by editing the file text. It removes the relationship, the
+diagram connections that show it, and their IDs in `targetConnections`, so all
+other bytes stay the same. It then checks the result against the same removal
+applied to the parsed XML. A relationship that another relationship refers to
+is refused, not removed together with its dependants. `ArchiSurance.archimate`
+itself is never modified.
+
+The run writes to `output/experiments/<experiment id>/`:
+
+| File | Content |
+|---|---|
+| `experiment-manifest.json` | experiment ID, both models with sha256, purpose profile and version, anchor, inputs, ground truth, expected outcomes |
+| `experimental-ea-model.archimate` | the generated experimental model (opens in Archi) |
+| `{reference,experimental}-selected-scope.json` | purpose-specific architectural subset |
+| `{reference,experimental}-dto-skeleton.json` | DTO skeleton |
+| `{reference,experimental}-evidence.json` | service instance, evidence, state assertions, state at `as_of` |
+| `{reference,experimental}-interpretations.json` | service exposure interpretations |
+| `baseline-comparison.json` | differences between the conditions, and each expected outcome checked |
+
+The comparison is computed from the two conditions' outputs alone. Only its
+`evaluation` section uses the manifest. For exp-01, Claims Administration is
+`degraded` in both conditions. The experimental scope loses Investigate and
+two relationships: `id-46934` and the composition Handle Claim → Investigate
+(`id-46626`), which was selected only from Investigate. Handle Claim stays,
+because it is still reached from Validate and Notify Additional Stakeholders.
+The `potentially_exposed` finding for Investigate is
+`no_longer_established`, and the findings for Validate and Notify Additional
+Stakeholders are unchanged. "No longer established" means the DTO has no
+architectural basis for the finding. It does not mean Investigate is not
+exposed: the interpreter has no "not exposed" outcome.
+
 ## Purpose profiles
 
 A purpose profile states what the skeleton needs: the anchor's ArchiMate type,

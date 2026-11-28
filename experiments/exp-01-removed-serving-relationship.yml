@@ -1,0 +1,108 @@
+# Controlled architectural discrepancy (Activity 4b, Checkpoint 1).
+#
+# One existing ServingRelationship is removed from a generated copy of the
+# ArchiSurance model, and the unchanged construction and interpretation
+# pipeline is run on the original (reference) and the copy (experimental).
+#
+# Everything under ground_truth and expected_outcomes is evaluation metadata:
+# it states what the experiment did and what should follow from it. It must
+# never be given to a discrepancy detection mechanism as input.
+
+id: exp-01-removed-serving-relationship
+description: >
+  Remove the ServingRelationship from the Claims Administration application
+  service to the Investigate business process, and observe how the missing
+  architectural knowledge changes the service exposure DTO.
+
+original_model:
+  file: ArchiSurance.archimate
+  # Pinned, so a changed original model fails the experiment instead of
+  # silently producing a different baseline.
+  sha256: 91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c
+
+# Both conditions use identical construction and operational inputs; only
+# the EA model differs.
+construction:
+  traversal_rules: traversal-rules.yml
+  purpose_profile: purpose_profiles/service_exposure.yml
+  purpose_profile_id: service_exposure
+  purpose_profile_version: "1.1"
+  anchor:
+    id: id-46909
+    name: Claims Administration
+    type: ApplicationService
+  binding: bindings/service-monitor.yml
+  events: synthetic-logs/test-01-single-degradation.jsonl
+  as_of: "2026-10-30T11:01:00Z"
+
+# The intervention: what was removed to create the experimental model.
+ground_truth:
+  evaluation_only: true
+  removed_relationship:
+    id: id-46934
+    type: ServingRelationship
+    source:
+      id: id-46909
+      name: Claims Administration
+      type: ApplicationService
+    target:
+      id: id-46627
+      name: Investigate
+      type: BusinessProcess
+  removed_view_references:
+    - view_id: id-37780
+      view_name: Application Usage Diagram
+      connection_id: id-37938
+  rationale: >
+    Claims Administration directly serves three business processes of Handle
+    Claim: Investigate, Validate and Notify Additional Stakeholders. The
+    relationship to Investigate is selected by traversal rule TR2, supports
+    the potentially_exposed finding for Investigate, and is the only
+    ServingRelationship into Investigate in the model, so no other relationship
+    can produce the same exposure finding. (Validate is also served by the
+    Printing service, which would make the example less clear.) Removing it
+    deletes neither endpoint, no other relationship refers to it, and it
+    appears in exactly one view connection.
+
+# Stated in advance from the traversal rules and interpreter definition, not
+# copied from generated results.
+expected_outcomes:
+  anchor_health_status:
+    reference: degraded
+    experimental: degraded
+  experimental_model:
+    removed_relationship_present: false
+    endpoints_present: [id-46909, id-46627]
+    # Everything else, including the views apart from the one connection,
+    # is unchanged.
+    other_concepts_unchanged: true
+  selected_scope:
+    reference:
+      elements: [id-46608, id-46627, id-46630, id-46643, id-46659, id-46667, id-46909, id-46918]
+      relationships: [id-46626, id-46642, id-46658, id-46934, id-46973, id-46975, id-46984, id-46986, id-46995]
+    experimental:
+      # Investigate was reachable only through id-46934 (TR2). TR3 adds the
+      # parent Handle Claim without expanding it (expand: false), so
+      # Investigate is not reached again through Handle Claim, and the
+      # Composition Handle Claim -> Investigate (id-46626), selected from
+      # Investigate via TR3, is no longer selected either. Handle Claim stays,
+      # reached from Validate and Notify Additional Stakeholders.
+      elements: [id-46608, id-46630, id-46643, id-46659, id-46667, id-46909, id-46918]
+      relationships: [id-46642, id-46658, id-46973, id-46975, id-46984, id-46986, id-46995]
+  dto_skeleton:
+    directly_served_processes:
+      reference: [id-46627, id-46643, id-46659]
+      experimental: [id-46643, id-46659]
+    # At least one served process remains, so no missing_ea_context gap.
+    information_gaps_unchanged: true
+  exposure_findings:
+    reference:
+      potentially_exposed: [id-46627, id-46643, id-46659]
+    experimental:
+      potentially_exposed: [id-46643, id-46659]
+    # No supporting relationship remains, so the finding cannot be
+    # established. That is not a finding that Investigate is not exposed:
+    # the interpreter has no such outcome.
+    no_longer_established: [id-46627]
+    unchanged: [id-46643, id-46659]
+    newly_established: []

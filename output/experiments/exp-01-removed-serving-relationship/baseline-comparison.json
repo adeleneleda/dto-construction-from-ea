@@ -1,0 +1,367 @@
+{
+  "experiment_id": "exp-01-removed-serving-relationship",
+  "as_of": "2026-10-30T11:01:00Z",
+  "comparison": {
+    "ea_model": {
+      "reference_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+      "experimental_sha256": "85d6d8e8e72fe47c35852b9ae0fe6022b0887aa798e155145ab726bb8d95fbf1",
+      "concepts": {
+        "only_in_reference": [
+          "id-46934"
+        ],
+        "only_in_experimental": [],
+        "in_both_count": 970,
+        "changed_in_both": []
+      }
+    },
+    "selected_scope": {
+      "elements": {
+        "only_in_reference": [
+          "id-46627"
+        ],
+        "only_in_experimental": [],
+        "in_both": [
+          "id-46608",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ]
+      },
+      "relationships": {
+        "only_in_reference": [
+          "id-46626",
+          "id-46934"
+        ],
+        "only_in_experimental": [],
+        "in_both": [
+          "id-46642",
+          "id-46658",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ]
+      }
+    },
+    "dto_skeleton": {
+      "directly_served_processes": {
+        "only_in_reference": [
+          "id-46627"
+        ],
+        "only_in_experimental": [],
+        "in_both": [
+          "id-46643",
+          "id-46659"
+        ]
+      },
+      "information_gaps": {
+        "reference": [
+          {
+            "kind": "missing_identity_binding",
+            "requirement": "runtime_service_identity",
+            "target": "id-46909",
+            "status": "unresolved"
+          },
+          {
+            "kind": "missing_observation_source",
+            "requirement": "health_observation_source",
+            "attribute": "health_status",
+            "status": "unresolved"
+          },
+          {
+            "kind": "unverified_event_semantics",
+            "requirement": "health_event_semantics",
+            "attribute": "health_status",
+            "status": "unresolved"
+          }
+        ],
+        "experimental": [
+          {
+            "kind": "missing_identity_binding",
+            "requirement": "runtime_service_identity",
+            "target": "id-46909",
+            "status": "unresolved"
+          },
+          {
+            "kind": "missing_observation_source",
+            "requirement": "health_observation_source",
+            "attribute": "health_status",
+            "status": "unresolved"
+          },
+          {
+            "kind": "unverified_event_semantics",
+            "requirement": "health_event_semantics",
+            "attribute": "health_status",
+            "status": "unresolved"
+          }
+        ],
+        "unchanged": true
+      }
+    },
+    "operational_state": {
+      "reference": [
+        {
+          "subject_id": "service-monitor:claims-admin-prod",
+          "value": "degraded",
+          "coverage": "covered"
+        }
+      ],
+      "experimental": [
+        {
+          "subject_id": "service-monitor:claims-admin-prod",
+          "value": "degraded",
+          "coverage": "covered"
+        }
+      ],
+      "evidence_unchanged": true
+    },
+    "exposure_findings": {
+      "no_longer_established": [
+        {
+          "target_ea_id": "id-46627",
+          "reference": {
+            "type": "potentially_exposed",
+            "status": "current",
+            "supporting_relationship_id": "id-46934"
+          },
+          "experimental": null
+        }
+      ],
+      "newly_established": [],
+      "unchanged": [
+        "id-46643",
+        "id-46659"
+      ],
+      "changed": [],
+      "unresolved": {
+        "reference": [],
+        "experimental": []
+      }
+    }
+  },
+  "evaluation": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "reference anchor health_status",
+        "expected": "degraded",
+        "observed": "degraded",
+        "passed": true
+      },
+      {
+        "check": "experimental anchor health_status",
+        "expected": "degraded",
+        "observed": "degraded",
+        "passed": true
+      },
+      {
+        "check": "removed relationship present in experimental model",
+        "expected": false,
+        "observed": false,
+        "passed": true
+      },
+      {
+        "check": "relationship endpoints present in experimental model",
+        "expected": [
+          "id-46627",
+          "id-46909"
+        ],
+        "observed": [
+          "id-46627",
+          "id-46909"
+        ],
+        "passed": true
+      },
+      {
+        "check": "other concepts unchanged",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "check": "reference selected elements",
+        "expected": [
+          "id-46608",
+          "id-46627",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "observed": [
+          "id-46608",
+          "id-46627",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "passed": true
+      },
+      {
+        "check": "reference selected relationships",
+        "expected": [
+          "id-46626",
+          "id-46642",
+          "id-46658",
+          "id-46934",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ],
+        "observed": [
+          "id-46626",
+          "id-46642",
+          "id-46658",
+          "id-46934",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ],
+        "passed": true
+      },
+      {
+        "check": "experimental selected elements",
+        "expected": [
+          "id-46608",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "observed": [
+          "id-46608",
+          "id-46630",
+          "id-46643",
+          "id-46659",
+          "id-46667",
+          "id-46909",
+          "id-46918"
+        ],
+        "passed": true
+      },
+      {
+        "check": "experimental selected relationships",
+        "expected": [
+          "id-46642",
+          "id-46658",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ],
+        "observed": [
+          "id-46642",
+          "id-46658",
+          "id-46973",
+          "id-46975",
+          "id-46984",
+          "id-46986",
+          "id-46995"
+        ],
+        "passed": true
+      },
+      {
+        "check": "reference directly served processes",
+        "expected": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "observed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "passed": true
+      },
+      {
+        "check": "experimental directly served processes",
+        "expected": [
+          "id-46643",
+          "id-46659"
+        ],
+        "observed": [
+          "id-46643",
+          "id-46659"
+        ],
+        "passed": true
+      },
+      {
+        "check": "information gaps unchanged",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      },
+      {
+        "check": "reference potentially exposed",
+        "expected": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "observed": [
+          "id-46627",
+          "id-46643",
+          "id-46659"
+        ],
+        "passed": true
+      },
+      {
+        "check": "experimental potentially exposed",
+        "expected": [
+          "id-46643",
+          "id-46659"
+        ],
+        "observed": [
+          "id-46643",
+          "id-46659"
+        ],
+        "passed": true
+      },
+      {
+        "check": "findings no longer established",
+        "expected": [
+          "id-46627"
+        ],
+        "observed": [
+          "id-46627"
+        ],
+        "passed": true
+      },
+      {
+        "check": "findings unchanged",
+        "expected": [
+          "id-46643",
+          "id-46659"
+        ],
+        "observed": [
+          "id-46643",
+          "id-46659"
+        ],
+        "passed": true
+      },
+      {
+        "check": "findings newly established",
+        "expected": [],
+        "observed": [],
+        "passed": true
+      }
+    ]
+  }
+}
