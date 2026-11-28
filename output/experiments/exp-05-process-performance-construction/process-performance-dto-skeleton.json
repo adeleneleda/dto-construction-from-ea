@@ -1,0 +1,240 @@
+{
+  "construction_id": "process-performance",
+  "constructor_version": "1.0",
+  "source": {
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "model_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+    "selected_scope": "process-performance-selected-scope.json",
+    "selected_scope_sha256": "b8ac5974484837031ae2b1cf5b37c02142f405455ab594f06fde1df4315f409a",
+    "traversal_rules": "traversal-rules-process-performance.yml",
+    "traversal_rules_sha256": "716ea03090b3956a6ba16d4ff17b5c3c9b21d8c8afee93c75b4da3e92c5dae78"
+  },
+  "purpose_profile": {
+    "id": "process_performance",
+    "version": "1.0",
+    "file": "process_performance.yml",
+    "sha256": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411"
+  },
+  "anchor": {
+    "ea_reference": {
+      "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+      "concept_id": "id-46608"
+    }
+  },
+  "operational_requirements": [
+    {
+      "type": "ProcessExecution",
+      "ea_reference": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "concept_id": "id-46294"
+      },
+      "identity_binding": "unresolved",
+      "applies_via": {
+        "context": "constituent_processes",
+        "relationship_id": "id-46633"
+      }
+    },
+    {
+      "type": "ProcessExecution",
+      "ea_reference": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "concept_id": "id-46627"
+      },
+      "identity_binding": "unresolved",
+      "applies_via": {
+        "context": "constituent_processes",
+        "relationship_id": "id-46626"
+      }
+    },
+    {
+      "type": "ProcessExecution",
+      "ea_reference": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "concept_id": "id-46641"
+      },
+      "identity_binding": "unresolved",
+      "applies_via": {
+        "context": "constituent_processes",
+        "relationship_id": "id-46640"
+      }
+    },
+    {
+      "type": "ProcessExecution",
+      "ea_reference": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "concept_id": "id-46643"
+      },
+      "identity_binding": "unresolved",
+      "applies_via": {
+        "context": "constituent_processes",
+        "relationship_id": "id-46642"
+      }
+    },
+    {
+      "type": "ProcessExecution",
+      "ea_reference": {
+        "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+        "concept_id": "id-46659"
+      },
+      "identity_binding": "unresolved",
+      "applies_via": {
+        "context": "constituent_processes",
+        "relationship_id": "id-46658"
+      }
+    }
+  ],
+  "attribute_schemas": [
+    {
+      "target_type": "ProcessExecution",
+      "attributes": [
+        {
+          "name": "process_execution_id",
+          "datatype": "string",
+          "evidence_required": true,
+          "kind": "identity",
+          "required": true
+        },
+        {
+          "name": "started_at",
+          "datatype": "timestamp",
+          "evidence_required": true,
+          "kind": "observed",
+          "required": true
+        },
+        {
+          "name": "completed_at",
+          "datatype": "timestamp",
+          "evidence_required": true,
+          "kind": "observed",
+          "required": false
+        },
+        {
+          "name": "execution_status",
+          "datatype": "enum",
+          "allowed_values": [
+            "running",
+            "completed"
+          ],
+          "evidence_required": false,
+          "kind": "derived",
+          "required": true,
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        },
+        {
+          "name": "duration_seconds",
+          "datatype": "number",
+          "evidence_required": false,
+          "kind": "derived",
+          "unit": "seconds",
+          "required": false,
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        }
+      ]
+    }
+  ],
+  "architectural_context": {
+    "constituent_processes": [
+      {
+        "element_id": "id-46294",
+        "relationship_id": "id-46633"
+      },
+      {
+        "element_id": "id-46627",
+        "relationship_id": "id-46626"
+      },
+      {
+        "element_id": "id-46641",
+        "relationship_id": "id-46640"
+      },
+      {
+        "element_id": "id-46643",
+        "relationship_id": "id-46642"
+      },
+      {
+        "element_id": "id-46659",
+        "relationship_id": "id-46658"
+      }
+    ]
+  },
+  "behavior": {
+    "interpreter": "process_performance",
+    "on_state": {},
+    "interpretation": "prolonged_execution",
+    "limitations": [
+      "duration_thresholds_must_be_explicitly_configured_not_empirical_standards",
+      "do_not_infer_causes_of_prolonged_execution",
+      "do_not_forecast_or_simulate"
+    ]
+  },
+  "information_gaps": [
+    {
+      "id": "GAP01",
+      "kind": "missing_identity_binding",
+      "requirement": "process_definition_identity",
+      "target": "id-46294",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP02",
+      "kind": "missing_identity_binding",
+      "requirement": "process_definition_identity",
+      "target": "id-46627",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP03",
+      "kind": "missing_identity_binding",
+      "requirement": "process_definition_identity",
+      "target": "id-46641",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP04",
+      "kind": "missing_identity_binding",
+      "requirement": "process_definition_identity",
+      "target": "id-46643",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP05",
+      "kind": "missing_identity_binding",
+      "requirement": "process_definition_identity",
+      "target": "id-46659",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP06",
+      "kind": "missing_observation_source",
+      "requirement": "process_lifecycle_source",
+      "attribute": "started_at",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP07",
+      "kind": "unverified_event_semantics",
+      "requirement": "process_started_semantics",
+      "attribute": "started_at",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP08",
+      "kind": "unverified_event_semantics",
+      "requirement": "process_completed_semantics",
+      "attribute": "completed_at",
+      "status": "unresolved"
+    },
+    {
+      "id": "GAP09",
+      "kind": "missing_correlation_binding",
+      "requirement": "execution_correlation",
+      "attribute": "process_execution_id",
+      "status": "unresolved"
+    }
+  ]
+}

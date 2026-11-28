@@ -1,0 +1,136 @@
+# Second-purpose construction (WP2, Checkpoint 6A).
+#
+# The existing construction method (experiments.conditions.construct_condition:
+# traversal, scope, skeleton) is run on the unchanged ArchiSurance model for
+# two purposes: the existing service_exposure purpose (Claims Administration)
+# and the new process_performance purpose (Handle Claim). Only construction is
+# performed; process execution observations and performance interpretation
+# belong to Checkpoint 6B.
+#
+# The two constructions differ in purpose AND anchor, deliberately. The
+# comparison describes purpose-dependent representations; it does not isolate
+# the causal effect of the purpose alone.
+#
+# expected_outcomes are evaluation metadata, written from inspection of the
+# model and the profile before the process_performance construction was run.
+
+id: exp-05-process-performance-construction
+description: >
+  Derive a business process performance monitoring DTO skeleton from the same
+  ArchiSurance EA model with the existing construction method, and compare it
+  with the service exposure skeleton.
+
+# The implementation as approved at Checkpoint 5, to classify which
+# mechanisms were reused unchanged and which were extended.
+baseline_commit: d19110538a1da7299b2ae5d58545ba3ec3ce9d0a
+
+model:
+  file: ArchiSurance.archimate
+  sha256: 91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c
+
+constructions:
+  service-exposure:
+    purpose_profile: purpose_profiles/service_exposure.yml
+    traversal_rules: traversal-rules.yml
+    anchor: {id: id-46909, name: Claims Administration, type: ApplicationService}
+    organisational_concern: Business processes potentially exposed to degraded application services
+    relationship_semantics: Service dependencies (realization, serving, parent process context)
+  process-performance:
+    purpose_profile: purpose_profiles/process_performance.yml
+    traversal_rules: traversal-rules-process-performance.yml
+    anchor: {id: id-46608, name: Handle Claim, type: BusinessProcess}
+    organisational_concern: Execution durations of the constituent processes of claims handling
+    relationship_semantics: Process decomposition (composition)
+
+# Anchor selection (recorded before the traversal configuration was written):
+#   criteria: a composite BusinessProcess (composed of at least two
+#   BusinessProcesses through CompositionRelationship) whose constituents are
+#   operationally distinct activities; prefer the brief's Handle Claim if its
+#   structure supports this.
+#   observations: Handle Claim (id-46608) is composed of five BusinessProcesses
+#   (Capture Information id-46641, Notify Additional Stakeholders id-46643,
+#   Validate id-46659, Investigate id-46627, Pay id-46294) via id-46640,
+#   id-46642, id-46658, id-46626, id-46633. None of them is composed of
+#   further processes, and nothing composes Handle Claim (depth 1). Handle
+#   Claim also realizes Claim Submission Service (BusinessService) and is
+#   served by three ApplicationServices; its constituents are linked by
+#   TriggeringRelationships. The only other composite process is Issue New
+#   Policy (three constituents). No element or relationship was added.
+anchor_selection:
+  criteria: [composite BusinessProcess, at least two constituent BusinessProcesses, prefer Handle Claim]
+  candidates: {id-46608: 5 constituents, id-46607: 3 constituents}
+  selected: id-46608
+
+# Illustrative process lifecycle event contract for Checkpoint 6B (not implemented).
+illustrative_event_contract:
+  process_started:
+    event_id: process-event-001
+    event_type: process_started
+    source_id: synthetic-process-monitor
+    process_definition_key: investigate
+    process_execution_id: investigate-execution-101
+    event_time: "2026-10-30T10:00:00Z"
+    ingestion_time: "2026-10-30T10:00:05Z"
+  process_completed:
+    event_id: process-event-002
+    event_type: process_completed
+    source_id: synthetic-process-monitor
+    process_definition_key: investigate
+    process_execution_id: investigate-execution-101
+    event_time: "2026-10-30T10:42:00Z"
+    ingestion_time: "2026-10-30T10:42:04Z"
+
+expected_outcomes:
+  process-performance:
+    anchor: id-46608
+    anchor_type: BusinessProcess
+    selected_elements: [id-46294, id-46608, id-46627, id-46641, id-46643, id-46659]
+    selected_relationships: [id-46626, id-46633, id-46640, id-46642, id-46658]
+    relationship_types: [CompositionRelationship]
+    # Neighbours of Handle Claim that must not be selected.
+    excluded_neighbours: [id-46329, id-46632, id-46868, id-46879, id-46903, id-46909]
+    constituent_processes:
+      - {element_id: id-46294, relationship_id: id-46633}
+      - {element_id: id-46627, relationship_id: id-46626}
+      - {element_id: id-46641, relationship_id: id-46640}
+      - {element_id: id-46643, relationship_id: id-46642}
+      - {element_id: id-46659, relationship_id: id-46658}
+    operational_requirements:
+      - [ProcessExecution, id-46294]
+      - [ProcessExecution, id-46627]
+      - [ProcessExecution, id-46641]
+      - [ProcessExecution, id-46643]
+      - [ProcessExecution, id-46659]
+    anchor_has_operational_requirement: false
+    attributes:
+      process_execution_id: {datatype: string, kind: identity, required: true}
+      started_at: {datatype: timestamp, kind: observed, required: true}
+      completed_at: {datatype: timestamp, kind: observed, required: false}
+      execution_status: {datatype: enum, kind: derived, required: true, derived_from: [started_at, completed_at]}
+      duration_seconds: {datatype: number, kind: derived, required: false, unit: seconds, derived_from: [started_at, completed_at]}
+    information_gaps:
+      - [missing_identity_binding, id-46294]
+      - [missing_identity_binding, id-46627]
+      - [missing_identity_binding, id-46641]
+      - [missing_identity_binding, id-46643]
+      - [missing_identity_binding, id-46659]
+      - [missing_observation_source, null]
+      - [unverified_event_semantics, null]
+      - [unverified_event_semantics, null]
+      - [missing_correlation_binding, null]
+    interpreter: process_performance
+    dispatch_status: not_implemented
+    dispatch_records: 0
+  service-exposure:
+    # Unchanged from exp-01 (reference condition).
+    selected_elements: [id-46608, id-46627, id-46630, id-46643, id-46659, id-46667, id-46909, id-46918]
+    selected_relationships: [id-46626, id-46642, id-46658, id-46934, id-46973, id-46975, id-46984, id-46986, id-46995]
+    operational_requirements: [[ServiceInstance, id-46909]]
+    interpreter: service_health
+    scope_identical_to_exp01_reference: true
+    # The skeleton records its scope file's name, which differs by prefix.
+    skeleton_identical_to_exp01_reference_except_scope_file_name: true
+  overlap:
+    elements: [id-46608, id-46627, id-46643, id-46659]
+    relationships: [id-46626, id-46642, id-46658]
+  deterministic: true

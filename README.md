@@ -1130,6 +1130,137 @@ Two small safeguards were added during this checkpoint:
 
 No committed experiment output changed.
 
+## 11. Second purpose: process performance construction (WP2, Checkpoint 6A)
+
+A second, substantially different purpose is constructed from the same
+ArchiSurance model with the same construction step. Only construction is
+implemented in this checkpoint. Process event ingestion and performance
+interpretation belong to Checkpoint 6B.
+
+Practitioner question: *Which constituent processes within claims handling
+exhibit prolonged execution durations?* The purpose supports retrospective or
+current-window monitoring of execution durations against explicitly
+configured thresholds. It does not support forecasting, simulation, process
+discovery or causal analysis.
+
+```sh
+uv run python run_process_construction_experiment.py   # writes output/experiments/exp-05-process-performance-construction/
+```
+
+### Anchor and scope
+
+- **Anchor:** Handle Claim (`id-46608`, BusinessProcess). It is composed of
+  five BusinessProcesses: Capture Information, Notify Additional
+  Stakeholders, Validate, Investigate and Pay. None of them is composite, and
+  nothing composes Handle Claim. The only other composite process is Issue
+  New Policy. No element or relationship was added.
+- **Traversal** ([traversal-rules-process-performance.yml](traversal-rules-process-performance.yml)):
+  one rule, BusinessProcess → outgoing Composition → BusinessProcess,
+  `expand: false`, so only direct constituents are selected. Recursion would
+  select nothing more in ArchiSurance; a deeper model would need
+  `expand: true`, and the engine visits each element once.
+- **Excluded:** triggering relationships, serving application services and
+  realized business services. The declared capability neither assesses
+  sequence nor explains durations.
+- **Result:** 6 elements and 5 composition relationships.
+
+### Digital model
+
+- **[purpose_profiles/process_performance.yml](purpose_profiles/process_performance.yml)**
+  declares `ProcessExecution` for each constituent process, not for the
+  composite anchor. An execution of the composite would require correlating
+  its constituents' executions into a case, which is not yet specified.
+- **Attributes:**
+
+  | Attribute | Kind | Required | Notes |
+  |---|---|---|---|
+  | `process_execution_id` | identity | yes | |
+  | `started_at` | observed | yes | |
+  | `completed_at` | observed | no | absent while the execution is incomplete |
+  | `execution_status` | derived | yes | from `started_at`, `completed_at` |
+  | `duration_seconds` | derived | no | unit seconds, from `started_at`, `completed_at`; never supplied by the source |
+
+- **Information gaps:** a process-definition identity mapping per
+  constituent, a lifecycle observation source, started and completed event
+  semantics, and execution correlation. That is 9 gaps; no execution is
+  created during construction.
+- **Interpreter:** `process_performance`, declared but not implemented.
+
+### Minimal construction generalisation
+
+All changes are backward compatible. Existing skeletons and every committed
+output of exp-01 to exp-04 are byte-identical.
+
+- **Context applicability:** an operational type's `corresponds_to`, and a
+  binding requirement's `target`, may be `context:<name>`. The name must be a
+  context declared in `behavior.required_ea_relationships`. The constructor
+  emits one requirement or gap per resolved element and records
+  `applies_via: {context, relationship_id}`. This is not a query language.
+- **Attribute semantics:** attributes may declare `kind`
+  (identity/observed/derived), `unit`, `required` and `derived_from`. These
+  are validated, and written only when declared.
+- **Interpreter registry** ([interpreters/registry.py](interpreters/registry.py)):
+  - an explicit registry resolves the interpreter the skeleton declares;
+  - `run_condition` and `interpret.py` now dispatch through it, with
+    identical outputs;
+  - an unknown interpreter gives `unknown_interpreter`, and a declared but
+    unimplemented one (`process_performance`) gives `not_implemented`; a
+    feedback interpreter (`dependency_conformance`) is refused by
+    operational dispatch;
+  - no interpreter is ever substituted.
+- **Shared construction step:** `construct_condition` (traversal, scope,
+  skeleton) was extracted from `run_condition` and is used by both purposes.
+
+### Comparison
+
+`cross-purpose-construction-comparison.{json,md}` compares the two
+skeletons on concern, anchor, scope, relationship semantics, operational
+entity, attributes, evidence requirements, capability and the mechanism
+used. Purpose and anchor both change, so this is not an isolation of the
+purpose's effect.
+
+Investigate, Notify Additional Stakeholders and Validate appear in both
+scopes:
+
+- as exposure targets with no operational entity under service exposure;
+- as constituents with `ProcessExecution` requirements under process
+  performance.
+
+Handle Claim is parent context in one and the anchor in the other.
+Mechanisms are classified as unchanged, extended or added relative to the
+Checkpoint 5 commit.
+
+### Illustrative lifecycle event contract (for Checkpoint 6B)
+
+```json
+{"event_id": "process-event-001", "event_type": "process_started",
+ "source_id": "synthetic-process-monitor", "process_definition_key": "investigate",
+ "process_execution_id": "investigate-execution-101",
+ "event_time": "2026-10-30T10:00:00Z", "ingestion_time": "2026-10-30T10:00:05Z"}
+```
+
+A `process_completed` observation carries the same definition key and
+execution id.
+
+Open questions for 6B:
+- whether execution ids are unique per source or per process definition;
+- how a completion without a start, or a second start, is classified;
+- whether `event_time` is the lifecycle time or the logging time;
+- whether duplicate completions with different times are conflicts, as in
+  the existing evidence assessment.
+
+### Operationalisation assessment (proposed, not implemented)
+
+The skeleton stays a construction-time artefact. A separate assessment
+would reference its gap and requirement ids and record, per requirement:
+identified, binding configured, binding validated, relevant evidence
+observed, or unresolved.
+
+"Relevant" is requirement-specific. A `process_started` observation supports
+`started_at`, not `completed_at`, and neither establishes the identity
+mapping of another constituent. Receiving some evidence therefore never
+marks every requirement satisfied.
+
 ## Purpose profiles
 
 A purpose profile states what the skeleton needs: the anchor's ArchiMate type,
@@ -1167,6 +1298,11 @@ application, integrity failures, independence from ground truth) and
 temporary directory and compares it with the committed outputs. The new
 validator checks are tested in `tests/test_proposal_validation.py`. Shared
 helpers are in `tests/application_support.py`.
+
+`tests/test_process_performance_construction.py` covers Checkpoint 6A: profile
+validation, context applicability, attribute semantics, traversal depth and
+repeated visits, the Handle Claim construction, interpreter dispatch and exp-05
+reproducibility.
 
 `tests/test_research_evaluation.py` covers the Checkpoint 5 evaluation:
 traceability checks and negative controls, the additional anchor, the

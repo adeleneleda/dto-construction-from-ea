@@ -1,0 +1,28 @@
+# Traversal rules for the process_performance purpose (Checkpoint 6A).
+#
+# Process performance monitoring needs the composite process and the
+# processes it is composed of: each constituent's executions are what will be
+# observed and assessed. Nothing else is required for the declared
+# capability (durations of completed executions), so:
+#   - triggering/flow relationships (process order) are not followed: the
+#     capability does not assess sequence or hand-over times;
+#   - serving application services, assigned roles and realized business
+#     services are not followed: the capability does not explain durations.
+#
+# Decomposition depth: direct constituents only (expand: false). In
+# ArchiSurance, Handle Claim's five constituents are not themselves composed
+# of processes, so recursive expansion would select nothing more; limiting it
+# keeps the scope to the processes the profile assigns executions to. A
+# deeper model would need expand: true (the traversal engine visits each
+# element once, so recursion is safe).
+
+purpose: process_performance
+
+rules:
+  - id: PP1
+    from_type: BusinessProcess
+    relationship: CompositionRelationship
+    direction: outgoing
+    target_type: BusinessProcess
+    action: include
+    expand: false

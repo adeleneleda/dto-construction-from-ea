@@ -10,6 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from archimate.model import EAReference
+from construction.profile import CONTEXT_PREFIX
 from fingerprint import sha256_of
 
 # Bump when the way skeletons are constructed changes, so older ones can be told apart.
@@ -101,14 +102,28 @@ def construct(graph, source, anchor_id, profile, construction_id, inputs=None):
         if not ids:
             unresolved_context.append(requirement.context_key)
 
-    # 5. Operational-type and attribute-schema requirements.
+    # 5. Operational-type and attribute-schema requirements. A requirement
+    #    corresponding to the anchor applies to the anchor; one corresponding to
+    #    a context ('context:<name>') applies to every element that context
+    #    resolved to, each keeping its own EA reference.
+    def applicable(reference):
+        """[(EA reference, how it was selected)] for a profile reference."""
+        if not reference.startswith(CONTEXT_PREFIX):
+            return [(references[reference], None)]
+        name = reference[len(CONTEXT_PREFIX):]
+        return [(make_ea_reference(graph, source, entry["element_id"]),
+                 {"context": name, "relationship_id": entry["relationship_id"]})
+                for entry in architectural_context[name]]
+
     operational_requirements = [
         {
             "type": op.type,
-            "ea_reference": asdict(references[op.corresponds_to]),
+            "ea_reference": asdict(ref),
             "identity_binding": "unresolved" if op.requires_verified_identity else "not_required",
+            **({"applies_via": via} if via else {}),
         }
         for op in profile.operational_types
+        for ref, via in applicable(op.corresponds_to)
     ]
     attribute_schemas = [
         {
@@ -119,6 +134,11 @@ def construct(graph, source, anchor_id, profile, construction_id, inputs=None):
                     "datatype": attr.datatype,
                     **({"allowed_values": list(attr.allowed_values)} if attr.allowed_values else {}),
                     "evidence_required": attr.evidence_required,
+                    # Optional semantics (Checkpoint 6A), written only when declared.
+                    **({"kind": attr.kind} if attr.kind else {}),
+                    **({"unit": attr.unit} if attr.unit else {}),
+                    **({"required": attr.required} if attr.required is not None else {}),
+                    **({"derived_from": list(attr.derived_from)} if attr.derived_from else {}),
                 }
                 for attr in schema.attributes
             ],
@@ -130,12 +150,14 @@ def construct(graph, source, anchor_id, profile, construction_id, inputs=None):
     #    sources yet, and any required EA context the selection did not contain.
     gaps = []
     for req in profile.binding_requirements:
-        gap = {"kind": req.kind, "requirement": req.name}
-        if req.target:
-            gap["target"] = references[req.target].concept_id
-        if req.attribute:
-            gap["attribute"] = req.attribute
-        gaps.append(gap)
+        targets = applicable(req.target) if req.target else [(None, None)]
+        for ref, _ in targets:
+            gap = {"kind": req.kind, "requirement": req.name}
+            if ref:
+                gap["target"] = ref.concept_id
+            if req.attribute:
+                gap["attribute"] = req.attribute
+            gaps.append(gap)
     gaps += [{"kind": "missing_ea_context", "context": key} for key in unresolved_context]
     information_gaps = [{"id": f"GAP{i:02d}", **gap, "status": "unresolved"}
                         for i, gap in enumerate(gaps, start=1)]

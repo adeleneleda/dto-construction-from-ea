@@ -1,0 +1,791 @@
+{
+  "note": "Purpose and anchor both differ between the two constructions; differences are intended consequences of the change of purpose and anchor, not the isolated effect of the purpose alone.",
+  "same_ea_model": true,
+  "constructions": {
+    "service-exposure": {
+      "organisational_concern": "Business processes potentially exposed to degraded application services",
+      "anchor": {
+        "id": "id-46909",
+        "type": "ApplicationService",
+        "name": "Claims Administration"
+      },
+      "purpose_profile": {
+        "id": "service_exposure",
+        "version": "1.1",
+        "file": "service_exposure.yml",
+        "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+      },
+      "traversal_rules": {
+        "file": "traversal-rules.yml",
+        "sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+      },
+      "selected_elements": [
+        {
+          "id": "id-46608",
+          "type": "BusinessProcess",
+          "name": "Handle Claim",
+          "selected_by": [
+            "TR3"
+          ]
+        },
+        {
+          "id": "id-46627",
+          "type": "BusinessProcess",
+          "name": "Investigate",
+          "selected_by": [
+            "TR2"
+          ]
+        },
+        {
+          "id": "id-46630",
+          "type": "BusinessFunction",
+          "name": "Underwriting",
+          "selected_by": [
+            "TR4"
+          ]
+        },
+        {
+          "id": "id-46643",
+          "type": "BusinessProcess",
+          "name": "Notify Additional Stakeholders",
+          "selected_by": [
+            "TR2"
+          ]
+        },
+        {
+          "id": "id-46659",
+          "type": "BusinessProcess",
+          "name": "Validate",
+          "selected_by": [
+            "TR2"
+          ]
+        },
+        {
+          "id": "id-46667",
+          "type": "BusinessFunction",
+          "name": "Claims Handling",
+          "selected_by": [
+            "TR4"
+          ]
+        },
+        {
+          "id": "id-46909",
+          "type": "ApplicationService",
+          "name": "Claims Administration",
+          "selected_by": []
+        },
+        {
+          "id": "id-46918",
+          "type": "ApplicationComponent",
+          "name": "Home & Away Policy Administration",
+          "selected_by": [
+            "TR1"
+          ]
+        }
+      ],
+      "selected_relationships": [
+        {
+          "id": "id-46626",
+          "type": "CompositionRelationship",
+          "source_id": "id-46608",
+          "target_id": "id-46627",
+          "selected_by": [
+            "TR3"
+          ]
+        },
+        {
+          "id": "id-46642",
+          "type": "CompositionRelationship",
+          "source_id": "id-46608",
+          "target_id": "id-46643",
+          "selected_by": [
+            "TR3"
+          ]
+        },
+        {
+          "id": "id-46658",
+          "type": "CompositionRelationship",
+          "source_id": "id-46608",
+          "target_id": "id-46659",
+          "selected_by": [
+            "TR3"
+          ]
+        },
+        {
+          "id": "id-46934",
+          "type": "ServingRelationship",
+          "source_id": "id-46909",
+          "target_id": "id-46627",
+          "selected_by": [
+            "TR2"
+          ]
+        },
+        {
+          "id": "id-46973",
+          "type": "ServingRelationship",
+          "source_id": "id-46918",
+          "target_id": "id-46667",
+          "selected_by": [
+            "TR4"
+          ]
+        },
+        {
+          "id": "id-46975",
+          "type": "ServingRelationship",
+          "source_id": "id-46909",
+          "target_id": "id-46659",
+          "selected_by": [
+            "TR2"
+          ]
+        },
+        {
+          "id": "id-46984",
+          "type": "ServingRelationship",
+          "source_id": "id-46918",
+          "target_id": "id-46630",
+          "selected_by": [
+            "TR4"
+          ]
+        },
+        {
+          "id": "id-46986",
+          "type": "ServingRelationship",
+          "source_id": "id-46909",
+          "target_id": "id-46643",
+          "selected_by": [
+            "TR2"
+          ]
+        },
+        {
+          "id": "id-46995",
+          "type": "RealizationRelationship",
+          "source_id": "id-46918",
+          "target_id": "id-46909",
+          "selected_by": [
+            "TR1"
+          ]
+        }
+      ],
+      "relationship_semantics": "Service dependencies (realization, serving, parent process context)",
+      "relationship_types": [
+        "CompositionRelationship",
+        "RealizationRelationship",
+        "ServingRelationship"
+      ],
+      "architectural_context": {
+        "directly_served_processes": [
+          {
+            "element_id": "id-46627",
+            "relationship_id": "id-46934"
+          },
+          {
+            "element_id": "id-46643",
+            "relationship_id": "id-46986"
+          },
+          {
+            "element_id": "id-46659",
+            "relationship_id": "id-46975"
+          }
+        ],
+        "realizing_components": [
+          {
+            "element_id": "id-46918",
+            "relationship_id": "id-46995"
+          }
+        ]
+      },
+      "operational_entities": [
+        "ServiceInstance"
+      ],
+      "operational_requirements": [
+        {
+          "type": "ServiceInstance",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46909"
+          },
+          "identity_binding": "unresolved"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "health_status",
+          "datatype": "enum",
+          "allowed_values": [
+            "healthy",
+            "degraded",
+            "unavailable"
+          ],
+          "evidence_required": true
+        }
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "missing_identity_binding",
+          "requirement": "runtime_service_identity",
+          "target": "id-46909"
+        },
+        {
+          "kind": "missing_observation_source",
+          "requirement": "health_observation_source",
+          "attribute": "health_status"
+        },
+        {
+          "kind": "unverified_event_semantics",
+          "requirement": "health_event_semantics",
+          "attribute": "health_status"
+        }
+      ],
+      "analytical_capability": {
+        "interpreter": "service_health",
+        "interpretation": "potentially_exposed"
+      },
+      "model_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+      "scope_fingerprint": "e08d1a39ee5df503d054ecf70b7e5a529de19eef03b1cd231bf6ae38411ac69e",
+      "skeleton_fingerprint": "a6e0aad0f336600233e4351cea7154fe845345a996408848458f96f279c0d443"
+    },
+    "process-performance": {
+      "organisational_concern": "Execution durations of the constituent processes of claims handling",
+      "anchor": {
+        "id": "id-46608",
+        "type": "BusinessProcess",
+        "name": "Handle Claim"
+      },
+      "purpose_profile": {
+        "id": "process_performance",
+        "version": "1.0",
+        "file": "process_performance.yml",
+        "sha256": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411"
+      },
+      "traversal_rules": {
+        "file": "traversal-rules-process-performance.yml",
+        "sha256": "716ea03090b3956a6ba16d4ff17b5c3c9b21d8c8afee93c75b4da3e92c5dae78"
+      },
+      "selected_elements": [
+        {
+          "id": "id-46294",
+          "type": "BusinessProcess",
+          "name": "Pay",
+          "selected_by": [
+            "PP1"
+          ]
+        },
+        {
+          "id": "id-46608",
+          "type": "BusinessProcess",
+          "name": "Handle Claim",
+          "selected_by": []
+        },
+        {
+          "id": "id-46627",
+          "type": "BusinessProcess",
+          "name": "Investigate",
+          "selected_by": [
+            "PP1"
+          ]
+        },
+        {
+          "id": "id-46641",
+          "type": "BusinessProcess",
+          "name": "Capture Information",
+          "selected_by": [
+            "PP1"
+          ]
+        },
+        {
+          "id": "id-46643",
+          "type": "BusinessProcess",
+          "name": "Notify Additional Stakeholders",
+          "selected_by": [
+            "PP1"
+          ]
+        },
+        {
+          "id": "id-46659",
+          "type": "BusinessProcess",
+          "name": "Validate",
+          "selected_by": [
+            "PP1"
+          ]
+        }
+      ],
+      "selected_relationships": [
+        {
+          "id": "id-46626",
+          "type": "CompositionRelationship",
+          "source_id": "id-46608",
+          "target_id": "id-46627",
+          "selected_by": [
+            "PP1"
+          ]
+        },
+        {
+          "id": "id-46633",
+          "type": "CompositionRelationship",
+          "source_id": "id-46608",
+          "target_id": "id-46294",
+          "selected_by": [
+            "PP1"
+          ]
+        },
+        {
+          "id": "id-46640",
+          "type": "CompositionRelationship",
+          "source_id": "id-46608",
+          "target_id": "id-46641",
+          "selected_by": [
+            "PP1"
+          ]
+        },
+        {
+          "id": "id-46642",
+          "type": "CompositionRelationship",
+          "source_id": "id-46608",
+          "target_id": "id-46643",
+          "selected_by": [
+            "PP1"
+          ]
+        },
+        {
+          "id": "id-46658",
+          "type": "CompositionRelationship",
+          "source_id": "id-46608",
+          "target_id": "id-46659",
+          "selected_by": [
+            "PP1"
+          ]
+        }
+      ],
+      "relationship_semantics": "Process decomposition (composition)",
+      "relationship_types": [
+        "CompositionRelationship"
+      ],
+      "architectural_context": {
+        "constituent_processes": [
+          {
+            "element_id": "id-46294",
+            "relationship_id": "id-46633"
+          },
+          {
+            "element_id": "id-46627",
+            "relationship_id": "id-46626"
+          },
+          {
+            "element_id": "id-46641",
+            "relationship_id": "id-46640"
+          },
+          {
+            "element_id": "id-46643",
+            "relationship_id": "id-46642"
+          },
+          {
+            "element_id": "id-46659",
+            "relationship_id": "id-46658"
+          }
+        ]
+      },
+      "operational_entities": [
+        "ProcessExecution"
+      ],
+      "operational_requirements": [
+        {
+          "type": "ProcessExecution",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46294"
+          },
+          "identity_binding": "unresolved",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46633"
+          }
+        },
+        {
+          "type": "ProcessExecution",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46627"
+          },
+          "identity_binding": "unresolved",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46626"
+          }
+        },
+        {
+          "type": "ProcessExecution",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46641"
+          },
+          "identity_binding": "unresolved",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46640"
+          }
+        },
+        {
+          "type": "ProcessExecution",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46643"
+          },
+          "identity_binding": "unresolved",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46642"
+          }
+        },
+        {
+          "type": "ProcessExecution",
+          "ea_reference": {
+            "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+            "concept_id": "id-46659"
+          },
+          "identity_binding": "unresolved",
+          "applies_via": {
+            "context": "constituent_processes",
+            "relationship_id": "id-46658"
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "name": "process_execution_id",
+          "datatype": "string",
+          "evidence_required": true,
+          "kind": "identity",
+          "required": true
+        },
+        {
+          "name": "started_at",
+          "datatype": "timestamp",
+          "evidence_required": true,
+          "kind": "observed",
+          "required": true
+        },
+        {
+          "name": "completed_at",
+          "datatype": "timestamp",
+          "evidence_required": true,
+          "kind": "observed",
+          "required": false
+        },
+        {
+          "name": "execution_status",
+          "datatype": "enum",
+          "allowed_values": [
+            "running",
+            "completed"
+          ],
+          "evidence_required": false,
+          "kind": "derived",
+          "required": true,
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        },
+        {
+          "name": "duration_seconds",
+          "datatype": "number",
+          "evidence_required": false,
+          "kind": "derived",
+          "unit": "seconds",
+          "required": false,
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        }
+      ],
+      "evidence_requirements": [
+        {
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46294"
+        },
+        {
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46627"
+        },
+        {
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46641"
+        },
+        {
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46643"
+        },
+        {
+          "kind": "missing_identity_binding",
+          "requirement": "process_definition_identity",
+          "target": "id-46659"
+        },
+        {
+          "kind": "missing_observation_source",
+          "requirement": "process_lifecycle_source",
+          "attribute": "started_at"
+        },
+        {
+          "kind": "unverified_event_semantics",
+          "requirement": "process_started_semantics",
+          "attribute": "started_at"
+        },
+        {
+          "kind": "unverified_event_semantics",
+          "requirement": "process_completed_semantics",
+          "attribute": "completed_at"
+        },
+        {
+          "kind": "missing_correlation_binding",
+          "requirement": "execution_correlation",
+          "attribute": "process_execution_id"
+        }
+      ],
+      "analytical_capability": {
+        "interpreter": "process_performance",
+        "interpretation": "prolonged_execution"
+      },
+      "model_sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+      "scope_fingerprint": "fe35c4c2814fa102ba573686ba5b9beafd2aa695c70da6c242470d17e020171a",
+      "skeleton_fingerprint": "037c2c395898f625b85c3eb4d23c9229d1e0959406558ddf9eae22bf517d7cd1"
+    }
+  },
+  "dispatch": {
+    "service-exposure": {
+      "interpreter": "service_health",
+      "status": "completed",
+      "interpreter_version": "1.0",
+      "reason": null,
+      "records": 0
+    },
+    "process-performance": {
+      "interpreter": "process_performance",
+      "status": "not_implemented",
+      "interpreter_version": null,
+      "reason": "The 'process_performance' capability is declared but not implemented; no interpretation was performed.",
+      "records": 0
+    }
+  },
+  "overlap": {
+    "elements": [
+      {
+        "id": "id-46608",
+        "name": "Handle Claim",
+        "type": "BusinessProcess",
+        "service-exposure": {
+          "selected_by": [
+            "TR3"
+          ],
+          "represented_as": [
+            "no operational entity"
+          ]
+        },
+        "process-performance": {
+          "selected_by": [],
+          "represented_as": [
+            "anchor",
+            "no operational entity"
+          ]
+        }
+      },
+      {
+        "id": "id-46627",
+        "name": "Investigate",
+        "type": "BusinessProcess",
+        "service-exposure": {
+          "selected_by": [
+            "TR2"
+          ],
+          "represented_as": [
+            "architectural context: directly_served_processes",
+            "no operational entity"
+          ]
+        },
+        "process-performance": {
+          "selected_by": [
+            "PP1"
+          ],
+          "represented_as": [
+            "architectural context: constituent_processes",
+            "operational entity: ProcessExecution"
+          ]
+        }
+      },
+      {
+        "id": "id-46643",
+        "name": "Notify Additional Stakeholders",
+        "type": "BusinessProcess",
+        "service-exposure": {
+          "selected_by": [
+            "TR2"
+          ],
+          "represented_as": [
+            "architectural context: directly_served_processes",
+            "no operational entity"
+          ]
+        },
+        "process-performance": {
+          "selected_by": [
+            "PP1"
+          ],
+          "represented_as": [
+            "architectural context: constituent_processes",
+            "operational entity: ProcessExecution"
+          ]
+        }
+      },
+      {
+        "id": "id-46659",
+        "name": "Validate",
+        "type": "BusinessProcess",
+        "service-exposure": {
+          "selected_by": [
+            "TR2"
+          ],
+          "represented_as": [
+            "architectural context: directly_served_processes",
+            "no operational entity"
+          ]
+        },
+        "process-performance": {
+          "selected_by": [
+            "PP1"
+          ],
+          "represented_as": [
+            "architectural context: constituent_processes",
+            "operational entity: ProcessExecution"
+          ]
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "id-46626",
+        "type": "CompositionRelationship",
+        "service-exposure": {
+          "selected_by": [
+            "TR3"
+          ]
+        },
+        "process-performance": {
+          "selected_by": [
+            "PP1"
+          ]
+        }
+      },
+      {
+        "id": "id-46642",
+        "type": "CompositionRelationship",
+        "service-exposure": {
+          "selected_by": [
+            "TR3"
+          ]
+        },
+        "process-performance": {
+          "selected_by": [
+            "PP1"
+          ]
+        }
+      },
+      {
+        "id": "id-46658",
+        "type": "CompositionRelationship",
+        "service-exposure": {
+          "selected_by": [
+            "TR3"
+          ]
+        },
+        "process-performance": {
+          "selected_by": [
+            "PP1"
+          ]
+        }
+      }
+    ],
+    "only_in": {
+      "service-exposure": [
+        "id-46630",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "process-performance": [
+        "id-46294",
+        "id-46641"
+      ]
+    }
+  },
+  "reuse": {
+    "baseline_commit": "d19110538a1da7299b2ae5d58545ba3ec3ce9d0a",
+    "mechanisms": {
+      "archimate/archi_file.py": {
+        "status": "unchanged",
+        "sha256": "706f5461294d09fb8dc74e12b75e04e5f85f121efbfda3e34b61bc51699db010"
+      },
+      "archimate/model.py": {
+        "status": "unchanged",
+        "sha256": "520bd97b63558cccb0b05726e06b23a009aae2fa484ab2b92c934c09e378719e"
+      },
+      "selection/traversal.py": {
+        "status": "unchanged",
+        "sha256": "3de21ec04f320d1d25593a02ea7ea59df28b139a0c7e5c57f44cfbb6168f86aa"
+      },
+      "selection/rules.py": {
+        "status": "unchanged",
+        "sha256": "7e65871a4b44b612c78c2c6491c0c10d6d9eb63891fb053fd7356a9d74668d74"
+      },
+      "selection/scope_file.py": {
+        "status": "unchanged",
+        "sha256": "846f505aa8a67a806cf75f03748bd70331be1dd56d5c3f06d671fc9e614898c3"
+      },
+      "construction/constructor.py": {
+        "status": "extended",
+        "sha256": "99e25bab773489ce676ad56a6e8270149f611b74e49b5cf6784a2bcd3432ca12"
+      },
+      "construction/profile.py": {
+        "status": "extended",
+        "sha256": "df5f1f5e5776b9ccd9651c030140f6811c836c4f790028f2bbded04d1c1815c6"
+      },
+      "experiments/conditions.py": {
+        "status": "extended",
+        "sha256": "2bb47f68043cf7b94ef091f5f7084c5b8ce2baa914eaf4f3d2a86fecae1bb9ff"
+      },
+      "fingerprint.py": {
+        "status": "unchanged",
+        "sha256": "11dbbba030db5e39d18abd3a5fbeea6442ad8ab8531445bd6583b102ebaf50a9"
+      },
+      "interpreters/service_health.py": {
+        "status": "unchanged",
+        "sha256": "7ba5042ad75edd25a5572d1bbbf208cc8e502d0fb2fc9b3d5d4a887a5f009ab3"
+      },
+      "interpreters/registry.py": {
+        "status": "added",
+        "sha256": "d0abd10241be26512a73939591395a0b7f34930d10675fac2d919b134d362b82"
+      }
+    },
+    "configurations": {
+      "purpose_profiles/process_performance.yml": {
+        "status": "added",
+        "sha256": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411"
+      },
+      "purpose_profiles/service_exposure.yml": {
+        "status": "unchanged",
+        "sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8"
+      },
+      "traversal-rules-process-performance.yml": {
+        "status": "added",
+        "sha256": "716ea03090b3956a6ba16d4ff17b5c3c9b21d8c8afee93c75b4da3e92c5dae78"
+      },
+      "traversal-rules.yml": {
+        "status": "unchanged",
+        "sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+      }
+    },
+    "note": "Status relative to the baseline commit: unchanged (same bytes), extended (modified) or added (new file)."
+  }
+}

@@ -16,7 +16,8 @@ from pathlib import Path
 
 from archimate.model import EAGraph
 from ingest_events import DEFAULT_OUTPUT as DEFAULT_INPUT, DEFAULT_SKELETON
-from interpreters.service_health import CURRENT, INTERPRETER_VERSION, interpret_history
+from interpreters.registry import COMPLETED, dispatch
+from interpreters.service_health import CURRENT
 from runtime.evidence import parse_timestamp
 from runtime.service_instance import EAReference, ServiceInstance
 from runtime.state import StateAssertion, StateHistory
@@ -53,17 +54,23 @@ def main():
         parser.exit(1, f"error: no state assertions in {args.input}\n")
     as_of = args.as_of or max((a.known_since for a in history), key=parse_timestamp)
 
-    records = []
+    services = []
     for item in data.get("service_instances", []):
         service = load_service_instance(item)
         reference = service.ea_reference
         if reference.model_id != scope_data["source"]["model_id"] or (
                 reference.model_sha256 not in (None, scope_data["source"]["sha256"])):
             parser.exit(1, f"error: {service.id} references another EA model than {args.scope}\n")
-        try:
-            records += interpret_history(service, history, graph, skeleton["behavior"], as_of)
-        except ValueError as e:
-            parser.exit(1, f"error: {e}\n")
+        services.append(service)
+    # The interpreter the skeleton declares, through the explicit registry.
+    try:
+        run = dispatch(skeleton, graph, {"service_instances": services, "state_history": history},
+                       as_of)
+    except ValueError as e:
+        parser.exit(1, f"error: {e}\n")
+    if run["status"] != COMPLETED:
+        parser.exit(1, f"error: {run['status']}: {run['reason']}\n")
+    records = run["records"]
 
     for record in records:
         target = (graph.get_element(record.target_ea_id).name if record.target_ea_id
@@ -72,8 +79,8 @@ def main():
               f"(assertion {record.supporting_state_assertion_id})")
 
     result = {
-        "interpreter": skeleton["behavior"]["interpreter"],
-        "interpreter_version": INTERPRETER_VERSION,
+        "interpreter": run["interpreter"],
+        "interpreter_version": run["interpreter_version"],
         "purpose_profile": skeleton["purpose_profile"]["id"],
         "purpose_profile_version": skeleton["purpose_profile"]["version"],
         "input": Path(args.input).name,

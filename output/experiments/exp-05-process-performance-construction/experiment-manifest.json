@@ -1,0 +1,272 @@
+{
+  "experiment_id": "exp-05-process-performance-construction",
+  "description": "Derive a business process performance monitoring DTO skeleton from the same ArchiSurance EA model with the existing construction method, and compare it with the service exposure skeleton.",
+  "specification": {
+    "file": "experiments/exp-05-process-performance-construction.yml",
+    "sha256": "a1766b26463becbd220b14a6d8ccbbd8864f8f306aad2264cbf2e24f9b9662f2"
+  },
+  "model": {
+    "file": "ArchiSurance.archimate",
+    "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+  },
+  "constructions": {
+    "service-exposure": {
+      "purpose_profile": "purpose_profiles/service_exposure.yml",
+      "traversal_rules": "traversal-rules.yml",
+      "anchor": {
+        "id": "id-46909",
+        "name": "Claims Administration",
+        "type": "ApplicationService"
+      },
+      "organisational_concern": "Business processes potentially exposed to degraded application services",
+      "relationship_semantics": "Service dependencies (realization, serving, parent process context)",
+      "purpose_profile_sha256": "7a58e387c18a0854d28caff1e9c9b08c5cdb761a4360a40890634ca525bdbbd8",
+      "traversal_rules_sha256": "0d3872d6f9529ba604379ee4196b9087b9b1d9f0c5552ef8cda0c4c7e6ef2102"
+    },
+    "process-performance": {
+      "purpose_profile": "purpose_profiles/process_performance.yml",
+      "traversal_rules": "traversal-rules-process-performance.yml",
+      "anchor": {
+        "id": "id-46608",
+        "name": "Handle Claim",
+        "type": "BusinessProcess"
+      },
+      "organisational_concern": "Execution durations of the constituent processes of claims handling",
+      "relationship_semantics": "Process decomposition (composition)",
+      "purpose_profile_sha256": "6633bd1c3b44236264d0b62a239de098f9b653080fd405bc0462dd4c0d712411",
+      "traversal_rules_sha256": "716ea03090b3956a6ba16d4ff17b5c3c9b21d8c8afee93c75b4da3e92c5dae78"
+    }
+  },
+  "anchor_selection": {
+    "criteria": [
+      "composite BusinessProcess",
+      "at least two constituent BusinessProcesses",
+      "prefer Handle Claim"
+    ],
+    "candidates": {
+      "id-46608": "5 constituents",
+      "id-46607": "3 constituents"
+    },
+    "selected": "id-46608"
+  },
+  "illustrative_event_contract": {
+    "process_started": {
+      "event_id": "process-event-001",
+      "event_type": "process_started",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "investigate",
+      "process_execution_id": "investigate-execution-101",
+      "event_time": "2026-10-30T10:00:00Z",
+      "ingestion_time": "2026-10-30T10:00:05Z"
+    },
+    "process_completed": {
+      "event_id": "process-event-002",
+      "event_type": "process_completed",
+      "source_id": "synthetic-process-monitor",
+      "process_definition_key": "investigate",
+      "process_execution_id": "investigate-execution-101",
+      "event_time": "2026-10-30T10:42:00Z",
+      "ingestion_time": "2026-10-30T10:42:04Z"
+    }
+  },
+  "expected_outcomes": {
+    "process-performance": {
+      "anchor": "id-46608",
+      "anchor_type": "BusinessProcess",
+      "selected_elements": [
+        "id-46294",
+        "id-46608",
+        "id-46627",
+        "id-46641",
+        "id-46643",
+        "id-46659"
+      ],
+      "selected_relationships": [
+        "id-46626",
+        "id-46633",
+        "id-46640",
+        "id-46642",
+        "id-46658"
+      ],
+      "relationship_types": [
+        "CompositionRelationship"
+      ],
+      "excluded_neighbours": [
+        "id-46329",
+        "id-46632",
+        "id-46868",
+        "id-46879",
+        "id-46903",
+        "id-46909"
+      ],
+      "constituent_processes": [
+        {
+          "element_id": "id-46294",
+          "relationship_id": "id-46633"
+        },
+        {
+          "element_id": "id-46627",
+          "relationship_id": "id-46626"
+        },
+        {
+          "element_id": "id-46641",
+          "relationship_id": "id-46640"
+        },
+        {
+          "element_id": "id-46643",
+          "relationship_id": "id-46642"
+        },
+        {
+          "element_id": "id-46659",
+          "relationship_id": "id-46658"
+        }
+      ],
+      "operational_requirements": [
+        [
+          "ProcessExecution",
+          "id-46294"
+        ],
+        [
+          "ProcessExecution",
+          "id-46627"
+        ],
+        [
+          "ProcessExecution",
+          "id-46641"
+        ],
+        [
+          "ProcessExecution",
+          "id-46643"
+        ],
+        [
+          "ProcessExecution",
+          "id-46659"
+        ]
+      ],
+      "anchor_has_operational_requirement": false,
+      "attributes": {
+        "process_execution_id": {
+          "datatype": "string",
+          "kind": "identity",
+          "required": true
+        },
+        "started_at": {
+          "datatype": "timestamp",
+          "kind": "observed",
+          "required": true
+        },
+        "completed_at": {
+          "datatype": "timestamp",
+          "kind": "observed",
+          "required": false
+        },
+        "execution_status": {
+          "datatype": "enum",
+          "kind": "derived",
+          "required": true,
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        },
+        "duration_seconds": {
+          "datatype": "number",
+          "kind": "derived",
+          "required": false,
+          "unit": "seconds",
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        }
+      },
+      "information_gaps": [
+        [
+          "missing_identity_binding",
+          "id-46294"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46627"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46641"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46643"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46659"
+        ],
+        [
+          "missing_observation_source",
+          null
+        ],
+        [
+          "unverified_event_semantics",
+          null
+        ],
+        [
+          "unverified_event_semantics",
+          null
+        ],
+        [
+          "missing_correlation_binding",
+          null
+        ]
+      ],
+      "interpreter": "process_performance",
+      "dispatch_status": "not_implemented",
+      "dispatch_records": 0
+    },
+    "service-exposure": {
+      "selected_elements": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "selected_relationships": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46934",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "operational_requirements": [
+        [
+          "ServiceInstance",
+          "id-46909"
+        ]
+      ],
+      "interpreter": "service_health",
+      "scope_identical_to_exp01_reference": true,
+      "skeleton_identical_to_exp01_reference_except_scope_file_name": true
+    },
+    "overlap": {
+      "elements": [
+        "id-46608",
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "relationships": [
+        "id-46626",
+        "id-46642",
+        "id-46658"
+      ]
+    },
+    "deterministic": true
+  }
+}

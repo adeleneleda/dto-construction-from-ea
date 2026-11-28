@@ -18,7 +18,8 @@ from archimate.model import EAGraph
 from construction.constructor import construct, describe_inputs
 from construction.profile import load_profile
 from ingest_events import ingest, read_events
-from interpreters.service_health import INTERPRETER_VERSION, UNRESOLVED, interpret_history
+from interpreters.registry import COMPLETED, dispatch
+from interpreters.service_health import UNRESOLVED
 from runtime.binding import load_binding
 from runtime.evidence import EvidenceStore
 from runtime.service_instance import ServiceInstanceRegistry
@@ -38,18 +39,18 @@ def write_json(path, data):
         f.write("\n")
 
 
-def run_condition(model_path, settings, out_dir, prefix):
-    """Run the pipeline on model_path and write <prefix>-*.json to out_dir.
+def construct_condition(model_path, settings, out_dir, prefix):
+    """Activities 1 and 2 on model_path: purpose-driven scope selection and DTO
+    skeleton construction, written to <prefix>-selected-scope.json and
+    <prefix>-dto-skeleton.json. Purpose-independent: the purpose profile,
+    traversal rules and anchor come from settings.
 
-    settings: the experiment's construction section (traversal_rules,
-    purpose_profile, anchor, binding, events, as_of), paths relative to the
-    working directory. Returns the outputs as dicts, keyed like the files."""
+    Returns (scope, skeleton, graph, scope_data)."""
     out_dir = Path(out_dir)
     anchor_id = settings["anchor"]["id"]
     rules_path = Path(settings["traversal_rules"])
     profile_path = Path(settings["purpose_profile"])
-    paths = {name: out_dir / f"{prefix}-{name}.json"
-             for name in ("selected-scope", "dto-skeleton", "evidence", "interpretations")}
+    scope_path = out_dir / f"{prefix}-selected-scope.json"
 
     # 1. Purpose-driven scope selection, as find_connected_nodes.py --traversal-rule --json.
     config, rules = load_rules(rules_path)
@@ -58,16 +59,29 @@ def run_condition(model_path, settings, out_dir, prefix):
         raise ValueError(f"Anchor {anchor_id} is not in {model_path}")
     traversal = traverse(nodes, relationships, [anchor_id], rules, 0)
     scope = build_scope_json(model, nodes, traversal, model_path, anchor_id, config, rules_path, 0)
-    write_json(paths["selected-scope"], scope)
+    write_json(scope_path, scope)
 
     # 2. DTO skeleton, as construct_dto.py.
     profile = load_profile(profile_path)
-    elements, rels, scope_data = load_ea_graph(paths["selected-scope"])
+    elements, rels, scope_data = load_ea_graph(scope_path)
     graph = EAGraph(elements, rels)
-    inputs = describe_inputs(paths["selected-scope"], scope_data, profile_path)
+    inputs = describe_inputs(scope_path, scope_data, profile_path)
     skeleton = construct(graph, scope_data["source"], anchor_id, profile,
                          profile.id.replace("_", "-"), inputs)
-    write_json(paths["dto-skeleton"], skeleton)
+    write_json(out_dir / f"{prefix}-dto-skeleton.json", skeleton)
+    return scope, skeleton, graph, scope_data
+
+
+def run_condition(model_path, settings, out_dir, prefix):
+    """Run the pipeline on model_path and write <prefix>-*.json to out_dir.
+
+    settings: the experiment's construction section (traversal_rules,
+    purpose_profile, anchor, binding, events, as_of), paths relative to the
+    working directory. Returns the outputs as dicts, keyed like the files."""
+    out_dir = Path(out_dir)
+    paths = {name: out_dir / f"{prefix}-{name}.json"
+             for name in ("selected-scope", "dto-skeleton", "evidence", "interpretations")}
+    scope, skeleton, graph, scope_data = construct_condition(model_path, settings, out_dir, prefix)
 
     # 3. Operational representation, as ingest_events.py.
     binding = load_binding(settings["binding"])
@@ -94,13 +108,15 @@ def run_condition(model_path, settings, out_dir, prefix):
     }
     write_json(paths["evidence"], evidence)
 
-    # 4. Service exposure interpretation, as interpret.py --as-of.
-    records = []
-    for service in registry:
-        records += interpret_history(service, history, graph, skeleton["behavior"], as_of)
+    # 4. The interpreter the skeleton declares, through the explicit registry.
+    run = dispatch(skeleton, graph, {"service_instances": list(registry),
+                                     "state_history": history}, as_of)
+    if run["status"] != COMPLETED:
+        raise ValueError(f"Interpretation not performed: {run['reason']}")
+    records = run["records"]
     interpretations = {
-        "interpreter": skeleton["behavior"]["interpreter"],
-        "interpreter_version": INTERPRETER_VERSION,
+        "interpreter": run["interpreter"],
+        "interpreter_version": run["interpreter_version"],
         "purpose_profile": skeleton["purpose_profile"]["id"],
         "purpose_profile_version": skeleton["purpose_profile"]["version"],
         "input": paths["evidence"].name,

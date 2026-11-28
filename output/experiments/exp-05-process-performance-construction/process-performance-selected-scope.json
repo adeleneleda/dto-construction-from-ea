@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "selected_ea_subgraph",
+  "source": {
+    "model_id": "id-1af2944d-77b2-4f6a-b0ec-06cf89d9043e",
+    "model_name": "ArchiSurance 3.1 Case Study (revised)",
+    "file": "ArchiSurance.archimate",
+    "model_version": null,
+    "sha256": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c"
+  },
+  "selection": {
+    "purpose": "process_performance",
+    "start_element_id": "id-46608",
+    "rule_set": "traversal-rules-process-performance.yml",
+    "rule_set_sha256": "716ea03090b3956a6ba16d4ff17b5c3c9b21d8c8afee93c75b4da3e92c5dae78",
+    "max_depth": null
+  },
+  "elements": [
+    {
+      "id": "id-46294",
+      "type": "BusinessProcess",
+      "name": "Pay",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "PP1"
+      ]
+    },
+    {
+      "id": "id-46608",
+      "type": "BusinessProcess",
+      "name": "Handle Claim",
+      "documentation": null,
+      "properties": {},
+      "level": 0,
+      "selected_by": []
+    },
+    {
+      "id": "id-46627",
+      "type": "BusinessProcess",
+      "name": "Investigate",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "PP1"
+      ]
+    },
+    {
+      "id": "id-46641",
+      "type": "BusinessProcess",
+      "name": "Capture Information",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "PP1"
+      ]
+    },
+    {
+      "id": "id-46643",
+      "type": "BusinessProcess",
+      "name": "Notify Additional Stakeholders",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "PP1"
+      ]
+    },
+    {
+      "id": "id-46659",
+      "type": "BusinessProcess",
+      "name": "Validate",
+      "documentation": null,
+      "properties": {},
+      "level": 1,
+      "selected_by": [
+        "PP1"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "id-46626",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46627",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "PP1"
+      ]
+    },
+    {
+      "id": "id-46633",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46294",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "PP1"
+      ]
+    },
+    {
+      "id": "id-46640",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46641",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "PP1"
+      ]
+    },
+    {
+      "id": "id-46642",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46643",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "PP1"
+      ]
+    },
+    {
+      "id": "id-46658",
+      "type": "CompositionRelationship",
+      "source_id": "id-46608",
+      "target_id": "id-46659",
+      "name": null,
+      "documentation": null,
+      "properties": {},
+      "selected_by": [
+        "PP1"
+      ]
+    }
+  ]
+}

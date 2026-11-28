@@ -1,0 +1,512 @@
+{
+  "experiment_id": "exp-05-process-performance-construction",
+  "passed": true,
+  "registered_interpreters": {
+    "dependency_conformance": {
+      "kind": "feedback",
+      "implemented": false
+    },
+    "process_performance": {
+      "kind": "operational",
+      "implemented": false
+    },
+    "service_health": {
+      "kind": "operational",
+      "implemented": true
+    }
+  },
+  "checks": [
+    {
+      "check": "process-performance: anchor",
+      "expected": "id-46608",
+      "observed": "id-46608",
+      "passed": true
+    },
+    {
+      "check": "process-performance: anchor type",
+      "expected": "BusinessProcess",
+      "observed": "BusinessProcess",
+      "passed": true
+    },
+    {
+      "check": "process-performance: selected elements",
+      "expected": [
+        "id-46294",
+        "id-46608",
+        "id-46627",
+        "id-46641",
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46294",
+        "id-46608",
+        "id-46627",
+        "id-46641",
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "check": "process-performance: selected relationships",
+      "expected": [
+        "id-46626",
+        "id-46633",
+        "id-46640",
+        "id-46642",
+        "id-46658"
+      ],
+      "observed": [
+        "id-46626",
+        "id-46633",
+        "id-46640",
+        "id-46642",
+        "id-46658"
+      ],
+      "passed": true
+    },
+    {
+      "check": "process-performance: relationship types",
+      "expected": [
+        "CompositionRelationship"
+      ],
+      "observed": [
+        "CompositionRelationship"
+      ],
+      "passed": true
+    },
+    {
+      "check": "process-performance: excluded neighbours not selected",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "process-performance: constituent processes",
+      "expected": [
+        {
+          "element_id": "id-46294",
+          "relationship_id": "id-46633"
+        },
+        {
+          "element_id": "id-46627",
+          "relationship_id": "id-46626"
+        },
+        {
+          "element_id": "id-46641",
+          "relationship_id": "id-46640"
+        },
+        {
+          "element_id": "id-46643",
+          "relationship_id": "id-46642"
+        },
+        {
+          "element_id": "id-46659",
+          "relationship_id": "id-46658"
+        }
+      ],
+      "observed": [
+        {
+          "element_id": "id-46294",
+          "relationship_id": "id-46633"
+        },
+        {
+          "element_id": "id-46627",
+          "relationship_id": "id-46626"
+        },
+        {
+          "element_id": "id-46641",
+          "relationship_id": "id-46640"
+        },
+        {
+          "element_id": "id-46643",
+          "relationship_id": "id-46642"
+        },
+        {
+          "element_id": "id-46659",
+          "relationship_id": "id-46658"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "process-performance: operational requirements",
+      "expected": [
+        [
+          "ProcessExecution",
+          "id-46294"
+        ],
+        [
+          "ProcessExecution",
+          "id-46627"
+        ],
+        [
+          "ProcessExecution",
+          "id-46641"
+        ],
+        [
+          "ProcessExecution",
+          "id-46643"
+        ],
+        [
+          "ProcessExecution",
+          "id-46659"
+        ]
+      ],
+      "observed": [
+        [
+          "ProcessExecution",
+          "id-46294"
+        ],
+        [
+          "ProcessExecution",
+          "id-46627"
+        ],
+        [
+          "ProcessExecution",
+          "id-46641"
+        ],
+        [
+          "ProcessExecution",
+          "id-46643"
+        ],
+        [
+          "ProcessExecution",
+          "id-46659"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "process-performance: every requirement records how it applies",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "process-performance: anchor has an operational requirement",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "check": "process-performance: attributes",
+      "expected": {
+        "process_execution_id": {
+          "datatype": "string",
+          "kind": "identity",
+          "required": true
+        },
+        "started_at": {
+          "datatype": "timestamp",
+          "kind": "observed",
+          "required": true
+        },
+        "completed_at": {
+          "datatype": "timestamp",
+          "kind": "observed",
+          "required": false
+        },
+        "execution_status": {
+          "datatype": "enum",
+          "kind": "derived",
+          "required": true,
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        },
+        "duration_seconds": {
+          "datatype": "number",
+          "kind": "derived",
+          "required": false,
+          "unit": "seconds",
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        }
+      },
+      "observed": {
+        "process_execution_id": {
+          "datatype": "string",
+          "kind": "identity",
+          "required": true
+        },
+        "started_at": {
+          "datatype": "timestamp",
+          "kind": "observed",
+          "required": true
+        },
+        "completed_at": {
+          "datatype": "timestamp",
+          "kind": "observed",
+          "required": false
+        },
+        "execution_status": {
+          "datatype": "enum",
+          "kind": "derived",
+          "required": true,
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        },
+        "duration_seconds": {
+          "datatype": "number",
+          "kind": "derived",
+          "required": false,
+          "unit": "seconds",
+          "derived_from": [
+            "started_at",
+            "completed_at"
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "process-performance: information gaps",
+      "expected": [
+        [
+          "missing_identity_binding",
+          "id-46294"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46627"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46641"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46643"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46659"
+        ],
+        [
+          "missing_observation_source",
+          null
+        ],
+        [
+          "unverified_event_semantics",
+          null
+        ],
+        [
+          "unverified_event_semantics",
+          null
+        ],
+        [
+          "missing_correlation_binding",
+          null
+        ]
+      ],
+      "observed": [
+        [
+          "missing_identity_binding",
+          "id-46294"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46627"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46641"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46643"
+        ],
+        [
+          "missing_identity_binding",
+          "id-46659"
+        ],
+        [
+          "missing_observation_source",
+          null
+        ],
+        [
+          "unverified_event_semantics",
+          null
+        ],
+        [
+          "unverified_event_semantics",
+          null
+        ],
+        [
+          "missing_correlation_binding",
+          null
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "process-performance: declared interpreter",
+      "expected": "process_performance",
+      "observed": "process_performance",
+      "passed": true
+    },
+    {
+      "check": "process-performance: dispatch status",
+      "expected": "not_implemented",
+      "observed": "not_implemented",
+      "passed": true
+    },
+    {
+      "check": "process-performance: no interpretation records",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "process-performance: no fallback to another interpreter",
+      "expected": "process_performance",
+      "observed": "process_performance",
+      "passed": true
+    },
+    {
+      "check": "process-performance: scope traceable to the originating model",
+      "expected": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+      "observed": "91b8ee8191805c986cd469fa719cfd1e16a940aff4ebab4b51f9213cc103fa5c",
+      "passed": true
+    },
+    {
+      "check": "process-performance: skeleton traceable to the scope and profile",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "service-exposure: selected elements",
+      "expected": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "observed": [
+        "id-46608",
+        "id-46627",
+        "id-46630",
+        "id-46643",
+        "id-46659",
+        "id-46667",
+        "id-46909",
+        "id-46918"
+      ],
+      "passed": true
+    },
+    {
+      "check": "service-exposure: selected relationships",
+      "expected": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46934",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "observed": [
+        "id-46626",
+        "id-46642",
+        "id-46658",
+        "id-46934",
+        "id-46973",
+        "id-46975",
+        "id-46984",
+        "id-46986",
+        "id-46995"
+      ],
+      "passed": true
+    },
+    {
+      "check": "service-exposure: operational requirements",
+      "expected": [
+        [
+          "ServiceInstance",
+          "id-46909"
+        ]
+      ],
+      "observed": [
+        [
+          "ServiceInstance",
+          "id-46909"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "service-exposure: declared interpreter",
+      "expected": "service_health",
+      "observed": "service_health",
+      "passed": true
+    },
+    {
+      "check": "service-exposure: scope identical to exp-01 reference",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "service-exposure: skeleton identical to exp-01 reference except scope file name",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "overlap: elements",
+      "expected": [
+        "id-46608",
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "observed": [
+        "id-46608",
+        "id-46627",
+        "id-46643",
+        "id-46659"
+      ],
+      "passed": true
+    },
+    {
+      "check": "overlap: relationships",
+      "expected": [
+        "id-46626",
+        "id-46642",
+        "id-46658"
+      ],
+      "observed": [
+        "id-46626",
+        "id-46642",
+        "id-46658"
+      ],
+      "passed": true
+    },
+    {
+      "check": "same EA model",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "deterministic",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    }
+  ]
+}

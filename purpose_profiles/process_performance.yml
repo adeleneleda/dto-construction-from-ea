@@ -1,0 +1,109 @@
+# Purpose profile: business process performance monitoring (Checkpoint 6A).
+#
+# Practitioner question: "Which constituent processes within claims handling
+# exhibit prolonged execution durations?"
+#
+# A BusinessProcess is an architectural process definition. A ProcessExecution
+# is an operational occurrence of one: many executions correspond to the same
+# BusinessProcess. ProcessExecution is part of the DTO's operational
+# representation, not an ArchiMate element.
+#
+# Construction only (Checkpoint 6A): no executions are created and no
+# thresholds are configured here. The process_performance interpreter is
+# declared, not implemented (Checkpoint 6B).
+
+id: process_performance
+version: "1.0"
+
+description: >
+  Monitor the execution durations of the constituent processes of a composite
+  business process, and identify executions whose duration exceeds an
+  explicitly configured threshold. Retrospective or current-window monitoring
+  only: no forecasting, simulation, process discovery or causal analysis.
+
+anchor:
+  ea_type: BusinessProcess
+
+operational_types:
+  # Executions are specified for the constituent processes, not the composite
+  # anchor: an execution of the composite would require correlating its
+  # constituents' executions into one case, which is not yet specified.
+  - type: ProcessExecution
+    corresponds_to: context:constituent_processes
+    requires_verified_identity: true
+    description: >
+      One operational execution of the corresponding BusinessProcess,
+      identified by a process execution identifier from the observation source.
+
+attribute_schemas:
+  - target_type: ProcessExecution
+    attributes:
+      - name: process_execution_id
+        datatype: string
+        kind: identity
+        required: true
+        evidence_required: true
+        description: Execution identifier reported by the source; correlates lifecycle observations.
+      - name: started_at
+        datatype: timestamp
+        kind: observed
+        required: true
+        evidence_required: true
+        description: Event time of the process_started observation.
+      - name: completed_at
+        datatype: timestamp
+        kind: observed
+        required: false          # absent while the execution is incomplete
+        evidence_required: true
+        description: Event time of the process_completed observation.
+      - name: execution_status
+        datatype: enum
+        allowed_values: [running, completed]
+        kind: derived
+        derived_from: [started_at, completed_at]
+        required: true
+        description: running when only started_at is known; completed when both are known.
+      - name: duration_seconds
+        datatype: number
+        unit: seconds
+        kind: derived
+        derived_from: [started_at, completed_at]
+        required: false          # only for completed executions
+        description: completed_at minus started_at; never supplied by the source.
+
+binding_requirements:
+  # Which operational process-definition key corresponds to each constituent.
+  - name: process_definition_identity
+    kind: missing_identity_binding
+    target: context:constituent_processes
+  - name: process_lifecycle_source
+    kind: missing_observation_source
+    attribute: started_at
+  - name: process_started_semantics
+    kind: unverified_event_semantics
+    attribute: started_at
+  - name: process_completed_semantics
+    kind: unverified_event_semantics
+    attribute: completed_at
+  # Lifecycle observations of one execution must share its identifier.
+  - name: execution_correlation
+    kind: missing_correlation_binding
+    attribute: process_execution_id
+
+behavior:
+  interpreter: process_performance
+
+  required_ea_relationships:
+    - name: constituent_processes
+      type: CompositionRelationship
+      direction: outgoing
+      from: anchor
+      target_type: BusinessProcess
+
+  output:
+    interpretation: prolonged_execution
+
+  limitations:
+    - duration_thresholds_must_be_explicitly_configured_not_empirical_standards
+    - do_not_infer_causes_of_prolonged_execution
+    - do_not_forecast_or_simulate
