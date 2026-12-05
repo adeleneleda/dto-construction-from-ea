@@ -84,6 +84,19 @@ describes conceptually is outside the evaluated prototype; see
   - Either source is checked against the same manifest, and any
     inconsistency stops the evaluation.
 
+  **Extract a source archive outside any other git working tree.** The
+  evaluation's own provenance ignores an enclosing repository. However, the
+  construction provenance recorded in the exp-06 manifest
+  (`construction_implementation.git_commit`) would then name the enclosing
+  repository's commit.
+
+  The snapshots are verified against sha256 values and git blob ids in
+  `research-baselines/baseline-manifest.json`. This shows they match the
+  manifest, not who produced it: the manifest is not signed. Running
+  `python -m evaluation.baselines verify` in a full clone of the original
+  repository checks the manifest and snapshots against the original git
+  objects.
+
   See [docs/standalone-artifact-assessment.md](docs/standalone-artifact-assessment.md).
 - **Optional: Archi** (the evaluation looked for it at the macOS path
   `/Applications/Archi.app`; the recorded run used Archi 5.9.0) for
@@ -209,24 +222,39 @@ checks and 59/59 Checkpoint 5 scenarios passed. Semantic traceability passed
 68/68 checks for the feedback chain and 103 + 1 provenance checks for the
 process performance chain, and all 13 forged inconsistencies were detected.
 
-**Reproduction after the standalone-baseline infrastructure was added.** This
-was executed on the same machine as the 6C record (macOS arm64, Python 3.14.6,
-uv 0.11.27, Archi 5.9.0), in three isolated locations:
-- a full clone with git baselines;
-- the same clone with snapshot baselines;
-- a source tree without `.git`, where `auto` selected the snapshots.
+**Verified reproduction.** This was executed on the same machine as the 6C
+record (macOS arm64, Python 3.14.6, uv 0.11.27, Archi 5.9.0), from a clean
+committed candidate, in these isolated locations:
+- a fresh full-history clone, evaluated twice;
+- a ZIP archive of the commit, extracted with no git repository visible;
+- a real `--depth 1` shallow clone, in auto and snapshot modes.
 
-All three gave 255/255 cross-purpose checks, 59/59 Checkpoint 5 scenarios
-and the same experiment outcomes (exp-05: 27/28, as intended). All three
-also produced the same requirement assessments and claims. Every scientific
-output file was byte-identical across the three locations and identical to
-the committed 6C record. Only provenance fields and the test count differ:
-- with git history: 637 tests passed (591 original + 46 baseline tests);
-- without git history: 632 passed and 2 skipped (the two checks that compare
-  snapshots with git), and 3 git-parametrised variants are not generated.
+The results:
+- **Scientific results:** all gave 255/255 cross-purpose checks, 59/59
+  Checkpoint 5 scenarios, the same experiment outcomes (exp-05: 27/28, as
+  intended), and the same requirement assessments and claims.
+- **Byte-identical outputs:** the 17 scientific output files are identical
+  across every location and identical to the committed 6C record. The two
+  clean-clone runs are identical in every file.
+- **Differences:** only provenance and the test count differ:
+  - with git history: 637 tests passed (591 original + 46 baseline tests);
+  - without the historical commits (ZIP, shallow clone): 632 passed and 2
+    skipped (the two checks that compare snapshots with git), and 3
+    git-parametrised variants are not generated.
+- **Explicit git mode in a shallow clone** stops before any execution,
+  because the history is missing.
 
-Details: [docs/standalone-artifact-assessment.md](docs/standalone-artifact-assessment.md#9-verification-results-phase-b2).
-Reproduction on another machine, OS or Python version has not been evaluated.
+**Without Archi** (simulated by pointing the evaluation at a non-existent
+Archi path):
+- the Archi check is recorded as skipped, not passed;
+- scenario F1 becomes `passed_with_skipped_evidence` (58/59 passed);
+- criterion REQ3.6 drops to *partially demonstrated*, which changes one
+  claim's linked assessment;
+- the REQ1–REQ5 overall assessments and all 255 checks are unchanged.
+
+Details: [docs/standalone-artifact-assessment.md](docs/standalone-artifact-assessment.md#11-final-verification-phase-c).
+Reproduction on another machine, OS (including Linux) or Python version has
+not been evaluated.
 
 **Environment dependence:** without Archi at the expected path, Archi
 verification is recorded as *skipped*. Under the evaluation's assessment

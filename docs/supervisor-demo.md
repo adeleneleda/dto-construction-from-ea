@@ -14,10 +14,22 @@ The demonstration varies four things, one at a time:
 | DTO purpose | Demo 3 vs Demos 1–2: service exposure vs process performance |
 | Analytical policy | Demo 3: Investigate threshold A / B / C |
 
-> **Verification status.** The commands, arguments and file names below were
-> checked against the source code and the committed records. They have not
-> yet been executed in a clean environment. Expected results are those of the
-> committed experiment records. Run the preparation checklist before every
+> **Verification status.** Every command below was executed (Phase C
+> rehearsal) from a clean clone of commit `f179e8d`:
+> - All commands succeeded, and every expected result in the tables was
+>   observed.
+> - The fresh outputs matched the committed records: exp-02 identical; exp-04
+>   identical except the optional Archi-verification file; exp-06 identical
+>   except the provenance in its manifest.
+>
+> Measured times on a 2020s Apple-silicon Mac:
+> - each Demo 1–3 command: about 0.1 s;
+> - exp-04 run: 3.2 s;
+> - exp-06 run: 0.6 s;
+> - exp-02 run: 0.3 s.
+>
+> **Every step can therefore be run live.** Only the policy variation
+> (step 3.7) is a prepared result. Run the preparation checklist before every
 > demonstration.
 
 ---
@@ -25,7 +37,8 @@ The demonstration varies four things, one at a time:
 ## 0. Preparation checklist (before the meeting)
 
 1. **Environment**, from a clone or an extracted source archive (git history
-   is optional), at the repository root:
+   is optional), at the repository root. Extract an archive **outside any
+   other git working tree**; see the README. Commands:
    ```sh
    uv sync --locked
    export S="$(mktemp -d)/demo" && mkdir -p "$S"   # scratch; never write into output/
@@ -35,9 +48,9 @@ The demonstration varies four things, one at a time:
    ```
    `j` only uses the Python standard library. `jq` works too, if installed,
    but is optional.
-2. **Pre-run the experiments** into scratch, so the demo shows outputs
-   without waiting. Durations have not been measured; time these runs once
-   when rehearsing.
+2. **Pre-run the experiments** into scratch. Measured: exp-04 3.2 s,
+   exp-02 0.3 s, exp-06 0.6 s. They are fast enough to run live as well;
+   pre-running only removes a pause.
    ```sh
    py run_feedback_loop_experiment.py        --output-dir "$S/exp-04"   # expect 46/46
    py run_feedback_experiment.py             --output-dir "$S/exp-02"   # expect 23/23 (optional control)
@@ -84,7 +97,7 @@ represented* before any operational evidence establishes *what is happening*.
 | 1.5 | Activity 3: binding validation | `cat bindings/service-monitor.yml`; `py ingest_events.py synthetic-logs/test-03-degradation-recovery.jsonl --scope "$S/scope.json" --skeleton "$S/skeleton.json" --validate-only` | the identity mapping `claims-admin-prod → id-46909`; eligible events | 2 eligible events; "no operational state updated" | "The binding is checked against the skeleton before any observation is accepted." | RQ2 | 0.5 min |
 | 1.6 | Integration and identity resolution | `py ingest_events.py synthetic-logs/test-03-degradation-recovery.jsonl --scope "$S/scope.json" --skeleton "$S/skeleton.json" --output "$S/ev-recovery.json"` then `j "$S/ev-recovery.json" '[d["service_instances"][0]["id"], [(a["value"], a["effective_at"], a["known_since"]) for a in d["state_assertions"]]]'` | one ServiceInstance `service-monitor:claims-admin-prod` → `id-46909`; state assertions | degraded (effective 11:00, known 11:01); healthy (effective 11:18, known 11:19) | "This is the operationally connected representation: evidence, instance and time-stamped state." | RQ2 | 1 min |
 | 1.7 | Successive conditions: state | `py query_state.py --input "$S/ev-recovery.json" --valid-at 2026-10-30T10:30:00Z`; the same with `--known-at 2026-10-30T11:40:00Z`; then `--valid-at 2026-10-30T11:10:00Z`; then `--valid-at 2026-10-30T11:20:00Z` | `value`, `coverage` | 10:30 → `nothing_known`; 10:30 known at 11:40 → `before_first_observation`; 11:10 → `degraded`; 11:20 → `healthy` | "**Absence of evidence is not a healthy state**: before the first observation the DTO says it doesn't know." | RQ2, F2 | 1 min |
-| 1.8 | Activity 4: interpretation | `py interpret.py --input "$S/ev-recovery.json" --scope "$S/scope.json" --skeleton "$S/skeleton.json" --as-of 2026-10-30T11:10:00Z --output "$S/int-1110.json"`; repeat with `--as-of 2026-10-30T11:20:00Z --output "$S/int-1120.json"` | printed lines `current:` / `historical:` | 11:10: 3 `current` `potentially_exposed` (Investigate, Validate, Notify Additional Stakeholders). 11:20: the same 3 `historical`, `superseded_by` the recovery. | "*Potentially exposed*, not disrupted: `actual_disruption` is always `unknown`. The skeleton and the subset never changed, only the evidence did." | RQ2 | 1 min |
+| 1.8 | Activity 4: interpretation | `py interpret.py --input "$S/ev-recovery.json" --scope "$S/scope.json" --skeleton "$S/skeleton.json" --as-of 2026-10-30T11:10:00Z --output "$S/int-1110.json"`; repeat with `--as-of 2026-10-30T11:20:00Z --output "$S/int-1120.json"`; then `j "$S/int-1120.json" '[(i["target_ea_id"], i["status"], i["superseded_by"]) for i in d["interpretations"]]'` | the console summary `Wrote 3 interpretation record(s), N current`; status of each record | 11:10: `3 current`, `potentially_exposed` for Investigate, Validate and Notify Additional Stakeholders. 11:20: `0 current`; the same 3 records are `historical`, `superseded_by` `state:service-monitor:evt-002` (the recovery). | "*Potentially exposed*, not disrupted: `actual_disruption` is always `unknown`. **After recovery nothing is currently exposed.** The three records remain as history of the earlier exposure; they are not current findings. The skeleton and the subset never changed, only the evidence did." | RQ2 | 1 min |
 | 1.9 | Trace one finding | `j "$S/int-1110.json" '[{k: i[k] for k in ("target_ea_id", "supporting_relationship_id", "supporting_state_assertion_id", "supporting_evidence_ids", "interpreter", "interpreter_version", "actual_disruption")} for i in d["interpretations"] if i["target_ea_id"] == "id-46627"]'` then `j "$S/scope.json" '[r for r in d["relationships"] if r["id"] == "id-46934"]'` | element → relationship → assertion → evidence → interpreter | `id-46627` (Investigate) via `id-46934` (selected by TR2); `state:service-monitor:evt-001`; `service-monitor:evt-001`; `service_health` 1.0 | "Every finding is traceable to architecture and evidence." | RQ2 | 1 min |
 | 1.10 | *Optional:* conflicting observations | `py ingest_events.py synthetic-logs/test-04-conflicting-status.jsonl --scope "$S/scope.json" --skeleton "$S/skeleton.json" --output "$S/ev-conflict.json"`; `py interpret.py --input "$S/ev-conflict.json" --scope "$S/scope.json" --skeleton "$S/skeleton.json" --output "$S/int-conflict.json"` | `state_contradictions`; the `unresolved` record | 1 `current`, `unresolved` record citing both events | "Contradictions are not resolved silently." | RQ2 | (+1 min) |
 
@@ -109,7 +122,7 @@ anchor, traversal rules, construction rules and health observations.
 |---|---|---|---|---|---|---|---|
 | 2.1 | Reference model and three findings | Archi: reference *Application Usage Diagram*, Serving Claims Administration → Investigate (`id-46934`); `j "$S/exp-04/condition-comparison.json" 'd["table"]'` | the comparison table | reference: 8/9, findings `id-46627`, `id-46643`, `id-46659` | "Baseline: three potentially exposed processes." | F4 | 1 min |
 | 2.2 | Incomplete model (prepared) | Archi: the incomplete model, same diagram. The connection is gone; **Investigate is still in the model and in the diagram**. | only `id-46934` was removed (model relationship and its diagram connection) | sha256 `85d6d8e8…` | "We did not delete Investigate, only one relationship. The traversal rules are unchanged." | F4 | 1 min |
-| 2.3 | Reconstruction with identical inputs | `j "$S/exp-04/experimental/experimental-selected-scope.json" 'len(d["elements"]), len(d["relationships"])'`; `j "$S/exp-04/experimental/experimental-interpretations.json" '[i["target_ea_id"] for i in d["interpretations"]]'` | 7 / 7; two findings | `id-46643`, `id-46659` | "Same evidence, same rules, less architectural knowledge: 3 → 2 findings. The DTO cannot notice this from its gaps alone." | F4 | 1 min |
+| 2.3 | Reconstruction with identical inputs | Unchanged inputs: `for c in reference experimental corrected; do j "$S/exp-04/$c/$c-dto-skeleton.json" '[d["purpose_profile"]["sha256"][:12], d["source"]["traversal_rules_sha256"][:12], d["anchor"]["ea_reference"]["concept_id"], d["source"]["model_sha256"][:12]]'; done` (identical profile `7a58e387c18a`, rules `0d3872d6f952` and anchor `id-46909`; model hash `91b8ee…` / `85d6d8…` / `6f62f8…`). Then `j "$S/exp-04/experimental/experimental-selected-scope.json" 'len(d["elements"]), len(d["relationships"])'`; `j "$S/exp-04/experimental/experimental-interpretations.json" '[i["target_ea_id"] for i in d["interpretations"]]'` | 7 / 7; two findings | `id-46643`, `id-46659` | "Same evidence, same rules, less architectural knowledge: 3 → 2 findings. The DTO cannot notice this from its gaps alone." | F4 | 1 min |
 | 2.4 | Independent invocation evidence | `j "$S/exp-04/experimental/experimental-invocation-evidence.json" '[(a["source_event_id"], a["operational_identities"], a["correlation"]) for a in d["accepted"]]'` (raw events: `synthetic-logs/service-invocation.jsonl`) | invocation-001 and -002 (Investigate), invocation-003 (Validate) | 3 accepted | "A second observation type: process tracing shows Investigate actually invokes the service." | RQ3 | 0.5 min |
 | 2.5 | Resolution against the full model and classification | `j "$S/exp-04/experimental/experimental-dependency-interpretations.json" '[{k: i[k] for k in ("classification", "identity_resolution", "scope_membership", "relationship_assessment")} for i in d["interpretations"]]'` | `process` resolved in the *originating EA model*, not the subset | Investigate `potential_missing_relationship`; Validate `documented_dependency` | "Investigate exists in the EA but no relationship supports the observed interaction: a *candidate* omission." | RQ3, F5 | 1 min |
 | 2.6 | Eligibility and proposal | `j "$S/exp-04/experimental/experimental-proposal-eligibility.json" '[(a["outcome"], [c["criterion"] for c in a["criteria"]]) for a in d["assessments"]]'`; `j "$S/exp-04/feedback/architectural-change-proposals.json" '[(p["proposal_id"], p["relationship"]) for p in d["proposals"]]'` | criteria; the proposed Serving relationship | `eligible`; `proposal:fd3f7288…`, Serving `id-46909 → id-46627` | "The evidence is checked before anything is proposed. The proposal is traceable and content-addressed." | RQ3 | 1 min |
@@ -155,7 +168,7 @@ without changing the operational knowledge.
 | 3.1 | Composition-based scoping | Archi: *Business Process Diagram (Baseline)*. `py find_connected_nodes.py ArchiSurance.archimate --traversal-rule traversal-rules-process-performance.yml --name "Handle Claim" --json "$S/pp-scope.json"` | Handle Claim and its 5 constituents via PP1 | 6 elements, 5 Composition relationships | "A different purpose, a different subset, and a BusinessProcess anchor." | RQ1, F1 | 1 min |
 | 3.2 | ProcessExecution specification | `py construct_dto.py --profile purpose_profiles/process_performance.yml --scope "$S/pp-scope.json" --output "$S/pp-skeleton.json"` then `j "$S/pp-skeleton.json" '[(r["ea_reference"]["concept_id"], r["applies_via"]) for r in d["operational_requirements"]], [(a["name"], a.get("kind")) for a in d["attribute_schemas"][0]["attributes"]]'` | five ProcessExecution requirements *via the context*; identity / observed / derived attributes | 9 gaps (5 identity mappings, source, two event semantics, correlation) | "Investigate was an exposure target with no operational entity before; here it has executions. Purpose specificity goes beyond scoping." | F1 | 1 min |
 | 3.3 | Lifecycle integration and correlation | `j "$S/exp-06/binding-validation.json" '[(m["source_value"], m["target_ea_name"]) for m in d["identity_mappings"]], d["execution_correlation"]'` | definition-key mappings; correlation key (source, definition key, execution id) | 5 mappings resolved; binding `valid` | "Correlation is explicit and source-local; there is no cross-source correlation." | RQ2 | 0.5 min |
-| 3.4 | Status and duration established | `j "$S/exp-06/process-executions.json" '[(e["id"].split("/", 2)[2], e["lifecycle_assessment"], e["derived_attributes"]) for e in d["process_executions"]]'` | derived `execution_status` and `duration_seconds` | 8 executions: 7 complete, 1 incomplete (Investigate execution-004) | "Durations are derived from event times, never supplied by the source." | RQ2 | 1 min |
+| 3.4 | Status and duration established | `j "$S/exp-06/process-executions.json" '[(e["id"].split("/", 2)[2], e["lifecycle_assessment"]["status"], {k: v.get("value") for k, v in e["derived_attributes"].items()}) for e in d["process_executions"]]'` | derived `execution_status` and `duration_seconds` | 8 executions: 7 `complete` with `execution_status: completed` and durations Pay 1200, Investigate 2700 / 3600 / 5400, Capture Information 600, Validate 1200 / 2400 s; 1 `incomplete` (Investigate execution-004: `running`, duration `null`) | "Durations are derived from event times, never supplied by the source. `running` only means no completion is known at `as_of`; it does not establish that the execution is still active, and it is excluded from the statistics." | RQ2 | 1 min |
 | 3.5 | Aggregation and threshold interpretation | `cat "$S/exp-06/performance-summary.md"` | the per-process table | Investigate 3 complete, mean 3900 s, 1/3 (5400 s; exactly 3600 s is not an exceedance); Validate 1/2 at 1800 s; Capture Information 0/1; Pay 0/1 | "Interpretation follows an explicit, illustrative policy, not validated SLAs." | RQ2 | 1 min |
 | 3.6 | Valid binding, no observations | `j "$S/exp-06/operationalisation-assessment.json" '[(r["requirement"].get("id"), r["assessment"]) for r in d["process-performance-main"]["information_gap_assessments"]]'` | GAP04 (Notify Additional Stakeholders) | `configured_validated_no_evidence_observed`; summary `no_observed_executions`, `insufficient_data` | "Connected does not mean known." | F2 | 0.5 min |
 | 3.7 | Policy variation | `j output/evaluation-cross-purpose/policy-variation-results.json '{c: (v["investigate_threshold_seconds"], v["proportion"], v["mean_seconds"], v["investigate_durations"]) for c, v in d["conditions"].items()}'` | A / B / C | 1800 s → 3/3; 3600 s → 1/3; 5400 s → 0/3; durations 2700, 3600, 5400 and mean 3900 s in all three | "Analytical criteria changed; established operational facts did not." | F3 | 1 min |
@@ -192,10 +205,60 @@ change between Demo 1 and Demo 3.
 | Demo 3 | 6 |
 | **Total** | **≈ 25** |
 
-To shorten to about 20 minutes:
-- skip 1.5 and 1.10;
-- show 2.4–2.6 from a single file (`feedback-loop-trace.json`);
-- skip 3.3.
+To shorten to about 20 minutes, skip 1.5, 1.10, 2.4 and 3.3. Each of these
+removes a supporting step, not a central one.
+
+The minutes above are speaking time. The commands themselves were measured at
+about 0.1 s each (rehearsal from a clean clone at `f179e8d`), so terminal
+time is negligible.
+
+### Live or prepared
+
+| Item | How | Why |
+|---|---|---|
+| Demo 1 (1.3–1.10) | **live** | builds the DTO step by step in scratch |
+| exp-04, exp-02, exp-06 runs | prepared (checklist step 2), or live | 3.2 s / 0.3 s / 0.6 s |
+| Demo 2 and Demo 3 displays (`j …`) | live, on the prepared outputs | |
+| Policy variation (3.7) | **prepared result**: the committed 6C record, or a consolidated evaluation run beforehand (about 50 s, includes the test suite) | no standalone command exists |
+| Archi views | prepared: models opened before the meeting | GUI |
+
+### Fallback (verified)
+
+If a live command fails, point `j` at the committed records listed in
+checklist step 4.
+- The rehearsal confirmed that these committed records hold the same
+  results as fresh runs.
+- Demo 1 has no committed walkthrough files. Use exp-01's `reference-*`
+  files (health log test-01, a single degradation). They show 3 `current`
+  findings at 11:01. They cannot show the recovery.
+
+### Archi: inspecting the corrected relationship (manual)
+
+GUI verification has **not** been performed; this needs you at the screen.
+The command-line check (Archi 5.9.0) confirmed that the relationship exists
+in the model.
+
+1. **File → Open…** and choose
+   `output/experiments/exp-04-architectural-feedback-loop/corrected/corrected-ea-model.archimate`.
+2. **Model level.**
+   - In the Models tree, expand **Relations**. The last direct child is the
+     Serving relationship *Claims Administration – Investigate*
+     (`id-910d45a6d2c54333311ee0af24798742`).
+   - Select it. In **Properties** you should see its documentation and the
+     `dto-feedback:proposal_id`, `dto-feedback:review_decision_id`,
+     `dto-feedback:review_type` (= `simulated`) and
+     `dto-feedback:applied_at` properties.
+3. **View level.**
+   - Open *Application Usage Diagram*: the connection is **not** drawn.
+     Feedback changes the model, not the views.
+   - In the incomplete model the original connection was also removed from
+     this diagram. In the reference model `ArchiSurance.archimate` it is
+     drawn (`id-46934`).
+4. **Optional:** to draw the relationship, drag it from the Models tree onto
+   the diagram, which already contains both elements. This modifies the
+   view. **Close without saving**, or use *Save As* to a scratch location.
+5. In the incomplete model, check that **Investigate is still present** in
+   the Models tree and in the diagram. Only the relationship is missing.
 
 ## Closing message (scope)
 

@@ -440,3 +440,89 @@ unavailable.
   comparison with the published value.
 - Uncommitted local modifications cannot be detected without git. Mode C
   reports them as unknown, never as clean.
+
+## 11. Final verification (Phase C)
+
+**Candidate.**
+- Commit `f179e8db25bf2142a2a2c74a3a77e309f5876db8` on `feedback-3`, local
+  only. It follows `91cf7f6`, which added the reproducibility infrastructure.
+- Before committing, `verify --source git` confirmed the manifest and all 76
+  snapshots against the original git objects, including the diff, the
+  history and byte-identical re-extraction.
+- Environment for every run: macOS arm64, CPython 3.14.6, uv 0.11.27,
+  Archi 5.9.0. Every run used scratch locations.
+
+| Location | Baselines | `uv sync --locked` | `verify` | pytest | Evaluation (time) | Provenance recorded |
+|---|---|---|---|---|---|---|
+| Fresh full clone (run 1) | git ×3 | ok | ok (re-extraction identical) | 637 passed (37 s) | 255/255, 59/59 (50 s) | `f179e8d`, 0 working-tree changes, not shallow |
+| Fresh full clone (run 2) | git ×3 | | | | 255/255, 59/59 (49 s) | same |
+| ZIP (`git archive`), no repository visible | snapshot ×3 (auto) | ok | ok | 632 passed, 2 skipped (25 s) | 255/255, 59/59 (39 s) | unavailable: "not a git work tree"; working tree `null` |
+| Shallow clone `--depth 1`, auto | snapshot ×3 | ok | ok | 632 passed, 2 skipped (28 s) | 255/255, 59/59 (39 s) | `f179e8d`, shallow `true` |
+| Shallow clone, `--baseline-source snapshot` | snapshot ×3 | | ok | | 255/255, 59/59 (38 s) | same |
+| Shallow clone, `--baseline-source git` | — | | fails: "commit not present in this git history (shallow: True)" | | fails before any execution | — |
+| Full clone, Archi absent (path redirected in a scratch wrapper) | git ×3 | | | | 255/255, **58/59** (46 s) | same as run 1 |
+
+**Scientific equivalence.**
+- These 17 files are byte-identical in every location above (except the
+  no-Archi run), in Phase B2 Mode A, and in the committed 6C record:
+  - claims-evidence matrix (JSON and Markdown);
+  - controlled comparison;
+  - cross-purpose comparison (JSON and Markdown);
+  - operationalisation assessment;
+  - policy variation;
+  - process performance results;
+  - regression results;
+  - requirements assessment (JSON and Markdown);
+  - reuse assessment (JSON and Markdown);
+  - safeguard results;
+  - scenario catalogue;
+  - scenario results;
+  - semantic traceability.
+- Every other difference was classified path by path:
+  - `evaluated_implementation`, `historical_baselines` and
+    `current_sources` (provenance);
+  - test ids and test counts;
+  - the self-listing and the hand-written entry in the manifest
+    (pre-existing; see §9).
+
+**Repeatability.** The two fresh-clone runs are byte-identical in all 21
+files.
+
+**Without Archi.** Exactly these results differ from run 1:
+- `environment.archi_cli_verification`: `passed: false`, observed
+  "skipped: Archi not found …" (the environment-dependent check, not one of
+  the 255);
+- the Checkpoint 5 supplementary check `archi_cli` becomes `skipped`;
+- scenario F1 ("New native architectural model produced") becomes
+  `passed_with_skipped_evidence`, so 58/59 scenarios pass;
+- criterion REQ3.6 ("Does the feedback close the loop?") becomes
+  `partially_demonstrated`, because skipped evidence caps it. REQ3 overall
+  is unchanged;
+- the claim "Human-mediated architectural evolution informs DTO
+  reconstruction" keeps its overall assessment (*partially demonstrated*),
+  but its linked REQ3.6 assessment changes;
+- `archi_verification` in `reproducibility-evaluation.json` records
+  `performed: false`.
+
+Everything else is byte-identical to run 1.
+
+**Not verified:** Linux. Docker is installed but its daemon was not running,
+and it was not started.
+
+**Known usability issue (not a defect in results).** With an explicit
+`--baseline-source git` in a shallow clone, the evaluation stops correctly,
+but it prints a Python traceback ending in `BaselineUnavailableError`
+instead of a one-line error. A proposed correction, not applied: catch
+`BaselineError` in `run_cross_purpose_evaluation.py` and exit with
+`error: …`.
+
+**Trust model of the snapshots.**
+- `verify` establishes that snapshots match the manifest's sha256 values
+  and git blob ids.
+- With the original history, it also establishes that the manifest matches
+  the original commits.
+- It does not establish who produced the manifest: the manifest is not
+  signed.
+- For a frozen release, publish the manifest's sha256, which is recorded in
+  every evaluation's `historical_baselines.manifest.sha256`, together with
+  the release.

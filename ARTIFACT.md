@@ -266,8 +266,12 @@ are not independent empirical observations and must not be summed.**
 - When Archi is absent the check is recorded as *skipped*. Under the 6C
   assessment rule, skipped evidence caps a linked criterion at *partially
   demonstrated*.
-- The committed record was produced with Archi 5.9.0 present, so results
-  produced without Archi may legitimately differ.
+- The committed record was produced with Archi 5.9.0 present. Phase C
+  measured the effect of its absence:
+  - Archi verification is recorded as skipped;
+  - scenario F1 becomes `passed_with_skipped_evidence` (58/59);
+  - criterion REQ3.6 becomes *partially demonstrated*;
+  - the overall REQ1–REQ5 assessments and all 255 checks are unchanged.
 - Interactive verification in the Archi GUI was not performed.
 
 ### 5.6 Historical baselines: git or standalone
@@ -305,7 +309,13 @@ every mode):
 - The test count differs because of the 46 new baseline tests. Without git,
   the two snapshot-versus-git tests skip.
 
-See [docs/standalone-artifact-assessment.md §9](docs/standalone-artifact-assessment.md#9-verification-results-phase-b2).
+Phase C repeated this from the committed candidate (`f179e8d`) with the same
+17 files identical to the 6C record. The locations were:
+- a fresh full clone, run twice and byte-identical;
+- a ZIP archive with no git repository visible;
+- a real shallow clone.
+
+See [docs/standalone-artifact-assessment.md §9 and §11](docs/standalone-artifact-assessment.md#11-final-verification-phase-c).
 
 ---
 
